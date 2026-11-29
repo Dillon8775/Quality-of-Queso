@@ -1,5 +1,6 @@
 package net.dillon.qualityofqueso.util;
 
+import net.dillon.dillonlib.core.DillonLibModConfigLibs;
 import net.dillon.dillonlib.core.DillonLibModReferences;
 import net.dillon.dillonlib.mixinplugin.MixinPluginUtil;
 import net.dillon.dillonlib.mixinplugin.PredicateEntry;
@@ -28,43 +29,48 @@ public class QualityOfQuesoMixinPlugin extends MixinPluginUtil {
                 PredicateEntry.ofWarn(
                         PredicateEntry.single("fix.AbstractContainerScreenFix"),
                         DillonLibModReferences.isModLoaded(ModReferences.VIAFABRICPLUS),
-                        "ViaFabricPlus mod is loaded for fabric, disabling this mixin prevents a game crash."
+                        "ViaFabricPlus is loaded. To prevent a game crash"
                 ),
-                PredicateEntry.ofDebug(
+                PredicateEntry.ofWarn(
+                        PredicateEntry.single("client.accessor.ScrollableNavigationBarInvoker"),
+                        !DillonLibModConfigLibs.isYaclLoaded(),
+                        "YACL is not loaded"
+                ),
+                PredicateEntry.ofWarn(
                         PredicateEntry.fabricAndNeoForge(
                                 "client.%sCameraMixin",
                                 "client.%sFogRendererMixin"
                         ),
                         !MixinOptions.INSTANCE.get().fogMixins,
-                        "\"fog_mixins\" are disabled."
+                        "FOG_MIXINS are disabled"
                 ),
-                PredicateEntry.ofDebug(
+                PredicateEntry.ofWarn(
                         PredicateEntry.single("client.util.AbstractClientPlayerMixin"),
                         !MixinOptions.INSTANCE.get().fovEffectsMixin,
-                        "\"fov_effects_mixin\" is disabled."
+                        "FOV_EFFECTS_MIXIN is disabled"
                 ),
-                PredicateEntry.ofDebug(
+                PredicateEntry.ofWarn(
                         PredicateEntry.single("client.render.EquipmentLayerRendererMixin"),
                         !MixinOptions.INSTANCE.get().redArmorTintMixin,
-                        "\"red_armor_tint_mixin\" is disabled."
+                        "RED_ARMOR_TINT_MIXIN is disabled"
                 ),
                 PredicateEntry.ofDebug(
                         PredicateEntry.single("client.util.ClientClockManagerMixin"),
                         !MixinOptions.INSTANCE.get().clockManagerMixin,
-                        "\"clock_manager_mixin\" is disabled."
+                        "CLOCK_MANAGER_MIXIN is disabled"
                 ),
                 PredicateEntry.ofDebug(
                         PredicateEntry.ddouble(
                                 "main.ItemArgumentMixin",
                                 "main.ItemParserMixin"
                         ),
-                        !MixinOptions.INSTANCE.get().itemArgumentMixin,
-                        "\"item_argument_mixin\" is disabled."
+                        !MixinOptions.INSTANCE.get().itemArgumentMixins,
+                        "ITEM_ARGUMENT_MIXINS are disabled"
                 ),
                 PredicateEntry.ofDebug(
                         PredicateEntry.single("fabric.FabricItemStackMixin"),
                         !MixinOptions.INSTANCE.get().itemStackMixin,
-                        "\"item_stack_mixin\" is disabled."
+                        "ITEM_STACK_MIXIN is disabled"
                 )
         );
     }

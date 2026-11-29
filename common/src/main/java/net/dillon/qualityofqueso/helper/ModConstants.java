@@ -47,8 +47,8 @@ public class ModConstants {
     public static int MOVE_AMOUNT = 1;
     public static boolean INTERACTED_WITH_MINECART_CONTAINER = false;
     public static Container CURRENT_CONTAINER = null;
-    public static final String BUTTON_OR_SHORTCUT_KEY_SERIALIZED_NAME = "§bButton §r§oor §r§eShortcut Key";
-    public static final String SHORTCUT_KEY_ONLY_SERIALIZED_NAME = "§eShortcut Key Only";
+    public static final String BUTTON_OR_SHORTCUT_KEY_SERIALIZED_NAME = "§bButton §r§oor §r§6Shortcut Key";
+    public static final String SHORTCUT_KEY_ONLY_SERIALIZED_NAME = "§6Shortcut Key Only";
     public static final String ALWAYS_SERIALIZED_NAME = "§aAlways";
     public static final String EVERYWHERE_SERIALiZED_NAME = "§aEverywhere";
     public static final String ENABLED_SERIALiZED_NAME = "§aEnabled";
@@ -154,7 +154,6 @@ public class ModConstants {
     public static final Identifier OPEN_WORLD_DIRECTORY = qoqIdentifier("widget/world_folder");
     public static final Identifier OPEN_CONFIG_DIRECTORY = qoqIdentifier("widget/config_folder");
     public static final Identifier ENDER_CHEST = qoqIdentifier("widget/ender_chest");
-    public static final Identifier CHEST = qoqIdentifier("widget/chest");
     public static final Identifier ITEM_FRAME_SEARCH = qoqIdentifier("widget/item_frame_search");
 
     // Colors
@@ -162,7 +161,6 @@ public class ModConstants {
 
     // Config constants
     public static final String DEFAULT_CONFIG_DIR = "qualityofqueso";
-    public static final String DEFAULT_BACKUP_CONFIG_DIR = DEFAULT_CONFIG_DIR + "/backups";
     public static final String DEFAULT_CLIENT_CONFIG_FILE_NAME = "client.json";
     public static final String DEFAULT_COMMON_CONFIG_FILE_NAME = "common.json";
     public static final String DEFAULT_MIXIN_CONFIG_FILE_NAME = "mixins.json";

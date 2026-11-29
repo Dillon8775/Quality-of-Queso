@@ -6,6 +6,7 @@
   },
   "compatibilityLevel": "JAVA_25",
   "package": "net.dillon.qualityofqueso.mixin",
+  "plugin": "net.dillon.qualityofqueso.mixin.ConditionalMixinPlugin",
   "client": [
     "client.accessor.AbstractContainerScreenAccessor",
     "client.accessor.AbstractRecipeBookScreenAccessor",
@@ -15,6 +16,7 @@
     "client.accessor.KeyMappingAccessor",
     "client.accessor.MerchantScreenAccessor",
     "client.accessor.RecipeBookComponentAccessor",
+    "client.accessor.ScrollableNavigationBarInvoker",
     "client.accessor.ShulkerBoxMenuAccessor",
     "client.hud.EditBoxMixin",
     "client.hud.HudMixin",

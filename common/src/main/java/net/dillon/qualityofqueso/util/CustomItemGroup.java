@@ -33,6 +33,7 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 import static net.dillon.dillonlib.task.ClientTasks.executeIfClientPlayer;
+import static net.dillon.qualityofqueso.helper.ModHelper.modEnabled;
 import static net.dillon.qualityofqueso.helper.ModHelper.qoqIdentifier;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.customItemGroups;
 import static net.dillon.qualityofqueso.util.ModOptionUtil.canExecuteCommand;
@@ -393,6 +394,10 @@ public class CustomItemGroup {
      * Registers all custom item groups.
      */
     public static void registerCustomItemGroups() {
+        if (!modEnabled()) {
+            return;
+        }
+
         List<CustomItemGroup> groups = getCustomItemGroups();
 
         // Register each item group

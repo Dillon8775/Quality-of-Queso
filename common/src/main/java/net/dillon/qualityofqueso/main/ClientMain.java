@@ -13,6 +13,8 @@ import net.dillon.qualityofqueso.util.CustomItemGroup;
 import java.util.ArrayList;
 import java.util.List;
 
+import static net.dillon.dillonlib.core.DillonLibModConfigLibs.isYaclLoaded;
+
 /**
  * The client-side entrypoint for Quality of Queso.
  */
@@ -27,7 +29,10 @@ public class ClientMain {
         loadClientConfigs();
 
         CustomItemGroup.registerCustomItemGroups();
-        YaclOneConfigBridge.createInitialParseBridge(ModConstants.MOD_ID, ConfigurationScreen::configScreen);
+
+        if (isYaclLoaded()) {
+            YaclOneConfigBridge.createInitialParseBridge(ModConstants.MOD_ID, ConfigurationScreen::configScreen);
+        }
     }
 
     /**

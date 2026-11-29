@@ -5,6 +5,7 @@
     "minVersion": "0.5.4"
   },
   "compatibilityLevel": "JAVA_25",
+  "plugin": "net.dillon.qualityofqueso.mixin.ConditionalMixinPlugin",
   "package": "net.dillon.qualityofqueso.mixin",
   "mixins": [
     "main.AbstractContainerMenuInvoker",

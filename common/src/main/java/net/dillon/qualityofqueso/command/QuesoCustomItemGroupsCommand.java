@@ -84,6 +84,11 @@ public class QuesoCustomItemGroupsCommand {
                         .withStyle(ChatFormatting.LIGHT_PURPLE)
         );
 
+        player.sendSystemMessage(
+                Component.translatable("qualityofqueso.custom_item_groups_command.restart_required")
+                        .withStyle(ChatFormatting.RED)
+        );
+
         ClientTasks.playLocalSoundToLocalPlayer(getSoundFromRegistration(OtherSoundEvents.FILE_OPENED.sound()), 0.2F, 1.0F);
     }
 

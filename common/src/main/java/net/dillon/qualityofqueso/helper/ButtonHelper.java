@@ -1,16 +1,14 @@
 package net.dillon.qualityofqueso.helper;
 
 import com.mojang.blaze3d.Blaze3D;
-import net.dillon.dillonlib.client.component.*;
+import net.dillon.dillonlib.client.component.SoundBuilder;
+import net.dillon.dillonlib.client.component.SpriteIconButtonWithSound;
+import net.dillon.dillonlib.client.component.UpdatableSpriteButton;
 import net.dillon.dillonlib.core.DillonLibModReferences;
 import net.dillon.dillonlib.platform.info.ModReference;
-import net.dillon.dillonlib.task.ClientTasks;
-import net.dillon.qualityofqueso.command.QuesoCustomItemGroupsCommand;
 import net.dillon.qualityofqueso.screen.LastKnownEnderChestScreen;
 import net.dillon.qualityofqueso.screen.MainMenuScreen;
-import net.dillon.qualityofqueso.screen.ManageContainerDataScreen;
 import net.dillon.qualityofqueso.widget.ManageConfigAndLevelButton;
-import net.minecraft.client.gui.components.SpriteIconButton;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.storage.LevelResource;
@@ -97,18 +95,6 @@ public class ButtonHelper {
     }
 
     /**
-     * @return the manage container data button.
-     */
-    public static SpriteIconButton createManageContainerDataButton() {
-        return BasicSpriteIconButtonBuilder.builder(
-                        CHEST,
-                        b -> openScreen(new ManageContainerDataScreen(getScreen()))
-                )
-                .tooltip(Component.translatable("qualityofqueso.manage_container_data"))
-                .build();
-    }
-
-    /**
      * @return the view last known ender chest button.
      */
     public static SpriteIconButtonWithSound createViewLastKnownEnderChestButton() {
@@ -119,16 +105,6 @@ public class ButtonHelper {
                 )
                 .tooltip(Component.translatable("qualityofqueso.view_ender_chest.tooltip"))
                 .build();
-    }
-
-    /**
-     * @return the create custom item groups button.
-     */
-    public static TexturedIconButton createCustomItemGroupsButton() {
-        return new TexturedIconButton(Identifier.withDefaultNamespace("textures/item/creeper_spawn_egg.png"), Component.translatable("qualityofqueso.create_custom_item_groups"), button -> {
-            executeIfClientLevel(clientLevel -> ClientTasks.setNullScreen());
-            QuesoCustomItemGroupsCommand.execute();
-        });
     }
 
     /**

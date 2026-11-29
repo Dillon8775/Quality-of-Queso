@@ -32,7 +32,7 @@ public class ManageContainerDataScreen extends DillonLibScreen {
     protected final KbAndMb totalMemory = KbAndMb.init();
 
     public ManageContainerDataScreen(Screen parent) {
-        super(Component.translatable("qualityofqueso.manage_container_data"));
+        super(Component.translatable("qualityofqueso.menu.manage_container_data"));
         this.parent = parent;
     }
 

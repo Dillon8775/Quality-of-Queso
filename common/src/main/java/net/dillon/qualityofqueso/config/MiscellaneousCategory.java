@@ -91,7 +91,7 @@ public class MiscellaneousCategory {
                                                 ))
                                                 .binding(false, () -> CommonOptionInstances.common().optimizeItemArgument, v -> CommonOptionInstances.common().optimizeItemArgument = v)
                                                 .controller(TickBoxControllerBuilder::create)
-                                                .available(mixins().itemArgumentMixin)
+                                                .available(mixins().itemArgumentMixins)
                                                 .build()
                                 )
                                 .option(

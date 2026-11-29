@@ -9,7 +9,6 @@ import net.dillon.dillonlib.task.ClientTasks;
 import net.dillon.dillonlib.widespread.DillonsWidgets;
 import net.dillon.qualityofqueso.config.ConfigurationScreen;
 import net.dillon.qualityofqueso.helper.ButtonHelper;
-import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.helper.ModHelper;
 import net.dillon.qualityofqueso.keybind.ModKeyMappings;
 import net.dillon.qualityofqueso.widget.OpenVisualTimeGuiButton;
@@ -23,6 +22,7 @@ import net.minecraft.client.gui.screens.options.controls.KeyBindsScreen;
 import net.minecraft.network.chat.Component;
 
 import static net.dillon.dillonlib.client.component.GridBuilder.createRow;
+import static net.dillon.dillonlib.core.DillonLibModConfigLibs.isYaclLoaded;
 import static net.dillon.dillonlib.task.ClientTasks.*;
 import static net.dillon.dillonlib.widespread.DillonsWidgets.createMultiLineText;
 import static net.dillon.dillonlib.widespread.DillonsWidgets.finalizeHeaderAndFooter;
@@ -31,6 +31,7 @@ import static net.dillon.qualityofqueso.helper.ModConstants.MOD_INFO;
 import static net.dillon.qualityofqueso.helper.ModHelper.modEnabled;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.mixins;
+import static net.dillon.qualityofqueso.option.CommonOptionInstances.common;
 
 public class MainMenuScreen extends DillonLibScreen {
 
@@ -39,9 +40,12 @@ public class MainMenuScreen extends DillonLibScreen {
     }
 
     @Override
-    public void widgets() {
-        int defaultButtonWidth = 100;
+    protected int defaultButtonWidth() {
+        return 100;
+    }
 
+    @Override
+    public void widgets() {
         AbstractWidget configure = createWidget(
                 Button.builder(
                         Component.translatable("qualityofqueso.menu.configure"),
@@ -56,7 +60,7 @@ public class MainMenuScreen extends DillonLibScreen {
                 Button.builder(Component.translatable("qualityofqueso.menu.keybinds"), b -> {
                     KeybindScrollHelper.request(ModKeyMappings.QOQ_KEY_CATEGORY);
                     openScreen(new KeyBindsScreen(this, getMinecraft().options));
-                }).width(defaultButtonWidth).build()
+                }).width(defaultButtonWidth()).build()
         );
 
         AbstractWidget openItemFrameSearchGUI = createWidget(
@@ -67,10 +71,15 @@ public class MainMenuScreen extends DillonLibScreen {
                         .build(),
                 ModKeyMappings::canSearchItemFrames,
                 isActive -> {
-                    if (!isActive) {
+                    if (!common().itemFrameSearching) {
+                        return Component.translatable("qualityofqueso.item_frame_search_gui.off").withStyle(ChatFormatting.RED);
+                    }
+
+                    if (isActive) {
+                        return Component.translatable("qualityofqueso.item_frame_search_gui");
+                    } else {
                         return Component.translatable("qualityofqueso.item_frame_search_gui.disabled").withStyle(ChatFormatting.RED);
                     }
-                    return Component.translatable("qualityofqueso.item_frame_search_gui");
                 }
         );
 
@@ -84,39 +93,32 @@ public class MainMenuScreen extends DillonLibScreen {
                     openScreen(new HudPositionsScreen(this));
                 }).tooltip(
                         Tooltip.create(Component.translatable("qualityofqueso.menu.hud_positions.tooltip"))
-                ).width(defaultButtonWidth).build(),
+                ).width(defaultButtonWidth()).build(),
                 () -> modEnabled() && !isCurrentLevelNull() && (!client().hud().armorStatus.off() || client().itemCounter().itemCounter.enabled())
         );
 
         AbstractWidget debugHuds = createWidget(
-                Button.builder(Component.translatable("qualityofqueso.menu.debug_huds"), button -> openDebugEntriesScreen(this, "qualityofqueso")
+                Button.builder(Component.translatable("qualityofqueso.menu.debug_huds"), button -> {
+                            if (!isYaclLoaded()) {
+                                openDebugEntriesScreen(this, "qualityofqueso");
+                            } else {
+                                openScreen(ConfigurationScreen.configScreen(true).generateScreen(this));
+                            }
+                        }
                 ).tooltip(
                         Tooltip.create(Component.translatable("qualityofqueso.menu.debug_huds.tooltip"))
-                ).width(defaultButtonWidth).build(),
+                ).width(defaultButtonWidth()).build(),
                 ModHelper::modEnabled
         );
 
-        AbstractWidget packTemplate = createWidget(
-                Button.builder(Component.translatable("qualityofqueso.menu.resource_pack_template"),
-                        (button) -> openLink(this, ModConstants.RESOURCE_PACK_TEMPLATE, false)
-                ).tooltip(
-                        Tooltip.create(Component.translatable("qualityofqueso.menu.resource_pack_template.tooltip"))
-                ).width(defaultButtonWidth).build()
-        );
-
-        AbstractWidget reportABug = createWidget(
-                Button.builder(Component.translatable("qualityofqueso.menu.report_a_bug"),
-                        (button) -> openLink(this, ModConstants.GITHUB_ISSUES, false)
-                ).width(defaultButtonWidth).build()
+        AbstractWidget resources = createWidget(
+                Button.builder(Component.translatable("qualityofqueso.menu.resources"),
+                                button -> openScreen(new ResourcesScreen(this)))
+                        .width(defaultButtonWidth()).build()
         );
 
         AbstractWidget viewLastKnownEnderChestButton = createWidget(
                 ButtonHelper.createViewLastKnownEnderChestButton(),
-                ModHelper::modEnabled
-        );
-
-        AbstractWidget createCustomItemGroups = createWidget(
-                ButtonHelper.createCustomItemGroupsButton(),
                 ModHelper::modEnabled
         );
 
@@ -149,26 +151,18 @@ public class MainMenuScreen extends DillonLibScreen {
         utilities.addChild(ButtonHelper.createScreenshotsButton());
         utilities.addChild(visualTime);
         utilities.addChild(openItemFrameSearchGUI);
-        utilities.addChild(createCustomItemGroups);
-        utilities.addChild(ButtonHelper.createManageContainerDataButton());
         utilities.addChild(viewLastKnownEnderChestButton);
         builder.fillRowAndCenter(utilities);
 
         builder.getCurrentRow().addChild(debugHuds);
-        builder.getCurrentRow().addChild(packTemplate);
-
-        builder.fillRowAndCenter(reportABug);
+        builder.getCurrentRow().addChild(resources);
 
         builder.fillRow(
                 DillonsWidgets.createVersionLabel(MOD_INFO, this),
-                builder.alignHorizontallyCenter().paddingTop(8)
+                builder.alignHorizontallyCenter().paddingVertical(8)
         );
 
-        headerAndFooterLayout.addToFooter(
-                DoneButtonBuilder.builder(this)
-                        .width(175)
-                        .build()
-        );
+        headerAndFooterLayout.addToFooter(DoneButtonBuilder.buildBasic(this));
         finalizeHeaderAndFooter(this, headerAndFooterLayout);
 
         builder.setVerticalAlignment(0.35F).buildAndAlign();
