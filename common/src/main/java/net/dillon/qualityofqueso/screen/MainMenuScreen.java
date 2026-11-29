@@ -40,6 +40,8 @@ public class MainMenuScreen extends DillonLibScreen {
 
     @Override
     public void widgets() {
+        int defaultButtonWidth = 100;
+
         AbstractWidget configure = createWidget(
                 Button.builder(
                         Component.translatable("qualityofqueso.menu.configure"),
@@ -54,7 +56,7 @@ public class MainMenuScreen extends DillonLibScreen {
                 Button.builder(Component.translatable("qualityofqueso.menu.keybinds"), b -> {
                     KeybindScrollHelper.request(ModKeyMappings.QOQ_KEY_CATEGORY);
                     openScreen(new KeyBindsScreen(this, getMinecraft().options));
-                }).width(100).build()
+                }).width(defaultButtonWidth).build()
         );
 
         AbstractWidget openItemFrameSearchGUI = createWidget(
@@ -82,7 +84,7 @@ public class MainMenuScreen extends DillonLibScreen {
                     openScreen(new HudPositionsScreen(this));
                 }).tooltip(
                         Tooltip.create(Component.translatable("qualityofqueso.menu.hud_positions.tooltip"))
-                ).width(100).build(),
+                ).width(defaultButtonWidth).build(),
                 () -> modEnabled() && !isCurrentLevelNull() && (!client().hud().armorStatus.off() || client().itemCounter().itemCounter.enabled())
         );
 
@@ -90,7 +92,7 @@ public class MainMenuScreen extends DillonLibScreen {
                 Button.builder(Component.translatable("qualityofqueso.menu.debug_huds"), button -> openDebugEntriesScreen(this, "qualityofqueso")
                 ).tooltip(
                         Tooltip.create(Component.translatable("qualityofqueso.menu.debug_huds.tooltip"))
-                ).width(100).build(),
+                ).width(defaultButtonWidth).build(),
                 ModHelper::modEnabled
         );
 
@@ -99,7 +101,13 @@ public class MainMenuScreen extends DillonLibScreen {
                         (button) -> openLink(this, ModConstants.RESOURCE_PACK_TEMPLATE, false)
                 ).tooltip(
                         Tooltip.create(Component.translatable("qualityofqueso.menu.resource_pack_template.tooltip"))
-                ).width(100).build()
+                ).width(defaultButtonWidth).build()
+        );
+
+        AbstractWidget reportABug = createWidget(
+                Button.builder(Component.translatable("qualityofqueso.menu.report_a_bug"),
+                        (button) -> openLink(this, ModConstants.GITHUB_ISSUES, false)
+                ).width(defaultButtonWidth).build()
         );
 
         AbstractWidget viewLastKnownEnderChestButton = createWidget(
@@ -148,6 +156,8 @@ public class MainMenuScreen extends DillonLibScreen {
 
         builder.getCurrentRow().addChild(debugHuds);
         builder.getCurrentRow().addChild(packTemplate);
+
+        builder.fillRowAndCenter(reportABug);
 
         builder.fillRow(
                 DillonsWidgets.createVersionLabel(MOD_INFO, this),

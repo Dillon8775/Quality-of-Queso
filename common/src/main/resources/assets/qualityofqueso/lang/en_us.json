@@ -25,6 +25,7 @@
   "qualityofqueso.menu.debug_huds.tooltip": "Display local time, world time, and more...",
   "qualityofqueso.menu.resource_pack_template": "Resource Pack Template...",
   "qualityofqueso.menu.resource_pack_template.tooltip": "Download the official Quality of Queso textures, and create your own resource pack!",
+  "qualityofqueso.menu.report_a_bug": "Report a bug...",
 
   "qualityofqueso.debug.date_and_time": "Date and Time",
   "qualityofqueso.debug.alarms_and_timers": "Alarms and Timers",

@@ -40,6 +40,7 @@ public class ModConstants {
 
     // Links
     public static final String RESOURCE_PACK_TEMPLATE = "https://1drv.ms/f/c/dde4bd527f59679e/IgAnwmEFKQchQ727NndBW9D9AbeVC4Jl8CuXTXMQ_CWUorw?e=Q5gEW0";
+    public static final String GITHUB_ISSUES = "https://github.com/Dillon8775/Quality-of-Queso/issues";
 
     // Static variables
     public static int RENDERED_BUTTONS = 0;
