@@ -6,7 +6,6 @@ import net.dillon.qualityofqueso.event.management.ManagementEvents;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.WidgetSprites;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractFurnaceScreen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.sounds.SoundManager;
@@ -145,42 +144,53 @@ public abstract class ManagementButton extends Button {
      */
     @Override
     protected void extractContents(GuiGraphicsExtractor graphics) {
+        // Constantly change the buttons active state
         activateButton();
 
+        // Draw the button out
         renderButton(graphics);
 
-        if (isHovered() && active && client().general().tooltips.enabled()) {
-            Screen screen = getScreen();
+        // No further action needed if button is not hovered and active
+        if (!buttonHoveredAndActive(this)) {
+            return;
+        }
 
-            if (screen != null) {
-                if (isBrewingStandScreen()) {
-                    drawTooltip(Component.translatable("qualityofqueso.gui." + buttonName + "_button.brewing_stand"), graphics);
-                    return;
-                } else if (screen instanceof AbstractFurnaceScreen<?> abstractFurnaceScreen) {
-                    drawTooltip(Component.translatable("qualityofqueso.gui." + buttonName + "_button.furnace", abstractFurnaceScreen.getMenu().getResultSlot().getItem().getHoverName()), graphics);
-                    return;
-                }
+        // Get common variables
+        boolean singleQuickMoving = isValidButtonName(buttonName, true) && movingOrDroppingOne(buttonName);
+        String newButtonName = singleQuickMoving
+                ? "qualityofqueso.gui." + buttonName + "_button" + ".move_amount"
+                : "qualityofqueso.gui." + buttonName + "_button";
+
+        // If tooltips are not enabled, only extract move amount tooltip if hovered
+        if (!client().general().tooltips.enabled()) {
+            extractMoveAmountTooltip(singleQuickMoving, buttonName, graphics);
+            return;
+        }
+
+        if (getScreen() != null) {
+            if (isBrewingStandScreen()) {
+                drawTooltip(Component.translatable("qualityofqueso.gui." + buttonName + "_button.brewing_stand"), graphics);
+                return;
+            } else if (getScreen() instanceof AbstractFurnaceScreen<?> abstractFurnaceScreen) {
+                drawTooltip(Component.translatable("qualityofqueso.gui." + buttonName + "_button.furnace", abstractFurnaceScreen.getMenu().getResultSlot().getItem().getHoverName()), graphics);
+                return;
             }
+        }
 
-            ItemStack cursorStack = menu.getCarried();
-            boolean singleQuickMoving = isValidButtonName(buttonName, true) && movingOrDroppingOne(buttonName);
-            String newButtonName = singleQuickMoving
-                    ? "qualityofqueso.gui." + buttonName + "_button" + ".move_amount"
-                    : "qualityofqueso.gui." + buttonName + "_button";
+        ItemStack cursorStack = menu.getCarried();
 
-            if (transferable && isCarrying(menu)) {
-                drawTooltip(
-                        Component.translatable(newButtonName + ".with_cursor_stack", cursorStack.getItemName(), getCursorTooltip()),
-                        graphics
-                );
-            } else if (transferable && !searchFieldText.isEmpty()) {
-                drawTooltip(getQueryTooltip(newButtonName, searchFieldText, appendedTooltip), graphics);
+        if (transferable && isCarrying(menu)) {
+            drawTooltip(
+                    Component.translatable(newButtonName + ".with_cursor_stack", cursorStack.getItemName(), getCursorTooltip()),
+                    graphics
+            );
+        } else if (transferable && !searchFieldText.isEmpty()) {
+            drawTooltip(getQueryTooltip(newButtonName, searchFieldText, appendedTooltip), graphics);
+        } else {
+            if (singleQuickMoving) {
+                extractMoveAmountTooltip(true, buttonName, graphics);
             } else {
-                if (singleQuickMoving) {
-                    extractMoveAmountTooltip(buttonName, graphics);
-                } else {
-                    drawTooltip(getDefaultTooltip(), graphics);
-                }
+                drawTooltip(getDefaultTooltip(), graphics);
             }
         }
     }

@@ -4,7 +4,6 @@ import com.mojang.brigadier.CommandDispatcher;
 import net.dillon.dillonlib.client.command.ClientCommandFeedback;
 import net.dillon.dillonlib.client.component.PlatformMenuButton;
 import net.dillon.dillonlib.platform.client.ClientModPlatform;
-import net.dillon.dillonlib.task.ClientTasks;
 import net.dillon.qualityofqueso.command.QuesoAlarmCommand;
 import net.dillon.qualityofqueso.command.QuesoCustomItemGroupsCommand;
 import net.dillon.qualityofqueso.command.QuesoStopwatchCommand;
@@ -13,6 +12,7 @@ import net.dillon.qualityofqueso.debug.*;
 import net.dillon.qualityofqueso.helper.ButtonHelper;
 import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.helper.ModHelper;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.debug.DebugScreenEntry;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.commands.CommandBuildContext;
@@ -25,25 +25,25 @@ import java.util.function.Function;
 public abstract class ClientQualityOfQuesoPlatform extends ClientModPlatform {
 
     @Override
-    public abstract boolean canSendPacket(LocalPlayer localPlayer);
-
-    @Override
     public String modId() {
         return ModConstants.MOD_ID;
     }
 
     @Override
-    public void clientRuntimeTick() {
+    public abstract boolean canSendPacket(LocalPlayer localPlayer);
+
+    @Override
+    public void clientRuntimeTick(Minecraft minecraft, LocalPlayer localPlayer) {
         if (!ModHelper.modEnabled()) {
             return;
         }
 
         // Tick all runtime events
-        ModHelper.tickRuntime(ClientTasks.getMinecraft());
+        ModHelper.tickRuntime(minecraft);
     }
 
     @Override
-    public void clientGameTick() {
+    public void clientGameTick(Minecraft minecraft, LocalPlayer localPlayer) {
         if (!ModHelper.modEnabled()) {
             return;
         }

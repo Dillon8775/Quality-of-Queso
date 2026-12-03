@@ -1,13 +1,19 @@
 package net.dillon.qualityofqueso.config;
 
-import dev.isxander.yacl3.api.*;
+import dev.isxander.yacl3.api.ConfigCategory;
+import dev.isxander.yacl3.api.Option;
+import dev.isxander.yacl3.api.OptionDescription;
+import dev.isxander.yacl3.api.OptionGroup;
 import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
 import dev.isxander.yacl3.api.controller.EnumControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
 import net.dillon.qualityofqueso.option.eum.hud.ItemCounter;
 import net.minecraft.network.chat.Component;
 
+import java.util.List;
+
 import static net.dillon.qualityofqueso.config.ConfigurationScreen.fixedSizeImage;
+import static net.dillon.qualityofqueso.config.ConfigurationScreen.setOptionsAvailable;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
 
 /**
@@ -84,7 +90,7 @@ public class ItemCounterCategory {
                 .controller(TickBoxControllerBuilder::create)
                 .build();
 
-        Option<Boolean> miniBows = Option.<Boolean>createBuilder()
+        Option<Boolean> indicators = Option.<Boolean>createBuilder()
                 .name(Component.translatable("qualityofqueso.options.indicators"))
                 .description(
                         OptionDescription.createBuilder()
@@ -101,15 +107,18 @@ public class ItemCounterCategory {
                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.arrow_counter.description")))
                 .binding(true, () -> client().itemCounter().arrowCounter, v -> client().itemCounter().arrowCounter = v)
                 .controller(BooleanControllerBuilder::create)
-                .addListener((opt, event) -> {
-                    if (event == OptionEventListener.Event.STATE_CHANGE || event == OptionEventListener.Event.INITIAL) {
-                        boolean bl = opt.pendingValue();
-                        countAllArrows.setAvailable(bl);
-                        onlyShowArrowCounter.setAvailable(bl);
-                        alwaysShowArrowCounter.setAvailable(bl);
-                        miniBows.setAvailable(bl);
-                    }
-                })
+                .addListener((controller, event) ->
+                        setOptionsAvailable(
+                                controller,
+                                event,
+                                List.of(
+                                        countAllArrows,
+                                        onlyShowArrowCounter,
+                                        alwaysShowArrowCounter,
+                                        indicators
+                                )
+                        )
+                )
                 .build();
 
         return ConfigCategory.createBuilder()
@@ -136,24 +145,27 @@ public class ItemCounterCategory {
                                                 .controller(o -> EnumControllerBuilder.create(o)
                                                         .enumClass(ItemCounter.class)
                                                         .formatValue(v -> Component.literal(v.getSerializedName())))
-                                                .addListener((opt, event) -> {
-                                                    if (event == OptionEventListener.Event.STATE_CHANGE || event == OptionEventListener.Event.INITIAL) {
-                                                        boolean bl = opt.pendingValue().enabled();
-                                                        countContainers.setAvailable(bl);
-                                                        countEnderChest.setAvailable(bl);
-                                                        onlyCountMatchingItems.setAvailable(bl);
+                                                .addListener((controller, event) ->
+                                                        setOptionsAvailable(
+                                                               event,
+                                                                () -> controller.pendingValue().enabled(),
+                                                                List.of(
+                                                                        countContainers,
+                                                                        countEnderChest,
+                                                                        onlyCountMatchingItems,
 
-                                                        displayOnPickup.setAvailable(bl);
-                                                        displayOnThrow.setAvailable(bl);
-                                                        displayTotalWithStacks.setAvailable(bl);
+                                                                        displayOnPickup,
+                                                                        displayOnThrow,
+                                                                        displayTotalWithStacks,
 
-                                                        arrowCounter.setAvailable(bl);
-                                                        countAllArrows.setAvailable(bl);
-                                                        onlyShowArrowCounter.setAvailable(bl);
-                                                        alwaysShowArrowCounter.setAvailable(bl);
-                                                        miniBows.setAvailable(bl);
-                                                    }
-                                                })
+                                                                        arrowCounter,
+                                                                        countAllArrows,
+                                                                        onlyShowArrowCounter,
+                                                                        alwaysShowArrowCounter,
+                                                                        indicators
+                                                                )
+                                                        )
+                                                )
                                                 .build()
                                 )
                                 .option(
@@ -184,7 +196,7 @@ public class ItemCounterCategory {
                                         alwaysShowArrowCounter
                                 )
                                 .option(
-                                        miniBows
+                                        indicators
                                 )
                                 .build()
                 )

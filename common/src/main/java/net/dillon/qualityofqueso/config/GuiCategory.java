@@ -1,23 +1,27 @@
 package net.dillon.qualityofqueso.config;
 
-import dev.isxander.yacl3.api.*;
+import dev.isxander.yacl3.api.ConfigCategory;
+import dev.isxander.yacl3.api.Option;
+import dev.isxander.yacl3.api.OptionDescription;
+import dev.isxander.yacl3.api.OptionGroup;
 import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
 import dev.isxander.yacl3.api.controller.ColorControllerBuilder;
-import dev.isxander.yacl3.api.controller.EnumControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
 import dev.isxander.yacl3.impl.controller.TickBoxControllerBuilderImpl;
 import net.dillon.qualityofqueso.helper.ModConstants;
-import net.dillon.qualityofqueso.option.eum.management.HighlightMatchingItems;
+import net.dillon.qualityofqueso.keybind.ModKeyMappings;
 import net.dillon.qualityofqueso.platform.QualityOfQuesoPlatforms;
 import net.minecraft.network.chat.Component;
 
 import java.awt.*;
+import java.util.List;
 
 import static net.dillon.dillonlib.task.ClientTasks.getMinecraft;
-import static net.dillon.qualityofqueso.config.ConfigurationScreen.fixedSizeImage;
+import static net.dillon.qualityofqueso.config.ConfigurationScreen.*;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.mixins;
 import static net.dillon.qualityofqueso.util.ModOptionUtil.fabricOption;
+import static net.dillon.qualityofqueso.util.ModOptionUtil.fullKumaKeyMappingAsString;
 
 /**
  * The Gui options category for the {@link ConfigurationScreen}.
@@ -71,8 +75,8 @@ public class GuiCategory {
                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.matching_items_color.description")))
                 .binding(
                         new Color(ModConstants.DEFAULT_MATCHING_ITEMS_COLOR, true),
-                        () -> new Color(client().management().matchingItemsColor, true),
-                        v -> client().management().matchingItemsColor = v.getRGB()
+                        () -> new Color(client().gui().matchingItemsColor, true),
+                        v -> client().gui().matchingItemsColor = v.getRGB()
                 )
                 .controller(o -> ColorControllerBuilder.create(o)
                         .allowAlpha(true))
@@ -133,22 +137,27 @@ public class GuiCategory {
                                 .name(Component.translatable("qualityofqueso.options.gui.matching_items"))
                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.gui.matching_items.description")))
                                 .option(
-                                        Option.<HighlightMatchingItems>createBuilder()
+                                        Option.<Boolean>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.highlight_matching_items"))
                                                 .description(
                                                         OptionDescription.createBuilder()
-                                                                .text(Component.translatable("qualityofqueso.options.highlight_matching_items.description"))
+                                                                .text(
+                                                                        Component.translatable("qualityofqueso.options.highlight_matching_items.description",
+                                                                                fullKumaKeyMappingAsString(ModKeyMappings.HIGHLIGHT_MATCHING_ITEMS)
+                                                                        )
+                                                                )
                                                                 .customImage(fixedSizeImage("highlight_matching_items", 117, 111))
                                                                 .build()
                                                 )
-                                                .binding(HighlightMatchingItems.ON_CTRL, () -> client().management().highlightMatchingItems, v -> client().management().highlightMatchingItems = v)
-                                                .controller(o -> EnumControllerBuilder.create(o)
-                                                        .enumClass(HighlightMatchingItems.class)
-                                                        .formatValue(v -> Component.literal(v.getSerializedName())))
-                                                .addListener((option, event) -> {
-                                                    HighlightMatchingItems opt = option.pendingValue();
-                                                    matchingItemsColorOption.setAvailable(opt != HighlightMatchingItems.OFF);
-                                                })
+                                                .binding(true, () -> client().gui().highlightMatchingItems, v -> client().gui().highlightMatchingItems = v)
+                                                .controller(TickBoxControllerBuilder::create)
+                                                .addListener((controller, event) ->
+                                                        setOptionAvailable(
+                                                             controller,
+                                                             event,
+                                                             matchingItemsColorOption
+                                                        )
+                                                )
                                                 .build()
                                 )
                                 .option(
@@ -188,11 +197,13 @@ public class GuiCategory {
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.anti_rage_quit.description")))
                                                 .binding(false, () -> client().gui().antiRageQuit, v -> client().gui().antiRageQuit = v)
                                                 .controller(BooleanControllerBuilder::create)
-                                                .addListener((opt, event) -> {
-                                                    if (event == OptionEventListener.Event.STATE_CHANGE || event == OptionEventListener.Event.INITIAL) {
-                                                        forceAntiRageQuit.setAvailable(opt.pendingValue());
-                                                    }
-                                                })
+                                                .addListener((controller, event) ->
+                                                        setOptionAvailable(
+                                                                controller,
+                                                                event,
+                                                                forceAntiRageQuit
+                                                        )
+                                                )
                                                 .build()
                                 )
                                 .option(
@@ -211,14 +222,17 @@ public class GuiCategory {
                                                 .description(OptionDescription.of(fabricOption(Component.translatable("qualityofqueso.options.enhanced_durability_tooltips.description"))))
                                                 .binding(true, () -> client().enhancedDurabilityTooltips().enableEnhancedDurabilityTooltips, v -> client().enhancedDurabilityTooltips().enableEnhancedDurabilityTooltips = v)
                                                 .controller(BooleanControllerBuilder::create)
-                                                .addListener((opt, event) -> {
-                                                    if (event == OptionEventListener.Event.STATE_CHANGE || event == OptionEventListener.Event.INITIAL) {
-                                                        boolean bl = mixins().itemStackMixin && opt.pendingValue();
-                                                        showDamageValue.setAvailable(bl);
-                                                        showPercentage.setAvailable(bl);
-                                                        showDot.setAvailable(bl);
-                                                    }
-                                                })
+                                                .addListener((controller, event) ->
+                                                        setOptionsAvailable(
+                                                            event,
+                                                                () -> mixins().itemStackMixin && controller.pendingValue(),
+                                                                List.of(
+                                                                        showDamageValue,
+                                                                        showPercentage,
+                                                                        showDot
+                                                                )
+                                                        )
+                                                )
                                                 .available(canUseEnhancedTooltips)
                                                 .build()
                                 )

@@ -129,14 +129,18 @@ public class MouseClickedEvents extends ManagementEvents {
         if (client().management().scrollMoving) {
             boolean dropOnlyOne = hasDropOnlyOneItemModifierDown();
             boolean hasSingleModifierDown = canScrollMoveAndHasScrollModifierDown();
-            if (event.button() == InputConstants.MOUSE_BUTTON_RIGHT && (
+
+            if (event.button() == InputConstants.MOUSE_BUTTON_RIGHT &&
                     (
-                            (
-                                    (dropOnlyOne || hasSingleModifierDown) && hoveredSlotHasItem(holder().getHoveredSlotWidget())
-                            )
+                            ((
+                                    (dropOnlyOne || hasSingleModifierDown)
+                                            && hoveredSlotHasItem(holder().getHoveredSlotWidget())
+                            ))
+                                    || buttonHoveredAndActive(holder().managementButtons().getTransferInventory())
+                                    || buttonHoveredAndActive(holder().managementButtons().getTransferContainer())
+                                    || buttonHoveredAndActive(holder().managementButtons().getQuickDrop())
                     )
-                    || buttonHoveredAndActive(holder().managementButtons().getTransferInventory())
-                    || buttonHoveredAndActive(holder().managementButtons().getTransferContainer()))) {
+            ) {
                 MOVE_AMOUNT = 1;
                 cir.setReturnValue(true);
             }

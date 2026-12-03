@@ -1,6 +1,9 @@
 package net.dillon.qualityofqueso.config;
 
-import dev.isxander.yacl3.api.*;
+import dev.isxander.yacl3.api.ConfigCategory;
+import dev.isxander.yacl3.api.Option;
+import dev.isxander.yacl3.api.OptionDescription;
+import dev.isxander.yacl3.api.OptionGroup;
 import dev.isxander.yacl3.api.controller.*;
 import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.keybind.ModKeyMappings;
@@ -12,8 +15,10 @@ import net.dillon.qualityofqueso.util.ModOptionUtil;
 import net.minecraft.network.chat.Component;
 
 import java.awt.*;
+import java.util.List;
 
 import static net.dillon.qualityofqueso.config.ConfigurationScreen.fixedSizeImage;
+import static net.dillon.qualityofqueso.config.ConfigurationScreen.setOptionsAvailable;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
 import static net.dillon.qualityofqueso.option.CommonOptionInstances.common;
 
@@ -128,13 +133,17 @@ public class SearchingCategory {
                                                 .controller(o -> EnumControllerBuilder.create(o)
                                                         .enumClass(SearchBarColor.class)
                                                         .formatValue(v -> Component.literal(v.getSerializedName())))
-                                                .addListener((opt, event) -> {
-                                                    if (event == OptionEventListener.Event.STATE_CHANGE || event == OptionEventListener.Event.INITIAL) {
-                                                        boolean bl = !opt.pendingValue().black() && (opt.pendingValue().transparent() || client().general().theme == Theme.TRANSPARENT);
-                                                        searchBarTextColorOption.setAvailable(bl);
-                                                        underlineTextOption.setAvailable(bl);
-                                                    }
-                                                })
+                                                .addListener((controller, event) ->
+                                                        setOptionsAvailable(
+                                                                event,
+                                                                () -> !controller.pendingValue().black()
+                                                                        && (controller.pendingValue().transparent() || client().general().theme == Theme.TRANSPARENT),
+                                                                List.of(
+                                                                        searchBarTextColorOption,
+                                                                        underlineTextOption
+                                                                )
+                                                        )
+                                                )
                                                 .build()
                                 )
                                 .option(
@@ -164,12 +173,16 @@ public class SearchingCategory {
                                                 ))
                                                 .binding(true, () -> common().itemFrameSearching, v -> common().itemFrameSearching = v)
                                                 .controller(BooleanControllerBuilder::create)
-                                                .addListener((opt, event) -> {
-                                                    if (event == OptionEventListener.Event.STATE_CHANGE || event == OptionEventListener.Event.INITIAL) {
-                                                        itemFrameSearchRadius.setAvailable(opt.pendingValue());
-                                                        itemFrameSearchGlowDuration.setAvailable(opt.pendingValue());
-                                                    }
-                                                })
+                                                .addListener((controller, event) ->
+                                                        setOptionsAvailable(
+                                                                controller,
+                                                                event,
+                                                                List.of(
+                                                                        itemFrameSearchRadius,
+                                                                        itemFrameSearchGlowDuration
+                                                                )
+                                                        )
+                                                )
                                                 .build()
                                 )
                                 .option(

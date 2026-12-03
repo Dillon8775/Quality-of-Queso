@@ -3,23 +3,28 @@ package net.dillon.qualityofqueso.screen;
 import net.dillon.dillonlib.client.component.BasicSpriteIconButtonBuilder;
 import net.dillon.dillonlib.client.component.DoneButtonBuilder;
 import net.dillon.dillonlib.client.component.GridBuilder;
+import net.dillon.dillonlib.client.component.SpriteIconButtonWithSound;
 import net.dillon.dillonlib.client.screen.DillonLibScreen;
 import net.dillon.dillonlib.client.util.KeybindScrollHelper;
 import net.dillon.dillonlib.task.ClientTasks;
 import net.dillon.dillonlib.widespread.DillonsWidgets;
 import net.dillon.qualityofqueso.config.ConfigurationScreen;
 import net.dillon.qualityofqueso.helper.ButtonHelper;
+import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.helper.ModHelper;
 import net.dillon.qualityofqueso.keybind.ModKeyMappings;
 import net.dillon.qualityofqueso.widget.OpenVisualTimeGuiButton;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.components.AbstractWidget;
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.options.controls.KeyBindsScreen;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
+
+import java.io.IOException;
+import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 
 import static net.dillon.dillonlib.client.component.GridBuilder.createRow;
 import static net.dillon.dillonlib.core.DillonLibModConfigLibs.isYaclLoaded;
@@ -29,11 +34,14 @@ import static net.dillon.dillonlib.widespread.DillonsWidgets.finalizeHeaderAndFo
 import static net.dillon.qualityofqueso.helper.ModConstants.ITEM_FRAME_SEARCH;
 import static net.dillon.qualityofqueso.helper.ModConstants.MOD_INFO;
 import static net.dillon.qualityofqueso.helper.ModHelper.modEnabled;
+import static net.dillon.qualityofqueso.helper.ModHelper.qoqIdentifier;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.mixins;
 import static net.dillon.qualityofqueso.option.CommonOptionInstances.common;
 
 public class MainMenuScreen extends DillonLibScreen {
+    private FocusableTextWidget proTipBox;
+    private boolean initializedProTipBox = false;
 
     public MainMenuScreen(Screen parent) {
         super(parent, Component.translatable("qualityofqueso.title").withStyle(ChatFormatting.GOLD));
@@ -44,8 +52,81 @@ public class MainMenuScreen extends DillonLibScreen {
         return 100;
     }
 
+    /**
+     * Resets the pro-tip box when clicked.
+     */
+    @Override
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClicked) {
+        if (proTipBox != null && proTipBox.mouseClicked(event, doubleClicked)) {
+            updateProTip();
+            return true;
+        }
+        return super.mouseClicked(event, doubleClicked);
+    }
+
+    /**
+     * @return the list of all loaded pro tips.
+     */
+    private static List<String> loadProTips() {
+        try (var reader = getMinecraft()
+                .getResourceManager()
+                .openAsReader(
+                        qoqIdentifier("texts/pro_tips.txt")
+                )
+        ) {
+            return reader.lines()
+                    .filter(line -> !line.isBlank())
+                    .toList();
+
+        } catch (IOException e) {
+            ModConstants.LOGGER.error("Failed to load pro tips", e);
+            return List.of();
+        }
+    }
+
+    /**
+     * @return a random pro tip message.
+     */
+    private Component getProTipMessage() {
+        List<String> tips = loadProTips();
+
+        if (tips.isEmpty()) {
+            return Component.translatable("qualityofqueso.pro_tip_failed");
+        }
+
+        return Component.literal(
+                tips.get(ThreadLocalRandom.current().nextInt(tips.size()))
+        ).withStyle(ChatFormatting.YELLOW);
+    }
+
+    /**
+     * Initializes the pro-tip box.
+     */
+    private void initializeProTipBox() {
+        proTipBox = createWidget(
+                FocusableTextWidget.builder(getProTipMessage(), getFont())
+                        .textWidth(250)
+                        .backgroundFill(FocusableTextWidget.BackgroundFill.NEVER)
+                        .alwaysShowBorder(false)
+                        .build()
+        );
+    }
+
+    /**
+     * Resets the pro-tip message box.
+     */
+    private void updateProTip() {
+        proTipBox.setMessage(getProTipMessage());
+    }
+
     @Override
     public void widgets() {
+        boolean proTips = client().general().proTips;
+        if (proTips && !initializedProTipBox) {
+            initializeProTipBox();
+            initializedProTipBox = true;
+        }
+
         AbstractWidget configure = createWidget(
                 Button.builder(
                         Component.translatable("qualityofqueso.menu.configure"),
@@ -63,7 +144,7 @@ public class MainMenuScreen extends DillonLibScreen {
                 }).width(defaultButtonWidth()).build()
         );
 
-        AbstractWidget openItemFrameSearchGUI = createWidget(
+        SpriteIconButton openItemFrameSearchGUI = createWidget(
                 BasicSpriteIconButtonBuilder.builder(
                                 ITEM_FRAME_SEARCH,
                                 b -> openScreen(new ItemFrameSearchScreen(getScreen()))
@@ -83,7 +164,7 @@ public class MainMenuScreen extends DillonLibScreen {
                 }
         );
 
-        AbstractWidget visualTime = createWidget(
+        OpenVisualTimeGuiButton visualTime = createWidget(
                 new OpenVisualTimeGuiButton(),
                 () -> modEnabled() && mixins().clockManagerMixin && !isCurrentLevelNull()
         );
@@ -114,13 +195,19 @@ public class MainMenuScreen extends DillonLibScreen {
         AbstractWidget resources = createWidget(
                 Button.builder(Component.translatable("qualityofqueso.menu.resources"),
                                 button -> openScreen(new ResourcesScreen(this)))
-                        .width(defaultButtonWidth()).build()
+                        .tooltip(
+                                Tooltip.create(Component.translatable("qualityofqueso.menu.resources.tooltip"))
+                        )
+                        .width(defaultButtonWidth())
+                        .build()
         );
 
-        AbstractWidget viewLastKnownEnderChestButton = createWidget(
+        SpriteIconButtonWithSound viewLastKnownEnderChestButton = createWidget(
                 ButtonHelper.createViewLastKnownEnderChestButton(),
                 ModHelper::modEnabled
         );
+
+        FocusableTextWidget versionLabel = DillonsWidgets.createVersionLabel(MOD_INFO, this);
 
         GridBuilder builder = GridBuilder.create(this)
                 .setRowSpacing(4)
@@ -138,8 +225,11 @@ public class MainMenuScreen extends DillonLibScreen {
         );
 
         builder.fillRowAndCenter(configure);
-        builder.getCurrentRow().addChild(keybinds);
-        builder.getCurrentRow().addChild(hudPositions);
+
+        LinearLayout settings = createRow();
+        settings.addChild(keybinds);
+        settings.addChild(hudPositions);
+        builder.fillRowAndCenter(settings);
 
         builder.fillRow(
                 createMultiLineText(Component.translatable("qualityofqueso.header.utilities")),
@@ -154,15 +244,30 @@ public class MainMenuScreen extends DillonLibScreen {
         utilities.addChild(viewLastKnownEnderChestButton);
         builder.fillRowAndCenter(utilities);
 
-        builder.getCurrentRow().addChild(debugHuds);
-        builder.getCurrentRow().addChild(resources);
+        LinearLayout other = createRow();
+        other.addChild(debugHuds);
+        other.addChild(resources);
+        builder.fillRowAndCenter(other);
 
-        builder.fillRow(
-                DillonsWidgets.createVersionLabel(MOD_INFO, this),
-                builder.alignHorizontallyCenter().paddingVertical(8)
-        );
+        if (proTips) {
+            builder.fillRow(
+                    proTipBox,
+                    builder.alignHorizontallyCenter().paddingTop(4)
+            );
+        } else {
+            builder.fillRow(
+                    versionLabel,
+                    builder.alignHorizontallyCenter().paddingTop(8)
+            );
+        }
 
         headerAndFooterLayout.addToFooter(DoneButtonBuilder.buildBasic(this));
+        if (proTips) {
+            headerAndFooterLayout.addToFooter(
+                    versionLabel,
+                    layoutSettings -> layoutSettings.alignHorizontallyRight().padding(0, 0, 10, 6)
+            );
+        }
         finalizeHeaderAndFooter(this, headerAndFooterLayout);
 
         builder.setVerticalAlignment(0.35F).buildAndAlign();

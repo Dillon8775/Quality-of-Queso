@@ -15,7 +15,10 @@ import net.minecraft.network.chat.Component;
 
 import java.awt.*;
 import java.util.ArrayList;
+import java.util.List;
 
+import static net.dillon.qualityofqueso.config.ConfigurationScreen.setOptionAvailable;
+import static net.dillon.qualityofqueso.config.ConfigurationScreen.setOptionsAvailable;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
 import static net.dillon.qualityofqueso.option.CommonOptionInstances.common;
 import static net.dillon.qualityofqueso.util.ModOptionUtil.fullKumaKeyMappingAsString;
@@ -63,13 +66,16 @@ public class ManagementCategory {
                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.use_global_sorting_mode.description")))
                 .binding(false, () -> client().sorting().useGlobalSortingMode, v -> client().sorting().useGlobalSortingMode = v)
                 .controller(TickBoxControllerBuilder::create)
-                .addListener((opt, event) -> {
-                    if (event == OptionEventListener.Event.STATE_CHANGE || event == OptionEventListener.Event.INITIAL) {
-                        boolean bl = opt.pendingValue();
-                        globalSortingModeOption.setAvailable(bl);
-                        defaultSortingModeOption.setAvailable(!bl);
-                    }
-                })
+                .addListener((controller, event) ->
+                        setOptionsAvailable(
+                                controller,
+                                event,
+                                List.of(
+                                        globalSortingModeOption,
+                                        defaultSortingModeOption
+                                )
+                        )
+                )
                 .build();
 
         Option<ShowLock> showLockOption = Option.<ShowLock>createBuilder()
@@ -167,13 +173,20 @@ public class ManagementCategory {
                                                 .controller(o -> EnumControllerBuilder.create(o)
                                                         .enumClass(Layout.class)
                                                         .formatValue(v -> Component.literal(v.getSerializedName())))
-                                                .addListener((opt, event) -> {
-                                                    if (event == OptionEventListener.Event.STATE_CHANGE || event == OptionEventListener.Event.INITIAL) {
-                                                        boolean bl = opt.pendingValue().horizontal();
-                                                        horizontalButtonLayout.setAvailable(bl);
-                                                        verticalButtonLayout.setAvailable(!bl);
-                                                    }
-                                                })
+                                                .addListener((controller, event) ->
+                                                        setOptionAvailable(
+                                                                event,
+                                                                () -> controller.pendingValue().horizontal(),
+                                                                horizontalButtonLayout
+                                                        )
+                                                )
+                                                .addListener((controller, event) ->
+                                                        setOptionAvailable(
+                                                                event,
+                                                                () -> !controller.pendingValue().horizontal(),
+                                                                verticalButtonLayout
+                                                        )
+                                                )
                                                 .build()
                                 )
                                 .option(
@@ -197,7 +210,8 @@ public class ManagementCategory {
                                                         Component.translatable("qualityofqueso.options.transferring.description",
                                                                 fullKumaKeyMappingAsString(ModKeyMappings.MOVE_TO_CONTAINER),
                                                                 fullKumaKeyMappingAsString(ModKeyMappings.MOVE_TO_INVENTORY)
-                                                        )))
+                                                        ))
+                                                )
                                                 .binding(Transferring.BUTTON_OR_SHORTCUT_KEY, () -> client().management().transferring, v -> client().management().transferring = v)
                                                 .controller(o -> EnumControllerBuilder.create(o)
                                                         .enumClass(Transferring.class)
@@ -210,7 +224,8 @@ public class ManagementCategory {
                                                 .description(OptionDescription.of(
                                                         Component.translatable("qualityofqueso.options.quick_drop.description",
                                                                 fullKumaKeyMappingAsString(ModKeyMappings.QUICK_DROP)
-                                                        )))
+                                                        ))
+                                                )
                                                 .binding(QuickDrop.SHORTCUT_KEY_ONLY, () -> client().management().quickDrop, v -> client().management().quickDrop = v)
                                                 .controller(o -> EnumControllerBuilder.create(o)
                                                         .enumClass(QuickDrop.class)
@@ -223,7 +238,8 @@ public class ManagementCategory {
                                                 .description(OptionDescription.of(
                                                         Component.translatable("qualityofqueso.options.sorting.description",
                                                                 fullKumaKeyMappingAsString(ModKeyMappings.SORT)
-                                                        )))
+                                                        )
+                                                ))
                                                 .binding(Sorting.BUTTON_OR_SHORTCUT_KEY, () -> client().sorting().sorting, v -> client().sorting().sorting = v)
                                                 .controller(o -> EnumControllerBuilder.create(o)
                                                         .enumClass(Sorting.class)
@@ -303,19 +319,23 @@ public class ManagementCategory {
                                                 .description(OptionDescription.of(
                                                         Component.translatable("qualityofqueso.options.lock_slots.description",
                                                                 fullKumaKeyMappingAsString(ModKeyMappings.LOCK_SLOT)
-                                                        )))
+                                                        ))
+                                                )
                                                 .binding(true, () -> client().lockedSlots().lockedSlots, v -> client().lockedSlots().lockedSlots = v)
                                                 .controller(BooleanControllerBuilder::create)
-                                                .addListener((opt, event) -> {
-                                                    if (event == OptionEventListener.Event.STATE_CHANGE || event == OptionEventListener.Event.INITIAL) {
-                                                        boolean bl = opt.pendingValue();
-                                                        showLockOption.setAvailable(bl);
-                                                        lockSoundOption.setAvailable(bl);
-                                                        lockedSlotColorOption.setAvailable(bl);
-                                                        preventDroppingOption.setAvailable(bl);
-                                                        hardLockSlotsOption.setAvailable(bl);
-                                                    }
-                                                })
+                                                .addListener((controller, event) ->
+                                                        setOptionsAvailable(
+                                                                controller,
+                                                                event,
+                                                                List.of(
+                                                                        showLockOption,
+                                                                        lockSoundOption,
+                                                                        lockedSlotColorOption,
+                                                                        preventDroppingOption,
+                                                                        hardLockSlotsOption
+                                                                )
+                                                        )
+                                                )
                                                 .build()
                                 )
                                 .option(
@@ -419,7 +439,8 @@ public class ManagementCategory {
                                                 .description(OptionDescription.of(
                                                         Component.translatable("qualityofqueso.options.swapping.description",
                                                                 fullKumaKeyMappingAsString(ModKeyMappings.SWAP_ITEMS)
-                                                        )))
+                                                        ))
+                                                )
                                                 .binding(Swapping.OFF, () -> client().management().swapping, v -> client().management().swapping = v)
                                                 .controller(o -> EnumControllerBuilder.create(o)
                                                         .enumClass(Swapping.class)
@@ -430,7 +451,7 @@ public class ManagementCategory {
                                         Option.<Boolean>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.drag_sorting"))
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.drag_sorting.description")))
-                                                .binding(true, () -> client().management().dragSorting, v -> client().management().dragSorting = v)
+                                                .binding(false, () -> client().management().dragSorting, v -> client().management().dragSorting = v)
                                                 .controller(BooleanControllerBuilder::create)
                                                 .build()
                                 )

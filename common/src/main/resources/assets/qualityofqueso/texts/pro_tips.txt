@@ -1,0 +1,34 @@
+Press §a§oTab + Q §r§eto open this menu!
+§a§oAlt + Middle click §r§eon any slot to lock it!
+Locked slots aren't effected by any management feature!
+Hold §a§oCtrl + Scroll §r§eto move 1 item out of a stack!
+Press §a§oCtrl + Alt + Q §r§eto quickly drop items!
+Lock your inventory so you don't pick up junk!
+Press §a§oCtrl + H §r§eto highlight items matching your hovered item!
+Hold §a§oCtrl + Click §r§eto quick-move move all items of the same type!
+Move only matching items by pressing the hopper-like button in a container!
+Fill current stacks in a container by pressing the hopper-like button until it turns into two cubes!
+Transfer items matching your cursor item by clicking a transfer button!
+Utilize the search bar to transfer specific items!
+Press the cubed-like button next to the crafting grid to bulk craft a specific item!
+Hold §a§oShift §r§eand §a§oScroll §r§eover a slot to drop a specific amount out!
+§a§oShift + Click §r§eon a container to filter it!
+Search items by tag by starting search entry with §a§o#
+Exclude items in searching by starting search entry with §a§o!
+Search by exact item name by starting search entry with §a§o:
+Search items by what mod they are from by starting search entry with §a§o@
+Create an alarm using /queso_alarm!
+Create a stopwatch using /queso_stopwatch!
+Create a timer using /queso_timer!
+Create your own creative mode item groups using the /queso_custom_item_groups command!
+Display your world's time by enabling §a§oDebug Text -> In-Game Time!
+See how long you've played in a world/server by enabling §a§oDebug Text -> Play Time!
+Hover over any enchanted book to see what items it can be applied to!
+Your cursor listens to what you do, and will change in accordance to what feature you last used!
+Stop the Recipe Book from shifting the screen by enabling §a§oGUI -> No Recipe Book Shift!
+Right-click an armor item in your inventory to swap it out with your current armor piece!
+Hitting any mob from at least 15 blocks away plays a ding sound!
+Forgot to equip your elytra? The game will warn you if you did!
+Quickly view your last known ender chest from this menu!
+Bring back Minecraft's 1.7 red armor tint by enabling §a§oMiscellaneous -> Red Armor Tint!
+§aLearn more on the Modrinth page!

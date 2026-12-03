@@ -1,5 +1,7 @@
 package net.dillon.qualityofqueso.config;
 
+import dev.isxander.yacl3.api.Option;
+import dev.isxander.yacl3.api.OptionEventListener;
 import dev.isxander.yacl3.api.YetAnotherConfigLib;
 import dev.isxander.yacl3.gui.YACLScreen;
 import dev.isxander.yacl3.gui.image.ImageRenderer;
@@ -10,7 +12,7 @@ import net.dillon.dillonlib.client.component.TextureBuilder;
 import net.dillon.dillonlib.util.YaclOneConfigBridge;
 import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.helper.ModHelper;
-import net.dillon.qualityofqueso.mixin.client.accessor.ScrollableNavigationBarInvoker;
+import net.dillon.qualityofqueso.mixin.client.accessor.YaclScrollableNavigationBarInvoker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -18,6 +20,7 @@ import net.minecraft.resources.Identifier;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.BooleanSupplier;
 
 import static net.dillon.qualityofqueso.helper.ModHelper.qoqIdentifier;
 
@@ -58,7 +61,7 @@ public class ConfigurationScreen {
                             .ifPresent(tab -> {
                                 yaclScreen.tabManager.setCurrentTab(tab, false);
 
-                                ((ScrollableNavigationBarInvoker)yaclScreen.tabNavigationBar)
+                                ((YaclScrollableNavigationBarInvoker)yaclScreen.tabNavigationBar)
                                         .invokeEnsureVisible(
                                                 ((TabNavigationBarAccessor)yaclScreen.tabNavigationBar)
                                                         .yacl$getTabButtons().stream()
@@ -73,6 +76,36 @@ public class ConfigurationScreen {
                     YaclOneConfigBridge.reparse(ModConstants.MOD_ID, configScreen());
                 })
                 .build();
+    }
+
+    /**
+     * Sets an option as available based on the controller's value.
+     */
+    protected static void setOptionAvailable(Option<Boolean> controller, OptionEventListener.Event event, Option<?> option) {
+        setOptionsAvailable(controller, event, List.of(option));
+    }
+
+    /**
+     * Sets a list of options as available based on the controller's value.
+     */
+    protected static void setOptionsAvailable(Option<Boolean> controller, OptionEventListener.Event event, List<Option<?>> options) {
+        setOptionsAvailable(event, controller::pendingValue, options);
+    }
+
+    /**
+     * Sets an option as available with a custom boolean.
+     */
+    protected static void setOptionAvailable(OptionEventListener.Event event, BooleanSupplier available, Option<?> option) {
+        setOptionsAvailable(event, available, List.of(option));
+    }
+
+    /**
+     * Sets a list of options as available with a custom boolean.
+     */
+    protected static void setOptionsAvailable(OptionEventListener.Event event, BooleanSupplier available, List<Option<?>> options) {
+        if (event == OptionEventListener.Event.STATE_CHANGE || event == OptionEventListener.Event.INITIAL) {
+            options.forEach(option -> option.setAvailable(available.getAsBoolean()));
+        }
     }
 
     /**

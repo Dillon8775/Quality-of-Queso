@@ -105,7 +105,7 @@ public class MouseScrolledEvents extends ManagementEvents {
                     && (holder().managementButtons().getTransferContainer().isHovered() || holder().managementButtons().getTransferInventory().isHovered())) {
                 return changeMountAmount(hoveredSlotWidget, scrollY);
             }
-        } catch (NullPointerException o) {
+        } catch (NullPointerException ignored) {
             // Sometimes, a null pointer exception is thrown from this. Do nothing if caught
         }
 

@@ -4,7 +4,7 @@ import net.dillon.dillonlib.client.util.DebugTextAlignment;
 import net.dillon.dillonlib.util.TickValue;
 import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.option.eum.fov_effects.Bows;
-import net.dillon.qualityofqueso.option.eum.fov_effects.PotionEffects;
+import net.dillon.qualityofqueso.option.eum.fov_effects.Potions;
 import net.dillon.qualityofqueso.option.eum.general.Theme;
 import net.dillon.qualityofqueso.option.eum.general.Tooltips;
 import net.dillon.qualityofqueso.option.eum.hud.ArmorStatus;
@@ -75,7 +75,7 @@ public class ModClientOptions {
     private final EnhancedDurabilityTooltips enhancedDurabilityTooltips = new EnhancedDurabilityTooltips();
     private final VisualTimeOptions visualTimeOptions = new VisualTimeOptions();
     private final FogOptions fogOptions = new FogOptions();
-    private final FovEffectOptions forEffects = new FovEffectOptions();
+    private final FovEffectOptions fovEffects = new FovEffectOptions();
     private final MiscellaneousOptions miscellaneous = new MiscellaneousOptions();
 
     public GeneralOptions general() {
@@ -135,7 +135,7 @@ public class ModClientOptions {
     }
 
     public FovEffectOptions fovEffects() {
-        return this.forEffects;
+        return this.fovEffects;
     }
 
     public MiscellaneousOptions misc() {
@@ -145,6 +145,8 @@ public class ModClientOptions {
     public static class GeneralOptions {
         public Tooltips tooltips = Tooltips.DEFAULT;
         public Theme theme = Theme.VANILLA;
+        public boolean proTips = true;
+
         public List<String> blacklistedServers = new ArrayList<>();
     }
 
@@ -184,33 +186,36 @@ public class ModClientOptions {
     }
 
     public static class ManagementOptions {
+        // Appearance
         public Layout layout = Layout.HORIZONTAL;
         public boolean playSounds = true;
 
+        // Basic
         public Transferring transferring = Transferring.BUTTON_OR_SHORTCUT_KEY;
         public QuickDrop quickDrop = QuickDrop.SHORTCUT_KEY_ONLY;
         public boolean containerFiltering = true;
         public LockInventory lockInventory = LockInventory.UNLOCKED;
         public boolean quickEquip = true;
 
+        // Moving
         public boolean scrollMoving = true;
         public boolean ctrlMoving = true;
-        public HighlightMatchingItems highlightMatchingItems = HighlightMatchingItems.ON_CTRL;
-        public int matchingItemsColor = DEFAULT_MATCHING_ITEMS_COLOR;
         public boolean dragMoving = true;
 
-        public boolean bulkTrading = false;
-        public boolean bulkCrafting = false;
-
+        // Advanced
         public Swapping swapping = Swapping.OFF;
-        public boolean dragSorting = true;
+        public boolean dragSorting = false;
 
+        // Button layouts
         public List<String> horizontalButtonLayout = new ArrayList<>(DEFAULT_HORIZONTAL_BUTTON_LAYOUT);
         public List<String> verticalButtonLayout = new ArrayList<>(DEFAULT_VERTICAL_BUTTON_LAYOUT);
 
+        // Stored values
         public boolean includingHotbar = true;
-        public FilteringMode filteringMode = FilteringMode.NONE;
+        public boolean bulkTrading = false;
+        public boolean bulkCrafting = false;
         protected boolean alwaysQuickMove = false;
+        public FilteringMode filteringMode = FilteringMode.NONE;
     }
 
     /**
@@ -321,6 +326,9 @@ public class ModClientOptions {
         public boolean enhancedCursor = true;
         public boolean quickGuiExit = true;
 
+        public boolean highlightMatchingItems = true;
+        public int matchingItemsColor = DEFAULT_MATCHING_ITEMS_COLOR;
+
         public boolean noRecipeBookShift = false;
         public boolean autoCloseRecipeBook = true;
 
@@ -398,11 +406,14 @@ public class ModClientOptions {
 
     public static class FovEffectOptions {
         public boolean lockFov = false;
-        public int sprinting = 100;
+
+        public boolean toggleSprinting = true;
+        public int sprintingEffect = 100;
+
+        public Bows bows = Bows.ENABLED;
+        public Potions potions = Potions.ENABLED;
         public boolean flying = true;
         public boolean fluids = true;
-        public PotionEffects potions = PotionEffects.ENABLED;
-        public Bows bows = Bows.ENABLED;
     }
 
     public static class MiscellaneousOptions {

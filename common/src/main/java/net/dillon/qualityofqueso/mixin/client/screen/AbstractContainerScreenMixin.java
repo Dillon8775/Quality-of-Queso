@@ -48,10 +48,6 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
     @Shadow
     protected abstract SlotWidget getHoveredSlot();
 
-    @Shadow
-    protected int leftPos;
-    @Shadow
-    protected int topPos;
     @Unique
     private final AbstractContainerScreen<?> screen = (AbstractContainerScreen<?>) (Object) this;
 

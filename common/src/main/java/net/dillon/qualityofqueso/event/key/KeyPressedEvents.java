@@ -56,20 +56,24 @@ public class KeyPressedEvents extends ManagementEvents {
      * @return {@code true} when key handling should stop immediately.
      */
     private boolean handleInventoryCloseKey() {
+        // If key wasn't inventory key, return out of statement
         if (event.key() != inputKey(getMinecraft().options.keyInventory).getValue()) {
             return false;
         }
 
-        if (!searchEvents().hasSearchField()) {
+        // If not valid screen for prevent e from typing and no element is focused, always close screen
+        if (!isValidScreenForPreventEFromTyping() && !holder().screen().isFocused()) {
             holder().screen().onClose();
             cir.setReturnValue(true);
             return true;
         }
 
+        // Then handle prevent e from typing
         if (client().misc().preventEFromTyping) {
             return handlePreventEFromTyping();
         }
 
+        // Return false otherwise
         return false;
     }
 
@@ -80,7 +84,7 @@ public class KeyPressedEvents extends ManagementEvents {
         if (event.key() == inputKey(getMinecraft().options.keyInventory).getValue()
                 && client().misc().preventEFromTyping
                 && canCloseFromE()
-                && (isContainerScreen() || isInventoryScreen() || isCreativeInventoryScreen())) {
+                && isValidScreenForPreventEFromTyping()) {
             holder().screen().onClose();
             return true;
         }
@@ -314,11 +318,6 @@ public class KeyPressedEvents extends ManagementEvents {
 
         // Quick equip logic
         if (handleQuickEquip()) {
-            return;
-        }
-
-        // Prevent E from typing entirely in fromInventory screens
-        if (handlePreventEFromTyping()) {
             return;
         }
 

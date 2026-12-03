@@ -1,6 +1,9 @@
 package net.dillon.qualityofqueso.config;
 
-import dev.isxander.yacl3.api.*;
+import dev.isxander.yacl3.api.ConfigCategory;
+import dev.isxander.yacl3.api.Option;
+import dev.isxander.yacl3.api.OptionDescription;
+import dev.isxander.yacl3.api.OptionGroup;
 import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
 import dev.isxander.yacl3.api.controller.EnumControllerBuilder;
 import dev.isxander.yacl3.api.controller.IntegerSliderControllerBuilder;
@@ -8,6 +11,10 @@ import dev.isxander.yacl3.impl.controller.TickBoxControllerBuilderImpl;
 import net.dillon.qualityofqueso.option.eum.misc.ElytraAlarm;
 import net.minecraft.network.chat.Component;
 
+import java.util.List;
+
+import static net.dillon.qualityofqueso.config.ConfigurationScreen.setOptionAvailable;
+import static net.dillon.qualityofqueso.config.ConfigurationScreen.setOptionsAvailable;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
 
 /**
@@ -64,13 +71,16 @@ public class DingsAndAlarmsCategory {
                                                 .controller(o -> EnumControllerBuilder.create(o)
                                                         .enumClass(ElytraAlarm.class)
                                                         .formatValue(v -> Component.literal(v.getSerializedName())))
-                                                .addListener((opt, event) -> {
-                                                    if (event == OptionEventListener.Event.STATE_CHANGE || event == OptionEventListener.Event.INITIAL) {
-                                                        boolean bl = opt.pendingValue().enabled();
-                                                        elytraAlarmMinFallDistance.setAvailable(bl);
-                                                        elytraAlarmSoundDelayTicks.setAvailable(bl);
-                                                    }
-                                                })
+                                                .addListener((controller, event) ->
+                                                        setOptionsAvailable(
+                                                                event,
+                                                                () -> controller.pendingValue().enabled(),
+                                                                List.of(
+                                                                        elytraAlarmMinFallDistance,
+                                                                        elytraAlarmSoundDelayTicks
+                                                                )
+                                                        )
+                                                )
                                                 .build()
                                 )
                                 .option(
@@ -99,11 +109,13 @@ public class DingsAndAlarmsCategory {
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.mob_hit_ding.description")))
                                                 .binding(true, () -> client().dingsAndAlarms().mobHitDing, v -> client().dingsAndAlarms().mobHitDing = v)
                                                 .controller(BooleanControllerBuilder::create)
-                                                .addListener((opt, event) -> {
-                                                    if (event == OptionEventListener.Event.STATE_CHANGE || event == OptionEventListener.Event.INITIAL) {
-                                                        mobHitDingMinDistance.setAvailable(opt.pendingValue());
-                                                    }
-                                                })
+                                                .addListener((controller, event) ->
+                                                        setOptionAvailable(
+                                                                controller,
+                                                                event,
+                                                                mobHitDingMinDistance
+                                                        )
+                                                )
                                                 .build()
                                 )
                                 .option(

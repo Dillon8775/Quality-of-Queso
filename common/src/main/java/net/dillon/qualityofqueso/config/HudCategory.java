@@ -8,10 +8,11 @@ import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
 import net.dillon.qualityofqueso.option.eum.hud.ArmorStatus;
 import net.minecraft.network.chat.Component;
 
+import java.util.List;
+
 import static net.dillon.dillonlib.util.Arithmetics.roundToHundredths;
 import static net.dillon.dillonlib.util.Arithmetics.roundToTenths;
-import static net.dillon.qualityofqueso.config.ConfigurationScreen.fixedSizeImage;
-import static net.dillon.qualityofqueso.config.ConfigurationScreen.fixedSizeWebpImage;
+import static net.dillon.qualityofqueso.config.ConfigurationScreen.*;
 import static net.dillon.qualityofqueso.helper.ModHelper.qoqIdentifier;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
 
@@ -91,14 +92,17 @@ public class HudCategory {
                                                 .controller(o -> EnumControllerBuilder.create(o)
                                                         .enumClass(ArmorStatus.class)
                                                         .formatValue(v -> Component.literal(v.getSerializedName())))
-                                                .addListener((opt, event) -> {
-                                                    if (event == OptionEventListener.Event.STATE_CHANGE || event == OptionEventListener.Event.INITIAL) {
-                                                        boolean bl = !opt.pendingValue().off();
-                                                        armorHotbar.setAvailable(bl);
-                                                        highlightArmor.setAvailable(bl);
-                                                        emptySlots.setAvailable(bl);
-                                                    }
-                                                })
+                                                .addListener((controller, event) ->
+                                                        setOptionsAvailable(
+                                                                event,
+                                                                () -> !controller.pendingValue().off(),
+                                                                List.of(
+                                                                        armorHotbar,
+                                                                        highlightArmor,
+                                                                        emptySlots
+                                                                )
+                                                        )
+                                                )
                                                 .build()
                                 )
                                 .option(

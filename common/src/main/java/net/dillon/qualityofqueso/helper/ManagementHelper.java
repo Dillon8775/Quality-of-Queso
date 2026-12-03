@@ -125,6 +125,13 @@ public class ManagementHelper {
     }
 
     /**
+     * @return valid screens that can handle prevent e from typing.
+     */
+    public static boolean isValidScreenForPreventEFromTyping() {
+        return isContainerScreen() || isInventoryScreen() || isCreativeInventoryScreen();
+    }
+
+    /**
      * @return valid screens for singular moving, including {@link ContainerScreen}s, {@link DispenserScreen}s, {@link HopperScreen}s, and {@code optional} {@link InventoryScreen}.
      */
     public static boolean isValidScreenForSingularMoving(boolean includeInventory) {
@@ -295,7 +302,11 @@ public class ManagementHelper {
     /**
      * The tooltips to display for single-move items.
      */
-    public static void extractMoveAmountTooltip(String buttonName, GuiGraphicsExtractor graphics) {
+    public static void extractMoveAmountTooltip(boolean singleQuickMoving, String buttonName, GuiGraphicsExtractor graphics) {
+        if (!singleQuickMoving) {
+            return;
+        }
+
         Component tooltip = Component.translatable(buttonName.equals(QUICK_DROP_BUTTON_NAME)
                         ? "qualityofqueso.gui.quick_drop_button.move_amount"
                         : "qualityofqueso.gui.move_amount_each",
@@ -360,7 +371,10 @@ public class ManagementHelper {
      * @return an appended tooltips for moving single stack items.
      */
     public static Component appendedSingleTooltip(Component original) {
-        return original.copy().append("\n").append(Component.translatable("qualityofqueso.gui.scroll_to_change_amount")).copy().append("\n").append(Component.translatable("qualityofqueso.gui.move_amount.reset"));
+        return original.copy().append("\n")
+                .append(Component.translatable("qualityofqueso.gui.scroll_to_change_amount"))
+                .copy().append("\n")
+                .append(Component.translatable("qualityofqueso.gui.move_amount.reset"));
     }
 
     /**

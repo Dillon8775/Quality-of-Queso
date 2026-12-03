@@ -32,7 +32,11 @@ public class QualityOfQuesoMixinPlugin extends MixinPluginUtil {
                         "ViaFabricPlus is loaded. To prevent a game crash"
                 ),
                 PredicateEntry.ofWarn(
-                        PredicateEntry.single("client.accessor.ScrollableNavigationBarInvoker"),
+                        PredicateEntry.multiple(
+                                "client.accessor.YaclCategoryTabAcccessor",
+                                "client.accessor.YaclScrollableNavigationBarInvoker",
+                                "client.screen.YaclCategoryTabMixin"
+                        ),
                         !DillonLibModConfigLibs.isYaclLoaded(),
                         "YACL is not loaded"
                 ),
@@ -46,8 +50,8 @@ public class QualityOfQuesoMixinPlugin extends MixinPluginUtil {
                 ),
                 PredicateEntry.ofWarn(
                         PredicateEntry.single("client.util.AbstractClientPlayerMixin"),
-                        !MixinOptions.INSTANCE.get().fovEffectsMixin,
-                        "FOV_EFFECTS_MIXIN is disabled"
+                        !MixinOptions.INSTANCE.get().fovEffectsMixin || ModReferences.isFovChangerLoaded(),
+                        "Fov Changer mod is loaded, or FOV_EFFECTS_MIXIN is disabled."
                 ),
                 PredicateEntry.ofWarn(
                         PredicateEntry.single("client.render.EquipmentLayerRendererMixin"),

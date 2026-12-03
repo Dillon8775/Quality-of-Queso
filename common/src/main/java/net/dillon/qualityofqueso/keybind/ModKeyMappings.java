@@ -27,6 +27,11 @@ public class ModKeyMappings {
     public static void initKeybinds() {
     }
 
+    public static final ManagedKeyMapping HIGHLIGHT_MATCHING_ITEMS = Kuma.createKeyMapping(qoqIdentifier("highlight_matching_items"))
+            .overrideCategory(QOQ_KEY_CATEGORY)
+            .withDefault(InputBinding.key(InputConstants.KEY_H, KeyModifiers.of(KeyModifier.CONTROL)))
+            .build();
+
     public static final ManagedKeyMapping LOCK_SLOT = Kuma.createKeyMapping(qoqIdentifier("lock_slot"))
             .overrideCategory(QOQ_KEY_CATEGORY)
             .withDefault(InputBinding.mouse(InputConstants.MOUSE_BUTTON_MIDDLE, KeyModifiers.of(KeyModifier.ALT)))

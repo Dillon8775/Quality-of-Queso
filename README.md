@@ -10,13 +10,10 @@
     <a href="https://neoforged.net/" target="_blank">
         <img alt = "Available for NeoForged" width = 200 src="https://img.shields.io/badge/Available%20for-NeoForged-F16436?style=flat&logo=data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAACXBIWXMAAAsSAAALEgHS3X78AAADgklEQVR42u2dPWhTYRSGk2qlZKia%2BBMNFuJQERehuFiogoNSJ7tIi4MKFkELInapVYOIS8SlCqKoiwji5OhStLQOlUz%2BYUFrC2li7I26hGCwEbXrOTec5OKN93nWw%2F363S8PJ7w9yU0oBAAAASWsFdPXb1Q5ouZn%2BOxp8XVu4XiCDQIgACAAIAAgAASQlVrU6%2B07aFp0bTTqq5v8WiwG%2FXWu0gEAAQABAAEAAQABYDkGWuPc5PiEWIttXCfWIpGIebP3L4%2Barjt28YpYK5VKYu3Rtaumv3f43IgnL5bzedF05nQAQABAAEAAQABAAKgxBr5781asbUl2mKKVVnOLXts6EmLt%2FXzWdADWWKrtRbuHeiKiNerRAQABAAEAAQABAAGgxhgY3xQXa%2Flc3hSt3CZ6WrwaOHlKrF0akePVhwuDttNp3WDay8NbN00RsZ6YqE0K6QCAAIAAgACAAIAAgABQy%2F8BtKyvoY18eyoF9dqJebn2aXrBtG4i9tN0Hz1OwbQXbTTtdv9WtFHx3Mc5OgAgACAAIAAgACAA1BID%2FwX97TmxVh4%2FL9a6OitibXW8zbSXeL4sR2RlL%2F3t8ppZZ4Un58Y4GBAAEAAQABAAEAB8GgPdJnPxWKUpDs6rfS7RAQABAAEAAQABAAGg%2BWJgy%2B0hc3zampoSa8XsrFj7dueIaa%2FflYmfxpoTD8RaNJGUL0x1q%2BvmlbNbGhyjAwACAAIAAgACAAJAvTGwkFts%2BKJaXNFizp8YqNT2HDoq1p70Nj7qhYx7eTX9XL5%2Fp1Vdt%2B3MXdN%2BHKWmvcZ0AN4CAAEAAQABAAEgcDHQeqH2XbQf9%2BQfatS%2Bw%2FcbbeLnfMkpV643Ry8JbXKp7UW7B7dpaEZ5rO2q46N0AEAAQABAAEAAQACok%2FDwcKoqFQ%2F07TfFQA0tIv6NieX%2F%2BsAzM%2FrjaryIei%2BnMnQAQABAAEAAQABAAFjGd08KtU7udo89E2ubk52mNRdmZ8Tai6G9dABAAEAAQABAAEAAQADg%2FwAuuI07sy7jYguvJ582fE3rL394Me6lAwACAAIAAgACAAJAg2Kg9slf7ZOmu7q7PIuJEo8H9vkqznqBF2dOB%2BAtABAAEAAQABAAiIE1smPndl%2FdiN%2BmbF7gxZnTAXgLAAQABAAEAASAoBHWitrzg6B5SKdTYToAIAAgACAAIAAgAAAAAECQ%2BQUUBtshXi5agwAAAABJRU5ErkJggg%3D%3D">
     </a>
-    <a href="https://files.minecraftforge.net/net/minecraftforge/forge/" target="_blank">
-        <img alt = "Available for Forge 1.20.1" width = 215 src="https://img.shields.io/badge/Available%20for-Forge%201.20.1-1d2d41?logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAABvFBMVEUdLUEcLEEcLEAbK0AaKj4lNUguPVAuPU8vPVAnNkkoN0o5R1g3RVc0QlQ5R1lPXGuCi5ba3ODY2t7W2d3U19vS1trR1NjQ09jQ09fP09fP0tfS1dnT1tqBipUbKz8bLEA4Rlivtbzk5uji5Ofi5OadpK3d4OOxt77////8/Pz09fbq7O7h4+bX2t3N0dXDyM27wMa0ucChqLB9hpJkb3xDUGE7SVqyt775+fq/w8nw8fLKzdL+/v7v8PKqsLhaZnQpOUsZKj6HkJrs7u/4+fno6evX2d1hbHohMUVXY3LFyc77/Pz5+vr9/f5HVGQaKj8tO052gIy9wcfa3eDo6uz19vb29/hmcX4ZKT4jMkYwP1E9S1xZZXTO0dYqOUwXJzxoc4C5vsQgMERqdIIxQFIZKT01Q1VncX+pr7dQXWz7+/zb3uHz9PXb3eD3+PjV2NtVYXA6SFrV2Nz6+vqfpq+8wcfP0taTm6Tx8vM2RVZYZHP3+Pnn6Ot8hZGwtr2Kkp1yfIlweoeEjZivtLuAiZT19vdTX25HVGW6vsXBxcqrsblFUmMkM0chMESco6zBxsu4vcNEUWIeLkIiMkV8HzjGAAAAAWJLR0QovbC1sgAAAAd0SU1FB+AJFRIdHqqGUp8AAAE3SURBVBgZ7cGxS1RxAMDx7/d3j3fvhEDhdDFeBIJQECgGxtHgENVQS0O74Oq/4B/Q1tLWFI2hRksctDQaQbjJDR04mC/KGg6i3svf455df4N+PlyoyQTlfyVIkFplBBWN4AgSMiVyEpYtR1MOSa4YQXUyo+IE/AASVvxRAdPqV2rdYlZ9f3swBCEvVj2E7pfcUUEt135ZEgmE8r4OWPg+c0DtuPfzHWMJUJLqNT8uS+2G7tJIiHbCgynLtukvTrV9wRlpBOfXPB4At3zOmUCj/CMtor2wEWgE/rmb7Qy6wO8kWachjfzqp16ufaZv2r/jqyG1hLHWI48W9TXdouPD7W/rLz8TJYzZkY4+Nnp2adNDai3GLvfaS1mWbc0V+9eP7q2k6f4JkTSeypu3VcWp8CSl2uQ8+QuWsUtIT20mIQAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAxNi0wOS0yMVQxODoyOTozMCswMjowMOts9rwAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMTYtMDktMjFUMTg6Mjk6MzArMDI6MDCaMU4AAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAFd6VFh0UmF3IHByb2ZpbGUgdHlwZSBpcHRjAAB4nOPyDAhxVigoyk/LzEnlUgADIwsuYwsTIxNLkxQDEyBEgDTDZAMjs1Qgy9jUyMTMxBzEB8uASKBKLgDqFxF08kI1lQAAAABJRU5ErkJggg==">
-    </a>    
     <br><br>
-    <img alt = "Latest Version" width = 450 src="https://img.shields.io/badge/MC-Latest%20Version_%7C_1.21.11_%7C_1.21.1_%7C_1.20.1-313E51?style=for-the-badge&logo=anycubic">
+    <img alt = "Latest Version" width = 350 src="https://img.shields.io/badge/MC-Latest_Version-313E51?style=for-the-badge&logo=anycubic&labelColor=555555">
     <br><br>   
-    <img alt = "Client-side, server optional" width = 300 src="https://img.shields.io/badge/Side-Client_(server_optional)-05A358?style=for-the-badge&logo=serverfault">
+    <img alt = "Client-side, server optional" width = 350 src="https://img.shields.io/badge/Side-Client_(server_optional)-05A358?style=for-the-badge&logo=serverfault">
     <br><br>
     <a href="https://modrinth.com/mod/dillon-lib/versions" target="_blank">
       <img alt = "Requires DillonLib" width=350 src="https://img.shields.io/badge/Requires-DillonLib-3F0F07?style=for-the-badge&logo=data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsIAAA7CARUoSoAAAAAZdEVYdFNvZnR3YXJlAFBhaW50Lk5FVCA1LjEuMTITAUd0AAAAuGVYSWZJSSoACAAAAAUAGgEFAAEAAABKAAAAGwEFAAEAAABSAAAAKAEDAAEAAAACAAAAMQECABEAAABaAAAAaYcEAAEAAABsAAAAAAAAAPJ2AQDoAwAA8nYBAOgDAABQYWludC5ORVQgNS4xLjEyAAADAACQBwAEAAAAMDIzMAGgAwABAAAAAQAAAAWgBAABAAAAlgAAAAAAAAACAAEAAgAEAAAAUjk4AAIABwAEAAAAMDEwMAAAAACDfy8cctDT3wAACGNJREFUSEs9VkmsZVUVXXuf273333%2B%2FeeWv%2BtXRlJRVwqcQyhhsgESwiWhQg4gJRKMxjhho1ISJI%2BNAR8YQh44UEhMTjQpEjcbYEBtABKHoqqiGqvr129fc%2B%2B45ey8HD52t7JPs7LPW2itbHj3W0RAU6ghukQIBRISkCEgAAOgUp6vQHSLi0dhOs%2Fk5AAIFBEyqAYCTQhcVd4hARRQSzI3eQqAC0kHD7Al0t5TM3AlJoZOqnnf72dGryveftKI0M3M6nQgEnC5CKDADpBJwS28NCgIUAUQB0h0QShiFzrp239Rue%2Bxo%2B%2FZDzbFr8c6r7boDsSxSMgJBlYADhAAA1EUgChF59HhXJABCuggAklARkoQYgZD9Zcf%2BemHcnc%2FGUxf3Uesj4BrggVtWws5O0CwDIVTNAYKzsURgQigFVHE4YYST4lBzEGqEuUFAoOpmVacsM%2B31isVOvlrk5XI5aSJFAJ%2F92swBgQQBFASVM6JnVEAzczjfoskh7gThTg2h2yvHzZRBTCUSrWA69RQToIZg0EQ4aKSTDnDWh6IOdcJIc1KUKhA44HSqUNSdCh9OLbk4UOZBy5CMrdGQGUGSNIIUOmj0BBjgRKKr83%2FiiJIkYA53d9KhBqUgiGxuN9Pa6nG6st1UnbzTy1tnS5g7RVwUgHGmnJIwgqKimbbJnIzm0Rgd02SRMIhBk3sEk6iEMNfPy7kwNTQNd3aapvHaJVFMNFJaY6Q44YS7G2FEdI%2Fu4b2L%2Bdg5pkwcY0ftmIGRcUyMEiaOK0lPjz10slSQKq2RRoL7u5nQJua1s2E2oY4Sh%2B5jw8QwTj4m5fNvK0gndLawICAC0CEG0AmRzSbec8OnX5lc%2Fnnxp05TVYPenj2F%2FO5yIczAgNnyQwA4JFMFQAICMBwstDZMnDVRU2qX2jlxTFwmhtqlhoei%2F97l4y9cutzeWOSdYuvsDmLSS%2B0U2kImxtowpUxMakhNmaS3uk0c4ao8ONBSHEhEAgwSiZbqFANaT4N8b4n8j5unphe3t04P643U3bBAuIiTFEkUIyJJFXMxFRNNhkjRlpwaExEhraN1NEQk3D0CBg4jjiwd7s8vPjVaz6k%2BcUYgU6gYmWb%2BBtLMKUQCk3s0nykVDubqgBMUECDg5AzbW9niq9nimeGVlybr1nqiUFCWmjucEBUXTQ5R6S8vNc2UACHuNApV1AUugiDuMMAgVE0OIwxo3ReqPXuqxTdGm7nIrN6pAkXcSTI6EoUikbK6skdDiDMCBAYko7qoi1hyBwm400nILLVotOXO0uLiYMOnAViayxa6mgVk4h7gAggchArAfz1%2Fqk1GoTsAuCoU4UAZ%2Fm8qJyDCWZKIQAQURr6xfem15sqgX81XWkcGWhFAg0PoEAgIERDKGZJZ9AtE1NzMaJDoYpQEmYxjPUkOMWciD86viGoWdJ7hzMXJxu60KIuG2dQBkaaOlyft5qQdjWNqIlXpdDIR5kzOcGi%2BUBURZmVGcWnj2oNfzgeDyalToZflIRwsVrbSpDPB1UeOrt33ibQ75M76ZgScnSaufvAjt977mes%2BcMe%2B62%2FYuvhaszHKe4UGaqZZEYoqCzeuLnQ6ZadThVw6hepWfPCHP%2Br2F878%2Bhe9fb2jnWsXsvnT9XlpdpbuvOP%2Bb3%2FrzL%2BfP%2Fu35waDuUG%2FjNvNZ7%2F3gw989O7DR46svf%2F2m%2B6%2B79zrr7RnX%2B4szFVVWVXFfK%2FUwdJCFoIGbWMKWeZAf66sOsWbwGY7XfDufFkNpWkAAVQ1hmwdoNtwXJ8Dlpf6m6%2B%2F%2BPDJGx556CvV%2FMJtn3uwHaNuU1GUAHaHIx03rQQtirwqq53R5AqQkret5YBaua83OD28xNxqIKmsaieE%2FAqwVSeqRoDuyf3fwKu%2FfTKHuXsOlGWxtTPaGk6yotQ2Rqdv7gyT04kCIKlZ2AU6qaDzso3yrNoECpF50YIogKnRHBtAEFx19Ngjj%2F3sO0897TH%2B6vvfnQY41RV5nldFqU20cRPzvIBop%2Bq0QKcMeZBLACL%2FsXnqfFqf1MmB1tzcS5UuMGp9WCcARRCxOBqONtcvLy%2F17334W2MDyblu192Gk4lmWXb%2BzNZrpzfOvrHx5vndBLTTNqW0CmzZ6BW7GC1REABzmsOBbWDqbI0AVPXc669940sPfOHuD%2F%2Fx8V%2FefteHVm%2B99Znz2xcu7KyvN824yV5%2F%2BdKdH7%2F1mkE53N2Vsv%2FIT37fq4oqz84BcdzIGBNgKYcA3SLLM23MARxYqHZHDYC5ImPMZkdVvz%2FP2O7u7n71%2FttCasy5lbLw9W8%2BdP1KsZzH%2BSpvPawee1cqujvD4dqNa2u33f6OEyfed%2FPa4r7VZ196%2Bfqbb3rPHXc98fiT%2F3nu2ZVuCPOLX7z%2FPi%2Bqze2tvav7bnnfHXsPHrrwwnNZrNcOdG%2B5ZuHgns7Rw3vDPXd%2F%2FE%2B%2FeeKFUy9evLI%2B7h46%2Be6T7e52O6lzsJtlq0u9Y9cdef6F%2Fzzz8qtVWSXJ%2FvnnPwzPnhXRM1vD%2Bz71yXo42t3YPLiy55pB39bPD7c29%2B4%2F9Oa5C6G%2BmMznulV44K6Tg4XqHe%2B8fv%2FR9xxbO5GX3ZQkUKs86%2Baaq0xj%2BuljP8Y0njp77jq9dNO1q088%2FdKgk29P09rx40cOHw7mc0Ve5aE315vv9fbtWVwerGjRHwwWFpeW5GsfOwFIRD7NlvIsDKfJkqmowqfJSOxub51%2B7l9lr6KlEzevKdPf%2Fv581akILxZWjh0%2F7jHlIbhqFkKnzPIyh3M8HC%2BEXWGUj1y9qCG0Me1b7hn0mWfO7j%2BQe4qQ%2FMql2FtAr98JRW9cN3leFMppU5fdLijJ3D2lejfPsywLZLJohw8dPn95840zo%2F37Q2zDeBj%2FC7SgqNodsnJxAAAAAElFTkSuQmCC">
@@ -42,7 +39,7 @@
           <li>Locked Slots</li>
           <li>Item Counter and Armor Status</li>
           <li>Remove fog</li>
-          <li>And more!</li>
+          <li>And so much more!</li>
         </ul>
 </div>
 
@@ -54,7 +51,7 @@
 
 <details>
     <summary>
-        <img alt = "Search Bar" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Logos/search%20bar.png" width = 350>
+        <img alt = "Search Bar" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Logos/search%20bar.png" width = 400>
     </summary>
         <ul>
             <li><b>Search</b> for items in a <b>container</b> or <b>your inventory</b></li>
@@ -71,22 +68,48 @@
             <li>Fully configurable with different modes and appearances in the mod's <code>Searching</code> tab</li>
         <br>
         <p>
-            <img alt = "Basic Searching" width="300" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/NEW%20GIFS/Basic%20Searching.gif">
-            <br>
-            <img alt = "Search Multiple" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/NEW%20GIFS/Search%20Multiple.gif">
-            <img alt = "Match Case" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/NEW%20GIFS/Match%20Case.gif">
-            <img alt = "Exclude" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/NEW%20GIFS/Exclude.gif">
-            <img alt = "Tag Search" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/NEW%20GIFS/Tag%20Search.gif">
-            <img alt = "Search Inside Transportables" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/NEW%20GIFS/Shulker%20searching.gif">
-            <img alt = "Inventory Searching" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/NEW%20GIFS/Inventory%20Searching.gif">
-            <img alt = "Mod Name Search" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/NEW%20GIFS/mod%20search.gif">
+            <h2>🔎 All Searching Features</h2>
+            <table>
+                <tr>
+                    <th>🔎︎ Basic Searching</th>
+                    <th>☰ Search Multiple At Once</th>
+                    <th>🏷️ Search By Tag</th>
+                </tr>
+                <tr>
+                    <td><img alt = "Basic Searching" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedSearchingImages2026/basic%20searching%20FINAL.gif"></td>
+                    <td><img alt = "Search Multiple" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedSearchingImages2026/search%20multiple.gif"></td>
+                    <td><img alt = "Tag Search" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedSearchingImages2026/search%20tag.gif"></td>
+                </tr>
+            </table>
+            <table>
+                <tr>
+                    <th>❗Exclude Entries</th>
+                    <th>📝 Match Case Searching</th>
+                    <th>📦 Search Inside Transportables</th>
+                </tr>
+                <tr>
+                    <td><img alt = "Exclude" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedSearchingImages2026/search%20excludefix.gif"></td>
+                    <td><img alt = "Match Case" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedSearchingImages2026/search%20match%20case.gif"></td>
+                    <td><img alt = "Search Inside Transportables" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedSearchingImages2026/search%20transportables.gif"></td>
+                </tr>
+            </table>
+            <table>
+                <tr>
+                    <th>💼 Inventory Searching</th>
+                    <th>@️ Search By Mod Name</th>
+                </tr>
+                <tr>
+                    <td><img alt = "Inventory Searching" width="335" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedSearchingImages2026/inventory%20searching.gif"></td>
+                    <td><img alt = "Mod Name Search" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/NEW%20GIFS/mod%20search.gif"></td>
+                </tr>
+            </table>
         </p>
         </ul>
 </details>
 
-<details>
+<details open>
     <summary>
-        <img alt = "Inventory Management" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Logos/inventory%20management.png" width = 600>
+        <img alt = "Inventory Management" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Logos/inventory%20management.png" width = 700>
     </summary>
         <ul>
             <li><b>Quickly transfer items</b> from inventory → container, and vise-versa</li>
@@ -96,36 +119,218 @@
             <li><b>Lock your inventory</b> to prevent items from being picked up</li>
             <li><b>Quick move one item</b> out of a stack by scrolling (hold SHIFT to drop, and scroll to increase/decrease amount)</li>
             <br>
+            <li><b>Highlight matching items</b> by holding CTRL + H</li>
+            <li>CTRL + click on an <i>item</i> to <b>move all items</b> of same type</li>
             <li><b>Move only matching items</b> and fill stacks</li>
-            <li><b>Sort</b> alphabetically, by item tag, ascending/descending, or by the creative menu order</li>
+            <br>
+            <li><b>Sort</b> alphabetically, by item tag, ascending/descending, or by the creative menu</li>
             <li><b>Quickly drop items</b> (CTRL + ALT + Q)</li>
             <li>And more!</li>
             <br>
             <li>Fully configurable in the mod's <code>Management</code> tab
         </ul>
         <p>
-            <img alt = "Container Filtering" width="500" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/NEW%20GIFS/Container%20Filtering.gif?raw=true">
-            <br>
-            <img alt = "Transferring" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/NEW%20GIFS/Transferring.gif">
-            <img alt = "Move Amount" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/NEW%20GIFS/Move%20Amount1.gif">
-            <img alt = "Locked Slots" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/NEW%20GIFS/Locked%20Slots.gif">
-            <img alt = "Sorting" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/NEW%20GIFS/Sorting.gif">
-            <img alt = "Exclude Hotbar" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/NEW%20GIFS/Exclude%20Hotbar1.gif">
-            <img alt = "Always Quick Move" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/NEW%20GIFS/Always%20Quick%20Move.gif">
-            <img alt = "Move Matching Items" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/NEW%20GIFS/Move%20Matching%20Items.gif">
-            <img alt = "Fill Stacks" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/NEW%20GIFS/Fill%20Stacks.gif">
-            <img alt = "Cursor Transferring" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/NEW%20GIFS/Cursor%20transferring.gif">
-            <img alt = "Queries" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/NEW%20GIFS/Queries.gif">   
-            <img alt = "Quick Drop" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/NEW%20GIFS/Quick%20Drop.gif">
-            <img alt = "Swap Items" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/NEW%20GIFS/Swap%20Items.gif">
-            <img alt = "Craft All" width="502" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/NEW%20GIFS/craft%20all.gif">
-            <img alt = "Trade All" width="502" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/NEW%20GIFS/trade%20all.gif">
+            <h2>ᯤ Container Filtering</h2>
+            <table>
+                <tr>
+                    <td><img alt = "Container Filtering" width="600" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/container%20filtering.gif"></td>
+                </tr>
+            </table>
+            <h2>⫶☰ Basic Management Features</h2>
+            <table>
+                <tr>
+                    <th>⇄ Transferring</th>
+                    <th>🖱️ Singular Moving</th>
+                    <th>🔒︎ Locked Slots</th>
+                </tr>
+                <tr>
+                    <td><img alt="Transferring" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/basic%20transferring.gif"></td>
+                    <td><img alt="Singular Moving" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/singular%20movinga.gif"></td>
+                    <td><img alt="Locked Slots" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/locked%20slots.gif"></td>
+                </tr>
+            </table>
+            <table>
+                <tr>
+                    <th>🧮 Sorting</th>
+                    <th>✖ Exclude Hotbar</th>
+                    <th>⚡︎ Always Quick Move</th>
+                </tr>
+                <tr>
+                    <td><img alt = "Sorting" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/sorting.gif"></td>
+                    <td><img alt = "Exclude Hotbar" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/exclude%20hotbar.gif"></td>
+                    <td><img alt = "Always Quick Move" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/always%20quick%20move.gif"></td>
+                </tr>
+            </table>
+            <table>
+                <tr>
+                    <th>≡ Move Matching Items</th>
+                    <th>⧉ Fill Current Stacks</th>
+                    <th>🖱 Cursor Transferring</th>
+                </tr>
+                <tr>
+                    <td><img alt = "Move Matching Items" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/move%20matching%20items.gif"></td>
+                    <td><img alt = "Fill Stacks" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/fill%20stacks.gif"></td>
+                    <td><img alt = "Cursor Transferring" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/cursor%20transferring.gif"></td>
+                </tr>
+            </table>
+            <table>
+                <tr>
+                    <th>🔎 Transfer with Queries</th>
+                    <th>↳↰ Swap Items</th>
+                </tr>
+                <tr>
+                    <td><img alt = "Queries" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/queries.gif"></td>
+                    <td><img alt = "Swap Items" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/swapping.gif"></td>
+                </tr>
+            </table>
+            <h2>🔒 Inventory Locking</h2>
+            <table>
+                <tr>
+                    <td><img alt = "Inventory Locking" width="600" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/UpdatedManageImages2026/inventory%20locking.gif?raw=true"></td>
+                </tr>
+            </table>
+            <h2>🔦 Matching Items</h2>
+            <table>
+                <tr>
+                    <th>✨ Highlight Matching Items</th>
+                    <th>⌘ Ctrl Moving</th>
+                </tr>
+                <tr>
+                    <td><img alt = "Highlight Matching Items" width="500" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/highlight%20matching%20items.gif"></td>
+                    <td><img alt = "Ctrl Moving" width="300" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/ctrl%20moving.gif"></td>
+                </tr>
+            </table>
+            <h2>📦 Manufacturing</h2>
+            <table>
+                <tr>
+                    <th>🛠️ Bulk Craft</th>
+                    <th>💲 Bulk Trade</th>
+                </tr>
+                <tr>
+                    <td><img alt = "Bulk Craft" width="502" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/bulk%20crafting.gif"></td>
+                    <td><img alt = "Bulk Trade" width="390" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/bulk%20trade.gif"></td>
+                </tr>
+            </table>
+            <h2>♻️ Quick Dropping</h2>
+            <table>
+                <tr>
+                    <th>➤ Drop All In Container</th>
+                </tr>
+                <tr>
+                    <td><img alt = "Drop All In Container" width="500" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/better%20quick%20dropping.gif"></td>
+                </tr>
+            </table>
+             <table>
+                <tr>
+                    <th>➤ Drop All In Inventory</th>
+                </tr>
+                <tr>
+                    <td><img alt = "Drop All In Inventory" width="500" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/better%20quick%20dropping%20inventory%20text1.gif"></td>
+                </tr>
+            </table>
+            <table>
+                <tr>
+                    <th>➤ Handling Locked Slots</th>
+                </tr>
+                <tr>
+                    <td><img alt = "Scrolling and Locked Slots" width="500" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/basic%20quick%20dropping%20more.gif"></td>
+                </tr>
+            </table>
+            <details>
+                <summary>
+                    <h3>🚨 Advanced Quick Dropping</h3>
+                </summary>
+            <table>
+                <tr>
+                    <th>Drop Specific Amount from Each Stack</th>
+                    <th>Transferring x Dropping Specific Amounts from Each Stack</th>
+                </tr>
+                <tr>
+                    <td><img alt = "Shift Throw Advanced" width="500" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/basic%20quick%20dropping%20shift%20advanced.gif"></td>
+                    <td><img alt = "CTRL x Shift Moving Advanced" width="500" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/basic%20quick%20dropping%20shift%20advanced%20inventory%20moving.gif"></td>  
+                </tr>
+            </table>
+            <table>
+                <tr>
+                    <th>Drop Specific Amount From Each <b><i>Hovered</i></b> Stack</th>
+                </tr>
+                <tr>
+                    <td><img alt = "Shift Throw Advanced Hovered" width="500" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/basic%20quick%20dropping%20shift%20advanced%20inventory.gif"></td>
+                </tr>
+            </table>
+            </details>
+            <details open>
+                <summary>
+                    <h3>🏛️ Mangement's Feature History</h3>
+                </summary>
+                    <div align="left">
+                        <h2>For Modern Minecraft Versions <i>Only</i></h2>
+                        <h3>Introduced in Version <i>1.7.15</i></h3>
+                        <ul>
+                            <li>Ctrl Moving ⌘</li>
+                            <li>Highlight Matching Items ✨</li>
+                            <sub><i>(originally, you only had to hold CTRL to highlight matching items, until it was changed to a customizable keybind in version 1.7.22, CTRL + H)</i></sub>
+                        </ul>
+                        <h2>For Modern <i>and</i> Older Versions of Minecraft <i>(1.20.1 / 1.21.1)</i></h2>
+                        <h3>Introduced in Version <i>1.7</i></h3>
+                        <ul>
+                            <li>Locked slots 🔒︎</li>
+                            <li>Inventory Locking 🔒</li>
+                            <sub><i>(wasn't added until version 1.7.3, which is still compatible with older versions of Minecraft)</i></sub>
+                            <br><Br>
+                            <li>Bulk Craft 🛠️</li>
+                            <sub><i>(originally was called Craft All, until version 1.7.3)</i></sub>
+                            <br><br>
+                            <li>Bulk Trade💲</li>
+                            <sub><i>(originally was called Trade All, until version 1.7.3)</i></sub>
+                            <br><br>
+                            <li>Singular moving🖱️</li>
+                            <sub><i>(originally, you had to hold CTRL, scroll and then click to move a certain amount of an item. One version after this, in version 1.7.1, this was removed so you can simply hold CTRL and scroll to move exactly 1)</i></sub>
+                            <br><br>
+                            <li>Fill Current Stacks ⧉</li>
+                        </ul>
+                        <h3>Introduced in Version <i>1.6</i></h3>
+                        <ul>
+                            <li>Container Filtering ᯤ</li>
+                            <sub><i>The filtered items screen became a scrollable list in version 1.7.</i></sub>
+                            <br><br>
+                            <li>Move Matching Items ≡</li>
+                            <sub><i>(originally called "Fill What's Present")</i></sub>
+                            <br><br>
+                            <li>Always quick move ⚡︎</i></li>
+                            <sub><i>(wasn't added until version 1.6.1)</i></sub>
+                            <br><br>
+                        </ul>
+                        <h3>Introduced in Version <i>1.5</i></h3>
+                        <ul>
+                            <li>Sorting 🧮</li>
+                            <sub><i>(alphabetical sorting since version 1.5, tag sorting since 1.6, and ascending, descending and creative menu sorting since version 1.7)</i></sub>
+                            <br><br>
+                            <li>Drag sorting ⠿ <i>(a feature not listed above)</i></li>
+                        </ul>
+                        <h3>Introduced in Version <i>1.4</i></h3>
+                        <ul>
+                            <li>Quick Dropping ♻️</li>
+                        </ul>
+                        <h3>Introduced in Version <i>1.3.2</i></h3>
+                        <ul>
+                            <li>Exclude hotbar ✖</i></li>
+                        </ul>
+                        <h3>Introduced in Version <i>1.2</i></h3>
+                        <ul>
+                            <li>Basic transferring ⇄</i></li>
+                            <sub><i>Smart transferring wasn't added until version 1.5, where you can hold shift while hovering over a transfer button to move items only with matching components</i></sub>
+                            <br>
+                            <sub><i>They keybinds for basic transferring weren't added until version 1.3.6.</i></sub>
+                        </ul>
+                    </div>
+            </details>
         </p>
 </details>
 
 <details>
     <summary>
-        <img alt = "Item Counter" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Logos/item%20counter2.png" width = 400>
+        <img alt = "Item Counter" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Logos/item%20counter2.png" width = 450>
     </summary>
         <ul>
             <li><b>Display the total count of an item</b> you are holding (in stacks or just exact amount, configurable)</li>
@@ -139,11 +344,14 @@
             <img alt = "Item Counter" width="600" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/NEW%20GIFS/Item%20Counter.gif">
             <img alt = "Arrow Counter (or Quiver)" width="500" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/NEW%20GIFS/Arrow%20Counter.gif?raw=true">
         </p>
+        <div align="right">
+            <sub><i>(since version 1.5.1)</i></sub>
+        </div>
 </details>
 
 <details>
     <summary>
-        <img alt = "Armor Status" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Logos/armor%20status2.png" width = 400>
+        <img alt = "Armor Status" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Logos/armor%20status2.png" width = 450>
     </summary>
         <ul>
             <li><b>Display your armor's status</b> in-game</li>
@@ -155,26 +363,36 @@
         <p>
             <img alt = "Arrow Status" width="600" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/NEW%20GIFS/Armor%20Status.gif">
         </p>
+        <div align="right">
+            <sub><i>(since version 1.5.1)</i></sub>
+        </div>
 </details>
 
 <details>
     <summary>
-        <img alt = "Item Frame Searching" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Logos/item%20frame%20searching.png" width = 600>
+        <img alt = "Item Frame Searching" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Logos/item%20frame%20searching.png" width = 700>
     </summary>
         <ul>
             <li>Search for an item in all nearby item frames</li>
             <li>Search different radiuses, with timers to remove glow</li>
             <br>
+            <li>This feature is <i>server-dependent</i>, meaning it will not work on servers that <b>do not</b> have this mod installed.</li>
+            <li>Download the mod to your server if you would like players to use this feature.</li>
+            <li>You can also disable the feature in the common config if you don't want palyers to use it.</li>
+            <br>
             <li>Configurable in the mod's <code>Searching</code> tab</li>
         </ul>
         <p>
-            <img alt = "Item Frame Searching" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/NEW%20GIFS/Item%20Frame%20Searching.gif?raw=true" width = 700>
+            <img alt = "Item Frame Searching" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/item%20frame%20searching.gif" width = 700>
         </p>
+        <div align="right">
+            <sub><i>(since version 1.3)</i></sub>
+        </div>
 </details>
 
 <details>
     <summary>
-        <img alt = "FOV Effects" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Logos/fov_effects2.png" width = 400>
+        <img alt = "FOV Effects" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/new%20headers/fov%20customization%20big.png" width = 600>
     </summary>
         <ul>
             <li>Set what can change your FOV</li>
@@ -183,40 +401,100 @@
             <li>Configurable in the mod's <code>FOV Effects</code> tab</li>
         </ul>
         <p>
-            <img alt = "FOV Effects" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/NEW%20GIFS/FOV%20Effects.gif?raw=true" width = 700>
+            <img alt = "FOV Effects" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/UpdatedManageImages2026/fov%20effects.gif?raw=true" width = 700>
         </p>
+        <div align="right">
+            <sub><i>(since version 1.6)</i></sub>
+        </div>
 </details>
 
 <details>
     <summary>
-        <img alt = "Mob Hit Ding" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Logos/mob%20hit%20ding.png" width = 350>
+        <img alt = "Create Custom Item Groups" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/new%20headers/create%20custom%20item%20groups.png" width = 700>
     </summary>
         <ul>
-            <li>Plays the "player hit" sound when hitting a mob from at least 15 blocks away</li>
-            <li>Plays the "level up" sound when killing a mob</li>
+            <li>Create your own custom creative mode item groups using a simple <i>.json</i> file</li>
+            <li>Accepts any item, including items with components and custom attributes</li>
             <br>
-            <li>Configurable in the mod's <code>Miscellaneous</code> tab</li>
+            <li>No coding or datapack knowledge required!</li>
+            <li>Start creating from the mod's <code>Main Menu</code> -> <code>Resources</code> -> <code>Create Custom Item Groups</code></li>
         </ul>
         <p>
-            <img alt = "Mob Hit Ding" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/NEW%20GIFS/Mob%20Hit%20Ding.gif?raw=true" width = 600>
+            <img alt = "Queso Components Custom Item Group" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Updated%20Images%20Dec%202026/Queso%20Components%20item%20grouo.png" width = 400>
         </p>
+        <div align="right">
+            <sub><i>(since version 1.7.22)</i></sub>
+        </div>
+        
 </details>
 
 <details>
     <summary>
-        <img alt = "Elytra Alarm" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Logos/elytra%20alarm.png" width = 350>
+        <img alt = "Time Management" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/new%20headers/time%20management.png" width = 500>
     </summary>
-        <ul>
-            <li>Plays an alarm when you fall far enough without an elytra equipped</li>
-            <br>
-            <li>Configurable in the mod's <code>Miscellaneous</code> tab</li>
-        </ul>
-        <p>
-            <img alt = "Elytra Alarm" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/NEW%20GIFS/Elytra%20Alarm.gif" width = 650>
-        </p>
+        <details open>
+            <summary align="center">
+                <h2>🌙 Visual Time</h2>
+            </summary>
+            <ul>
+                <li>Allows you to change the client-side time, as a visual effect</li>
+                <br>
+                <li>Configurable from the mod's <code>Main menu</code></li>
+            </ul>
+            <p>
+                <img alt = "Visual Time" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedGifsDec26/visual_time.gif" width = 600>
+            </p>
+            <div align="right">
+                <sub><i>(since version 1.7)</i></sub>
+            </div>
+        </details>
+        <details open>
+            <summary>
+                <h2>🕒 Display Local Date and Time</h2>
+            </summary>
+            <ul>
+                <li>Display your <b>local time,</b> in-game</li>
+                <li>Display your <b>local date</b>, in-game</li>
+                <li>Display the <b>world's in-game time</b>, with descriptions of what time of day it is</li>
+                <br>
+                <li>Configurable in the mod's <code>Debug Text</code> tab</li>
+            </ul>
+            <p>
+                <img alt = "Display Local Time, In-Game Time & Date" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedGifsDec26/time%20debug%20texta.png" width = 600>
+            </p>
+            <div align="right">
+                <sub><i>(since version 1.5)</i></sub>
+            </div>
+        </details>
+        <details open>
+            <summary>
+                <h2>⏳ Alarms, Timers and Stopwatches</h2>
+            </summary>
+            <ul>
+                <li>Easily create alarms, timers and stopwatches that run synced with the games tick, or run in real-time</li>
+                <li>Display all active timers via F3 debug text</li>
+                <br>
+                <li><b>/queso_timer</b> - creates a countdown timer</li>
+                <li><b>/queso_stopwatch</b> - creates a stopwatch</li>
+                <li><b>/queso_alarm</b> - creates an alarm (can only run in real-time)</li>
+                <br>
+            <li>Configurable in the mod's <code>Dings and Alarms</code> <i>and</i> <code>Debug Text</code> tab</li>
+            </ul>
+            <p>
+                <img alt = "Alarms, Timers and Stopwatches Examples" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedGifsDec26/alarms_timers_stopwatches.gif" width = 700>
+            </p>
+            <div align="right">
+                <sub><i>(since version 1.7.22)</i></sub>
+            </div>
+        </details>
 </details>
+
+---
 
 # Other Features
+
+## UI
+
 <details>
     <summary>
         <h3>🎨 Configurable Themes</h3>
@@ -228,10 +506,13 @@
             <li>Configurable in the mod's <code>General</code> tab</li>
         </ul>
         <p>
-            <img alt = "Vanilla Theme" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Wiki/theme_vanilla.png" width = 250>
-            <img alt = "Dark Theme" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Wiki/theme_darknew.png" width = 250>
-            <img alt = "Transparent Theme" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Wiki/theme_transparent.png" width = 250>
+            <img alt = "Vanilla Theme" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedGifsDec26/theme%20vanilla.png" width = 250>
+            <img alt = "Dark Theme" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedGifsDec26/theme%20dark.png" width = 250>
+            <img alt = "Transparent Theme" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedGifsDec26/theme%20transparent.png" width = 250>
         </p>
+        <div align="right">
+            <sub><i>(all themes since version 1.7, true dark theme since 1.7.6)</i></sub>
+        </div>
 </details>
 
 <details>
@@ -241,11 +522,14 @@
         <ul>
             <li>Displays what items enchanted books can be applied to</li>
             <br>
-            <li>Configurable in the mod's <code>GUI (or Miscellaneous)</code> tab</li>
+            <li>Configurable in the mod's <code>GUI</code> tab</li>
         </ul>
         <p>
-            <img alt = "Enchantment Helper" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Wiki/2026-05-01_16.11.27.png" width = 600>
+            <img alt = "Enchantment Helper" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedGifsDec26/enchantment%20helper.png" width = 600>
         </p>
+        <div align="right">
+            <sub><i>(since version 1.6</i>)</sub>
+        </div>
 </details>
 
 <details>
@@ -260,6 +544,9 @@
         <p>
             <img alt = "Enhanced Durability Tooltips" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/durability_value.png" width = 200>
         </p>
+        <div align="right">
+            <sub><i>(since version 1.7.18)</i></sub>
+        </div>
 </details>
 
 <details>
@@ -269,39 +556,220 @@
         <ul>
             <li>Enhances the cursor by relating it to things you are doing</li>
             <br>
-            <li>Configurable in the mod's <code>GUI (or Miscellaneous)</code> tab</li>
+            <li>Configurable in the mod's <code>GUI</code> tab</li>
         </ul>
+        <div align="right">
+            <sub><i>(since version 1.7.6)</i></sub>
+        </div>
 </details>
 
 <details>
     <summary>
-        <h3>🌙 Visual Time</h3>
+        <h3>🚫 No Recipe Book Shift</h3>
     </summary>
         <ul>
-            <li>Allows you to change the client-side time, as a visual effect</li>
+            <li>Prevents the recipe book from shifting the inventory screen over</li>
             <br>
-            <li>Configurable from the mod's <code>Main menu</code></li>
+            <li>Configurable in the mod's <code>GUI</code> tab</li>
         </ul>
-        <p>
-            <img alt = "Visual Time" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/NEW%20GIFS/visual%20time.gif?raw=true" width = 600>
-        </p>
+        <div align="right">
+            <sub><i>(since version 1.7.3)</i></sub>
+        </div>
 </details>
 
 <details>
     <summary>
-        <h3>🕒 Display Local Time</h3>
+        <h3>🔄 Auto-Close Recipe Book</h3>
     </summary>
         <ul>
-            <li>Display your <b>local time,</b> in-game</li>
-            <li>Display the <b>world's in-game time</b>, with descriptions of what time of day it is</li>
+            <li>Automatically close the annoying recipe book when closing your inventory</li>
             <br>
-            <li>Comes with other helpful things to display, using Minecraft's debug entries</li>
+            <li>Configurable in the mod's <code>GUI</code> tab</li>
+        </ul>
+        <div align="right">
+            <sub><i>(since version 1.5.2)</i></sub>
+        </div>
+</details>
+
+<details>
+    <summary>
+        <h3>🔎 Quick Searching</h3>
+    </summary>
+        <ul>
+            <li>Type anywhere on your screen to auto-focus into a search bar</li>
             <br>
-            <li>Configurable from the mod's <code>Main menu</code></li>
+            <li>Works with creative menu search bar, recipe book search bar, and the mod's search bar</li>
+            <br>
+            <li>Configurable in the mod's <code>Searching</code> tab</li>
+        </ul>
+        <div align="right">
+            <sub><i>(since version 1.0.0)</i></sub>
+        </div>
+</details>
+
+<details>
+    <summary>
+        <h3>ᯓ➤ Quick GUI Exit</h3>
+    </summary>
+        <ul>
+            <li>Click anywhere out-of-bounds of a GUI to close it</li>
+            <br>
+            <li>Configurable in the mod's <code>GUI</code> tab</li>
+        </ul>
+        <div align="right">
+            <sub><i>(since version 1.0.0)</i></sub>
+        </div>
+</details>
+
+<details>
+    <summary>
+        <h3>ᯓ★ Quick Equip</h3>
+    </summary>
+        <ul>
+            <li>Right-click an armor item to swap it out with whatever you're wearing</li>
+            <br>
+            <li>Configurable in the mod's <code>Management</code> tab</li>
         </ul>
         <p>
-            <img alt = "Show IRL and In-Game Time" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Wiki/2026-05-28_18.42.21.png" width = 600>
+            <img alt = "Quick Equip" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/NEW%20GIFS/Quick%20Equip.gif" width = 300>
         </p>
+        <div align="right">
+            <sub><i>(since version 1.2.1)</i></sub>
+        </div>
+</details>
+
+---
+
+## Dings
+
+<details>
+    <summary>
+        <h3>🏹 Mob, Hit, Ding! </h3>
+    </summary>
+        <ul>
+            <li>Plays the "player hit" sound when hitting a mob from at least 15 blocks away</li>
+            <li>Plays the "level up" sound when killing a mob</li>
+            <br>
+            <li>Configurable in the mod's <code>Dings and Alarms</code> tab</li>
+        </ul>
+        <p>
+            <img alt = "Mob Hit Ding" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/NEW%20GIFS/Mob%20Hit%20Ding.gif?raw=true" width = 600>
+        </p>
+        <div align="right">
+            <sub><i>(since version 1.5.1)</i></sub>
+        </div>
+</details>
+
+<details>
+    <summary>
+        <h3>🔔 Armor Ding</h3>
+    </summary>
+        <ul>
+            <li>Plays a ding sound whenever your armor gets low</li>
+            <br>
+            <li>Configurable in the mod's <code>Dings and Alarms</code> tab</li>
+        </ul>
+        <div align="right">
+            <sub><i>(since version 1.6.4)</i></sub>
+        </div>
+</details>
+
+<details>
+    <summary>
+        <h3> 🪽 Elytra Alarm </h3>
+    </summary>
+        <ul>
+            <li>Plays an alarm when you fall far enough without an elytra equipped</li>
+            <br>
+            <li>Configurable in the mod's <code>Dings and Alarms</code> tab</li>
+        </ul>
+        <p>
+            <img alt = "Elytra Alarm" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/NEW%20GIFS/Elytra%20Alarm.gif" width = 650>
+        </p>
+        <div align="right">
+            <sub><i>(since version 1.6)</i></sub>
+        </div>
+</details>
+
+---
+
+## Ease-of-Access
+
+<details>
+    <summary>
+        <h3>🖼️ Open Screenshots Folder</h3>
+    </summary>
+        <ul>
+            <li>Adds a button to open your screenshots folder</li>
+            <br>
+            <li>Found in the mod's <code>Main Menu</code></li>
+        </ul>
+        <p>
+            <img alt = "Open Screenshots Folder Button" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedGifsDec26/open%20screenshots%20folder%20button.png" width = 600>
+        </p>
+        <div align="right">
+            <sub><i>(since version 1.6.4)</i></sub>
+        </div>
+</details>
+
+<details>
+    <summary>
+        <h3>🗃️ Open World Directory</h3>
+    </summary>
+        <ul>
+            <li>Adds a button to open your world directory folder for singleplayer worlds</li>
+            <li>If you are on a server, clicking the button will toggle the entire mod for that specific server</li>
+            <li><i>You can also shift + click the button to open the mod's config directory</i></li>
+            <br>
+            <li>Found in the mod's <code>Main Menu</code></li>
+            </ul>
+        <p>
+            <img alt = "Open World Directory Button" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedGifsDec26/open%20world%20directory%20button.png" width = 600>
+        </p>
+        <div align="right">
+            <sub><i>(since version 1.6)</i></sub>
+        </div>
+        
+</details>
+
+<details>
+    <summary>
+        <h3>📊 View Last Known Ender Chest</h3>
+    </summary>
+        <ul>
+            <li>Adds a button to the mod's main menu, which lets you view your last known ender chest</li>
+            <br>
+            <li>Found in the mod's <code>Main Menu</code></li>
+        </ul>
+        <p>
+            <img alt = "View Last Known Ender Chest Button" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Wiki/2026-04-27_15.27.20.png" width = 600>
+        </p>
+        <div align="right">
+            <sub><i>(since version 1.7)</i></sub>
+        </div>
+</details>
+
+---
+
+## Miscellaneous
+
+<details>
+    <summary>
+        <h3>☁️ Configurable Fog</h3>
+    </summary>
+        <ul>
+            <li>Remove Minecraft's annoying fog with the click of a button!</li>
+            <li>Set <b>nether fog intensity</b> and <b>overworld fog intensity</b></li>
+            <br>
+            <li>Configurable in the mod's <code>Fog</code> tab</li>
+        </ul>
+        <p>
+            <img alt = "Remove Fog" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Wiki/removefog.png" width = 500>
+            <img alt = "Remove Fog" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Wiki/netherfogintensity.png" width = 450>
+        </p>
+        <div align="right">
+            <sub><i>(remove fog since version 1.5.1, fully configurable fog since version 1.7)</i></sub>
+        </div>
 </details>
 
 <details>
@@ -316,93 +784,9 @@
         <p>
             <img alt = "Red Armor Tint" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Wiki/2026-04-27_15.25.20.png" width = 600>
         </p>
-</details>
-
-<details>
-    <summary>
-        <h3>☁️ Remove Fog</h3>
-    </summary>
-        <ul>
-            <li>Remove Minecraft's annoying fog with the click of a button!</li>
-            <li>Set <b>nether fog intensity</b> and <b>overworld fog intensity</b></li>
-            <br>
-            <li>Configurable in the mod's <code>Fog</code> tab</li>
-        </ul>
-        <p>
-            <img alt = "Remove Fog" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Wiki/removefog.png" width = 500>
-            <img alt = "Remove Fog" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Wiki/netherfogintensity.png" width = 450>
-        </p>
-</details>
-
-<details>
-    <summary>
-        <h3>🔔 Armor Ding</h3>
-    </summary>
-        <ul>
-            <li>Plays a ding sound whenever your armor gets low</li>
-            <br>
-            <li>Configurable in the mod's <code>Miscellaneous</code> tab</li>
-        </ul>
-</details>
-
-<details>
-    <summary>
-        <h3>🚫 No Recipe Book Shift</h3>
-    </summary>
-        <ul>
-            <li>Prevents the recipe book from shifting the inventory screen over</li>
-            <br>
-            <li>Configurable in the mod's <code>GUI (or Miscellaneous)</code> tab</li>
-        </ul>
-</details>
-
-<details>
-    <summary>
-        <h3>🔄 Auto-Close Recipe Book</h3>
-    </summary>
-        <ul>
-            <li>Automatically close the annoying recipe book when closing your inventory</li>
-            <br>
-            <li>Configurable in the mod's <code>GUI (or Miscellaneous)</code> tab</li>
-        </ul>
-</details>
-
-<details>
-    <summary>
-        <h3>🔎 Quick Searching</h3>
-    </summary>
-        <ul>
-            <li>Type anywhere on your screen to auto-focus into a search bar</li>
-            <br>
-            <li>Works with creative menu search bar, recipe book search bar, and the mod's search bar</li>
-            <br>
-            <li>Configurable in the mod's <code>Searching</code> tab</li>
-        </ul>
-</details>
-
-<details>
-    <summary>
-        <h3>ᯓ★ Quick Equip</h3>
-    </summary>
-        <ul>
-            <li>Right-click an armor item to swap it out with whatever you're wearing</li>
-            <br>
-            <li>Configurable in the mod's <code>Management (or Miscellaneous)</code> tab</li>
-        </ul>
-        <p>
-            <img alt = "Quick Equip" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/NEW%20GIFS/Quick%20Equip.gif" width = 300>
-        </p>
-</details>
-
-<details>
-    <summary>
-        <h3>ᯓ➤ Quick GUI Exit</h3>
-    </summary>
-        <ul>
-            <li>Click anywhere out-of-bounds of a GUI to close it</li>
-            <br>
-            <li>Configurable in the mod's <code>GUI (or Miscellaneous)</code> tab</li>
-        </ul>
+        <div align="right">
+            <sub><i>(since version 1.7)</i></sub>
+        </div>
 </details>
 
 <details>
@@ -410,74 +794,38 @@
         <h3>😡 Anti-Rage Quit</h3>
     </summary>
         <ul>
-            <li>Prevents the player from quickly pressing leaving a world or server</li>
+            <li>Prevents the player from quickly leaving a world or server</li>
             <br>
-            <li>Configurable in the mod's <code>GUI (or Miscellaneous)</code> tab</li>
+            <li>Configurable in the mod's <code>GUI</code> tab</li>
         </ul>
-        <p>
-            <img alt = "Anti-Rage Quit" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/Prevent%20rage%20quitting.gif?raw=true" width = 600>
-        </p>
+        <div align="right">
+            <sub><i>(since version 1.3.3)</i></sub>
+        </div>
 </details>
 
 <details>
     <summary>
-        <h3>📊 View Last Known Ender Chest</h3>
+        <h3>🐞 Bonus Debug Text</h3>
     </summary>
         <ul>
-            <li>Adds a button to the mod's main menu, which lets you view your last known ender chest</li>
-            <br>
-            <li>Configurable via the mod's <code>Accessibility</code> tab</li>
-        </ul>
-        <p>
-            <img alt = "View Last Known Ender Chest" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Wiki/2026-04-27_15.27.20.png" width = 600>
-        </p>
-</details>
-
-<details>
-    <summary>
-        <h3>🖼️ Open Screenshots Folder</h3>
-    </summary>
-        <ul>
-            <li>Adds a button to open your screenshots folder</li>
-            <br>
-            <li>Found in the mod's <code>main menu</code></li>
         </ul>
 </details>
 
-<details>
-    <summary>
-        <h3>🗃️ Open World Directory</h3>
-    </summary>
-        <ul>
-            <li>Adds a button to open your world directory folder for singleplayer worlds</li>
-            <li><i>You can also press F4 to open the mod's configuration directory in any of the mod's menu screens</i></li>
-            <br>
-            <li>Found in the mod's <code>main menu</code></li>
-        </ul>
-</details>
 </div>
 
 ---
 
 ## 🌐 This mod is *mostly client-side.* The only features that are server-dependent are:
 - Item Frame Searching
-- Locking Slots in shulker boxes (locking slots in any other container is 100% client-side and stored per world, per server)
+- Locking Slots in shulker boxes *(locking slots in any other container is 100% client-side and stored per world, per server)*
 - Filtered shulker boxes
 - [Locking the player's inventory](https://modrinth.com/mod/quality-of-queso/version/LJpYSozL)
 
 ---
-# ⚠️ Older Version Support
-➜ Currently, [Quality of Queso](https://modrinth.com/mod/quality-of-queso) ***does*** support older versions of Minecraft, however, certain features are ***currently unsupported.***
-### ❌ MC 1.21.11 *(and below)* Unsupported Features
-- Fluid FOV Effect
-### ❌ MC 1.21.1 *(and below)* Unsupported Features
-- Red Armor Tint
-- Transparent Search Bar
-- Overworld Fog Intensity
-- Enhanced Cursor
-- Darker Overlay setting
-- Fading Animations with the armor status
-- `Keybind Modifiers`
+# ⚠️ Version Support
+### All new Quality of Queso features are kept *up-to-date* with Minecraft's latest version.
+#### Older version support was discontinued after [Quality of Queso version 1.7.12](https://modrinth.com/mod/quality-of-queso/versions?g=1.21.1&g=1.20.1).
+- Any feature added after this version *is* not, and *will* not be present in older verisons of Minecraft.
 
 ---
 

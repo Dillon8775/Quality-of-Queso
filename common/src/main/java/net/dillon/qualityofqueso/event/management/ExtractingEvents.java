@@ -5,6 +5,7 @@ import com.mojang.blaze3d.platform.cursor.CursorType;
 import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import net.dillon.dillonlib.client.component.TextureBuilder;
 import net.dillon.qualityofqueso.event.QuesoScreenHolder;
+import net.dillon.qualityofqueso.keybind.ModKeyMappings;
 import net.dillon.qualityofqueso.option.eum.general.Theme;
 import net.dillon.qualityofqueso.widget.management.SortButton;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -164,7 +165,7 @@ public class ExtractingEvents extends ManagementEvents {
      * Renders a highlighted slot, based on the hovered or held item.
      */
     private void renderHighlightedSlot(GuiGraphicsExtractor graphics, Slot slot) {
-        graphics.fill(slot.x - 2, slot.y - 2, slot.x + 17, slot.y + 17, client().management().matchingItemsColor);
+        graphics.fill(slot.x - 2, slot.y - 2, slot.x + 17, slot.y + 17, client().gui().matchingItemsColor);
     }
 
     /**
@@ -185,7 +186,10 @@ public class ExtractingEvents extends ManagementEvents {
      * Highlight matching items based on the cursor held item or hovered item
      */
     private void extractHighlightedSlots(GuiGraphicsExtractor graphics) {
-        if (!isValidScreenForRenderingSlotOverlays() || !(client().management().highlightMatchingItems.always() || (client().management().highlightMatchingItems.onCtrl() && hasCtrlDown()))) {
+        if (!isValidScreenForRenderingSlotOverlays()
+                || !client().gui().highlightMatchingItems
+                || !(kumaAnyModifierDown(ModKeyMappings.HIGHLIGHT_MATCHING_ITEMS) && InputConstants.isKeyDown(kumaKey(ModKeyMappings.HIGHLIGHT_MATCHING_ITEMS).getValue()))
+        ) {
             return;
         }
 

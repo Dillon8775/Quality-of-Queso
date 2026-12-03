@@ -4,6 +4,7 @@ import dev.isxander.yacl3.api.ConfigCategory;
 import dev.isxander.yacl3.api.Option;
 import dev.isxander.yacl3.api.OptionDescription;
 import dev.isxander.yacl3.api.OptionGroup;
+import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
 import dev.isxander.yacl3.api.controller.EnumControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
 import net.dillon.qualityofqueso.option.eum.general.Theme;
@@ -67,6 +68,14 @@ public class GeneralCategory {
                                                 .controller(o -> EnumControllerBuilder.create(o)
                                                         .enumClass(Tooltips.class)
                                                         .formatValue(v -> Component.literal(v.getSerializedName())))
+                                                .build()
+                                )
+                                .option(
+                                        Option.<Boolean>createBuilder()
+                                                .name(Component.translatable("qualityofqueso.options.pro_tips"))
+                                                .description(OptionDescription.of(Component.translatable("qualityofqueso.options.pro_tips.description")))
+                                                .binding(true, () -> client().general().proTips, v -> client().general().proTips = v)
+                                                .controller(BooleanControllerBuilder::create)
                                                 .build()
                                 )
                                 .build()

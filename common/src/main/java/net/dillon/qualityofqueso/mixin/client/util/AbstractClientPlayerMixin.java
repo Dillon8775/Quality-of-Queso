@@ -69,8 +69,8 @@ public abstract class AbstractClientPlayerMixin extends Player {
 
             if (this.isSprinting()) {
                 if (useOptions) {
-                    if (client().fovEffects().sprinting > 99) {
-                        effectiveSpeed *= (1.3F * ((float) client().fovEffects().sprinting / 100));
+                    if (client().fovEffects().toggleSprinting) {
+                        effectiveSpeed *= (1.3F * ((float) client().fovEffects().sprintingEffect / 100));
                     }
                 } else {
                     effectiveSpeed *= 1.3F;

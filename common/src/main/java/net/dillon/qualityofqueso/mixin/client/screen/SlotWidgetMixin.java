@@ -22,6 +22,9 @@ public abstract class SlotWidgetMixin extends AbstractWidget implements QuesoScr
         super(x, y, width, height, message);
     }
 
+    /**
+     * @return the current instance of the abstract container screen, null if not an instance of it.
+     */
     @Override
     public AbstractContainerScreen<?> screen() {
         if (getScreen() instanceof AbstractContainerScreen<?> abstractContainerScreen) {
