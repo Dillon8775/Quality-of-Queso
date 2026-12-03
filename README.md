@@ -107,7 +107,7 @@
         </ul>
 </details>
 
-<details open>
+<details>
     <summary>
         <img alt = "Inventory Management" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Logos/inventory%20management.png" width = 700>
     </summary>
@@ -259,7 +259,7 @@
                 </tr>
             </table>
             </details>
-            <details open>
+            <details>
                 <summary>
                     <h3>🏛️ Mangement's Feature History</h3>
                 </summary>
@@ -297,7 +297,7 @@
                             <li>Move Matching Items ≡</li>
                             <sub><i>(originally called "Fill What's Present")</i></sub>
                             <br><br>
-                            <li>Always quick move ⚡︎</i></li>
+                            <li>Always quick move ⚡︎</li>
                             <sub><i>(wasn't added until version 1.6.1)</i></sub>
                             <br><br>
                         </ul>
@@ -314,11 +314,11 @@
                         </ul>
                         <h3>Introduced in Version <i>1.3.2</i></h3>
                         <ul>
-                            <li>Exclude hotbar ✖</i></li>
+                            <li>Exclude hotbar ✖</li>
                         </ul>
                         <h3>Introduced in Version <i>1.2</i></h3>
                         <ul>
-                            <li>Basic transferring ⇄</i></li>
+                            <li>Basic transferring ⇄</li>
                             <sub><i>Smart transferring wasn't added until version 1.5, where you can hold shift while hovering over a transfer button to move items only with matching components</i></sub>
                             <br>
                             <sub><i>They keybinds for basic transferring weren't added until version 1.3.6.</i></sub>
