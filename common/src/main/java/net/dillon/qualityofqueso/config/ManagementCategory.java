@@ -67,13 +67,17 @@ public class ManagementCategory {
                 .binding(false, () -> client().sorting().useGlobalSortingMode, v -> client().sorting().useGlobalSortingMode = v)
                 .controller(TickBoxControllerBuilder::create)
                 .addListener((controller, event) ->
-                        setOptionsAvailable(
+                        setOptionAvailable(
                                 controller,
                                 event,
-                                List.of(
-                                        globalSortingModeOption,
-                                        defaultSortingModeOption
-                                )
+                                globalSortingModeOption
+                        )
+                )
+                .addListener((controller, event) ->
+                        setOptionAvailable(
+                                event,
+                                () -> !controller.pendingValue(),
+                                defaultSortingModeOption
                         )
                 )
                 .build();

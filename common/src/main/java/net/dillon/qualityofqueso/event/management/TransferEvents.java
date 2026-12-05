@@ -252,12 +252,21 @@ public class TransferEvents extends ManagementEvents {
         }
 
         int amount = (sourceSlot.getItem().getCount() + 1) / 2;
-
-        int containerSize = getContainerBoundaryForSingleMove();
         int totalSlots = getTotalSlots();
 
-        int toStart = toInventory ? containerSize : 0;
-        int toEnd = toInventory ? totalSlots : containerSize;
+        int toStart;
+        int toEnd;
+
+        if (isInventoryScreen()) {
+            // Inventory screen: 1-4 crafting grid, 9-44 player storage
+            toStart = toInventory ? 9 : 1;
+            toEnd = toInventory ? Math.min(totalSlots, 45) : 5;
+        } else {
+            int containerSize = getContainerBoundaryForSingleMove();
+
+            toStart = toInventory ? containerSize : 0;
+            toEnd = toInventory ? totalSlots : containerSize;
+        }
 
         ItemStack cursorStack = getCursorStack();
 

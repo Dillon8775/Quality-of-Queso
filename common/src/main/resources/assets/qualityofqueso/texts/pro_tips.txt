@@ -2,9 +2,21 @@ Press §a§oTab + Q §r§eto open this menu!
 §a§oAlt + Middle click §r§eon any slot to lock it!
 Locked slots aren't effected by any management feature!
 Hold §a§oCtrl + Shift§r§e to drop a full stack of a locked slot!
+Change the color of locked slots in the §a§oManagement§r§e tab!
+Change the Layout of management buttons in the §a§oManagement§r§e tab!
+Configure how your armor status appears in the §a§oHUD§r§e tab!
 §a§oCtrl + Scroll §r§eto move 1 item out of a stack!
+You can move a single crafting result to your inventory by holding §a§oCtrl + Scrolling!
+You can move a single ingredient to the crafting grid by holding §a§oCtrl + Scrolling!
+§a§oShift + Right-click§r§e an item to quickly move half of its stack count!
+§a§oShift + Right-click§r§e to quickly move half stacks to the crafting grid!
 Press §a§oCtrl + Alt + Q §r§eto quickly drop items!
+Press §a§oCtrl + Alt + Shift + Q §r§eto quickly drop one item from each stack in a container or your inventory!
 Lock your inventory so you don't pick up junk!
+Soft-lock your inventory to only pickup items that are already in your inventory!
+Change the default sorting mode for containers changing the §a§oManagement -> Default Sorting Mode§r§e option!
+Use a global sorting mode for all containers by enabling §a§oManagement -> Use Global Sorting Mode!
+Configure your management buttons in the §a§oManagement§r§e tab!
 Press §a§oCtrl + H §r§eto highlight items matching your hovered item!
 §a§oCtrl + Click §r§eto quick-move move all items of the same type!
 Move only matching items by pressing the hopper-like button in a container!
@@ -13,12 +25,13 @@ Transfer items matching your cursor item by clicking a transfer button!
 Utilize the search bar to transfer specific items!
 Press the cubed-like button next to the crafting grid to bulk craft a specific item!
 Hold §a§oShift + Scroll §r§eover a slot to drop a specific amount out!
-§a§oShift + Right-click§r§e an item to quickly move half of its current stack!
 §a§oShift + Click §r§eon a container to filter it!
-Search items by tag by starting search entry with §a§o#
-Exclude items in searching by starting search entry with §a§o!
-Search by exact item name by starting search entry with §a§o:
+Search items by tag by starting search entry with §b§o#
+Exclude items in searching by starting search entry with §c§l!
+Search by exact item name by starting search entry with §a§l:
 Search items by what mod they are from by starting search entry with §a§o@
+Search multiple items at once by starting search entry with §a§o,
+Configure how the search by appears in the §a§oSearching§r§e tab!
 Create an alarm using /queso_alarm!
 Create a stopwatch using /queso_stopwatch!
 Create a timer using /queso_timer!
@@ -33,4 +46,7 @@ Hitting any mob from at least 15 blocks away plays a ding sound!
 Forgot to equip your elytra? The game will warn you if you did!
 Quickly view your last known ender chest from this menu!
 Bring back Minecraft's 1.7 red armor tint by enabling §a§oMiscellaneous -> Red Armor Tint!
+Choose what changes your Fov in the §a§oFov Effects§r§e tab!
+Configure fog intensity in the §a§oFog§r§e tab!
+Tired of rage-quitting? Enable §a§oGUI -> Anti-Rage!
 §aLearn more on the Modrinth page!
