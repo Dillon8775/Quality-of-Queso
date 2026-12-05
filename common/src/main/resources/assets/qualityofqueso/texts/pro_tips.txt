@@ -2,6 +2,7 @@ Press §a§oTab + Q §r§eto open this menu!
 §a§oAlt + Middle click §r§eon any slot to lock it!
 Locked slots aren't effected by any management feature!
 Hold §a§oCtrl + Shift§r§e to drop a full stack of a locked slot!
+Press §a§oAlt + Q§r§e in-game to drop a locked hotbar slot!
 Change the color of locked slots in the §a§oManagement§r§e tab!
 Change the Layout of management buttons in the §a§oManagement§r§e tab!
 Configure how your armor status appears in the §a§oHUD§r§e tab!

@@ -45,6 +45,11 @@
 
 ---
 
+## Half-Moving
+- Added a new feature called Half Moving, where you can hold SHIFT and right-click any item to quickly move half of its current stack.
+
+---
+
 ## Pro-Tips
 - Added pro-tip messages to the Quality of Queso main menu screen.
 - You can toggle these in the General tab.
@@ -105,14 +110,10 @@
 ---
 
 ## Management
-### Half Moving
-- Added a new feature called Half Moving, where you can hold SHIFT and right-click any item to quickly move half of its current stack.
-
-### Appearance
+- As mentioned above, added a new feature called Half Moving, where you can quickly move half of a stack by shift + right-clicking.
+- Additionally, scroll moving logic has been improved to track the slot you are hovering as the source slot to pull to.
 - Management buttons now have a blue focused texture.
 - Revamped the default management button layout.
-
-### Misc Changes
 - You can now drop locked hotbar slots without disabling the Prevent Dropping option by holding ALT.
 - Highlight Matching Items is now a customizable keybind, hold CTRL + H to highlight matching items.
 - Highlighted slots now only highlight slots in a container if the user is attempting to drop out a certain type of item in said container.
@@ -123,7 +124,8 @@
 ---
 
 ## UI
-- Completely revamped Quality of Queso's main menu screen, and the Hud positiosn screen.
+- Added more features to the Enhanced Cursor.
+- Completely revamped Quality of Queso's main menu screen, and the Hud positions screen.
 - You can now modify the visual clock position in the Hud Positions screen.
 - You can now backup all Quality of Queso config files by shift-clicking the folder button in the Quality of Queso main menu.
 - The Open World Directory and Blacklist Server buttons have been combined into one button, appearing in the Dillon's Mods screen and the Quality of Queso main menu. Additionally, the button will also play a open book sound if pressed in a world/server.

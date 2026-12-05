@@ -362,7 +362,8 @@ public class TransferEvents extends ManagementEvents {
                     targetItem,
                     !getCursorStack().isEmpty(),
                     allowEmptyTargets,
-                    true
+                    true,
+                    null
             );
         }
 
@@ -376,6 +377,10 @@ public class TransferEvents extends ManagementEvents {
                 return true;
             }
 
+            Slot preferredTarget = hoveredIndex >= toStart && hoveredIndex < toEnd
+                    ? hoveredSlot
+                    : null;
+
             return moveSingleFromSourceSlot(
                     sourceSlot,
                     toStart,
@@ -385,7 +390,8 @@ public class TransferEvents extends ManagementEvents {
                     targetItem,
                     !getCursorStack().isEmpty(),
                     allowEmptyTargets,
-                    true
+                    true,
+                    preferredTarget
             );
         }
         return false;
@@ -414,7 +420,8 @@ public class TransferEvents extends ManagementEvents {
                     targetItem,
                     !getCursorStack().isEmpty(),
                     true,
-                    true
+                    true,
+                    null
             );
         }
 
@@ -429,7 +436,8 @@ public class TransferEvents extends ManagementEvents {
                     targetItem,
                     !getCursorStack().isEmpty(),
                     true,
-                    true
+                    true,
+                    null
             );
         }
 
@@ -444,7 +452,8 @@ public class TransferEvents extends ManagementEvents {
                     targetItem,
                     !getCursorStack().isEmpty(),
                     true,
-                    true
+                    true,
+                    null
             );
         }
 
@@ -622,7 +631,7 @@ public class TransferEvents extends ManagementEvents {
      * @return {@code true} if one item was moved.
      */
     public boolean moveSingleFromSourceSlot(Slot sourceSlot, int toStart, int toEnd, int amount, boolean toInventory, ItemStack filterStack, boolean preserveCarriedStack, boolean allowEmptyTargets) {
-        return moveSingleFromSourceSlot(sourceSlot, toStart, toEnd, amount, toInventory, filterStack, preserveCarriedStack, allowEmptyTargets, false);
+        return moveSingleFromSourceSlot(sourceSlot, toStart, toEnd, amount, toInventory, filterStack, preserveCarriedStack, allowEmptyTargets, false, null);
     }
 
     /**
@@ -632,7 +641,7 @@ public class TransferEvents extends ManagementEvents {
      *
      * @return {@code true} if one item was moved.
      */
-    public boolean moveSingleFromSourceSlot(Slot sourceSlot, int toStart, int toEnd, int amount, boolean toInventory, ItemStack filterStack, boolean preserveCarriedStack, boolean allowEmptyTargets, boolean ignoreContainerFiltering) {
+    public boolean moveSingleFromSourceSlot(Slot sourceSlot, int toStart, int toEnd, int amount, boolean toInventory, ItemStack filterStack, boolean preserveCarriedStack, boolean allowEmptyTargets, boolean ignoreContainerFiltering, Slot preferredTarget) {
         if (sourceSlot == null || !sourceSlot.hasItem()) {
             return false;
         }
@@ -671,6 +680,10 @@ public class TransferEvents extends ManagementEvents {
                 } else if (allowEmptyTargets) {
                     emptySlots.add(target);
                 }
+            }
+
+            if (preferredTarget != null && nonEmptySlots.remove(preferredTarget)) {
+                nonEmptySlots.addFirst(preferredTarget);
             }
 
             boolean movedOne = false;
