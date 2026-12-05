@@ -158,7 +158,7 @@ public class SearchBar extends EditBox {
             Component exclude = Component.literal("!").withStyle(ChatFormatting.BOLD).withColor(0xFF4242);
             Component mod = Component.literal("@").withStyle(ChatFormatting.ITALIC);
             drawTooltip(Component.translatable("qualityofqueso.gui.chest_search.search_filtering",
-                    matchCase.copy(), multiple.copy(), tag.copy(), exclude.copy(), mod.copy()
+                    multiple.copy(), tag.copy(), matchCase.copy(), exclude.copy(), mod.copy()
             ), graphics, true);
         }
     }

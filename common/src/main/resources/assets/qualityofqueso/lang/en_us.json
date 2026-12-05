@@ -74,7 +74,7 @@
   "qualityofqueso.sound.file_opened": "File opened",
 
   "qualityofqueso.gui.search_item_frames": "Search for §oitem §r§fto make all item frames with §oitem §r§fglow.\n\n§cPlease note: §r§fthis feature only works if the server has\nthis mod installed §oAND §r§fthe server has this feature enabled.\n\nYou can also use the §b/queso_item_frame_searcher§r§f command if you'd like.",
-  "qualityofqueso.gui.chest_search.search_filtering": "§7Match case with %s\n§r§8Search multiple items with %s\n§r§7Search item by tag with %s\n§r§8Exclude search with %s\n§r§7Search by mod name with %s\n§r§8Right-click to clear",
+  "qualityofqueso.gui.chest_search.search_filtering": "§7Search multiple items with %s\n§r§8Search item by tag with %s\n§r§7Match case with %s\n§r§8Exclude search with %s\n§r§7Search by mod name with %s\n§r§8Right-click to clear",
   "qualityofqueso.gui.search_item_frames.search_filtering": "Match case with §l:\n§r§fSearch multiple items with §o,",
   "qualityofqueso.gui.search": "Search...",
   "qualityofqueso.gui.search.tooltip": "Search for item frames containing the item \"%s\"",
