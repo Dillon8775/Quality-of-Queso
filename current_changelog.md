@@ -105,8 +105,14 @@
 ---
 
 ## Management
+### Half Moving
+- Added a new feature called Half Moving, where you can hold SHIFT and right-click any item to quickly move half of its current stack.
+
+### Appearance
 - Management buttons now have a blue focused texture.
 - Revamped the default management button layout.
+
+### Misc Changes
 - You can now drop locked hotbar slots without disabling the Prevent Dropping option by holding ALT.
 - Highlight Matching Items is now a customizable keybind, hold CTRL + H to highlight matching items.
 - Highlighted slots now only highlight slots in a container if the user is attempting to drop out a certain type of item in said container.
@@ -127,7 +133,7 @@
 ---
 
 ## Optimizations
-- Massive optimizations to screen handling, tooltips, and other backend features.
+- Massive optimizations, improvements and tweaks to screen handling, singular moving, tooltips, and other backend features.
 
 ---
 
@@ -137,3 +143,4 @@
 - [Bug #47](https://github.com/Dillon8775/Quality-of-Queso/issues/47): Disabling Fluid fov modification effects the player's Fov when entering the death screen.
 - [Bug #48](https://github.com/Dillon8775/Quality-of-Queso/issues/48): Client config files load on the server.
 - [Bug #49](https://github.com/Dillon8775/Quality-of-Queso/issues/49): Pressing E in other container-like screens always closes the screen, even if a search box is focused (ex. anvil screens)
+- [Bug #50](https://github.com/Dillon8775/Quality-of-Queso/issues/50) - Missing tooltip translations with query management.

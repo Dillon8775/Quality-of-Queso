@@ -51,7 +51,7 @@
 
 <details>
     <summary>
-        <img alt = "Search Bar" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Logos/search%20bar.png" width = 400>
+        <img alt = "Search Bar" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/headers/search_bar.png?raw=true" width = 400>
     </summary>
         <ul>
             <li><b>Search</b> for items in a <b>container</b> or <b>your inventory</b></li>
@@ -76,9 +76,9 @@
                     <th>🏷️ Search By Tag</th>
                 </tr>
                 <tr>
-                    <td><img alt = "Basic Searching" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedSearchingImages2026/basic%20searching%20FINAL.gif"></td>
-                    <td><img alt = "Search Multiple" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedSearchingImages2026/search%20multiple.gif"></td>
-                    <td><img alt = "Tag Search" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedSearchingImages2026/search%20tag.gif"></td>
+                    <td><img alt = "Basic Searching" width="250" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/searching/basic.gif?raw=true"></td>
+                    <td><img alt = "Search Multiple" width="250" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/searching/multiple.gif?raw=true"></td>
+                    <td><img alt = "Tag Search" width="250" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/searching/tag.gif?raw=true"></td>
                 </tr>
             </table>
             <table>
@@ -88,9 +88,9 @@
                     <th>📦 Search Inside Transportables</th>
                 </tr>
                 <tr>
-                    <td><img alt = "Exclude" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedSearchingImages2026/search%20excludefix.gif"></td>
-                    <td><img alt = "Match Case" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedSearchingImages2026/search%20match%20case.gif"></td>
-                    <td><img alt = "Search Inside Transportables" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedSearchingImages2026/search%20transportables.gif"></td>
+                    <td><img alt = "Exclude" width="250" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/searching/exclude.gif?raw=true"></td>
+                    <td><img alt = "Match Case" width="250" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/searching/match_case.gif?raw=true"></td>
+                    <td><img alt = "Search Inside Transportables" width="250" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/searching/transportables.gif?raw=true"></td>
                 </tr>
             </table>
             <table>
@@ -99,8 +99,8 @@
                     <th>@️ Search By Mod Name</th>
                 </tr>
                 <tr>
-                    <td><img alt = "Inventory Searching" width="335" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedSearchingImages2026/inventory%20searching.gif"></td>
-                    <td><img alt = "Mod Name Search" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/NEW%20GIFS/mod%20search.gif"></td>
+                    <td><img alt = "Inventory Searching" width="335" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/searching/inventory.gif?raw=true"></td>
+                    <td><img alt = "Mod Name Search" width="250" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/searching/by_mod.gif?raw=true"></td>
                 </tr>
             </table>
         </p>
@@ -109,7 +109,7 @@
 
 <details>
     <summary>
-        <img alt = "Inventory Management" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Logos/inventory%20management.png" width = 700>
+        <img alt = "Inventory Management" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/headers/inventory_management.png?raw=true" width = 700>
     </summary>
         <ul>
             <li><b>Quickly transfer items</b> from inventory → container, and vise-versa</li>
@@ -133,7 +133,7 @@
             <h2>ᯤ Container Filtering</h2>
             <table>
                 <tr>
-                    <td><img alt = "Container Filtering" width="600" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/container%20filtering.gif"></td>
+                    <td><img alt = "Container Filtering" width="600" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/container_filtering.gif?raw=true"></td>
                 </tr>
             </table>
             <h2>⫶☰ Basic Management Features</h2>
@@ -144,9 +144,9 @@
                     <th>🔒︎ Locked Slots</th>
                 </tr>
                 <tr>
-                    <td><img alt="Transferring" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/basic%20transferring.gif"></td>
-                    <td><img alt="Singular Moving" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/singular%20movinga.gif"></td>
-                    <td><img alt="Locked Slots" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/locked%20slots.gif"></td>
+                    <td><img alt="Transferring" width="250" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/basic_transferring.gif?raw=true"></td>
+                    <td><img alt="Singular Moving" width="250" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/singular_moving.gif?raw=true"></td>
+                    <td><img alt="Locked Slots" width="250" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/locked_slots.gif?raw=true"></td>
                 </tr>
             </table>
             <table>
@@ -156,9 +156,9 @@
                     <th>⚡︎ Always Quick Move</th>
                 </tr>
                 <tr>
-                    <td><img alt = "Sorting" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/sorting.gif"></td>
-                    <td><img alt = "Exclude Hotbar" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/exclude%20hotbar.gif"></td>
-                    <td><img alt = "Always Quick Move" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/always%20quick%20move.gif"></td>
+                    <td><img alt = "Sorting" width="250" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/sorting.gif?raw=true"></td>
+                    <td><img alt = "Exclude Hotbar" width="250" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/exclude_hotbar.gif?raw=true"></td>
+                    <td><img alt = "Always Quick Move" width="250" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/always_quick_move.gif?raw=true"></td>
                 </tr>
             </table>
             <table>
@@ -168,9 +168,9 @@
                     <th>🖱 Cursor Transferring</th>
                 </tr>
                 <tr>
-                    <td><img alt = "Move Matching Items" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/move%20matching%20items.gif"></td>
-                    <td><img alt = "Fill Stacks" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/fill%20stacks.gif"></td>
-                    <td><img alt = "Cursor Transferring" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/cursor%20transferring.gif"></td>
+                    <td><img alt = "Move Matching Items" width="250" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/move_matching_items.gif?raw=true"></td>
+                    <td><img alt = "Fill Stacks" width="250" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/fill_stacks.gif?raw=true"></td>
+                    <td><img alt = "Cursor Transferring" width="250" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/cursor_transferring.gif?raw=true"></td>
                 </tr>
             </table>
             <table>
@@ -179,14 +179,14 @@
                     <th>↳↰ Swap Items</th>
                 </tr>
                 <tr>
-                    <td><img alt = "Queries" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/queries.gif"></td>
-                    <td><img alt = "Swap Items" width="250" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/swapping.gif"></td>
+                    <td><img alt = "Queries" width="250" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/queries.gif?raw=true"></td>
+                    <td><img alt = "Swap Items" width="250" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/swapping.gif?raw=true"></td>
                 </tr>
             </table>
             <h2>🔒 Inventory Locking</h2>
             <table>
                 <tr>
-                    <td><img alt = "Inventory Locking" width="600" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/UpdatedManageImages2026/inventory%20locking.gif?raw=true"></td>
+                    <td><img alt = "Inventory Locking" width="600" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/inventory_locking.gif?raw=true"></td>
                 </tr>
             </table>
             <h2>🔦 Matching Items</h2>
@@ -196,8 +196,8 @@
                     <th>⌘ Ctrl Moving</th>
                 </tr>
                 <tr>
-                    <td><img alt = "Highlight Matching Items" width="500" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/highlight%20matching%20items.gif"></td>
-                    <td><img alt = "Ctrl Moving" width="300" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/ctrl%20moving.gif"></td>
+                    <td><img alt = "Highlight Matching Items" width="500" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/highlight_matching%20items.gif?raw=true"></td>
+                    <td><img alt = "Ctrl Moving" width="300" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/ctrl_moving.gif?raw=true"></td>
                 </tr>
             </table>
             <h2>📦 Manufacturing</h2>
@@ -207,8 +207,8 @@
                     <th>💲 Bulk Trade</th>
                 </tr>
                 <tr>
-                    <td><img alt = "Bulk Craft" width="502" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/bulk%20crafting.gif"></td>
-                    <td><img alt = "Bulk Trade" width="390" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/bulk%20trade.gif"></td>
+                    <td><img alt = "Bulk Craft" width="502" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/bulk_craft.gif?raw=true"></td>
+                    <td><img alt = "Bulk Trade" width="390" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/bulk_trade.gif?raw=true"></td>
                 </tr>
             </table>
             <h2>♻️ Quick Dropping</h2>
@@ -217,7 +217,7 @@
                     <th>➤ Drop All In Container</th>
                 </tr>
                 <tr>
-                    <td><img alt = "Drop All In Container" width="500" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/better%20quick%20dropping.gif"></td>
+                    <td><img alt = "Drop All In Container" width="500" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/quick_drop_container.gif?raw=true"></td>
                 </tr>
             </table>
              <table>
@@ -225,7 +225,7 @@
                     <th>➤ Drop All In Inventory</th>
                 </tr>
                 <tr>
-                    <td><img alt = "Drop All In Inventory" width="500" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/better%20quick%20dropping%20inventory%20text1.gif"></td>
+                    <td><img alt = "Drop All In Inventory" width="500" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/quick_drop_inventory.gif?raw=true"></td>
                 </tr>
             </table>
             <table>
@@ -233,7 +233,7 @@
                     <th>➤ Handling Locked Slots</th>
                 </tr>
                 <tr>
-                    <td><img alt = "Scrolling and Locked Slots" width="500" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/basic%20quick%20dropping%20more.gif"></td>
+                    <td><img alt = "Scrolling and Locked Slots" width="500" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/quick_drop_lock_slots.gif?raw=true"></td>
                 </tr>
             </table>
             <details>
@@ -246,8 +246,8 @@
                     <th>Transferring x Dropping Specific Amounts from Each Stack</th>
                 </tr>
                 <tr>
-                    <td><img alt = "Shift Throw Advanced" width="500" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/basic%20quick%20dropping%20shift%20advanced.gif"></td>
-                    <td><img alt = "CTRL x Shift Moving Advanced" width="500" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/basic%20quick%20dropping%20shift%20advanced%20inventory%20moving.gif"></td>  
+                    <td><img alt = "Shift Throw Advanced" width="500" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/quick_drop_amount_each_stack.gif?raw=true"></td>
+                    <td><img alt = "CTRL x Shift Moving Advanced" width="500" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/transfer_and_quick_drop_advanced.gif?raw=true"></td>  
                 </tr>
             </table>
             <table>
@@ -255,7 +255,7 @@
                     <th>Drop Specific Amount From Each <b><i>Hovered</i></b> Stack</th>
                 </tr>
                 <tr>
-                    <td><img alt = "Shift Throw Advanced Hovered" width="500" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/basic%20quick%20dropping%20shift%20advanced%20inventory.gif"></td>
+                    <td><img alt = "Shift Throw Advanced Hovered" width="500" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/quick_drop_hovered_amount_each_stack.gif?raw=true"></td>
                 </tr>
             </table>
             </details>
@@ -330,7 +330,7 @@
 
 <details>
     <summary>
-        <img alt = "Item Counter" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Logos/item%20counter2.png" width = 450>
+        <img alt = "Item Counter" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/headers/item_counter.png?raw=true" width = 450>
     </summary>
         <ul>
             <li><b>Display the total count of an item</b> you are holding (in stacks or just exact amount, configurable)</li>
@@ -341,8 +341,8 @@
             <li>Configurable in the mod's <code>Item Counter</code> tab</li>
         </ul>
         <p>
-            <img alt = "Item Counter" width="600" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/NEW%20GIFS/Item%20Counter.gif">
-            <img alt = "Arrow Counter (or Quiver)" width="500" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/NEW%20GIFS/Arrow%20Counter.gif?raw=true">
+            <img alt = "Item Counter" width="600" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/item_counter/item_counter.gif?raw=true">
+            <img alt = "Arrow Counter (or Quiver)" width="500" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/item_counter/arrow_counter.gif?raw=true">
         </p>
         <div align="right">
             <sub><i>(since version 1.5.1)</i></sub>
@@ -351,7 +351,7 @@
 
 <details>
     <summary>
-        <img alt = "Armor Status" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Logos/armor%20status2.png" width = 450>
+        <img alt = "Armor Status" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/headers/armor_status.png?raw=true" width = 450>
     </summary>
         <ul>
             <li><b>Display your armor's status</b> in-game</li>
@@ -361,7 +361,7 @@
             <li>Configurable in the mod's <code>HUD</code> tab</li>
         </ul>
         <p>
-            <img alt = "Arrow Status" width="600" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/NEW%20GIFS/Armor%20Status.gif">
+            <img alt = "Arrow Status" width="600" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/armor_status.gif?raw=true">
         </p>
         <div align="right">
             <sub><i>(since version 1.5.1)</i></sub>
@@ -370,7 +370,7 @@
 
 <details>
     <summary>
-        <img alt = "Item Frame Searching" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Logos/item%20frame%20searching.png" width = 700>
+        <img alt = "Item Frame Searching" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/headers/item_frame_searching.png?raw=true" width = 700>
     </summary>
         <ul>
             <li>Search for an item in all nearby item frames</li>
@@ -383,7 +383,7 @@
             <li>Configurable in the mod's <code>Searching</code> tab</li>
         </ul>
         <p>
-            <img alt = "Item Frame Searching" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedManageImages2026/item%20frame%20searching.gif" width = 700>
+            <img alt = "Item Frame Searching" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/item_frame_searching.gif?raw=true" width = 700>
         </p>
         <div align="right">
             <sub><i>(since version 1.3)</i></sub>
@@ -392,7 +392,7 @@
 
 <details>
     <summary>
-        <img alt = "FOV Effects" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/new%20headers/fov%20customization%20big.png" width = 600>
+        <img alt = "FOV Customization" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/headers/fov_customization.png?raw=true" width = 600>
     </summary>
         <ul>
             <li>Set what can change your FOV</li>
@@ -401,7 +401,7 @@
             <li>Configurable in the mod's <code>FOV Effects</code> tab</li>
         </ul>
         <p>
-            <img alt = "FOV Effects" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/UpdatedManageImages2026/fov%20effects.gif?raw=true" width = 700>
+            <img alt = "FOV Effects" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/fov_effects.gif?raw=true" width = 700>
         </p>
         <div align="right">
             <sub><i>(since version 1.6)</i></sub>
@@ -410,7 +410,7 @@
 
 <details>
     <summary>
-        <img alt = "Create Custom Item Groups" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/new%20headers/create%20custom%20item%20groups.png" width = 700>
+        <img alt = "Create Custom Item Groups" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/headers/create_custom_item_groups.png?raw=true" width = 700>
     </summary>
         <ul>
             <li>Create your own custom creative mode item groups using a simple <i>.json</i> file</li>
@@ -420,7 +420,7 @@
             <li>Start creating from the mod's <code>Main Menu</code> -> <code>Resources</code> -> <code>Create Custom Item Groups</code></li>
         </ul>
         <p>
-            <img alt = "Queso Components Custom Item Group" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Updated%20Images%20Dec%202026/Queso%20Components%20item%20grouo.png" width = 400>
+            <img alt = "Queso Components Custom Item Group" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/images/custom_item_group_example.png?raw=true" width = 400>
         </p>
         <div align="right">
             <sub><i>(since version 1.7.22)</i></sub>
@@ -430,7 +430,7 @@
 
 <details>
     <summary>
-        <img alt = "Time Management" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/new%20headers/time%20management.png" width = 500>
+        <img alt = "Time Management" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/headers/time_management.png?raw=true" width = 500>
     </summary>
         <details open>
             <summary align="center">
@@ -442,7 +442,7 @@
                 <li>Configurable from the mod's <code>Main menu</code></li>
             </ul>
             <p>
-                <img alt = "Visual Time" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedGifsDec26/visual_time.gif" width = 600>
+                <img alt = "Visual Time" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/time_management/visual_time.gif?raw=true" width = 600>
             </p>
             <div align="right">
                 <sub><i>(since version 1.7)</i></sub>
@@ -460,7 +460,7 @@
                 <li>Configurable in the mod's <code>Debug Text</code> tab</li>
             </ul>
             <p>
-                <img alt = "Display Local Time, In-Game Time & Date" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedGifsDec26/time%20debug%20texta.png" width = 600>
+                <img alt = "Display Local Time, In-Game Time & Date" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/images/debug_text_date_and_time.png?raw=true" width = 600>
             </p>
             <div align="right">
                 <sub><i>(since version 1.5)</i></sub>
@@ -481,7 +481,7 @@
             <li>Configurable in the mod's <code>Dings and Alarms</code> <i>and</i> <code>Debug Text</code> tab</li>
             </ul>
             <p>
-                <img alt = "Alarms, Timers and Stopwatches Examples" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedGifsDec26/alarms_timers_stopwatches.gif" width = 700>
+                <img alt = "Alarms, Timers and Stopwatches Examples" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/time_management/alarms_timers_stopwatches.gif?raw=true" width = 700>
             </p>
             <div align="right">
                 <sub><i>(since version 1.7.22)</i></sub>
@@ -506,9 +506,9 @@
             <li>Configurable in the mod's <code>General</code> tab</li>
         </ul>
         <p>
-            <img alt = "Vanilla Theme" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedGifsDec26/theme%20vanilla.png" width = 250>
-            <img alt = "Dark Theme" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedGifsDec26/theme%20dark.png" width = 250>
-            <img alt = "Transparent Theme" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedGifsDec26/theme%20transparent.png" width = 250>
+            <img alt = "Vanilla Theme" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/images/theme_vanilla.png?raw=true" width = 250>
+            <img alt = "Dark Theme" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/images/theme_dark.png?raw=true" width = 250>
+            <img alt = "Transparent Theme" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/images/theme_transparent.png?raw=true" width = 250>
         </p>
         <div align="right">
             <sub><i>(all themes since version 1.7, true dark theme since 1.7.6)</i></sub>
@@ -525,7 +525,7 @@
             <li>Configurable in the mod's <code>GUI</code> tab</li>
         </ul>
         <p>
-            <img alt = "Enchantment Helper" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedGifsDec26/enchantment%20helper.png" width = 600>
+            <img alt = "Enchantment Helper" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/images/enchantment_helper.png?raw=true" width = 600>
         </p>
         <div align="right">
             <sub><i>(since version 1.6</i>)</sub>
@@ -542,7 +542,7 @@
             <li>Configurable in the mod's <code>GUI</code> tab</li>
         </ul>
         <p>
-            <img alt = "Enhanced Durability Tooltips" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/durability_value.png" width = 200>
+            <img alt = "Enhanced Durability Tooltips" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/images/enhanced_durability_tooltips.png?raw=true" width = 200>
         </p>
         <div align="right">
             <sub><i>(since version 1.7.18)</i></sub>
@@ -631,7 +631,7 @@
             <li>Configurable in the mod's <code>Management</code> tab</li>
         </ul>
         <p>
-            <img alt = "Quick Equip" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/NEW%20GIFS/Quick%20Equip.gif" width = 300>
+            <img alt = "Quick Equip" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/quick_equip.gif?raw=true" width = 300>
         </p>
         <div align="right">
             <sub><i>(since version 1.2.1)</i></sub>
@@ -653,7 +653,7 @@
             <li>Configurable in the mod's <code>Dings and Alarms</code> tab</li>
         </ul>
         <p>
-            <img alt = "Mob Hit Ding" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/NEW%20GIFS/Mob%20Hit%20Ding.gif?raw=true" width = 600>
+            <img alt = "Mob Hit Ding" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/mob_hit_ding.gif?raw=true" width = 600>
         </p>
         <div align="right">
             <sub><i>(since version 1.5.1)</i></sub>
@@ -684,7 +684,7 @@
             <li>Configurable in the mod's <code>Dings and Alarms</code> tab</li>
         </ul>
         <p>
-            <img alt = "Elytra Alarm" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/NEW%20GIFS/Elytra%20Alarm.gif" width = 650>
+            <img alt = "Elytra Alarm" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/elytra_alarm.gif?raw=true" width = 650>
         </p>
         <div align="right">
             <sub><i>(since version 1.6)</i></sub>
@@ -705,7 +705,7 @@
             <li>Found in the mod's <code>Main Menu</code></li>
         </ul>
         <p>
-            <img alt = "Open Screenshots Folder Button" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedGifsDec26/open%20screenshots%20folder%20button.png" width = 600>
+            <img alt = "Open Screenshots Folder Button" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/open_ss_button.png?raw=true" width = 600>
         </p>
         <div align="right">
             <sub><i>(since version 1.6.4)</i></sub>
@@ -724,7 +724,7 @@
             <li>Found in the mod's <code>Main Menu</code></li>
             </ul>
         <p>
-            <img alt = "Open World Directory Button" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/UpdatedGifsDec26/open%20world%20directory%20button.png" width = 600>
+            <img alt = "Open World Directory Button" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/open_wd_button.png?raw=true" width = 600>
         </p>
         <div align="right">
             <sub><i>(since version 1.6)</i></sub>
@@ -742,7 +742,7 @@
             <li>Found in the mod's <code>Main Menu</code></li>
         </ul>
         <p>
-            <img alt = "View Last Known Ender Chest Button" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Wiki/2026-04-27_15.27.20.png" width = 600>
+            <img alt = "View Last Known Ender Chest Button" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/images/view_last_known_echest.png?raw=true" width = 600>
         </p>
         <div align="right">
             <sub><i>(since version 1.7)</i></sub>
@@ -764,8 +764,8 @@
             <li>Configurable in the mod's <code>Fog</code> tab</li>
         </ul>
         <p>
-            <img alt = "Remove Fog" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Wiki/removefog.png" width = 500>
-            <img alt = "Remove Fog" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Wiki/netherfogintensity.png" width = 450>
+            <img alt = "Remove Fog" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/images/fog.png?raw=true" width = 500>
+            <img alt = "Configure Fog Intensity" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/images/fog_intensity.png?raw=true" width = 450>
         </p>
         <div align="right">
             <sub><i>(remove fog since version 1.5.1, fully configurable fog since version 1.7)</i></sub>
@@ -782,7 +782,7 @@
             <li>Configurable in the mod's <code>Miscellaneous</code> tab</li>
         </ul>
         <p>
-            <img alt = "Red Armor Tint" src="https://raw.githubusercontent.com/Dillon8775/ImageGIFs/refs/heads/qoq/Wiki/2026-04-27_15.25.20.png" width = 600>
+            <img alt = "Red Armor Tint" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/images/red_armor_tint.png?raw=true" width = 600>
         </p>
         <div align="right">
             <sub><i>(since version 1.7)</i></sub>

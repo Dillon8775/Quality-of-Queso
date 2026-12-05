@@ -79,7 +79,7 @@ public abstract class ModHudElement {
     }
 
     /**
-     * Matches spectator GUI movement timing from a tick timer ending.
+     * Matches spectator GUI movement timing from a screenTick timer ending.
      */
     protected int getSpectatorAnimationYOffsetFromTicks(int currentTick, int timerEndTick, int animationTicks) {
         if (currentTick <= timerEndTick || animationTicks <= 0) {

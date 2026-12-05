@@ -35,10 +35,13 @@ public class SearchBar extends EditBox {
 
     public SearchBar(int x, int y) {
         super(getFont(), x, y, 90, 12, Component.empty());
+
         if (client().searching().saveSearchText) {
             this.setValue(client().searching().savedSearchText);
         }
+
         this.setMaxLength(50);
+
         if (client().general().theme.searchBarTransparent() && !client().searching().searchBarColor.black()) {
             this.setTextShadow(false);
             int textColor = client().searching().searchBarTextColor;

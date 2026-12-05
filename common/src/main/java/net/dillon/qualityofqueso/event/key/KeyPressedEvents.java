@@ -1,8 +1,8 @@
 package net.dillon.qualityofqueso.event.key;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import net.dillon.qualityofqueso.event.QuesoScreenHolder;
-import net.dillon.qualityofqueso.event.management.CursorKey;
 import net.dillon.qualityofqueso.event.management.ManagementEvents;
 import net.dillon.qualityofqueso.helper.GuiHelper;
 import net.dillon.qualityofqueso.helper.MethodHelper;
@@ -19,7 +19,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import java.util.List;
 
 import static net.dillon.dillonlib.task.ClientTasks.*;
-import static net.dillon.qualityofqueso.event.management.ExtractingEvents.setCursor;
 import static net.dillon.qualityofqueso.helper.ManagementHelper.*;
 import static net.dillon.qualityofqueso.helper.MethodHelper.*;
 import static net.dillon.qualityofqueso.helper.ModHelper.allDisallowedAutoFocusKeys;
@@ -304,8 +303,8 @@ public class KeyPressedEvents extends ManagementEvents {
         }
 
         // If user dropped something, set static cursor to crosshair
-        if (client().gui().enhancedCursor && event.key() == inputKey(getDropKey()).getValue()) {
-            setCursor(CursorKey.CROSSHAIR);
+        if (event.key() == inputKey(getDropKey()).getValue()) {
+            extractingEvents().setNextCursor(CursorTypes.CROSSHAIR);
         }
 
         // Handle inventory close key (ex. E)

@@ -1,9 +1,9 @@
 package net.dillon.qualityofqueso.event.mouse;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import net.dillon.qualityofqueso.container.ContainerSyncer;
 import net.dillon.qualityofqueso.event.QuesoScreenHolder;
-import net.dillon.qualityofqueso.event.management.CursorKey;
 import net.dillon.qualityofqueso.event.management.ManagementEvents;
 import net.dillon.qualityofqueso.sound.BundleInsertFailSoundEvents;
 import net.dillon.qualityofqueso.sound.BundleRemoveOneSoundEvents;
@@ -20,9 +20,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import static net.dillon.dillonlib.task.ClientTasks.getLocalPlayer;
-import static net.dillon.dillonlib.task.ClientTasks.getMinecraft;
-import static net.dillon.qualityofqueso.event.management.ExtractingEvents.setCursor;
+import static net.dillon.dillonlib.task.ClientTasks.*;
 import static net.dillon.qualityofqueso.helper.ManagementHelper.*;
 import static net.dillon.qualityofqueso.helper.ModConstants.MOVE_AMOUNT;
 import static net.dillon.qualityofqueso.helper.ModKeyMappingHelper.*;
@@ -45,8 +43,9 @@ public class MouseClickedEvents extends ManagementEvents {
     public void handle(MouseButtonEvent event, boolean doubleClick, CallbackInfoReturnable<Boolean> cir) {
         lockContainer(event, cir);
         trySelectingOrLockingSlot(event, cir);
-        tryQuickMoveHighlightedItems(event, cir);
-        moveOnlyOne(event, cir);
+        tryQuickMoveSameItems(event, cir);
+        moveHalf(event, cir);
+        resetMoveAmount(event, cir);
         quickEquipItem(event, cir);
         handleInventorySearchFieldClicking(event, doubleClick);
         handleButtonInactiveSounds();
@@ -123,27 +122,50 @@ public class MouseClickedEvents extends ManagementEvents {
     }
 
     /**
-     * Handles moving only one or dropping one item in a stack.
+     * Moves half of a stack out.
      */
-    private void moveOnlyOne(MouseButtonEvent event, CallbackInfoReturnable<Boolean> cir) {
-        if (client().management().scrollMoving) {
-            boolean dropOnlyOne = hasDropOnlyOneItemModifierDown();
-            boolean hasSingleModifierDown = canScrollMoveAndHasScrollModifierDown();
+    private void moveHalf(MouseButtonEvent event, CallbackInfoReturnable<Boolean> cir) {
+        if (!client().management().halfMoving || !hasShiftDown() || event.button() != InputConstants.MOUSE_BUTTON_RIGHT || MOVE_AMOUNT != 1) {
+            return;
+        }
 
-            if (event.button() == InputConstants.MOUSE_BUTTON_RIGHT &&
-                    (
-                            ((
-                                    (dropOnlyOne || hasSingleModifierDown)
-                                            && hoveredSlotHasItem(holder().getHoveredSlotWidget())
-                            ))
-                                    || buttonHoveredAndActive(holder().managementButtons().getTransferInventory())
-                                    || buttonHoveredAndActive(holder().managementButtons().getTransferContainer())
-                                    || buttonHoveredAndActive(holder().managementButtons().getQuickDrop())
-                    )
-            ) {
-                MOVE_AMOUNT = 1;
-                cir.setReturnValue(true);
-            }
+        SlotWidget hoveredSlotWidget = holder().getHoveredSlotWidget();
+        if (!hoveredSlotHasItem(hoveredSlotWidget)) {
+            return;
+        }
+
+        Slot hoveredSlot = hoveredSlotWidget.slot();
+        boolean fromInventory = isPlayerInventorySlot(hoveredSlot);
+
+        if (transferEvents().moveHalfFromSourceSlot(hoveredSlot, !fromInventory)) {
+            playSafeSortSound(BundleRemoveOneSoundEvents.ITEMS_MOVED);
+            extractingEvents().setNextCursor(CursorTypes.RESIZE_NS);
+            cir.setReturnValue(true);
+        }
+    }
+
+    /**
+     * Resets the move count to 1.
+     */
+    private void resetMoveAmount(MouseButtonEvent event, CallbackInfoReturnable<Boolean> cir) {
+        if (!client().management().scrollMoving || event.button() != InputConstants.MOUSE_BUTTON_RIGHT) {
+            return;
+        }
+
+        boolean dropOnlyOne = hasDropOnlyOneItemModifierDown();
+        boolean hasSingleModifierDown = canScrollMoveAndHasScrollModifierDown();
+
+        if (
+                ((
+                        (dropOnlyOne || hasSingleModifierDown)
+                                && hoveredSlotHasItem(holder().getHoveredSlotWidget())
+                ))
+                        || buttonHoveredAndActive(holder().managementButtons().getTransferInventory())
+                        || buttonHoveredAndActive(holder().managementButtons().getTransferContainer())
+                        || buttonHoveredAndActive(holder().managementButtons().getQuickDrop())
+        ) {
+            MOVE_AMOUNT = 1;
+            cir.setReturnValue(true);
         }
     }
 
@@ -155,9 +177,9 @@ public class MouseClickedEvents extends ManagementEvents {
     }
 
     /**
-     * Attempts to quick move any highlighted or similar items related to the cursor/hovered stack.
+     * Attempts to quick move any similar items related to the cursor/hovered stack.
      */
-    private void tryQuickMoveHighlightedItems(MouseButtonEvent event, CallbackInfoReturnable<Boolean> cir) {
+    private void tryQuickMoveSameItems(MouseButtonEvent event, CallbackInfoReturnable<Boolean> cir) {
         if (!(isContainerScreen() || isDropperDispenserOrHopperScreen()) || !event.hasControlDown() || event.button() != InputConstants.MOUSE_BUTTON_LEFT) {
             return;
         }
@@ -224,14 +246,15 @@ public class MouseClickedEvents extends ManagementEvents {
             }
         }
 
-        // Return true for mouse clicked
-        setCursor(CursorKey.MOVE);
+        // Set cursor when scrolled
+        extractingEvents().setNextCursor(CursorTypes.RESIZE_NS);
 
         // Play sound if moved
         if (moved) {
             playSafeSortSound(BundleRemoveOneSoundEvents.ITEMS_MOVED);
         }
 
+        // Return true for mouse clicked
         cir.setReturnValue(true);
     }
 }

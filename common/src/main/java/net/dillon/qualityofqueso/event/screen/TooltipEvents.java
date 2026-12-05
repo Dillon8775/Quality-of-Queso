@@ -1,10 +1,11 @@
 package net.dillon.qualityofqueso.event.screen;
 
+import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import net.dillon.qualityofqueso.event.QuesoScreenHolder;
 import net.dillon.qualityofqueso.event.management.ManagementEvents;
 import net.dillon.qualityofqueso.util.EnchantingHelper;
-import net.dillon.qualityofqueso.widget.management.ManagementButton;
+import net.dillon.qualityofqueso.widget.management.QuickDropButton;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.inventory.SlotWidget;
@@ -106,10 +107,14 @@ public class TooltipEvents extends ManagementEvents {
      * Displays tooltips for singular moving or dropping.
      */
     private void displaySingleMovingTooltips(GuiGraphicsExtractor graphics, CallbackInfo ci) {
-        // If the user is attempting to lock slots or drag sort (and as long as they don't have "CTRL"/management modifier down, to prevent redundant removal of tooltips)...
-        // ...then remove all tooltips, so the user can clearly read and see slots
+        // Reset the temporary cursor
+        extractingEvents().resetTemporaryCursor();
+
+        // If the user is attempting to lock slots or drag sort (and as long as they don't have "CTRL"/management modifier down, to prevent redundant removal of tooltips),
+        // Then remove all tooltips, so the user can clearly read and see slots
         if (isExcludingOrLockingSlots() && !hasAnyManagementModifierDown()) {
             ci.cancel();
+            return;
         }
 
         // Create variables to determine if the tooltips should be modified, based on quick dropping actions and moving singular items
@@ -119,50 +124,75 @@ public class TooltipEvents extends ManagementEvents {
         // Check if the quick drop button itself is hovered
         boolean quickDropHovered = buttonHoveredAndActive(holder().managementButtons().getQuickDrop());
 
+        // Check if the search bar has a query
+        boolean hasSearchQuery = searchEvents().hasSearchQuery();
+
         // Check if any transfer button is hovered (this includes quick drop, transfer container, or transfer inventory)
-        boolean buttonHovered = quickDropHovered || buttonHoveredAndActive(holder().managementButtons().getTransferContainer()) || buttonHoveredAndActive(holder().managementButtons().getTransferInventory());
+        boolean buttonHovered = !hasSearchQuery &&
+                (quickDropHovered
+                        || buttonHoveredAndActive(holder().managementButtons().getTransferContainer())
+                        || buttonHoveredAndActive(holder().managementButtons().getTransferInventory())
+                );
 
         // Check if a shortcut key is held down
         // If quick drop is hovered, then we only check for if shift is held (to only drop one of each item)
         // Otherwise, check if the quick drop keys are down (CTRL + ALT), OR if CTRL/move single modifier itself is held down, to move singular items
-        boolean hasKeyDown = quickDropHovered ? hasDropOnlyOneItemModifierDown() : hasAllQuickDropModifiersDown() || canScrollMoveAndHasScrollModifierDown();
+        boolean hasKeyDown = quickDropHovered
+                ? hasDropOnlyOneItemModifierDown()
+                : hasAllQuickDropModifiersDown() || canScrollMoveAndHasScrollModifierDown();
         boolean droppingOne = hoveredSlotHasItem && hasDropOnlyOneItemModifierDown();
 
         // The boolean expression to modify tooltips based on the conditions above
         // We can modify tooltips if we are attempting to drop one, or if we have a shortcut key down and one of the buttons are hovered/the hovered slot has an item (for quick dropping)
-        boolean modifyTooltips = client().management().scrollMoving && (droppingOne || (hasKeyDown && (buttonHovered || hoveredSlotHasItem)));
+        boolean modifyTooltips = client().management().scrollMoving
+                &&
+                (droppingOne
+                        || (hasKeyDown && (buttonHovered || hoveredSlotHasItem))
+                );
+
+        // Set the holder can move one if modifying tooltips is allowed
         holder().setCanMoveOne(modifyTooltips);
-        boolean onlySingleMoveModifierDown = canScrollMoveAndHasScrollModifierDown() && !hasAllQuickDropModifiersDown() && !hasDropOnlyOneItemModifierDown();
+
+        // Determine if the user is single moving
+        boolean onlySingleMoveModifierDown = canScrollMoveAndHasScrollModifierDown()
+                && !hasAllQuickDropModifiersDown()
+                && !hasDropOnlyOneItemModifierDown();
 
         // Create a new tooltips to render
         List<Component> tooltipToRender = new ArrayList<>();
 
-        // If modifyTooltips is true, and the hovered slot's count is more than 1 (because if you are moving 1 singular, the count must be more than 1), OR if the user isn't hovering over a slot at all, begin modifying tooltips
+        // Create boolean to check for stackable items
+        boolean isStackable = hoveredSlotWidget == null || (hasAltDown() && hoveredSlotWidget.slot().getItem().isStackable())
+                || hoveredSlotWidget.slot().getItem().count() > 1;
+
+        // If we can modify tooltips, and the user is not attempting to single move, begin modifying tooltips
         if (!isCreativeInventoryScreen()
                 && modifyTooltips
                 && !onlySingleMoveModifierDown
-                && (
-                hoveredSlotWidget == null
-                        || (
-                                (hasAltDown() && hoveredSlotWidget.slot().getItem().isStackable()) || hoveredSlotWidget.slot().getItem().count() > 1)
-        )) {
+        ) {
             // Create the new tooltips variable
             List<Component> moveAmountTooltip = new ArrayList<>();
 
             // Determine the translation for the tooltips
             // If the button is hovered, render "Move *count* of each". Otherwise, render "Move *count*"
-            Component translation = Component.translatable("qualityofqueso.gui.move_amount_each", getActualMoveAmount());
+            Component translation = Component.translatable("qualityofqueso.gui.move_amount_each", getActualMoveAmount())
+                    .withStyle(ChatFormatting.LIGHT_PURPLE);
 
             // If the quick drop button is hovered, render the drop amount of each stack
             if (quickDropHovered) {
-                translation = Component.translatable("qualityofqueso.gui.quick_drop_button.throw_amount", getActualMoveAmount());
+                translation = Component.translatable("qualityofqueso.gui.quick_drop_button.throw_amount", getActualMoveAmount())
+                        .withStyle(ChatFormatting.LIGHT_PURPLE);
             } else if (droppingOne) { // Otherwise, if we are dropping one, render the drop amount for the singular hovered item
                 // Stop overload if move amount is one and not a locked slot
                 if (MOVE_AMOUNT == 1 && !hasAltDown() && !lockedSlotEvents().isLockedSlot(hoveredSlotWidget.slot().index)) {
                     return;
                 }
 
-                translation = Component.translatable("qualityofqueso.gui.quick_drop_button.throw_amount.single", getActualMoveAmount());
+                if (isStackable) {
+                    translation = Component.translatable("qualityofqueso.gui.quick_drop_button.throw_amount.single", getActualMoveAmount());
+                } else if (!hasAllQuickDropModifiersDown()) {
+                    return;
+                }
             }
 
             // Create temp boolean to determine if we can continue adding tooltips after the fact, if the hovered item is found in the container (for quick dropping only)
@@ -176,17 +206,21 @@ public class TooltipEvents extends ManagementEvents {
                 // Get current container screen
                 boolean containerScreen = isContainerScreen();
 
+                // Get underlined hovered stack name
+                Component underlinedStackName = underlinedItemName(hoveredSlot.getItem());
+
                 // Determine if quick drop button is inactive
-                ManagementButton quickDropButton = holder().managementButtons().getQuickDrop();
-                boolean quickDropInactive = quickDropButton != null && !quickDropButton.active;
+                boolean quickDropInactive = !QuickDropButton.isQuickDropActive(holder().managementButtons());
 
                 // If no respective item was found in the container for quick dropping, tell the user "none of this item was found", therefor cannot drop.
                 if (containerScreen && quickDropInactive) {
-                    moveAmountTooltip.add(Component.translatable("qualityofqueso.gui.quick_drop_button.no_items_found", hoveredSlot.getItem().getItemName()).copy()
+                    moveAmountTooltip.add(Component.translatable("qualityofqueso.gui.quick_drop_button.no_items_found", underlinedStackName).copy()
                             .withStyle(ChatFormatting.RED));
                     skipInstructions = true;
-                }
 
+                    // Set the cursor to not allowed, since no items are found
+                    extractingEvents().setTemporaryCursor(CursorTypes.NOT_ALLOWED);
+                }
                 // Then check if we are attempting to drop only one of each item
                 else {
                     // Determine what container the user is dropping from
@@ -194,19 +228,22 @@ public class TooltipEvents extends ManagementEvents {
                             ? Component.translatable("qualityofqueso.gui.quick_drop_button.throw_amount.inventory")
                             : Component.translatable("qualityofqueso.gui.quick_drop_button.throw_amount.container");
 
-                    if (hasDropOnlyOneItemModifierDown()) { // Display that item name w/ the move amount
+                    if (hasDropOnlyOneItemModifierDown() && isStackable) { // Display that item name w/ the move amount
                         moveAmountTooltip.add(Component.translatable("qualityofqueso.gui.quick_drop_button.throw_amount.type",
                                 getActualMoveAmount(),
-                                hoveredSlot.getItem().getItemName(),
+                                underlinedStackName,
                                 containerType
-                        ));
+                        ).withStyle(ChatFormatting.LIGHT_PURPLE));
                     } else { // Otherwise display that item name, no move amount because we are dropping full stacks
                         moveAmountTooltip.add(Component.translatable("qualityofqueso.gui.quick_drop_button.throw_amount.type_all",
-                                hoveredSlot.getItem().getItemName(),
+                                underlinedStackName,
                                 containerType
-                        ));
+                        ).withStyle(ChatFormatting.GREEN));
                         skipInstructions = true;
                     }
+
+                    // Set the cursor to crosshair, indicating a drop
+                    extractingEvents().setTemporaryCursor(CursorTypes.CROSSHAIR);
                 }
             }
 
@@ -216,6 +253,7 @@ public class TooltipEvents extends ManagementEvents {
                 if (lockedSlotEvents().droppingEntireLockedSlotStack(hoveredSlotWidget)) {
                     translation = Component.translatable("qualityofqueso.gui.quick_drop_button.throw_amount.full", getActualMoveAmount());
                     skipInstructions = true;
+                    extractingEvents().setTemporaryCursor(CursorTypes.CROSSHAIR);
                 }
 
                 // Add the translation
@@ -248,14 +286,14 @@ public class TooltipEvents extends ManagementEvents {
             }
 
             // Set the tooltips
-            int x = hoveredSlotHasItem
+            int tooltipX = hoveredSlotHasItem
                     ? graphics.mouseX()
                     : getTooltipX(graphics, holder().screen());
-            int y = hoveredSlotHasItem
+            int tooltipY = hoveredSlotHasItem
                     ? graphics.mouseY()
                     : getTooltipY(graphics, holder().getCachedContainer(), holder().screen(), false);
 
-            graphics.setTooltipForNextFrame(getFont(), wrappedTooltip, x, y);
+            graphics.setTooltipForNextFrame(getFont(), wrappedTooltip, tooltipX, tooltipY);
             ci.cancel();
         }
     }

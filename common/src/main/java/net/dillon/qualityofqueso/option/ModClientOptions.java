@@ -200,6 +200,7 @@ public class ModClientOptions {
         // Moving
         public boolean scrollMoving = true;
         public boolean ctrlMoving = true;
+        public boolean halfMoving = true;
         public boolean dragMoving = true;
 
         // Advanced

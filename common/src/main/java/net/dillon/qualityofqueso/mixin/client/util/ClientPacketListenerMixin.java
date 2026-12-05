@@ -105,7 +105,7 @@ public class ClientPacketListenerMixin {
 
         double minDistance = client().dingsAndAlarms().minMobHitDingDistance;
         if (minecraft.player.distanceToSqr(hitEntity) >= minDistance * minDistance) {
-            // Evaluate kill state one tick later, after the client receives health/death updates.
+            // Evaluate kill state one screenTick later, after the client receives health/death updates.
             MobHitDingTracker.queueHit(hitEntity.getId(), this.level.getGameTime() + 1L, hitEntity instanceof Player);
         }
     }

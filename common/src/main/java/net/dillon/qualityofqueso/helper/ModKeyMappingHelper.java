@@ -29,15 +29,22 @@ public class ModKeyMappingHelper {
      * Automatically returns {@code true} if quick drop has no modifiers.
      */
     public static boolean hasAllQuickDropModifiersDown() {
+        // Return false if quick drop is disabled
+        if (!client().management().quickDrop.enabled()) {
+            return false;
+        }
+
         // Return false if unbounded
         if (QUICK_DROP.getBinding().key() == InputConstants.UNKNOWN) {
             return false;
         }
 
+        // Return false if modifiers are empty
         if (QUICK_DROP.getBinding().modifiers().isEmpty()) {
             return true;
         }
 
+        // Return if all modifiers are active
         return Kuma.areModifiersActive(QUICK_DROP.getBinding().modifiers());
     }
 

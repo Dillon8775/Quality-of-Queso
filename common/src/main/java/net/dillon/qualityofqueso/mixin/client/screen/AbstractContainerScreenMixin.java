@@ -400,6 +400,18 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
     }
 
     /**
+     * Handles screen ticking.
+     */
+    @Inject(method = "containerTick", at = @At("TAIL"))
+    private void tickScreen(CallbackInfo ci) {
+        if (!modEnabled()) {
+            return;
+        }
+
+        events().screenTick().handle();
+    }
+
+    /**
      * Handles closing events when closing the screen.
      */
     @Inject(method = "onClose", at = @At("HEAD"))

@@ -102,7 +102,7 @@ public class LocalPlayerMixin extends AbstractClientPlayer {
 
                 boolean lowDurability = getItemHealthPercentage(stack) < 0.11F;
 
-                // First tick entering low durability
+                // First screenTick entering low durability
                 if (lowDurability && !this.playedDing[i]) {
                     this.playedDing[i] = true;
                     triggeredNewLowArmor = true;

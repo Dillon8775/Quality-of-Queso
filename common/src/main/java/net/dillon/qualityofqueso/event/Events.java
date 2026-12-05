@@ -7,10 +7,7 @@ import net.dillon.qualityofqueso.event.mouse.MouseClickedEvents;
 import net.dillon.qualityofqueso.event.mouse.MouseDraggedEvents;
 import net.dillon.qualityofqueso.event.mouse.MouseReleasedEvents;
 import net.dillon.qualityofqueso.event.mouse.MouseScrolledEvents;
-import net.dillon.qualityofqueso.event.screen.ScreenClosedEvents;
-import net.dillon.qualityofqueso.event.screen.ScreenInitializedEvents;
-import net.dillon.qualityofqueso.event.screen.ScreenResizedEvents;
-import net.dillon.qualityofqueso.event.screen.TooltipEvents;
+import net.dillon.qualityofqueso.event.screen.*;
 
 /**
  * Stores all events for a {@link QuesoScreenHolder}.
@@ -26,6 +23,7 @@ public record Events(
         ScreenClosedEvents screenClosed,
         ScreenInitializedEvents screenInitialized,
         ScreenResizedEvents screenResized,
+        ScreenTickEvents screenTick,
         TooltipEvents tooltips
 ) {
 }

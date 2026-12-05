@@ -9,10 +9,7 @@ import net.dillon.qualityofqueso.event.mouse.MouseClickedEvents;
 import net.dillon.qualityofqueso.event.mouse.MouseDraggedEvents;
 import net.dillon.qualityofqueso.event.mouse.MouseReleasedEvents;
 import net.dillon.qualityofqueso.event.mouse.MouseScrolledEvents;
-import net.dillon.qualityofqueso.event.screen.ScreenClosedEvents;
-import net.dillon.qualityofqueso.event.screen.ScreenInitializedEvents;
-import net.dillon.qualityofqueso.event.screen.ScreenResizedEvents;
-import net.dillon.qualityofqueso.event.screen.TooltipEvents;
+import net.dillon.qualityofqueso.event.screen.*;
 import net.dillon.qualityofqueso.mixin.client.screen.AbstractContainerScreenMixin;
 import net.dillon.qualityofqueso.widget.management.WidgetLayout;
 import net.minecraft.client.gui.components.EditBox;
@@ -87,6 +84,7 @@ public interface QuesoScreenHolder {
                 new ScreenClosedEvents(screenAsHolder()),
                 new ScreenInitializedEvents(screenAsHolder()),
                 new ScreenResizedEvents(screenAsHolder()),
+                new ScreenTickEvents(screenAsHolder()),
                 new TooltipEvents(screenAsHolder())
         );
     }

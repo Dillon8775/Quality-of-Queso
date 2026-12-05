@@ -3,6 +3,7 @@ package net.dillon.qualityofqueso.widget.management;
 import net.dillon.dillonlib.client.component.TextureBuilder;
 import net.dillon.dillonlib.widespread.DillonsTexts;
 import net.dillon.qualityofqueso.event.management.ManagementEvents;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.WidgetSprites;
@@ -181,7 +182,9 @@ public abstract class ManagementButton extends Button {
 
         if (transferable && isCarrying(menu)) {
             drawTooltip(
-                    Component.translatable(newButtonName + ".with_cursor_stack", cursorStack.getItemName(), getCursorTooltip()),
+                    Component.translatable(newButtonName + ".with_cursor_stack",
+                                    underlinedItemName(cursorStack), getCursorTooltip())
+                            .withStyle(ChatFormatting.GREEN),
                     graphics
             );
         } else if (transferable && !searchFieldText.isEmpty()) {

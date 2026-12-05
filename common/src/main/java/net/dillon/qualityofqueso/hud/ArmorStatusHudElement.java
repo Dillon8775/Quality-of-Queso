@@ -29,14 +29,14 @@ public class ArmorStatusHudElement extends ModHudElement {
     }
 
     /**
-     * @return if the current tick is before the target tick.
+     * @return if the current screenTick is before the target screenTick.
      */
     private boolean isBeforeTick(int currentTick, int targetTick) {
         return currentTick - targetTick < 0;
     }
 
     /**
-     * @return if the tick is valid for the duration ticks.
+     * @return if the screenTick is valid for the duration ticks.
      */
     private boolean isWithinTickWindow(int currentTick, int startTick, int durationTicks) {
         if (durationTicks <= 0) {

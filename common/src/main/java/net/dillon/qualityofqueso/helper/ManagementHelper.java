@@ -11,6 +11,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.AbstractMountInventoryMenu;
 import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.world.item.ItemStack;
 
 import static net.dillon.dillonlib.task.ClientTasks.getScreen;
 import static net.dillon.dillonlib.task.ClientTasks.hasShiftDown;
@@ -282,10 +283,11 @@ public class ManagementHelper {
     /**
      * @return if the user is dropping or moving one of an item.
      */
-    public static boolean movingOrDroppingOne(String buttonName) {
-        return client().management().scrollMoving && (buttonName.equals(QUICK_DROP_BUTTON_NAME)
-                ? hasDropOnlyOneItemModifierDown()
-                : getScreen() instanceof AbstractContainerScreen<?> && canScrollMoveAndHasScrollModifierDown()
+    public static boolean movingOrDroppingOne(String buttonNameOrTranslation) {
+        return client().management().scrollMoving && (
+                (buttonNameOrTranslation.equals(QUICK_DROP_BUTTON_NAME) || buttonNameOrTranslation.contains("qualityofqueso.gui.quick_drop_button"))
+                        ? hasDropOnlyOneItemModifierDown()
+                        : getScreen() instanceof AbstractContainerScreen<?> && canScrollMoveAndHasScrollModifierDown()
         );
     }
 
@@ -310,9 +312,13 @@ public class ManagementHelper {
         Component tooltip = Component.translatable(buttonName.equals(QUICK_DROP_BUTTON_NAME)
                         ? "qualityofqueso.gui.quick_drop_button.move_amount"
                         : "qualityofqueso.gui.move_amount_each",
-                getActualMoveAmount());
+                getActualMoveAmount())
+                .withStyle(ChatFormatting.LIGHT_PURPLE);
+
         if (client().general().tooltips.enabled()) {
-            tooltip = appendedSingleTooltip(tooltip);
+            tooltip = tooltip
+                    .copy().append("\n")
+                    .copy().append(helperTooltips());
         }
 
         drawTooltip(
@@ -333,14 +339,21 @@ public class ManagementHelper {
      */
     public static Component getCursorTooltip() {
         return hasShiftDown()
-                ? Component.translatable("qualityofqueso.gui.transfer_button.matching_cursor_stack")
-                : Component.translatable("qualityofqueso.gui.transfer_button.match_cursor_stack");
+                ? Component.translatable("qualityofqueso.gui.transfer_button.matching_cursor_stack").withColor(TAG_COLOR)
+                : Component.translatable("qualityofqueso.gui.transfer_button.match_cursor_stack").withColor(ITEM_COLOR);
+    }
+
+    /**
+     * @return the passed stack's name underlined.
+     */
+    public static Component underlinedItemName(ItemStack stack) {
+        return stack.getItemName().copy().withStyle(ChatFormatting.UNDERLINE);
     }
 
     /**
      * @return the correct component for a query.
      */
-    public static Component queryComponent(String translation, String query) {
+    public static Component queryComponent(String translation, Component query) {
         return movingOrDroppingOne(translation)
                 ? Component.translatable(translation, getActualMoveAmount(), query)
                 : Component.translatable(translation, query);
@@ -352,27 +365,31 @@ public class ManagementHelper {
     public static Component getQueryTooltip(String newButtonName, String searchFieldText, String appendedTooltip) {
         String query = newButtonName + ".with_search_query";
         String querySubbed = searchFieldText.substring(1);
+        Component querySubbedComponent = Component.literal(querySubbed).withStyle(ChatFormatting.UNDERLINE);
 
         if (isTagFiltering(searchFieldText)) {
-            return queryComponent(query + ".tag" + appendedTooltip, querySubbed);
+            return queryComponent(query + (querySubbed.isEmpty() ? ".any_tag" : ".tag") + appendedTooltip, querySubbedComponent)
+                    .copy().withStyle(ChatFormatting.AQUA);
         } else if (isExcluding(searchFieldText)) {
-            return queryComponent(query + ".excluding" + appendedTooltip, querySubbed);
+            return queryComponent(query + ".excluding" + appendedTooltip, querySubbedComponent)
+                    .copy().withStyle(ChatFormatting.RED);
         } else if (isMatchCase(searchFieldText)) {
-            return queryComponent(query + ".matching" + appendedTooltip, querySubbed);
+            return queryComponent(query + ".matching" + appendedTooltip, querySubbedComponent)
+                    .copy().withColor(ITEM_COLOR);
         }
 
         return queryComponent(
                 query + appendedTooltip,
-                searchFieldText
+                Component.literal(searchFieldText)
+                        .withStyle(ChatFormatting.UNDERLINE)
         );
     }
 
     /**
      * @return an appended tooltips for moving single stack items.
      */
-    public static Component appendedSingleTooltip(Component original) {
-        return original.copy().append("\n")
-                .append(Component.translatable("qualityofqueso.gui.scroll_to_change_amount"))
+    public static Component helperTooltips() {
+        return Component.translatable("qualityofqueso.gui.scroll_to_change_amount")
                 .copy().append("\n")
                 .append(Component.translatable("qualityofqueso.gui.move_amount.reset"));
     }

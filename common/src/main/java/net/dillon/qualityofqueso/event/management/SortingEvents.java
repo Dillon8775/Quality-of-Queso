@@ -27,9 +27,9 @@ import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
 /**
  * Handles sorting features.
  */
-public class SortEvents extends ManagementEvents {
+public class SortingEvents extends ManagementEvents {
 
-    public SortEvents(QuesoScreenHolder screen) {
+    public SortingEvents(QuesoScreenHolder screen) {
         super(screen);
     }
 

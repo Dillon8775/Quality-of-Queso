@@ -2,7 +2,6 @@ package net.dillon.qualityofqueso.event.screen;
 
 import net.dillon.qualityofqueso.container.ContainerSyncer;
 import net.dillon.qualityofqueso.event.QuesoScreenHolder;
-import net.dillon.qualityofqueso.event.management.CursorKey;
 import net.dillon.qualityofqueso.event.management.ManagementEvents;
 import net.dillon.qualityofqueso.helper.MethodHelper;
 import net.dillon.qualityofqueso.option.eum.management.FilteringMode;
@@ -10,7 +9,6 @@ import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 
 import java.util.HashSet;
 
-import static net.dillon.qualityofqueso.event.management.ExtractingEvents.setCursor;
 import static net.dillon.qualityofqueso.helper.ManagementHelper.isContainerScreen;
 import static net.dillon.qualityofqueso.helper.ManagementHelper.isInventoryScreen;
 import static net.dillon.qualityofqueso.helper.MethodHelper.getRecipeBookComponent;
@@ -33,7 +31,7 @@ public class ScreenClosedEvents extends ManagementEvents {
     public void handle() {
         putExcludedSlots();
         saveSearchText();
-        disableFeatures();
+        finalizeClose();
         autoCloseRecipeBook();
         handleTrackedContainers();
     }
@@ -64,8 +62,8 @@ public class ScreenClosedEvents extends ManagementEvents {
     /**
      * Disables certain features, like craft all and trade all.
      */
-    private void disableFeatures() {
-        setCursor(CursorKey.NULL);
+    private void finalizeClose() {
+        extractingEvents().setNextCursor(null);
 
         INTERACTED_WITH_MINECART_CONTAINER = false;
 

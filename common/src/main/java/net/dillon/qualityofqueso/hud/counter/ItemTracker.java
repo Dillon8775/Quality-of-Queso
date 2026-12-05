@@ -104,7 +104,7 @@ public class ItemTracker {
     }
 
     /**
-     * Calculates the new enabled tick.
+     * Calculates the new enabled screenTick.
      */
     private static void calculateTick() {
         int currentTick = getCurrentTick();
@@ -140,7 +140,7 @@ public class ItemTracker {
     }
 
     /**
-     * @return current client tick.
+     * @return current client screenTick.
      */
     private static int getCurrentTick() {
         LocalPlayer player = getLocalPlayer();

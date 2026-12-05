@@ -159,13 +159,12 @@ public class ModHelper {
             SwapButton.SWAP_COOLDOWN--;
         }
 
-        if (getScreen() != null && client().gui().enhancedCursor && ENHANCED_COOLDOWN_SWAP > 0) {
-            ENHANCED_COOLDOWN_SWAP--;
-        }
-
         Timers.tick();
+
         MobHitDingTracker.tick(minecraft);
+
         ModHelper.tickManualItemPickup(minecraft);
+
         SlotClickedEvents.tickTradeAllTask();
         SlotClickedEvents.tickBulkCraftTask();
     }

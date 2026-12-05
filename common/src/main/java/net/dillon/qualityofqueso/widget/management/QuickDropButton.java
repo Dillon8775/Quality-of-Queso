@@ -1,5 +1,6 @@
 package net.dillon.qualityofqueso.widget.management;
 
+import net.dillon.qualityofqueso.event.context.ManagementButtons;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 
@@ -27,6 +28,14 @@ public class QuickDropButton extends ManagementButton {
                 true,
                 b -> params.managementEvents().transferEvents().dropItems()
         );
+    }
+
+    /**
+     * @return if the specified quick drop button is active.
+     */
+    public static boolean isQuickDropActive(ManagementButtons managementButtons) {
+        ManagementButton quickDropButton = managementButtons.getQuickDrop();
+        return quickDropButton != null && quickDropButton.active;
     }
 
     @Override

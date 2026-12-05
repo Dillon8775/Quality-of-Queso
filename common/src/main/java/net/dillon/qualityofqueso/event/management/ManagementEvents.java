@@ -37,10 +37,18 @@ import static net.dillon.qualityofqueso.helper.ModKeyMappingHelper.*;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
 
 /**
- * Holds management related methods.
+ * Holds all management, searching and other feature event classes.
  */
 public class ManagementEvents implements ModEvent {
     private final QuesoScreenHolder screen;
+
+    private SearchEvents searchEvents;
+    private TransferEvents transferEvents;
+    private LockedSlotEvents lockedSlotEvents;
+    private SortingEvents sortingEvents;
+    private WidgetEvents widgetEvents;
+    private QuickEquipEvents quickEquipEvents;
+    private ExtractingEvents extractingEvents;
 
     public ManagementEvents(QuesoScreenHolder screen) {
         this.screen = screen;
@@ -51,42 +59,70 @@ public class ManagementEvents implements ModEvent {
      * <p>For accessing search fields, use {@link WidgetEvents}.</p>
      */
     public SearchEvents searchEvents() {
-        return new SearchEvents(this.screen);
+        if (searchEvents == null) {
+            searchEvents = new SearchEvents(screen);
+        }
+        return searchEvents;
     }
 
     /**
      * @return the current transferring instance to use.
      */
     public TransferEvents transferEvents() {
-        return new TransferEvents(this.screen);
+        if (transferEvents == null) {
+            transferEvents = new TransferEvents(screen);
+        }
+        return transferEvents;
     }
 
     /**
      * @return the current locked slot instance to use.
      */
     public LockedSlotEvents lockedSlotEvents() {
-        return new LockedSlotEvents(this.screen);
+        if (lockedSlotEvents == null) {
+            lockedSlotEvents = new LockedSlotEvents(screen);
+        }
+        return lockedSlotEvents;
     }
 
     /**
      * @return the current sorting instance to use.
      */
-    public SortEvents sortingEvents() {
-        return new SortEvents(this.screen);
+    public SortingEvents sortingEvents() {
+        if (sortingEvents == null) {
+            sortingEvents = new SortingEvents(screen);
+        }
+        return sortingEvents;
     }
 
     /**
      * @return the widget instance to use.
      */
     public WidgetEvents widgetEvents() {
-        return new WidgetEvents(this.screen);
+        if (widgetEvents == null) {
+            widgetEvents = new WidgetEvents(screen);
+        }
+        return widgetEvents;
     }
 
     /**
      * @return the current quick equip instance to use.
      */
     public QuickEquipEvents quickEquipEvents() {
-        return new QuickEquipEvents(this.screen);
+        if (quickEquipEvents == null) {
+            quickEquipEvents = new QuickEquipEvents(screen);
+        }
+        return quickEquipEvents;
+    }
+
+    /**
+     * @return the current extracting event instance to use.
+     */
+    public ExtractingEvents extractingEvents() {
+        if (extractingEvents == null) {
+            extractingEvents = new ExtractingEvents(screen);
+        }
+        return extractingEvents;
     }
 
     /**

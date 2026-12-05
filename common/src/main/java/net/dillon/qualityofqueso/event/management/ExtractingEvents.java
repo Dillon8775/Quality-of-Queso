@@ -12,16 +12,21 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.Objects;
 
 import static net.dillon.dillonlib.task.ClientTasks.*;
 import static net.dillon.qualityofqueso.helper.ManagementHelper.*;
 import static net.dillon.qualityofqueso.helper.MethodHelper.*;
-import static net.dillon.qualityofqueso.helper.ModConstants.*;
+import static net.dillon.qualityofqueso.helper.ModConstants.DEFAULT_PENDING_CURSOR_SWAP;
+import static net.dillon.qualityofqueso.helper.ModConstants.PENDING_CURSOR_SWAP;
 import static net.dillon.qualityofqueso.helper.ModHelper.qoqIdentifier;
 import static net.dillon.qualityofqueso.helper.ModKeyMappingHelper.*;
 import static net.dillon.qualityofqueso.keybind.ModKeyMappings.MOVE_TO_CONTAINER;
@@ -32,17 +37,12 @@ import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
  * Handles extracting and rendering events.
  */
 public class ExtractingEvents extends ManagementEvents {
-    private static boolean swapCursor = false;
+    private static boolean pendingCursor = false;
+    private static CursorType nextCursor = null;
+    private static CursorType temporaryCursor = null;
 
     public ExtractingEvents(QuesoScreenHolder screen) {
         super(screen);
-    }
-
-    /**
-     * Sets the cursor type to a new cursor type.
-     */
-    public static void setCursor(CursorKey cursorKey) {
-        CURSOR_KEY = cursorKey;
     }
 
     /**
@@ -51,6 +51,93 @@ public class ExtractingEvents extends ManagementEvents {
     public void handleSlotExtraction(GuiGraphicsExtractor graphics) {
         extractLockedSlotColor(graphics);
         extractHighlightedSlots(graphics);
+    }
+
+    /**
+     * Resets the temporary cursor to ensure no previous cursor is kept.
+     */
+    public void resetTemporaryCursor() {
+        setTemporaryCursor(null);
+    }
+
+    /**
+     * @return if the temporary cursor is null.
+     */
+    public boolean isTemporaryCursorNull() {
+        return temporaryCursor == null;
+    }
+
+    /**
+     * Sets the temporary cursor for a screen, which displays as long as the passed expression is true.
+     */
+    public void setTemporaryCursor(CursorType temporary) {
+        temporaryCursor = temporary;
+    }
+
+    /**
+     * Sets the next cursor for a screen.
+     */
+    public void setNextCursor(CursorType next) {
+        nextCursor = next;
+    }
+
+    /**
+     * Draws an enhanced cursor on the screen.
+     */
+    private void extractEnhancedCursor(GuiGraphicsExtractor graphics) {
+        // Return out if enhanced cursor is disabled
+        if (!client().gui().enhancedCursor) {
+            return;
+        }
+
+        // Always set the cursor to crosshair if the user is attempting to quick drop
+        if (hasAllQuickDropModifiersDown()) {
+            graphics.requestCursor(CursorTypes.CROSSHAIR);
+        }
+
+        // Check if user has hovered slot
+        SlotWidget hoveredSlotWidget = holder().getHoveredSlotWidget();
+        boolean hasHoveredSlot = hoveredSlotHasItem(hoveredSlotWidget);
+
+        // If cursor has something, or has hovered slot, extract pointing hand cursor
+        if (!getCursorStack().isEmpty() || hasHoveredSlot) {
+            graphics.requestCursor(CursorTypes.POINTING_HAND);
+        }
+
+        // Return out if user doesn't have hovered slot
+        if (!hasHoveredSlot) {
+            return;
+        }
+
+        // Set cursor to swap if attempting to quick equip
+        LocalPlayer player = getLocalPlayer();
+        if (isInventoryScreen() && client().management().quickEquip && player != null) {
+            ItemStack hoveredStack = hoveredSlotWidget.slot().getItem();
+
+            boolean requestSwapCursor = (quickEquipEvents().isNotEquippable(hoveredStack) && !player.getItemBySlot(EquipmentSlot.OFFHAND).isEmpty())
+                    || (hoveredStack.has(DataComponents.EQUIPPABLE) && !player.getItemBySlot(EquipmentSlot.CHEST).isEmpty());
+
+            if (requestSwapCursor) {
+                graphics.requestCursor(CursorTypes.RESIZE_EW);
+            }
+        }
+
+        // Only execute if the user has ctrl down
+        if (hasCtrlDown() || (hasShiftDown() && nextCursor == CursorTypes.RESIZE_NS)) {
+            if (!isTemporaryCursorNull()) {
+                graphics.requestCursor(temporaryCursor);
+                return;
+            }
+
+            // Tick the pending cursor swap
+            if (PENDING_CURSOR_SWAP == 0) {
+                pendingCursor = !pendingCursor;
+                PENDING_CURSOR_SWAP = DEFAULT_PENDING_CURSOR_SWAP;
+            }
+
+            // Extract a pending cursor if null, otherwise extract the next cursor
+            graphics.requestCursor(Objects.requireNonNullElseGet(nextCursor, () -> pendingCursor ? CursorTypes.RESIZE_NS : CursorTypes.CROSSHAIR));
+        }
     }
 
     /**
@@ -281,47 +368,6 @@ public class ExtractingEvents extends ManagementEvents {
                     && hasAltDown()) {
                 graphics.requestCursor(CursorTypes.POINTING_HAND);
             }
-        }
-    }
-
-    /**
-     * Draws an enhanced cursor on the screen.
-     */
-    private void extractEnhancedCursor(GuiGraphicsExtractor graphics) {
-        if (!client().gui().enhancedCursor) {
-            return;
-        }
-
-        boolean hasHoveredSlot = hoveredSlotHasItem(holder().getHoveredSlotWidget());
-        if (!getCursorStack().isEmpty() || hasHoveredSlot) {
-            graphics.requestCursor(CursorTypes.POINTING_HAND);
-        }
-
-        if (!hasHoveredSlot) {
-            return;
-        }
-
-        if (hasCtrlDown()) {
-            if (ENHANCED_COOLDOWN_SWAP == 0) {
-                swapCursor = !swapCursor;
-                ENHANCED_COOLDOWN_SWAP = DEFAULT_ENHANCED_COOLDOWN_SWAP;
-            }
-            CursorType cursor;
-            if (CURSOR_KEY == CursorKey.NULL) {
-                cursor = swapCursor ? CursorTypes.RESIZE_NS : CursorTypes.CROSSHAIR;
-                graphics.requestCursor(cursor);
-            } else {
-                if (CURSOR_KEY == CursorKey.MOVE || canScrollMoveAndHasScrollModifierDown()) {
-                    graphics.requestCursor(CursorTypes.RESIZE_NS);
-                }
-                if (CURSOR_KEY == CursorKey.CROSSHAIR || hasDropOnlyOneItemModifierDown() || hasAllQuickDropModifiersDown()) {
-                    graphics.requestCursor(CursorTypes.CROSSHAIR);
-                }
-            }
-        }
-
-        if (isContainerScreen() && hasAllQuickDropModifiersDown() && !shouldButtonBeActive(false, null)) {
-            graphics.requestCursor(CursorTypes.NOT_ALLOWED);
         }
     }
 

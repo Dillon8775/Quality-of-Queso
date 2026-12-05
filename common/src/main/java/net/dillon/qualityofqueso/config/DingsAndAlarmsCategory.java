@@ -41,7 +41,7 @@ public class DingsAndAlarmsCategory {
                 .controller(o -> IntegerSliderControllerBuilder.create(o)
                         .range(1, 120)
                         .step(1)
-                        .formatValue(v -> Component.literal(v + " tick(s)"))
+                        .formatValue(v -> Component.literal(v + " screenTick(s)"))
                 )
                 .build();
 

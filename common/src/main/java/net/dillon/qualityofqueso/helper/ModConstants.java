@@ -3,7 +3,6 @@ package net.dillon.qualityofqueso.helper;
 import net.dillon.dillonlib.platform.Platforms;
 import net.dillon.dillonlib.platform.info.ModInfo;
 import net.dillon.dillonlib.util.TickValue;
-import net.dillon.qualityofqueso.event.management.CursorKey;
 import net.dillon.qualityofqueso.option.eum.management.sorting.CurrentSortingMode;
 import net.dillon.qualityofqueso.timer.Alarm;
 import net.dillon.qualityofqueso.timer.Stopwatch;
@@ -96,8 +95,8 @@ public class ModConstants {
     public static int SORT_SOUND_COOLDOWN = DEFAULT_SORT_SOUND_COOLDOWN;
     public static final int DEFAULT_TRACKED_CONTAINER_COOLDOWN = 2;
     public static int TRACKED_CONTAINER_COOLDOWN = DEFAULT_TRACKED_CONTAINER_COOLDOWN;
-    public static final int DEFAULT_ENHANCED_COOLDOWN_SWAP = new TickValue(2).toTicksSeconds();
-    public static int ENHANCED_COOLDOWN_SWAP = DEFAULT_ENHANCED_COOLDOWN_SWAP;
+    public static final int DEFAULT_PENDING_CURSOR_SWAP = new TickValue(2).toTicksSeconds();
+    public static int PENDING_CURSOR_SWAP = DEFAULT_PENDING_CURSOR_SWAP;
     public static final int DEFAULT_ALARM_TRIGGERED_COOLDOWN = 5;
     public static int ALARM_TRIGGERED_COOLDOWN = DEFAULT_ALARM_TRIGGERED_COOLDOWN;
     public static final int DEFAULT_ONE_SECOND_PASSED_COOLDOWN = 20;
@@ -106,7 +105,6 @@ public class ModConstants {
     // Other global variables
     public static Map<Integer, Set<Integer>> SAVED_EXCLUDED_SLOTS = new HashMap<>();
     public static CurrentSortingMode GLOBAL_SORTING_MODE;
-    public static CursorKey CURSOR_KEY = CursorKey.NULL;
 
     // Default Minecraft sprites
     public static final Identifier SEARCH_TEXTURE = Identifier.withDefaultNamespace("icon/search");

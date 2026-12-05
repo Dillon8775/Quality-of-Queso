@@ -242,6 +242,38 @@ public class TransferEvents extends ManagementEvents {
     }
 
     /**
+     * Moves half of the hovered stack into the opposite inventory.
+     *
+     * @return {@code true} if at least one item was moved.
+     */
+    public boolean moveHalfFromSourceSlot(Slot sourceSlot, boolean toInventory) {
+        if (sourceSlot == null || !sourceSlot.hasItem()) {
+            return false;
+        }
+
+        int amount = (sourceSlot.getItem().getCount() + 1) / 2;
+
+        int containerSize = getContainerBoundaryForSingleMove();
+        int totalSlots = getTotalSlots();
+
+        int toStart = toInventory ? containerSize : 0;
+        int toEnd = toInventory ? totalSlots : containerSize;
+
+        ItemStack cursorStack = getCursorStack();
+
+        return moveSingleFromSourceSlot(
+                sourceSlot,
+                toStart,
+                toEnd,
+                amount,
+                toInventory,
+                ItemStack.EMPTY,
+                !cursorStack.isEmpty(),
+                true
+        );
+    }
+
+    /**
      * Moves one item matching the hovered stack based on scroll direction.
      *
      * <p>Scrolling up transfers from inventory to container.

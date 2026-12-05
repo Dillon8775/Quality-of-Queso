@@ -1,15 +1,14 @@
 package net.dillon.qualityofqueso.event.mouse;
 
+import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import net.dillon.qualityofqueso.container.ContainerSyncer;
 import net.dillon.qualityofqueso.event.QuesoScreenHolder;
-import net.dillon.qualityofqueso.event.management.CursorKey;
 import net.dillon.qualityofqueso.event.management.ManagementEvents;
 import net.dillon.qualityofqueso.option.eum.management.sorting.CurrentSortingMode;
 import net.dillon.qualityofqueso.option.eum.management.sorting.GlobalSortingMode;
 import net.dillon.qualityofqueso.sound.BundleRemoveOneSoundEvents;
 import net.minecraft.client.gui.components.inventory.SlotWidget;
 
-import static net.dillon.qualityofqueso.event.management.ExtractingEvents.setCursor;
 import static net.dillon.qualityofqueso.helper.ManagementHelper.*;
 import static net.dillon.qualityofqueso.helper.ModConstants.MOVE_AMOUNT;
 import static net.dillon.qualityofqueso.helper.ModKeyMappingHelper.canScrollMoveAndHasScrollModifierDown;
@@ -162,7 +161,7 @@ public class MouseScrolledEvents extends ManagementEvents {
                 && !hasDropOnlyOneItemModifierDown()
                 && transferEvents().tryMoveSingleFromScroll(holder().getHoveredSlotWidget(), scrollY)) {
             // Single move item, return true that moved
-            setCursor(CursorKey.MOVE);
+            extractingEvents().setNextCursor(CursorTypes.RESIZE_NS);
             playSafeSortSound(BundleRemoveOneSoundEvents.SINGLE_MOVE);
             return true;
         } else {

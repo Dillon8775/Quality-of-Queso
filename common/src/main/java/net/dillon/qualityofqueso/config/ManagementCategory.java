@@ -301,6 +301,14 @@ public class ManagementCategory {
                                 )
                                 .option(
                                         Option.<Boolean>createBuilder()
+                                                .name(Component.translatable("qualityofqueso.options.half_moving"))
+                                                .description(OptionDescription.of(Component.translatable("qualityofqueso.options.half_moving.description")))
+                                                .binding(true, () -> client().management().halfMoving, v -> client().management().halfMoving = v)
+                                                .controller(BooleanControllerBuilder::create)
+                                                .build()
+                                )
+                                .option(
+                                        Option.<Boolean>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.drag_moving"))
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.drag_moving.description")))
                                                 .binding(true, () -> client().management().dragMoving, v -> client().management().dragMoving = v)

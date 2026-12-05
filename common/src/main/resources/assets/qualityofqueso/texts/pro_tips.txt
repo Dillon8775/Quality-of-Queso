@@ -1,17 +1,19 @@
 Press §a§oTab + Q §r§eto open this menu!
 §a§oAlt + Middle click §r§eon any slot to lock it!
 Locked slots aren't effected by any management feature!
-Hold §a§oCtrl + Scroll §r§eto move 1 item out of a stack!
+Hold §a§oCtrl + Shift§r§e to drop a full stack of a locked slot!
+§a§oCtrl + Scroll §r§eto move 1 item out of a stack!
 Press §a§oCtrl + Alt + Q §r§eto quickly drop items!
 Lock your inventory so you don't pick up junk!
 Press §a§oCtrl + H §r§eto highlight items matching your hovered item!
-Hold §a§oCtrl + Click §r§eto quick-move move all items of the same type!
+§a§oCtrl + Click §r§eto quick-move move all items of the same type!
 Move only matching items by pressing the hopper-like button in a container!
 Fill current stacks in a container by pressing the hopper-like button until it turns into two cubes!
 Transfer items matching your cursor item by clicking a transfer button!
 Utilize the search bar to transfer specific items!
 Press the cubed-like button next to the crafting grid to bulk craft a specific item!
-Hold §a§oShift §r§eand §a§oScroll §r§eover a slot to drop a specific amount out!
+Hold §a§oShift + Scroll §r§eover a slot to drop a specific amount out!
+§a§oShift + Right-click§r§e an item to quickly move half of its current stack!
 §a§oShift + Click §r§eon a container to filter it!
 Search items by tag by starting search entry with §a§o#
 Exclude items in searching by starting search entry with §a§o!
