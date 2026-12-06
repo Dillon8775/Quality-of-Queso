@@ -115,6 +115,7 @@
 - Management buttons now have a blue focused texture.
 - Revamped the default management button layout.
 - You can now drop locked hotbar slots without disabling the Prevent Dropping option by holding ALT.
+- You can no longer quick equip if your cursor is holding something.
 - Highlight Matching Items is now a customizable keybind, hold CTRL + H to highlight matching items.
 - Highlighted slots now only highlight slots in a container if the user is attempting to drop out a certain type of item in said container.
 - The Bulk Trade and Bulk Craft button have been merged into one button.

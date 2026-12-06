@@ -68,15 +68,15 @@ public class LockedSlotEvents extends ManagementEvents {
      * @return if the user is attempting to drop a locked slot stack.
      */
     public boolean droppingLockedSlotStack(SlotWidget hoveredSlotWidget) {
-        return hoveredSlotWidget != null && hasDropOnlyOneItemModifierDown() && lockedSlotEvents().isLockedSlot(hoveredSlotWidget.slot().index);
+        return hoveredSlotWidget != null && hasDropOnlyOneItemModifierDown() && isLockedSlot(hoveredSlotWidget.slot().index);
     }
 
     /**
      * @return if a locked slot drop full stack is valid.
      */
     public boolean shouldCancelDrop(SlotWidget hoveredSlotWidget) {
-        if (lockedSlotEvents().droppingEntireLockedSlotStack(hoveredSlotWidget)
-                ? lockedSlotEvents().droppingEntireLockedSlotStack(hoveredSlotWidget) && canScrollMoveAndHasScrollModifierDown()
+        if (droppingEntireLockedSlotStack(hoveredSlotWidget)
+                ? droppingEntireLockedSlotStack(hoveredSlotWidget) && canScrollMoveAndHasScrollModifierDown()
                 : canScrollMoveAndHasScrollModifierDown() && !hasDropOnlyOneItemModifierDown()) {
             return !(canScrollMoveAndHasScrollModifierDown() && hasDropOnlyOneItemModifierDown() && hasAltDown());
         }
@@ -111,35 +111,6 @@ public class LockedSlotEvents extends ManagementEvents {
                 graphics.fill(slot.x - 1, slot.y - 1, slot.x + 17, slot.y + 17, client().lockedSlots().lockedSlotColor);
             }
         }
-    }
-
-    /**
-     * Maps a screen-specific slot index to a stable player lock-slot id.
-     * Hotbar slots map to 0-8 and main inventory to 9-35.
-     *
-     * @return -1 for non-player-storage slots (armor/crafting/offhand/etc).
-     */
-    public int toPlayerLockSlotId(int slotIndex) {
-        if (isInventoryScreen()) {
-            if (slotIndex >= 36 && slotIndex <= 44) {
-                return slotIndex - 36;
-            }
-            if (slotIndex >= 9 && slotIndex <= 35) {
-                return slotIndex;
-            }
-            return -1;
-        }
-
-        int totalSlots = getTotalSlots();
-        int hotbarStart = totalSlots - 9;
-        int playerMainStart = totalSlots - 36;
-        if (slotIndex >= hotbarStart && slotIndex < totalSlots) {
-            return slotIndex - hotbarStart;
-        }
-        if (slotIndex >= playerMainStart && slotIndex < hotbarStart) {
-            return 9 + (slotIndex - playerMainStart);
-        }
-        return -1;
     }
 
     /**
@@ -207,5 +178,34 @@ public class LockedSlotEvents extends ManagementEvents {
         }
 
         cir.setReturnValue(true);
+    }
+
+    /**
+     * Maps a screen-specific slot index to a stable player lock-slot id.
+     * Hotbar slots map to 0-8 and main inventory to 9-35.
+     *
+     * @return -1 for non-player-storage slots (armor/crafting/offhand/etc).
+     */
+    private int toPlayerLockSlotId(int slotIndex) {
+        if (isInventoryScreen()) {
+            if (slotIndex >= 36 && slotIndex <= 44) {
+                return slotIndex - 36;
+            }
+            if (slotIndex >= 9 && slotIndex <= 35) {
+                return slotIndex;
+            }
+            return -1;
+        }
+
+        int totalSlots = getTotalSlots();
+        int hotbarStart = totalSlots - 9;
+        int playerMainStart = totalSlots - 36;
+        if (slotIndex >= hotbarStart && slotIndex < totalSlots) {
+            return slotIndex - hotbarStart;
+        }
+        if (slotIndex >= playerMainStart && slotIndex < hotbarStart) {
+            return 9 + (slotIndex - playerMainStart);
+        }
+        return -1;
     }
 }

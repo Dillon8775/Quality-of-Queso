@@ -964,4 +964,39 @@ public class TransferEvents extends ManagementEvents {
             playButtonInactiveSound(BundleInsertFailSoundEvents.SWAP_REJECTED);
         }
     }
+
+    /**
+     * @return the temporary slots (specifically for bundles).
+     */
+    private int findTemporaryEmptySlotForBundle(int a, int b, List<Integer> allowedSlots) {
+        for (int i : allowedSlots) {
+            if (i == a || i == b) {
+                continue;
+            }
+
+            if (!holder().menu().slots.get(i).hasItem()) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    /**
+     * @return a temporary empty slot for parking the carried stack.
+     */
+    private int findTemporaryEmptySlotForCursor() {
+        for (Slot slot : holder().menu().slots) {
+            if (slot.hasItem()) {
+                continue;
+            }
+            if (isExcludedSlot(slot.index)) {
+                continue;
+            }
+            if (client().lockedSlots().lockedSlots && lockedSlotEvents().isLockedSlot(slot.index)) {
+                continue;
+            }
+            return slot.index;
+        }
+        return -1;
+    }
 }

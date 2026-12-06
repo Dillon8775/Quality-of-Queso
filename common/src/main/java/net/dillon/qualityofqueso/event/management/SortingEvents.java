@@ -447,4 +447,17 @@ public class SortingEvents extends ManagementEvents {
         }
         return -1;
     }
+
+    /**
+     * @return if stacks match, and handles bundling.
+     */
+    private boolean areEquivalentSortStacks(ItemStack a, ItemStack b, boolean strictCountMatch) {
+        if (a.isEmpty() || b.isEmpty()) {
+            return a.isEmpty() && b.isEmpty();
+        }
+        boolean sameItem = isBundle(a) || isBundle(b)
+                ? ItemStack.isSameItemSameComponents(a, b)
+                : ItemStack.isSameItem(a, b);
+        return sameItem && (!strictCountMatch || a.getCount() == b.getCount());
+    }
 }

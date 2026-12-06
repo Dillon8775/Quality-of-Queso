@@ -53,7 +53,7 @@ public class SearchEvents extends ManagementEvents {
     /**
      * @return if the screen has a search field present.
      */
-    public boolean hasSearchField() {
+    private boolean hasSearchField() {
         return holder().searchFields().container() != null || holder().searchFields().inventory() != null;
     }
 
@@ -78,7 +78,7 @@ public class SearchEvents extends ManagementEvents {
         if (isInventoryScreen()) {
             return holder().menu().slots.size();
         }
-        int searchSize = getInventorySize();
+        int searchSize = getInventorySearchSize();
         if (searchSize > 0) {
             return searchSize;
         }
@@ -86,6 +86,15 @@ public class SearchEvents extends ManagementEvents {
             return holder().menu().slots.size();
         }
         return 0;
+    }
+
+    /**
+     * @return the fromInventory (size) that should be searched.
+     */
+    private int getInventorySearchSize() {
+        return client().misc().searchInventory
+                ? holder().menu().slots.size() : holder().container() == null ? 0
+                : holder().container().getContainerSize();
     }
 
     /**
@@ -130,7 +139,7 @@ public class SearchEvents extends ManagementEvents {
     /**
      * @return {@code true} if {@code stack} matches the provided query syntax.
      */
-    public boolean matchesQuery(String searchQuery, ItemStack stack) {
+    private boolean matchesQuery(String searchQuery, ItemStack stack) {
         if (stack.isEmpty()) {
             return false;
         }

@@ -46,11 +46,74 @@ public class ExtractingEvents extends ManagementEvents {
     }
 
     /**
+     * Handles all main extracting events.
+     */
+    public void handle(GuiGraphicsExtractor graphics) {
+        extractEnhancedCursor(graphics);
+        clearToRefreshWidgets();
+        extractSearchFields(graphics);
+        extractButtons(graphics);
+        extractLockingUnlockingSlots(graphics);
+    }
+
+    /**
      * Handles all slot extracting events.
      */
     public void handleSlotExtraction(GuiGraphicsExtractor graphics) {
         extractLockedSlotColor(graphics);
         extractHighlightedSlots(graphics);
+    }
+
+    /**
+     * Removes any widgets after rendering, to ensure they are actually placed in the right spot for clicking.
+     */
+    private void removeDynamicButtonWidget(@Nullable GuiEventListener widget) {
+        if (widget != null) {
+            removeModWidget(holder().screen(), widget);
+            holder().removeDynamicButton(widget);
+        }
+    }
+
+    /**
+     * Removes previously registered dynamic button widgets to prevent stale click hitboxes.
+     */
+    private void clearToRefreshWidgets() {
+        for (GuiEventListener listener : new ArrayList<>(holder().dynamicButtons())) {
+            removeDynamicButtonWidget(listener);
+        }
+
+        holder().clearDynamicButtons();
+    }
+
+    /**
+     * Renders and extracts all buttons, including management buttons and layouts.
+     */
+    private void extractButtons(GuiGraphicsExtractor graphics) {
+        widgetEvents().initTransferContainer();
+
+        widgetEvents().initTransferInventory();
+
+        widgetEvents().initSort();
+
+        widgetEvents().initFiltering();
+
+        widgetEvents().initAlwaysQuickMove();
+
+        widgetEvents().initIncludeHotbar();
+
+        widgetEvents().initQuickDrop();
+
+        widgetEvents().initSearchTransportables();
+
+        widgetEvents().initSwap();
+
+        widgetEvents().initClearExcludedSlots();
+
+        widgetEvents().initBulkCraft();
+
+        widgetEvents().initLockInventory();
+
+        widgetEvents().initLayout(graphics);
     }
 
     /**
@@ -117,7 +180,7 @@ public class ExtractingEvents extends ManagementEvents {
             boolean requestSwapCursor = (quickEquipEvents().isNotEquippable(hoveredStack) && !player.getItemBySlot(EquipmentSlot.OFFHAND).isEmpty())
                     || (hoveredStack.has(DataComponents.EQUIPPABLE) && !player.getItemBySlot(EquipmentSlot.CHEST).isEmpty());
 
-            if (requestSwapCursor) {
+            if (getCursorStack().isEmpty() && requestSwapCursor) {
                 graphics.requestCursor(CursorTypes.RESIZE_EW);
             }
         }
@@ -218,14 +281,57 @@ public class ExtractingEvents extends ManagementEvents {
     }
 
     /**
-     * Handles all main extracting events.
+     * @return whether a slot should be grayed out.
      */
-    public void handle(GuiGraphicsExtractor graphics) {
-        extractEnhancedCursor(graphics);
-        clearToRefreshWidgets();
-        extractSearchFields(graphics);
-        extractButtons(graphics);
-        extractLockingUnlockingSlots(graphics);
+    private boolean shouldGrayout(Slot slot) {
+        boolean inventoryScreen = isInventoryScreen();
+        boolean shortcutKeyReady = inventoryScreen
+                ? hasAllQuickDropModifiersDown()
+                : hasAnyManagementModifierDown();
+        return shortcutKeyReady
+                || (!inventoryScreen && shiftHeld(false))
+                || (buttonHoveredAndActive(holder().managementButtons().getTransferInventory()) && slot.hasItem())
+                || buttonHoveredAndActive(holder().managementButtons().getTransferContainer())
+                || (buttonHoveredAndActive(holder().managementButtons().getIncludeHotbar()) && slot.hasItem())
+                || (inventoryScreen && buttonHoveredAndActive(holder().managementButtons().getSort()) && slot.hasItem())
+                || (inventoryScreen && buttonHoveredAndActive(holder().managementButtons().getQuickDrop()) && slot.hasItem());
+    }
+
+    /**
+     * @return if shift is held and a slot is hovered.
+     */
+    public boolean shiftHeld(boolean inventory) {
+        int totalSlots = getTotalSlots();
+        SlotWidget hoveredSlotWidget = getHoveredSlot(holder().screen());
+
+        if (hoveredSlotWidget == null) {
+            return false;
+        }
+
+        Slot hoveredSlot = hoveredSlotWidget.slot();
+        return hasShiftDown()
+                && (!client().management().dragSorting || !hasSelectSlotsModifierDown())
+                && hoveredSlot.hasItem()
+                && (inventory ? hoveredSlot.index >= totalSlots - 36 : hoveredSlot.index <= totalSlots - 37);
+    }
+
+    /**
+     * Renders and extracts all search fields.
+     */
+    private void extractSearchFields(GuiGraphicsExtractor graphics) {
+        // Render the search field
+        if (holder().searchFields().container() != null) {
+            holder().searchFields().container().extractWidgetRenderState(graphics);
+        }
+
+        // Render inventory search field
+        if (holder().searchFields().inventory() != null) {
+            // Re-position the inventory search field if the recipe book screen is open
+            holder().searchFields().inventory().setX(holder().screen().width / 2 + getBarWidth(getImageWidth(holder().screen())) / 2 - (
+                    !client().gui().noRecipeBookShift && holder().screen() instanceof AbstractRecipeBookScreen<?> recipeBookScreen && getRecipeBookComponent(recipeBookScreen).isVisible() ? -16 : 60
+            ));
+            holder().searchFields().inventory().extractWidgetRenderState(graphics);
+        }
     }
 
     /**
@@ -369,111 +475,5 @@ public class ExtractingEvents extends ManagementEvents {
                 graphics.requestCursor(CursorTypes.POINTING_HAND);
             }
         }
-    }
-
-    /**
-     * Removes any widgets after rendering, to ensure they are actually placed in the right spot for clicking.
-     */
-    private void removeDynamicButtonWidget(@Nullable GuiEventListener widget) {
-        if (widget != null) {
-            removeModWidget(holder().screen(), widget);
-            holder().removeDynamicButton(widget);
-        }
-    }
-
-    /**
-     * Removes previously registered dynamic button widgets to prevent stale click hitboxes.
-     */
-    private void clearToRefreshWidgets() {
-        for (GuiEventListener listener : new ArrayList<>(holder().dynamicButtons())) {
-            removeDynamicButtonWidget(listener);
-        }
-
-        holder().clearDynamicButtons();
-    }
-
-    /**
-     * Renders and extracts all search fields.
-     */
-    private void extractSearchFields(GuiGraphicsExtractor graphics) {
-        // Render the search field
-        if (holder().searchFields().container() != null) {
-            holder().searchFields().container().extractWidgetRenderState(graphics);
-        }
-
-        // Render inventory search field
-        if (holder().searchFields().inventory() != null) {
-            // Re-position the inventory search field if the recipe book screen is open
-            holder().searchFields().inventory().setX(holder().screen().width / 2 + getBarWidth(getImageWidth(holder().screen())) / 2 - (
-                    !client().gui().noRecipeBookShift && holder().screen() instanceof AbstractRecipeBookScreen<?> recipeBookScreen && getRecipeBookComponent(recipeBookScreen).isVisible() ? -16 : 60
-            ));
-            holder().searchFields().inventory().extractWidgetRenderState(graphics);
-        }
-    }
-
-    /**
-     * @return whether a slot should be grayed out.
-     */
-    private boolean shouldGrayout(Slot slot) {
-        boolean inventoryScreen = isInventoryScreen();
-        boolean shortcutKeyReady = inventoryScreen
-                ? hasAllQuickDropModifiersDown()
-                : hasAnyManagementModifierDown();
-        return shortcutKeyReady
-                || (!inventoryScreen && shiftHeld(false))
-                || (buttonHoveredAndActive(holder().managementButtons().getTransferInventory()) && slot.hasItem())
-                || buttonHoveredAndActive(holder().managementButtons().getTransferContainer())
-                || (buttonHoveredAndActive(holder().managementButtons().getIncludeHotbar()) && slot.hasItem())
-                || (inventoryScreen && buttonHoveredAndActive(holder().managementButtons().getSort()) && slot.hasItem())
-                || (inventoryScreen && buttonHoveredAndActive(holder().managementButtons().getQuickDrop()) && slot.hasItem());
-    }
-
-    /**
-     * @return if shift is held and a slot is hovered.
-     */
-    public boolean shiftHeld(boolean inventory) {
-        int totalSlots = getTotalSlots();
-        SlotWidget hoveredSlotWidget = getHoveredSlot(holder().screen());
-
-        if (hoveredSlotWidget == null) {
-            return false;
-        }
-
-        Slot hoveredSlot = hoveredSlotWidget.slot();
-        return hasShiftDown()
-                && (!client().management().dragSorting || !hasSelectSlotsModifierDown())
-                && hoveredSlot.hasItem()
-                && (inventory ? hoveredSlot.index >= totalSlots - 36 : hoveredSlot.index <= totalSlots - 37);
-    }
-
-    /**
-     * Renders and extracts all buttons, including management buttons and layouts.
-     */
-    private void extractButtons(GuiGraphicsExtractor graphics) {
-        widgetEvents().initTransferContainer();
-
-        widgetEvents().initTransferInventory();
-
-        widgetEvents().initSort();
-
-        widgetEvents().initFiltering();
-
-        widgetEvents().initAlwaysQuickMove();
-
-        widgetEvents().initIncludeHotbar();
-
-        widgetEvents().initQuickDrop();
-
-        widgetEvents().initSearchTransportables();
-
-        widgetEvents().initSwap();
-
-        widgetEvents().initClearExcludedSlots();
-
-        widgetEvents().initBulkCraft();
-
-        widgetEvents().initLockInventory();
-
-        widgetEvents().initLayout(graphics);
     }
 }

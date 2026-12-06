@@ -26,7 +26,6 @@ import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 import static net.dillon.dillonlib.task.ClientTasks.*;
@@ -147,13 +146,6 @@ public class ManagementEvents implements ModEvent {
     }
 
     /**
-     * @return the fromInventory (size) that should be searched.
-     */
-    public int getInventorySize() {
-        return client().misc().searchInventory ? holder().menu().slots.size() : holder().container() == null ? 0 : holder().container().getContainerSize();
-    }
-
-    /**
      * @return if the tag is a fabric tag.
      * <p>Automatically returns {@code true} if "ignore fabric tags" is disabled.</p>
      */
@@ -193,6 +185,345 @@ public class ManagementEvents implements ModEvent {
      */
     public boolean shouldButtonBeActive(boolean isPlayerInventory, @Nullable Inventory playerInventory) {
         return shouldButtonBeActive(isPlayerInventory, playerInventory, true, false);
+    }
+
+    /**
+     * @return if the user is attempting to exclude or lock slots.
+     */
+    public boolean isExcludingOrLockingSlots() {
+        return isValidScreen()
+                && (hasSelectSlotsModifierDown() || hasExcludeSlotsModifierDown())
+                && getHoveredSlot(holder().screen()) != null
+                && holder().menu().getCarried().isEmpty();
+    }
+
+    /**
+     * @return {@code true} if the slot is valid to move.
+     */
+    public boolean isHotbarSlot(int totalSlots, int slotIndex) {
+        // If we're in the last 9 slots and hotbar is disabled, return false
+        return slotIndex >= totalSlots - 9;
+    }
+
+    /**
+     * @return {@code true} if the slot is a hotbar slot in the fromInventory.
+     */
+    public boolean isInventoryHotbarSlot(boolean isInventoryScreen, int slotIndex) {
+        // Index 36-44 are hotbar slots in INVENTORY screen.
+        return isInventoryScreen
+                && slotIndex <= 44
+                && slotIndex >= 36;
+    }
+
+    /**
+     * @return {@code true} if the slot should be excluded entirely.
+     */
+    public boolean isExcludedInventorySlot(int slotIndex) {
+        // Index 5-8 are armor slots. Index 45 is offhand slot. NEVER drop those items.
+        return isInventoryScreen()
+                && (slotIndex <= 8 && slotIndex >= 5 || slotIndex == 45);
+    }
+
+    /**
+     * @return {@code true} if any slot (with the range provided) is filled.
+     * <p>{@code default start = 9, default end = 36}</p>
+     */
+    public boolean isAnySlotFilled(boolean checkHotbar, int start, int end) {
+        for (int i = start; i <
+                (client().management().includingHotbar && checkHotbar
+                        ? end + 9
+                        : end
+                ); i++) {
+            Slot slot = holder().menu().getSlot(i);
+            if (slot.hasItem()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * @return if a slot should be skipped.
+     */
+    public boolean isExcludedSlot(int slotId) {
+        for (int id : holder().excludedSlots()) {
+            if (slotId == id) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * @return if a stack can be combined/merged.
+     */
+    public boolean canCombine(ItemStack a, ItemStack b) {
+        // If both stacks are empty, return false
+        if (a.isEmpty() || b.isEmpty()) {
+            return false;
+        }
+
+        // If A isn't stackable, return false
+        if (!a.isStackable()) {
+            return false;
+        }
+
+        // Ensure items are the same
+        if (!ItemStack.isSameItem(a, b)) {
+            return false;
+        }
+
+        // Ensure items are the same and have same components
+        return ItemStack.isSameItemSameComponents(a, b);
+    }
+
+    /**
+     * Handles smart-moving actions.
+     */
+    public boolean canMoveCursorItem(Slot fromSlot, boolean ignoreComponents, boolean isPlayerInventory) {
+        // Cannot move excluded hotbar slot
+        if (!client().management().includingHotbar
+                && isPlayerInventory
+                && isHotbarSlot(getTotalSlots(), fromSlot.index)
+        ) {
+            return false;
+        }
+
+        // Get the stack
+        ItemStack fromStack = fromSlot.getItem();
+
+        // Can only move items with matching components
+        if (hasShiftDown() && !ignoreComponents) {
+            return ItemStack.isSameItemSameComponents(fromStack.copy(), getCursorStack());
+        }
+
+        // Can move if item is the same
+        return ItemStack.isSameItem(fromStack.copy(), getCursorStack());
+    }
+
+    /**
+     * @return if a stack is in a tag.
+     */
+    private boolean areStacksInSameTag(ItemStack fromStack, ItemStack toStack) {
+        return fromStack.tags().anyMatch(tag -> !isFabricTag(tag.location().toString()) && toStack.is(tag));
+    }
+
+    /**
+     * @return if two stacks match under the current fill filter mode.
+     */
+    private boolean matchesFillFilter(ItemStack fromStack, ItemStack toStack) {
+        boolean areMatching = fromStack.getItem() == toStack.getItem();
+        if (ContainerSyncer.IS_TRACKED_CONTAINER && client().management().containerFiltering && ContainerSyncer.CURRENT_FILTER_TYPE.tag()) {
+            return areStacksInSameTag(fromStack, toStack) || areMatching;
+        }
+        return areMatching;
+    }
+
+    /**
+     * @return true if the item is present in the opposing inventory/container.
+     */
+    public boolean isPresent(boolean toInventory, ItemStack sourceStack) {
+        if (!isContainerScreen()
+                && !isShulkerBoxScreen()
+                && !isDropperDispenserOrHopperScreen()) {
+            return true;
+        }
+
+        if (ContainerSyncer.IS_TRACKED_CONTAINER && client().management().containerFiltering) {
+            if (ContainerSyncer.CURRENT_FILTER_MODE == FilteringMode.CURRENT_STACKS) {
+                return true;
+            }
+            return toInventory || itemMatchesPlaceholder(sourceStack);
+        }
+
+        int containerSize = getContainerSize();
+        int slotSize = getTotalSlots();
+        for (int i = (toInventory ? containerSize : 0); i < (toInventory ? slotSize : containerSize); i++) {
+            ItemStack opposingStack = holder().menu().getSlot(i).getItem();
+            if (!opposingStack.isEmpty() && matchesFillFilter(sourceStack, opposingStack)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * @return true if the stack matches any placeholder in the current tracked container.
+     */
+    public boolean itemMatchesPlaceholder(ItemStack sourceStack) {
+        if (!ContainerSyncer.IS_TRACKED_CONTAINER || !client().management().containerFiltering) {
+            return false;
+        }
+
+        for (ItemStack placeholderStack : ContainerSyncer.getCurrentPlaceholderStacks()) {
+            if (!placeholderStack.isEmpty() && matchesFillFilter(sourceStack, placeholderStack)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * @return true when matching-only filtering should be applied.
+     */
+    public boolean shouldApplyMatchingFilter() {
+        if (ContainerSyncer.IS_TRACKED_CONTAINER && client().management().containerFiltering) {
+            return ContainerSyncer.CURRENT_FILTER_MODE == FilteringMode.MATCHING;
+        }
+        return client().isFiltering();
+    }
+
+    /**
+     * @return true when fill-stacks-only behavior should be applied.
+     */
+    public boolean shouldFillStacksOnly() {
+        if (ContainerSyncer.IS_TRACKED_CONTAINER && client().management().containerFiltering) {
+            return ContainerSyncer.CURRENT_FILTER_MODE == FilteringMode.CURRENT_STACKS;
+        }
+        return client().isFillingCurrentStacks();
+    }
+
+    /**
+     * @return total free space in matching destination stacks in the target range.
+     */
+    public int getDestinationFreeSpaceForStack(ItemStack sourceStack, int toStart, int toEnd) {
+        int totalFreeSpace = 0;
+        for (int j = toStart; j < toEnd; j++) {
+            Slot toSlot = holder().menu().getSlot(j);
+            ItemStack toStack = toSlot.getItem();
+            if (toStack.isEmpty()) {
+                continue;
+            }
+            if (ContainerSyncer.IS_TRACKED_CONTAINER
+                    && client().management().containerFiltering
+                    && ContainerSyncer.CURRENT_FILTER_MODE == FilteringMode.CURRENT_STACKS
+                    && !itemMatchesPlaceholder(toStack)) {
+                continue;
+            }
+            if (!ItemStack.isSameItemSameComponents(sourceStack, toStack)) {
+                continue;
+            }
+            int maxStackSize = Math.min(toStack.getMaxStackSize(), toSlot.getMaxStackSize(toStack));
+            int freeSpace = maxStackSize - toStack.getCount();
+            if (freeSpace > 0) {
+                totalFreeSpace += freeSpace;
+            }
+        }
+        return totalFreeSpace;
+    }
+
+    /**
+     * Performs the {@code click action} to sort items.
+     */
+    public void clickSlot(int slotId) {
+        getMinecraft().gameMode.handleContainerInput(
+                holder().menu().containerId,
+                slotId,
+                0,
+                ContainerInput.PICKUP,
+                getLocalPlayer()
+        );
+    }
+
+    /**
+     * Sends a "swap slot" click packet.
+     */
+    public void sendSwapSlotPacket(int source, int index) {
+        sendClickSlotPacket(source, ContainerInput.PICKUP);
+        sendClickSlotPacket(index, ContainerInput.PICKUP);
+        sendClickSlotPacket(source, ContainerInput.PICKUP);
+    }
+
+    /**
+     * Sends a click slot packet.
+     */
+    public void sendClickSlotPacket(int slotIndex, ContainerInput containerInput) {
+        Minecraft minecraft = getMinecraft();
+        ClientPacketListener packetListener = minecraft.getConnection();
+
+        if (minecraft.player == null || packetListener == null) {
+            return;
+        }
+
+        var handler = minecraft.player.containerMenu;
+        int syncId = handler.containerId;
+        int stateId = handler.getStateId();
+
+        if (containerInput == ContainerInput.THROW) {
+            ItemStack clickedStack = handler.getSlot(slotIndex).getItem();
+            if (!clickedStack.isEmpty()) {
+                minecraft.gameMode.handleContainerInput(syncId, slotIndex, hasDropOnlyOneItemModifierDown() ? 0 : 1, containerInput, minecraft.player);
+            }
+            return;
+        }
+
+        ItemStack carriedStack = handler.getCarried();
+        ItemStack clickedStack = handler.getSlot(slotIndex).getItem();
+
+        HashedPatchMap.HashGenerator hasher = packetListener.decoratedHashOpsGenenerator();
+
+        HashedStack carriedHash = HashedStack.create(carriedStack, hasher);
+        HashedStack clickedHash = HashedStack.create(clickedStack, hasher);
+
+        Int2ObjectOpenHashMap<HashedStack> modifiedStacks = new Int2ObjectOpenHashMap<>();
+        modifiedStacks.put(slotIndex, clickedHash);
+
+        ServerboundContainerClickPacket packet = new ServerboundContainerClickPacket(
+                syncId,
+                stateId,
+                (short) slotIndex,
+                (byte) 0,
+                containerInput,
+                modifiedStacks,
+                carriedHash
+        );
+
+        packetListener.send(packet);
+    }
+
+    /**
+     * @return {@code true} if all slots are grayed out, or {@code unavailable.}
+     */
+    private boolean areAllSlotsUnavailable(boolean applyFillWhatsPresentFilter, boolean isPlayerInventory, boolean toInventory, @Nullable Inventory playerInventory) {
+        int foundQueries = 0;
+
+        if (isPlayerInventory) {
+            for (Slot slot : holder().menu().slots) {
+                if (slot.container != playerInventory) {
+                    continue;
+                }
+
+                if (isExcludedSlot(slot.index)) {
+                    continue;
+                }
+
+                if (searchEvents().search(holder().searchFields().searchText(), slot, false)) {
+                    if (!lockedSlotEvents().isLockedSlot(slot.index) && !(isShulkerBoxScreen() && slot.getItem().is(ItemTags.SHULKER_BOXES))) {
+                        if (!applyFillWhatsPresentFilter || !shouldApplyMatchingFilter() || isPresent(toInventory, slot.getItem())) {
+                            foundQueries++;
+                        }
+                    }
+                }
+            }
+        } else {
+            for (int i = 0; i < holder().container().getContainerSize(); i++) {
+                Slot slot = holder().menu().getSlot(i);
+
+                if (lockedSlotEvents().isLockedSlot(slot.index)) {
+                    continue;
+                }
+
+                if (isExcludedSlot(slot.index)) {
+                    continue;
+                }
+
+                if (searchEvents().search(holder().searchFields().searchText(), slot, false)) {
+                    foundQueries++;
+                }
+            }
+        }
+
+        return foundQueries == 0;
     }
 
     /**
@@ -283,290 +614,9 @@ public class ManagementEvents implements ModEvent {
     }
 
     /**
-     * @return {@code true} if all slots are grayed out, or {@code unavailable.}
-     */
-    public boolean areAllSlotsUnavailable(boolean applyFillWhatsPresentFilter, boolean isPlayerInventory, boolean toInventory, @Nullable Inventory playerInventory) {
-        int foundQueries = 0;
-
-        if (isPlayerInventory) {
-            for (Slot slot : holder().menu().slots) {
-                if (slot.container != playerInventory) {
-                    continue;
-                }
-
-                if (isExcludedSlot(slot.index)) {
-                    continue;
-                }
-
-                if (searchEvents().search(holder().searchFields().searchText(), slot, false)) {
-                    if (!lockedSlotEvents().isLockedSlot(slot.index) && !(isShulkerBoxScreen() && slot.getItem().is(ItemTags.SHULKER_BOXES))) {
-                        if (!applyFillWhatsPresentFilter || !shouldApplyMatchingFilter() || isPresent(toInventory, slot.getItem())) {
-                            foundQueries++;
-                        }
-                    }
-                }
-            }
-        } else {
-            for (int i = 0; i < holder().container().getContainerSize(); i++) {
-                Slot slot = holder().menu().getSlot(i);
-
-                if (lockedSlotEvents().isLockedSlot(slot.index)) {
-                    continue;
-                }
-
-                if (isExcludedSlot(slot.index)) {
-                    continue;
-                }
-
-                if (searchEvents().search(holder().searchFields().searchText(), slot, false)) {
-                    foundQueries++;
-                }
-            }
-        }
-
-        return foundQueries == 0;
-    }
-
-    /**
-     * @return if the user is attempting to exclude or lock slots.
-     */
-    public boolean isExcludingOrLockingSlots() {
-        return isValidScreen()
-                && (hasSelectSlotsModifierDown() || hasExcludeSlotsModifierDown())
-                && getHoveredSlot(holder().screen()) != null
-                && holder().menu().getCarried().isEmpty();
-    }
-
-    /**
-     * @return {@code true} if the slot is valid to move.
-     */
-    public boolean isHotbarSlot(int totalSlots, int slotIndex) {
-        // If we're in the last 9 slots and hotbar is disabled, return false
-        return slotIndex >= totalSlots - 9;
-    }
-
-    /**
-     * @return {@code true} if the slot is a hotbar slot in the fromInventory.
-     */
-    public boolean isInventoryHotbarSlot(boolean isInventoryScreen, int slotIndex) {
-        // Index 36-44 are hotbar slots in INVENTORY screen.
-        return isInventoryScreen && slotIndex <= 44 && slotIndex >= 36;
-    }
-
-    /**
-     * @return {@code true} if the slot should be excluded entirely.
-     */
-    public boolean isExcludedInventorySlot(int slotIndex) {
-        // Index 5-8 are armor slots. Index 45 is offhand slot. NEVER drop those items.
-        return isInventoryScreen() && (slotIndex <= 8 && slotIndex >= 5 || slotIndex == 45);
-    }
-
-    /**
-     * @return {@code true} if any slot (with the range provided) is filled.
-     * <p>{@code default start = 9, default end = 36}</p>
-     */
-    public boolean isAnySlotFilled(boolean checkHotbar, int start, int end) {
-        for (int i = start; i < (client().management().includingHotbar && checkHotbar ? end + 9 : end); i++) {
-            Slot slot = holder().menu().getSlot(i);
-            if (slot.hasItem()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    /**
-     * @return if a slot should be skipped.
-     */
-    public boolean isExcludedSlot(int slotId) {
-        for (int id : holder().excludedSlots()) {
-            if (slotId == id) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    /**
-     * @return if a stack can be combined/merged.
-     */
-    public boolean canCombine(ItemStack a, ItemStack b) {
-        if (a.isEmpty() || b.isEmpty()) {
-            return false;
-        }
-        if (!a.isStackable()) {
-            return false;
-        }
-        if (!ItemStack.isSameItem(a, b)) {
-            return false;
-        }
-        return ItemStack.isSameItemSameComponents(a, b);
-    }
-
-    /**
-     * Handles smart-moving actions.
-     */
-    public boolean canMoveCursorItem(Slot fromSlot, boolean ignoreComponents, boolean isPlayerInventory) {
-        // Cannot move excluded hotbar slot
-        if (!client().management().includingHotbar && isPlayerInventory && isHotbarSlot(getTotalSlots(), fromSlot.index)) {
-            return false;
-        }
-
-        ItemStack fromStack = fromSlot.getItem();
-        if (hasShiftDown() && !ignoreComponents) {
-            return ItemStack.isSameItemSameComponents(fromStack.copy(), getCursorStack());
-        }
-        return ItemStack.isSameItem(fromStack.copy(), getCursorStack());
-    }
-
-    /**
-     * @return if a stack is in a tag.
-     */
-    public boolean areStacksInSameTag(ItemStack fromStack, ItemStack toStack) {
-        return fromStack.tags().anyMatch(tag -> !isFabricTag(tag.location().toString()) && toStack.is(tag));
-    }
-
-    /**
-     * @return if two stacks match under the current fill filter mode.
-     */
-    public boolean matchesFillFilter(ItemStack fromStack, ItemStack toStack) {
-        boolean areMatching = fromStack.getItem() == toStack.getItem();
-        if (ContainerSyncer.IS_TRACKED_CONTAINER && client().management().containerFiltering && ContainerSyncer.CURRENT_FILTER_TYPE.tag()) {
-            return areStacksInSameTag(fromStack, toStack) || areMatching;
-        }
-        return areMatching;
-    }
-
-    /**
-     * @return true if the item is present in the opposing inventory/container.
-     */
-    public boolean isPresent(boolean toInventory, ItemStack sourceStack) {
-        if (!isContainerScreen()
-                && !isShulkerBoxScreen()
-                && !isDropperDispenserOrHopperScreen()) {
-            return true;
-        }
-
-        if (ContainerSyncer.IS_TRACKED_CONTAINER && client().management().containerFiltering) {
-            if (ContainerSyncer.CURRENT_FILTER_MODE == FilteringMode.CURRENT_STACKS) {
-                return true;
-            }
-            return toInventory || itemMatchesPlaceholder(sourceStack);
-        }
-
-        int containerSize = getContainerSize();
-        int slotSize = getTotalSlots();
-        for (int i = (toInventory ? containerSize : 0); i < (toInventory ? slotSize : containerSize); i++) {
-            ItemStack opposingStack = holder().menu().getSlot(i).getItem();
-            if (!opposingStack.isEmpty() && matchesFillFilter(sourceStack, opposingStack)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    /**
-     * @return true if the stack matches any placeholder in the current tracked container.
-     */
-    public boolean itemMatchesPlaceholder(ItemStack sourceStack) {
-        if (!ContainerSyncer.IS_TRACKED_CONTAINER || !client().management().containerFiltering) {
-            return false;
-        }
-
-        for (ItemStack placeholderStack : ContainerSyncer.getCurrentPlaceholderStacks()) {
-            if (!placeholderStack.isEmpty() && matchesFillFilter(sourceStack, placeholderStack)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    /**
-     * @return if stacks match, and handles bundling.
-     */
-    public boolean areEquivalentSortStacks(ItemStack a, ItemStack b, boolean strictCountMatch) {
-        if (a.isEmpty() || b.isEmpty()) {
-            return a.isEmpty() && b.isEmpty();
-        }
-        boolean sameItem = isBundle(a) || isBundle(b)
-                ? ItemStack.isSameItemSameComponents(a, b)
-                : ItemStack.isSameItem(a, b);
-        return sameItem && (!strictCountMatch || a.getCount() == b.getCount());
-    }
-
-    /**
-     * Performs the {@code click action} to sort items.
-     */
-    public void clickSlot(int slotId) {
-        getMinecraft().gameMode.handleContainerInput(
-                holder().menu().containerId,
-                slotId,
-                0,
-                ContainerInput.PICKUP,
-                getLocalPlayer()
-        );
-    }
-
-    /**
-     * Sends a "swap slot" click packet.
-     */
-    public void sendSwapSlotPacket(int source, int index) {
-        sendClickSlotPacket(source, ContainerInput.PICKUP);
-        sendClickSlotPacket(index, ContainerInput.PICKUP);
-        sendClickSlotPacket(source, ContainerInput.PICKUP);
-    }
-
-    /**
-     * Sends a click slot packet.
-     */
-    public void sendClickSlotPacket(int slotIndex, ContainerInput containerInput) {
-        Minecraft minecraft = getMinecraft();
-        ClientPacketListener packetListener = minecraft.getConnection();
-
-        if (minecraft.player == null || packetListener == null) {
-            return;
-        }
-
-        var handler = minecraft.player.containerMenu;
-        int syncId = handler.containerId;
-        int stateId = handler.getStateId();
-
-        if (containerInput == ContainerInput.THROW) {
-            ItemStack clickedStack = handler.getSlot(slotIndex).getItem();
-            if (!clickedStack.isEmpty()) {
-                minecraft.gameMode.handleContainerInput(syncId, slotIndex, hasDropOnlyOneItemModifierDown() ? 0 : 1, containerInput, minecraft.player);
-            }
-            return;
-        }
-
-        ItemStack carriedStack = handler.getCarried();
-        ItemStack clickedStack = handler.getSlot(slotIndex).getItem();
-
-        HashedPatchMap.HashGenerator hasher = packetListener.decoratedHashOpsGenenerator();
-
-        HashedStack carriedHash = HashedStack.create(carriedStack, hasher);
-        HashedStack clickedHash = HashedStack.create(clickedStack, hasher);
-
-        Int2ObjectOpenHashMap<HashedStack> modifiedStacks = new Int2ObjectOpenHashMap<>();
-        modifiedStacks.put(slotIndex, clickedHash);
-
-        ServerboundContainerClickPacket packet = new ServerboundContainerClickPacket(
-                syncId,
-                stateId,
-                (short) slotIndex,
-                (byte) 0,
-                containerInput,
-                modifiedStacks,
-                carriedHash
-        );
-
-        packetListener.send(packet);
-    }
-
-    /**
      * @return {@code true} if at least one source stack can fill an existing matching destination stack.
      */
-    public boolean hasFillStacksTransferCandidate(boolean isPlayerInventory, @Nullable Inventory playerInventory, boolean toInventory, boolean applyFillWhatsPresentFilter) {
+    private boolean hasFillStacksTransferCandidate(boolean isPlayerInventory, @Nullable Inventory playerInventory, boolean toInventory, boolean applyFillWhatsPresentFilter) {
         ItemStack cursorStack = getCursorStack();
         int containerSize = getContainerSize();
         int totalSlots = getTotalSlots();
@@ -615,55 +665,6 @@ public class ManagementEvents implements ModEvent {
         }
 
         return false;
-    }
-
-    /**
-     * @return true when matching-only filtering should be applied.
-     */
-    public boolean shouldApplyMatchingFilter() {
-        if (ContainerSyncer.IS_TRACKED_CONTAINER && client().management().containerFiltering) {
-            return ContainerSyncer.CURRENT_FILTER_MODE == FilteringMode.MATCHING;
-        }
-        return client().isFiltering();
-    }
-
-    /**
-     * @return true when fill-stacks-only behavior should be applied.
-     */
-    public boolean shouldFillStacksOnly() {
-        if (ContainerSyncer.IS_TRACKED_CONTAINER && client().management().containerFiltering) {
-            return ContainerSyncer.CURRENT_FILTER_MODE == FilteringMode.CURRENT_STACKS;
-        }
-        return client().isFillingCurrentStacks();
-    }
-
-    /**
-     * @return total free space in matching destination stacks in the target range.
-     */
-    public int getDestinationFreeSpaceForStack(ItemStack sourceStack, int toStart, int toEnd) {
-        int totalFreeSpace = 0;
-        for (int j = toStart; j < toEnd; j++) {
-            Slot toSlot = holder().menu().getSlot(j);
-            ItemStack toStack = toSlot.getItem();
-            if (toStack.isEmpty()) {
-                continue;
-            }
-            if (ContainerSyncer.IS_TRACKED_CONTAINER
-                    && client().management().containerFiltering
-                    && ContainerSyncer.CURRENT_FILTER_MODE == FilteringMode.CURRENT_STACKS
-                    && !itemMatchesPlaceholder(toStack)) {
-                continue;
-            }
-            if (!ItemStack.isSameItemSameComponents(sourceStack, toStack)) {
-                continue;
-            }
-            int maxStackSize = Math.min(toStack.getMaxStackSize(), toSlot.getMaxStackSize(toStack));
-            int freeSpace = maxStackSize - toStack.getCount();
-            if (freeSpace > 0) {
-                totalFreeSpace += freeSpace;
-            }
-        }
-        return totalFreeSpace;
     }
 
     /**
@@ -729,41 +730,6 @@ public class ManagementEvents implements ModEvent {
         }
 
         return filledSlots == (inventory ? inventorySize : containerSize);
-    }
-
-    /**
-     * @return the temporary slots (specifically for bundles).
-     */
-    public int findTemporaryEmptySlotForBundle(int a, int b, List<Integer> allowedSlots) {
-        for (int i : allowedSlots) {
-            if (i == a || i == b) {
-                continue;
-            }
-
-            if (!holder().menu().slots.get(i).hasItem()) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    /**
-     * @return a temporary empty slot for parking the carried stack.
-     */
-    public int findTemporaryEmptySlotForCursor() {
-        for (Slot slot : holder().menu().slots) {
-            if (slot.hasItem()) {
-                continue;
-            }
-            if (isExcludedSlot(slot.index)) {
-                continue;
-            }
-            if (client().lockedSlots().lockedSlots && lockedSlotEvents().isLockedSlot(slot.index)) {
-                continue;
-            }
-            return slot.index;
-        }
-        return -1;
     }
 
     @Override

@@ -83,7 +83,7 @@ public class QuickEquipEvents extends ManagementEvents {
      */
     public void quickEquipItem() {
         AbstractContainerMenu menu = holder().menu();
-        if (!client().management().quickEquip || holder().getHoveredSlotWidget() == null || !isValidMenuForQuickEquipping(menu) || (client().management().dragSorting && hasSelectSlotsModifierDown())) {
+        if (!client().management().quickEquip || !getCursorStack().isEmpty() || holder().getHoveredSlotWidget() == null || !isValidMenuForQuickEquipping(menu) || (client().management().dragSorting && hasSelectSlotsModifierDown())) {
             return;
         }
 
