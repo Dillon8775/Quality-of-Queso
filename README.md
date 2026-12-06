@@ -85,13 +85,13 @@
             </table>
             <table>
                 <tr>
-                    <th>❗Exclude Entries</th>
                     <th>📝 Match Case Searching</th>
+                    <th>❗Exclude Entries</th>
                     <th>📦 Search Inside Transportables</th>
                 </tr>
                 <tr>
-                    <td><img alt = "Exclude" width="250" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/searching/exclude.gif?raw=true"></td>
                     <td><img alt = "Match Case" width="250" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/searching/match_case.gif?raw=true"></td>
+                    <td><img alt = "Exclude" width="250" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/searching/exclude.gif?raw=true"></td>
                     <td><img alt = "Search Inside Transportables" width="250" src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/searching/transportables.gif?raw=true"></td>
                 </tr>
             </table>
@@ -570,7 +570,7 @@
 
 <details>
     <summary>
-        <h3>🛡️️Enhanced Durability Tooltips</h3>
+        <h3>🌟 Enhanced Durability Tooltips</h3>
     </summary>
         <ul>
             <li>Colors durability tooltips with different display settings</li>
