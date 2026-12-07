@@ -1,6 +1,6 @@
 <img alt = "Quality of Queso Logo" src="https://cdn.modrinth.com/data/cached_images/2036f37bb9bdfd992031d2b2e152db5186bd0025.png">
 
----
+<hr>
 
 <div align="center">
     <h2>Chest searching, precise inventory management, and more!</h2>
@@ -28,7 +28,7 @@
     </a>
 </div>
 
----
+<hr>
 
 <div align="center">
     <h2>Features include:</h2>
@@ -43,11 +43,11 @@
         </ul>
 </div>
 
----
+<hr>
 
 <div align="center">
 
-# 📃 Main Features 📜
+<h1>📃 Main Features 📜</h1>
 
 <details>
     <summary>
@@ -525,11 +525,11 @@
         </details>
 </details>
 
----
+<hr>
 
-# Other Features
+<h1>Other Features</h1>
 
-## UI
+<h2>UI</h2>
 
 <details>
     <summary>
@@ -674,9 +674,9 @@
         </div>
 </details>
 
----
+<hr>
 
-## Dings
+<h2>Dings</h2>
 
 <details>
     <summary>
@@ -727,9 +727,9 @@
         </div>
 </details>
 
----
+<hr>
 
-## Ease-of-Access
+<h2>Ease-of-Access</h2>
 
 <details>
     <summary>
@@ -802,9 +802,9 @@
         </div>
 </details>
 
----
+<hr>
 
-## Miscellaneous
+<h2>Miscellaneous</h2>
 
 <details>
     <summary>
@@ -970,30 +970,45 @@
 
 </div>
 
----
+<hr>
 
-## 🌐 This mod is *mostly client-side.* The only features that are server-dependent are:
+<h2>This mod is <i>mostly client-side.</i> The only features that are server-dependent are:</h2>
+
 - Item Frame Searching
-- Locking Slots in shulker boxes *(locking slots in any other container is 100% client-side and stored per world, per server)*
+<br>
+- Locking Slots in shulker boxes <i>(locking slots in any other container is 100% client-side and stored per world, per server)</i>
+<br>
 - Filtered shulker boxes
-- [Locking the player's inventory](https://modrinth.com/mod/quality-of-queso/version/LJpYSozL)
+<br>
+- <a href="https://modrinth.com/mod/quality-of-queso/version/LJpYSozL">Locking the player's inventory</a>
 
----
-# ⚠️ Version Support
-### All new Quality of Queso features are kept *up-to-date* with Minecraft's latest version.
-#### Older version support was discontinued after [Quality of Queso version 1.7.12](https://modrinth.com/mod/quality-of-queso/versions?g=1.21.1&g=1.20.1).
-- Any feature added after this version *is* not, and *will* not be present in older verisons of Minecraft.
+<hr>
 
----
+<h1>⚠️ Version Support</h1>
 
-Created by Dillon8775 and [MannyQUESO](https://www.youtube.com/@MannyQUESO).
+<h3>All new Quality of Queso features are kept <i>up-to-date</i> with Minecraft's latest version.</h3>
 
-#### All rights reserved unless explicitly stated.
+<h4>Older version support was discontinued after <a href="https://modrinth.com/mod/quality-of-queso/versions?g=1.21.1&g=1.20.1">Quality of Queso version 1.7.12</a>.</h4>
+
+Any feature added after this version <i>is</i> not, and <i>will</i> not be present in older verisons of Minecraft.
+
+<hr>
+
+<h4>All rights reserved unless explicitly stated.</h4>
 
 Some ideas were inspired by other mods, which include:
-- [Inventory Management](https://modrinth.com/mod/inventory-management) and [Client Sort](https://modrinth.com/mod/clientsort) (fill stacks feature)
-- [Quark](https://modrinth.com/mod/quark) (armor status and item count)
+<br>
+- <a href="https://modrinth.com/mod/inventory-management">Inventory Management</a> and <a href="https://modrinth.com/mod/clientsort">Client Sort</a> (fill stacks feature)
+<br>
+- <a href="https://modrinth.com/mod/quark">Quark</a> (armor status and item count)
+<br><br>
 
-All management sounds are *not mine,* they are **Mojang's.** These include:
-- The bundle noises
-- The old opening/closing of door sounds (for locking slots)
+All management sounds are <i>not mine,</i> they are <b>Mojang's.</b> These include:
+<br>
+- Bundle noises
+<br>
+- Old opening/closing of door sounds (for locking slots)
+
+<hr>
+
+Created by Dillon8775 and <a href="https://www.youtube.com/@MannyQUESO">MannyQUESO</a>.
