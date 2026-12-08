@@ -127,7 +127,7 @@ githubRelease {
     owner = "Dillon8775"
     repo = "Quality-of-Queso"
 
-    tagName = "v${mod_version}"
+    tagName = "${mod_version}-${mc_version}"
     releaseName = "${mod_name} ${mod_version}"
 
     targetCommitish = project.findProperty("mc_version") ?: "main"
@@ -141,7 +141,7 @@ githubRelease {
 
     releaseAssets.from(
             tasks.named("jar"),
-            // project(":neoforge").tasks.named("jar", Jar).flatMap { it.archiveFile },
+            project(":neoforge").tasks.named("jar", Jar).flatMap { it.archiveFile },
             tasks.named("sourcesJar"),
             tasks.named("javadocJar")
     )
