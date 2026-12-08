@@ -1001,7 +1001,7 @@ Some ideas were inspired by other mods, which include:
 - <a href="https://modrinth.com/mod/inventory-management">Inventory Management</a> and <a href="https://modrinth.com/mod/clientsort">Client Sort</a> (fill stacks feature)
 <br>
 - <a href="https://modrinth.com/mod/quark">Quark</a> (armor status and item count)
-<br><br>
+<br>
 
 All management sounds are <i>not mine,</i> they are <b>Mojang's.</b> These include:
 <br>

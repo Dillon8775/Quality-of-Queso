@@ -5,6 +5,7 @@ plugins {
     alias libs.plugins.fabricLoom
     alias libs.plugins.curseForgeGradle
     alias libs.plugins.modrinthMinotaur
+    alias libs.plugins.githubRelease
 }
 
 apply from: rootProject.file('repositories.gradle')
@@ -116,4 +117,39 @@ modrinth {
         required.project "dillon-lib"
     }
     environment = "client_only_server_optional"
+}
+
+evaluationDependsOn(":neoforge")
+
+githubRelease {
+    token = project.findProperty("github.token") ?: System.getenv("GITHUB_TOKEN") ?: "none"
+
+    owner = "Dillon8775"
+    repo = rootProject.name
+
+    tagName = "v${mod_version}"
+    releaseName = "${mod_name} ${mod_version}"
+
+    targetCommitish = project.findProperty("mc_version") ?: "main"
+
+    generateReleaseNotes = true
+    body = rootProject.file("${changelog_file}").text
+
+    draft = false
+    prerelease = false
+    overwrite = false
+
+    releaseAssets.from(
+            tasks.named("jar"),
+            // project(":neoforge").tasks.named("jar", Jar).flatMap { it.archiveFile },
+            tasks.named("sourcesJar"),
+            tasks.named("javadocJar")
+    )
+}
+
+tasks.named("githubRelease") {
+    dependsOn(
+            ":fabric:build",
+            ":neoforge:build"
+    )
 }

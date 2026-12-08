@@ -5,6 +5,7 @@ plugins {
     id 'net.neoforged.moddev'
     alias libs.plugins.curseForgeGradle
     alias libs.plugins.modrinthMinotaur
+    alias libs.plugins.githubRelease
 }
 
 apply from: rootProject.file('repositories.gradle')
