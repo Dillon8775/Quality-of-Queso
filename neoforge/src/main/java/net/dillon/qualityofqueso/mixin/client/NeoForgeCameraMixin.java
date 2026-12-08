@@ -18,8 +18,8 @@ public abstract class NeoForgeCameraMixin {
     /**
      * NeoForge/Minecraft 26+ moved enabled FOV calculations to the overload with {@code useFovSetting}.
      */
-    @Inject(method = "modifyFovBasedOnDeathOrFluid(FFZ)F", at = @At("HEAD"), cancellable = true, require = 0)
-    private void cancelFluidFOV(float partialTicks, float fov, boolean useFovSetting, CallbackInfoReturnable<Float> cir) {
+    @Inject(method = "modifyFovBasedOnDeathOrFluid", at = @At("HEAD"), cancellable = true, require = 0)
+    private void cancelFluidFOV(float partialTicks, float fov, CallbackInfoReturnable<Float> cir) {
         cancelFluidFov(this.getFluidInCamera(), fov, cir);
     }
 }
