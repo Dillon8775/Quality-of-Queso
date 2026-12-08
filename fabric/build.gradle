@@ -125,7 +125,7 @@ githubRelease {
     token = project.findProperty("github.token") ?: System.getenv("GITHUB_TOKEN") ?: "none"
 
     owner = "Dillon8775"
-    repo = rootProject.name
+    repo = "Quality-of-Queso"
 
     tagName = "v${mod_version}"
     releaseName = "${mod_name} ${mod_version}"
