@@ -68,7 +68,7 @@ public class MainMenuScreen extends DillonLibScreen {
      * @return the list of all loaded pro tips.
      */
     private static List<String> loadProTips() {
-        try (var reader = getMinecraft()
+        try (var reader = ClientTasks.getMinecraft()
                 .getResourceManager()
                 .openAsReader(
                         qoqIdentifier("texts/pro_tips.txt")

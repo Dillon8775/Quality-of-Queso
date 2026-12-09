@@ -3,7 +3,7 @@ package net.dillon.qualityofqueso.command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
-import net.dillon.dillonlib.client.command.ClientCommandFeedback;
+import net.dillon.dillonlib.command.ClientCommandFeedback;
 import net.dillon.qualityofqueso.timer.Alarm;
 import net.dillon.qualityofqueso.timer.Timers;
 import net.minecraft.commands.arguments.IntegerArgument;

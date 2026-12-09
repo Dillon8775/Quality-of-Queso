@@ -1,11 +1,11 @@
 package net.dillon.qualityofqueso.mixin.client;
 
-import com.mojang.blaze3d.platform.InputConstants;
 import net.dillon.qualityofqueso.event.QuesoScreenHolder;
 import net.dillon.qualityofqueso.event.management.ManagementEvents;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -28,8 +28,8 @@ public class NeoForgeAbstractContainerScreenMixin {
     /**
      * Utility class for NeoForged, because mappings are different here.
      */
-    @Redirect(method = "keyPressed", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/KeyMapping;isActiveAndMatches(Lcom/mojang/blaze3d/platform/InputConstants$Key;)Z", ordinal = 2))
-    private boolean preventDroppingInFull(KeyMapping original, InputConstants.Key key) {
+    @Redirect(method = "keyPressed", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/KeyMapping;isActiveAndMatches(Lnet/minecraft/client/input/KeyEvent;)Z", ordinal = 2))
+    private boolean preventDroppingInFull(KeyMapping original, KeyEvent key) {
         boolean bl = original.isActiveAndMatches(key);
         return client().management().quickDrop.enabled() ? bl && !Minecraft.getInstance().hasShiftDown() : bl;
     }

@@ -70,8 +70,8 @@ public class ModHelper {
     public static boolean isServerBlacklisted() {
         Minecraft minecraft = getMinecraft();
 
-        // If the current server is null, not blacklisted, return false
-        if (minecraft.getCurrentServer() == null) {
+        // If the client isn't constructed yet or the current server is null, not blacklisted, return false
+        if (minecraft == null || minecraft.getCurrentServer() == null) {
             return false;
         } else if (minecraft.getCurrentServer().ip == null) { // If the IP is null, not blacklisted, return false
             return false;
@@ -79,13 +79,6 @@ public class ModHelper {
 
         // Search through the blacklisted servers lists, and see if current IP address is in the list. Return true if present
         return client().general().blacklistedServers.contains(minecraft.getCurrentServer().ip);
-    }
-
-    /**
-     * @return if the player is on a server.
-     */
-    public static boolean isOnServer() {
-        return !(getMinecraft().getCurrentServer() == null);
     }
 
     /**

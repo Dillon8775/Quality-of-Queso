@@ -4,6 +4,8 @@ import net.blay09.mods.balm.Balm;
 import net.blay09.mods.balm.core.BalmRegistrars;
 import net.dillon.dillonlib.annotation.Dill;
 import net.dillon.dillonlib.annotation.DillEnv;
+import net.dillon.dillonlib.command.ReloadCommonConfigCommand;
+import net.dillon.dillonlib.platform.Platforms;
 import net.dillon.dillonlib.platform.info.Release;
 import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.option.ModCommonOptions;
@@ -23,9 +25,13 @@ public class CommonMain {
     public static Set<String> MOD_IDS = new TreeSet<>();
 
     /**
-     * Initializes common (or server)-side features.
+     * Initializes common (or server)-side features, and client-side features if environment is running on client.
      */
-    public static void initialize(BalmRegistrars registrars) {
+    public static void initializeAndC(BalmRegistrars registrars) {
+        if (Platforms.getUniversalPlatform().isEnvironmentClient()) {
+            ClientMain.cInitialize(registrars);
+        }
+
         ModSoundEvents.registerCommonSounds(registrars);
 
         registerPackets();
@@ -51,5 +57,10 @@ public class CommonMain {
      */
     private static void loadCommonConfigs() {
         ModCommonOptions.INSTANCE.load();
+
+        ReloadCommonConfigCommand.createReloadableForCommon(
+                ModConstants.MOD_ID,
+                ModCommonOptions.INSTANCE
+        );
     }
 }

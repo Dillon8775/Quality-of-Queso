@@ -2,7 +2,8 @@ package net.dillon.qualityofqueso.timer;
 
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
-import net.dillon.dillonlib.client.command.ClientCommandFeedback;
+import net.dillon.dillonlib.command.ClientCommandFeedback;
+import net.dillon.dillonlib.command.ClientSuggestions;
 import net.dillon.dillonlib.util.TickValue;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.player.LocalPlayer;
@@ -404,12 +405,12 @@ public class Timers {
     private static <T extends Timer, S> RequiredArgumentBuilder<S, String> nameArgument(List<T> timers, boolean create) {
         RequiredArgumentBuilder<S, String> name = RequiredArgumentBuilder.argument(NAME_ARGUMENT, StringArgument.string());
         if (!create) {
-            name.suggests((context, builder) -> {
+            name.suggests(ClientSuggestions.of((context, builder) -> {
                 for (T timer : timers) {
                     builder.suggest(quoted(timer.name, false));
                 }
                 return builder.buildFuture();
-            });
+            }));
         }
         return name;
     }
@@ -454,10 +455,10 @@ public class Timers {
      */
     private static <S> RequiredArgumentBuilder<S, String> timeArgument(String argument, Set<String> suggestions) {
         return RequiredArgumentBuilder.<S, String>argument(argument, StringArgument.word())
-                .suggests((context, builder) -> {
+                .suggests(ClientSuggestions.of((context, builder) -> {
                     suggestions.forEach(builder::suggest);
                     return builder.buildFuture();
-                });
+                }));
     }
 
     /**

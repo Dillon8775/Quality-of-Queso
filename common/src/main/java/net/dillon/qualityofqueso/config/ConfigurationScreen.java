@@ -9,8 +9,6 @@ import dev.isxander.yacl3.gui.image.ImageRendererManager;
 import dev.isxander.yacl3.gui.image.impl.AnimatedDynamicTextureImage;
 import dev.isxander.yacl3.mixin.TabNavigationBarAccessor;
 import net.dillon.dillonlib.client.component.TextureBuilder;
-import net.dillon.dillonlib.util.YaclOneConfigBridge;
-import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.helper.ModHelper;
 import net.dillon.qualityofqueso.mixin.client.accessor.YaclScrollableNavigationBarInvoker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -71,10 +69,7 @@ public class ConfigurationScreen {
                                         );
                             });
                 })
-                .save(() -> {
-                    ModHelper.saveAndApplyChanges();
-                    YaclOneConfigBridge.reparse(ModConstants.MOD_ID, configScreen());
-                })
+                .save(ModHelper::saveAndApplyChanges)
                 .build();
     }
 

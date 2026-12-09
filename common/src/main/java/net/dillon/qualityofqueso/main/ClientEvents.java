@@ -7,8 +7,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.*;
 
-import static net.dillon.dillonlib.task.ClientTasks.executeIfClientPlayer;
-import static net.dillon.dillonlib.task.ClientTasks.getCurrentServerIp;
+import static net.dillon.dillonlib.task.ClientTasks.*;
 import static net.dillon.qualityofqueso.helper.ModConstants.MOD_INFO;
 import static net.dillon.qualityofqueso.helper.ModHelper.*;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;

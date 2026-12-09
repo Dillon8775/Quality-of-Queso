@@ -4,7 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.blay09.mods.kuma.api.KeyModifier;
 import net.blay09.mods.kuma.api.Kuma;
 import net.blay09.mods.kuma.api.ManagedKeyMapping;
-import net.dillon.dillonlib.client.command.ClientCommandFeedback;
+import net.dillon.dillonlib.command.ClientCommandFeedback;
 import net.dillon.dillonlib.util.TickValue;
 import net.dillon.qualityofqueso.option.ModClientOptions;
 import net.minecraft.ChatFormatting;

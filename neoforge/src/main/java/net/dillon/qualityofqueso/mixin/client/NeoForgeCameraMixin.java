@@ -13,13 +13,13 @@ import static net.dillon.qualityofqueso.helper.ModHelper.cancelFluidFov;
 @Mixin(Camera.class)
 public abstract class NeoForgeCameraMixin {
     @Shadow
-    public abstract FogType getFluidInCamera();
+    public abstract FogType getFogType();
 
     /**
      * NeoForge/Minecraft 26+ moved enabled FOV calculations to the overload with {@code useFovSetting}.
      */
     @Inject(method = "modifyFovBasedOnDeathOrFluid", at = @At("HEAD"), cancellable = true, require = 0)
     private void cancelFluidFOV(float partialTicks, float fov, CallbackInfoReturnable<Float> cir) {
-        cancelFluidFov(this.getFluidInCamera(), fov, cir);
+        cancelFluidFov(this.getFogType(), fov, cir);
     }
 }

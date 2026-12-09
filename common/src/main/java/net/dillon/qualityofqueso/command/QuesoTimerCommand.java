@@ -1,7 +1,7 @@
 package net.dillon.qualityofqueso.command;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import net.dillon.dillonlib.client.command.ClientCommandFeedback;
+import net.dillon.dillonlib.command.ClientCommandFeedback;
 import net.dillon.dillonlib.util.TickValue;
 import net.dillon.qualityofqueso.timer.Timer;
 import net.dillon.qualityofqueso.timer.Timers;

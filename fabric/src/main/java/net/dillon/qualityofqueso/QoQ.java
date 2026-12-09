@@ -10,6 +10,6 @@ public class QoQ implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        Balm.initializeMod(ModConstants.MOD_ID, FabricLoadContext.INSTANCE, CommonMain::initialize);
+        Balm.initializeMod(ModConstants.MOD_ID, FabricLoadContext.INSTANCE, CommonMain::initializeAndC);
     }
 }

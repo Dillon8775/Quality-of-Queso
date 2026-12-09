@@ -13,6 +13,6 @@ public final class QoQ {
 
     public QoQ(ModContainer container, IEventBus modEventBus) {
         final var context = new NeoForgeLoadContext(container, modEventBus);
-        Balm.initializeMod(ModConstants.MOD_ID, context, CommonMain::initialize);
+        Balm.initializeMod(ModConstants.MOD_ID, context, CommonMain::initializeAndC);
     }
 }

@@ -22,7 +22,7 @@ public class NeoForgeFogRendererMixin {
      * Removes fog from the game when using the keybind.
      */
     @Inject(method = "setupFog", at = @At("RETURN"), locals = LocalCapture.CAPTURE_FAILHARD)
-    private void modifyFogEnd(Camera camera, int renderDistanceInChunks, DeltaTracker deltaTracker, float darkenWorldAmount, ClientLevel level, CallbackInfoReturnable<FogData> cir, float partialTickTime, float renderDistanceInBlocks, FogType fogType, Entity entity, FogData fog, FogEnvironment f, float renderDistanceFogSpan) {
+    private void modifyFogEnd(Camera camera, int renderDistanceInChunks, DeltaTracker deltaTracker, float darkenWorldAmount, ClientLevel level, boolean shouldCreateBossFog, CallbackInfoReturnable<FogData> cir, float partialTickTime, float renderDistanceInBlocks, FogType fogType, Entity entity, FogData fog, FogEnvironment chosenEnvironment, float renderDistanceFogSpan) {
         ModHelper.handleFog(entity, fogType, fog);
     }
 }

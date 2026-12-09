@@ -88,7 +88,6 @@
   "qualityofqueso.custom_item_groups_command.help": "Simply add items as if you were giving them to yourself. Click here to open an item generator to add items with special components! (the \"Example Group\" is never added to the game).",
   "qualityofqueso.custom_item_groups_command.help.tooltip": "Open the item generator to add items with special components! Copy the item from the command box and add it to the list.",
   "qualityofqueso.custom_item_groups_command.open_file": "Click here to open custom_item_groups.json if it hasn't opened already.",
-  "qualityofqueso.custom_item_groups_command.more": "Type /queso_custom_item_groups and space for more parameters!",
   "qualityofqueso.custom_item_groups_command.restart_required": "You will have to restart your game to see your new item group(s)!",
   "qualityofqueso.custom_item_groups_command.already_exists": "An item group with this name already exists!",
   "qualityofqueso.custom_item_groups_command.doesnt_exist": "An item group with that name doesn't exist.",
