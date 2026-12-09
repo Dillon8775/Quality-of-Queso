@@ -16,3 +16,16 @@ subprojects {
         }
     }
 }
+
+tasks.register('publishAll') {
+    group = 'publishing'
+    description = 'Publishes all mods to Modrinth, CurseForge, and GitHub.'
+
+    dependsOn(
+            ':neoforge:curseforge',
+            ':neoforge:modrinth',
+            ':fabric:curseforge',
+            ':fabric:modrinth',
+            ':fabric:githubRelease'
+    )
+}
