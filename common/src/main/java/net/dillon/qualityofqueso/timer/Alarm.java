@@ -23,7 +23,12 @@ public class Alarm extends Timer {
         return ID;
     }
 
+    @Override
     public String formattedDisplay() {
+        if (ticks == 0) {
+            return "Finished!";
+        }
+
         return hour + ":" + String.format("%02d", minute) + period;
     }
 }

@@ -112,7 +112,7 @@ public class SearchEvents extends ManagementEvents {
         // InventoryScreen should always keep its own hotbar/include behavior.
         if (!client().management().includingHotbar
                 && isHotbarSlot(holder().menu().slots.size(), dropping ? slot.index + 1 : slot.index)
-                && (!dropping || !isInventoryScreen() || slot.index != 45)) {
+                && (!dropping || !isInventoryScreen() || slot.index != INVENTORY_OFFHAND_SLOT_INDEX)) {
             boolean applyHotbarFilter = client().misc().searchInventory || isInventoryScreen();
             if (applyHotbarFilter) {
                 return false;

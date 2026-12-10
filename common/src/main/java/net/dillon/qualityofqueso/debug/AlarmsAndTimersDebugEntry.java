@@ -1,6 +1,5 @@
 package net.dillon.qualityofqueso.debug;
 
-import net.dillon.dillonlib.util.TickValue;
 import net.dillon.qualityofqueso.timer.Alarm;
 import net.dillon.qualityofqueso.timer.Stopwatch;
 import net.dillon.qualityofqueso.timer.Timer;
@@ -28,8 +27,10 @@ public class AlarmsAndTimersDebugEntry extends ModDebugEntry {
             String name = alarm.name;
             displayer.addFactToGroup(
                     ModDebugScreenEntries.ALARMS_AND_TIMERS_GROUP,
-                    client().dingsAndAlarms().showTimeUntilAlarmSounds ? name + " (" + new TickValue(alarm.ticks).formattedFromTick() + ")" : name,
-                    fact -> fact.value(alarm.formattedDisplay())
+                    client().dingsAndAlarms().showTimeUntilAlarmSounds ? name + " (" + alarm.formattedFromTick() + ")" : name,
+                    fact -> fact.value(
+                            alarm.formattedDisplay()
+                    )
             );
         }
 
@@ -38,8 +39,7 @@ public class AlarmsAndTimersDebugEntry extends ModDebugEntry {
                     ModDebugScreenEntries.ALARMS_AND_TIMERS_GROUP,
                     timer.name,
                     fact -> fact.value(
-                            new TickValue(timer.ticks).formattedFromTick()
-                                    + timer.pausedLabel()
+                            timer.formattedDisplay()
                     )
             );
         }
@@ -49,10 +49,7 @@ public class AlarmsAndTimersDebugEntry extends ModDebugEntry {
                     ModDebugScreenEntries.ALARMS_AND_TIMERS_GROUP,
                     stopwatch.name,
                     fact -> fact.value(
-                            new TickValue.TimeFormatter(new TickValue(stopwatch.ticks))
-                                    .includeMilliseconds(client().dingsAndAlarms().msForStopwatches)
-                                    .build()
-                                    + stopwatch.pausedLabel()
+                            stopwatch.formattedDisplay()
                     )
             );
         }

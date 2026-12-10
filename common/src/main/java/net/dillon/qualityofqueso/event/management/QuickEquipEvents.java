@@ -29,7 +29,14 @@ public class QuickEquipEvents extends ManagementEvents {
      * @return {@code true} if the hovered item is a {@code quickly equippable item.}
      */
     public boolean isQuicklyEquippable(ItemStack stack) {
-        return stack.has(DataComponents.EQUIPPABLE) || isNotEquippable(stack);
+        return isEquippable(stack) || isNotEquippable(stack);
+    }
+
+    /**
+     * @return if {@code stack} is equippable.
+     */
+    public boolean isEquippable(ItemStack stack) {
+        return stack.has(DataComponents.EQUIPPABLE);
     }
 
     /**
@@ -96,6 +103,10 @@ public class QuickEquipEvents extends ManagementEvents {
 
         Slot hoveredSlot = hoveredSlotWidget.slot();
         ItemStack stack = hoveredSlot.getItem();
+
+        if (isOffhandSlot(hoveredSlot.index) && !isEquippable(stack)) {
+            return;
+        }
 
         // Check if item isn't equippable
         boolean notEquippable = isNotEquippable(stack);

@@ -39,6 +39,8 @@ import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
  * Holds all management, searching and other feature event classes.
  */
 public class ManagementEvents implements ModEvent {
+    public static final int INVENTORY_OFFHAND_SLOT_INDEX = 45;
+
     private final QuesoScreenHolder screen;
 
     private SearchEvents searchEvents;
@@ -206,12 +208,28 @@ public class ManagementEvents implements ModEvent {
     }
 
     /**
+     * @return {@code true} if slot is offhand slot.
+     */
+    public boolean isOffhandSlot(int slotIndex) {
+        // Index 45 is offhand slot.
+        return slotIndex == INVENTORY_OFFHAND_SLOT_INDEX;
+    }
+
+    /**
+     * @return {@code true} if slot is armor slot.
+     */
+    public boolean isArmorSlot(int slotIndex) {
+        // Index 5-8 are armor slots.
+        return slotIndex <= 8 && slotIndex >= 5;
+    }
+
+    /**
      * @return {@code true} if the slot is a hotbar slot in the fromInventory.
      */
     public boolean isInventoryHotbarSlot(boolean isInventoryScreen, int slotIndex) {
         // Index 36-44 are hotbar slots in INVENTORY screen.
         return isInventoryScreen
-                && slotIndex <= 44
+                && slotIndex < INVENTORY_OFFHAND_SLOT_INDEX
                 && slotIndex >= 36;
     }
 
@@ -221,7 +239,7 @@ public class ManagementEvents implements ModEvent {
     public boolean isExcludedInventorySlot(int slotIndex) {
         // Index 5-8 are armor slots. Index 45 is offhand slot. NEVER drop those items.
         return isInventoryScreen()
-                && (slotIndex <= 8 && slotIndex >= 5 || slotIndex == 45);
+                && (isArmorSlot(slotIndex) || isOffhandSlot(slotIndex));
     }
 
     /**

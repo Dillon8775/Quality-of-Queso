@@ -75,6 +75,13 @@ public class QuesoStopwatchCommand {
     }
 
     /**
+     * Restarts a stopwatch.
+     */
+    private static <S> int restart(S source, Function<S, ClientCommandFeedback> feedback, String name) {
+        return Timers.restartTicker(feedback.apply(source), name, STOPWATCHES, Stopwatch.ID);
+    }
+
+    /**
      * Registers the {@code /stopwatch} command.
      */
     public static <S> LiteralArgumentBuilder<S> create(Function<S, ClientCommandFeedback> feedback) {
@@ -85,6 +92,18 @@ public class QuesoStopwatchCommand {
                                                 context.getSource(),
                                                 feedback
                                         )
+                                )
+                )
+                .then(
+                        LiteralArgumentBuilder.<S>literal("restart")
+                                .then(
+                                        Timers.<S>stopwatchNameArgument(false)
+                                                .executes(context -> restart(
+                                                                context.getSource(),
+                                                                feedback,
+                                                                getName(context)
+                                                        )
+                                                )
                                 )
                 )
                 .then(

@@ -32,7 +32,7 @@ public class GeneralCategory {
                                         Option.<Boolean>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.enable_mod"))
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.enable_mod.description")))
-                                                .binding(true, () -> common().enableMod, v ->common().enableMod = v)
+                                                .binding(true, () -> common().enableMod, v -> common().enableMod = v)
                                                 .controller(TickBoxControllerBuilder::create)
                                                 .build()
                                 )

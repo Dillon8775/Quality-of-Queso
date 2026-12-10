@@ -47,6 +47,13 @@ public class QuesoTimerCommand {
     }
 
     /**
+     * Restarts a timer.
+     */
+    private static <S> int restart(S source, Function<S, ClientCommandFeedback> feedback, String name) {
+        return Timers.restartTicker(feedback.apply(source), name, TIMERS, Timer.ID);
+    }
+
+    /**
      * @throws IllegalArgumentException when unit is invalid.
      */
     private static void throwUnitException(String unit) {
@@ -109,6 +116,18 @@ public class QuesoTimerCommand {
                                                 context.getSource(),
                                                 feedback
                                         )
+                                )
+                )
+                .then(
+                        LiteralArgumentBuilder.<S>literal("restart")
+                                .then(
+                                        Timers.<S>timeNameArgument(false)
+                                                .executes(context -> restart(
+                                                                context.getSource(),
+                                                                feedback,
+                                                                getName(context)
+                                                        )
+                                                )
                                 )
                 )
                 .then(

@@ -5,6 +5,7 @@ import dev.isxander.yacl3.api.Option;
 import dev.isxander.yacl3.api.OptionDescription;
 import dev.isxander.yacl3.api.OptionGroup;
 import dev.isxander.yacl3.api.controller.EnumControllerBuilder;
+import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
 import net.dillon.dillonlib.client.component.DebugBuilder;
 import net.dillon.dillonlib.client.component.LibDebugScreenEntry;
 import net.dillon.qualityofqueso.debug.ModDebugScreenEntries;
@@ -13,6 +14,8 @@ import net.minecraft.client.gui.components.debug.DebugScreenEntryStatus;
 import net.minecraft.network.chat.Component;
 
 import static net.dillon.dillonlib.task.ClientTasks.getMinecraft;
+import static net.dillon.qualityofqueso.config.ConfigurationScreen.setOptionAvailable;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
 
 /**
  * The debug text category for the {@link ConfigurationScreen}.
@@ -20,6 +23,13 @@ import static net.dillon.dillonlib.task.ClientTasks.getMinecraft;
 public class DebugTextCategory {
 
     protected static ConfigCategory create() {
+        Option<Boolean> msForLocalTime = Option.<Boolean>createBuilder()
+                .name(Component.translatable("qualityofqueso.options.ms_for_local_time"))
+                .description(OptionDescription.of(Component.translatable("qualityofqueso.options.ms_for_local_time.description")))
+                .binding(false, () -> client().misc().msForLocalTime, v -> client().misc().msForLocalTime = v)
+                .controller(TickBoxControllerBuilder::create)
+                .build();
+
         return ConfigCategory.createBuilder()
                 .name(Component.translatable("qualityofqueso.options.title.debug_text"))
                 .tooltip(Component.translatable("qualityofqueso.options.debug_text.tooltip"))
@@ -83,11 +93,22 @@ public class DebugTextCategory {
                                         )
                                 )
                                 .option(
-                                        debugEntryOption(
+                                        debugEntryOptionBuilder(
                                                 Component.translatable("qualityofqueso.options.local_time"),
                                                 OptionDescription.of(Component.translatable("qualityofqueso.options.local_time.description")),
                                                 ModDebugScreenEntries.LOCAL_TIME
                                         )
+                                                .addListener((controller, event) ->
+                                                        setOptionAvailable(
+                                                                event,
+                                                                () -> !controller.pendingValue().equals(DebugScreenEntryStatus.NEVER),
+                                                                msForLocalTime
+                                                        )
+                                                )
+                                                .build()
+                                )
+                                .option(
+                                        msForLocalTime
                                 )
                                 .option(
                                         debugEntryOption(
@@ -111,11 +132,14 @@ public class DebugTextCategory {
     /**
      * @return a basic debug entry option.
      */
-    private static Option<DebugScreenEntryStatus> debugEntryOption(
-            Component name,
-            OptionDescription description,
-            LibDebugScreenEntry value
-    ) {
+    private static Option<DebugScreenEntryStatus> debugEntryOption(Component name, OptionDescription description, LibDebugScreenEntry value) {
+        return debugEntryOptionBuilder(name, description, value).build();
+    }
+
+    /**
+     * @return a basic debug entry option builder.
+     */
+    private static Option.Builder<DebugScreenEntryStatus> debugEntryOptionBuilder(Component name, OptionDescription description, LibDebugScreenEntry value) {
         Minecraft minecraft = getMinecraft();
         return Option.<DebugScreenEntryStatus>createBuilder()
                 .name(name)
@@ -123,7 +147,6 @@ public class DebugTextCategory {
                 .binding(value.status(), () -> minecraft.debugEntries.getStatus(value.entry()), v -> minecraft.debugEntries.setStatus(value.entry(), v))
                 .controller(o -> EnumControllerBuilder.create(o)
                         .enumClass(DebugScreenEntryStatus.class)
-                        .formatValue(DebugBuilder::debugEntryStatus))
-                .build();
+                        .formatValue(DebugBuilder::debugEntryStatus));
     }
 }

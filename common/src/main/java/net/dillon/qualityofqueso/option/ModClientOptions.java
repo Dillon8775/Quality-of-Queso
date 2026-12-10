@@ -428,6 +428,7 @@ public class ModClientOptions {
         public boolean serverWarnings = true;
         public boolean ignoreFabricTags = false;
 
+        public boolean msForLocalTime = false;
         public boolean redArmorTint = false;
         public boolean darkerOverlay = false;
         public DebugTextAlignment debugTextAlignment = DebugTextAlignment.AUTO;

@@ -5,15 +5,16 @@ import com.mojang.blaze3d.platform.cursor.CursorType;
 import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import net.dillon.dillonlib.client.component.TextureBuilder;
 import net.dillon.qualityofqueso.event.QuesoScreenHolder;
+import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.keybind.ModKeyMappings;
 import net.dillon.qualityofqueso.option.eum.general.Theme;
+import net.dillon.qualityofqueso.util.Overrides;
 import net.dillon.qualityofqueso.widget.management.SortButton;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -49,6 +50,7 @@ public class ExtractingEvents extends ManagementEvents {
      * Handles all main extracting events.
      */
     public void handle(GuiGraphicsExtractor graphics) {
+        printHoveredSlot();
         extractEnhancedCursor(graphics);
         clearToRefreshWidgets();
         extractSearchFields(graphics);
@@ -174,11 +176,19 @@ public class ExtractingEvents extends ManagementEvents {
 
         // Set cursor to swap if attempting to quick equip
         LocalPlayer player = getLocalPlayer();
-        if (isInventoryScreen() && client().management().quickEquip && player != null) {
-            ItemStack hoveredStack = hoveredSlotWidget.slot().getItem();
+        Slot hoveredSlot = hoveredSlotWidget.slot();
+        if (!isArmorSlot(hoveredSlot.index)
+                && isInventoryScreen()
+                && client().management().quickEquip && player != null) {
+            ItemStack hoveredStack = hoveredSlot.getItem();
+            boolean equippable = quickEquipEvents().isEquippable(hoveredStack);
+
+            if (isOffhandSlot(hoveredSlot.index) && !equippable) {
+                return;
+            }
 
             boolean requestSwapCursor = (quickEquipEvents().isNotEquippable(hoveredStack) && !player.getItemBySlot(EquipmentSlot.OFFHAND).isEmpty())
-                    || (hoveredStack.has(DataComponents.EQUIPPABLE) && !player.getItemBySlot(EquipmentSlot.CHEST).isEmpty());
+                    || (equippable && !player.getItemBySlot(EquipmentSlot.CHEST).isEmpty());
 
             if (getCursorStack().isEmpty() && requestSwapCursor) {
                 graphics.requestCursor(CursorTypes.RESIZE_EW);
@@ -474,6 +484,20 @@ public class ExtractingEvents extends ManagementEvents {
                     && hasAltDown()) {
                 graphics.requestCursor(CursorTypes.POINTING_HAND);
             }
+        }
+    }
+
+    /**
+     * Prints the hovered slot.
+     */
+    private void printHoveredSlot() {
+        if (!Overrides.printHoveredSlot()) {
+            return;
+        }
+
+        SlotWidget hoveredSlotWidget = holder().getHoveredSlotWidget();
+        if (hoveredSlotWidget != null) {
+            ModConstants.LOGGER.warn(String.valueOf(hoveredSlotWidget.slot().index));
         }
     }
 }

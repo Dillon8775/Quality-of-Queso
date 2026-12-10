@@ -188,7 +188,7 @@ public class LockedSlotEvents extends ManagementEvents {
      */
     private int toPlayerLockSlotId(int slotIndex) {
         if (isInventoryScreen()) {
-            if (slotIndex >= 36 && slotIndex <= 44) {
+            if (slotIndex >= 36 && slotIndex < INVENTORY_OFFHAND_SLOT_INDEX) {
                 return slotIndex - 36;
             }
             if (slotIndex >= 9 && slotIndex <= 35) {

@@ -10,6 +10,7 @@ import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 
 import static net.dillon.qualityofqueso.helper.ModHelper.modEnabled;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
 
 /**
  * A debug hud to display real-life time.
@@ -26,7 +27,9 @@ public class RealLifeTimeDebugEntry extends ModDebugEntry {
 
         // Display the player's local time in game
         LocalTime time = LocalTime.now();
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("hh:mm a");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern(
+                client().misc().msForLocalTime ? "hh:mm:ss a" : "hh:mm a"
+        );
 
         LOCAL_TIME = time.format(formatter);
 

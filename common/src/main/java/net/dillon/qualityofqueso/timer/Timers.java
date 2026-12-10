@@ -64,7 +64,7 @@ public class Timers {
      */
     public static Stopwatch createStopwatch(String name, String gameTime) {
         throwPeriodsException(gameTime);
-        return new Stopwatch(name, 0, isGameTime(gameTime));
+        return new Stopwatch(name, isGameTime(gameTime));
     }
 
     /**
@@ -238,9 +238,9 @@ public class Timers {
             throw new IllegalArgumentException("Cannot pause an alarm!");
         }
 
-        Objects.requireNonNull(ticker).stopped = !ticker.stopped;
+        Objects.requireNonNull(ticker).pausedManually = !ticker.pausedManually;
         feedback.sendSuccess(Component.translatable("qualityofqueso.timer.paused",
-                ticker.stopped ? "Paused" : "Unpaused",
+                ticker.pausedManually ? "Paused" : "Unpaused",
                 id.toLowerCase(),
                 name
         ));
@@ -261,6 +261,25 @@ public class Timers {
                 id.toLowerCase(),
                 name,
                 newName
+        ));
+        return 1;
+    }
+
+    /**
+     * Restarts a ticker.
+     */
+    public static <T extends Timer> int restartTicker(ClientCommandFeedback feedback, String name, List<T> tickers, String id) {
+        if (tickerDoesntExist(feedback, name, tickers, id)) {
+            return 0;
+        }
+
+        T ticker = Timers.getTickerByName(name, tickers);
+        Objects.requireNonNull(ticker).ticks = ticker.initialTicks;
+        ticker.finished = false;
+        ALARM_TRIGGERED = false;
+        feedback.sendSuccess(Component.translatable("qualityofqueso.timer.restarted",
+                id.toLowerCase(),
+                name
         ));
         return 1;
     }
@@ -293,11 +312,11 @@ public class Timers {
         // Tick all real-time stopwatches
         for (Timer stopwatch : STOPWATCHES) {
             if (!stopwatch.gameTime) {
-                if (!stopwatch.stopped) {
+                if (!stopwatch.pausedManually) {
                     stopwatch.ticks++;
                 }
             } else {
-                stopwatch.paused = getMinecraft().isPaused() || player == null;
+                stopwatch.pausedFromGame = getMinecraft().isPaused() || player == null;
             }
         }
 
@@ -310,7 +329,7 @@ public class Timers {
      */
     public static <T extends Timer> void tickGameTimer(List<T> list, boolean increment) {
         for (T timer : list) {
-            if (!timer.stopped && timer.gameTime) {
+            if (!timer.pausedManually && timer.ticks > 0 && timer.gameTime) {
                 if (increment) {
                     timer.ticks++;
                 } else {
@@ -331,12 +350,12 @@ public class Timers {
             boolean isAlarm = timer instanceof Alarm;
             String id = timer.id();
 
-            if (!timer.stopped) {
+            if (!timer.pausedManually) {
                 // Tick all real-time timers
-                if (!timer.gameTime) {
+                if (timer.ticks > 0 && !timer.gameTime) {
                     timer.ticks--;
                 } else {
-                    timer.paused = getMinecraft().isPaused() || player == null;
+                    timer.pausedFromGame = getMinecraft().isPaused() || player == null;
                 }
 
                 if (player != null) {
@@ -353,27 +372,55 @@ public class Timers {
                 }
             }
 
-            if (player != null && timer.ticks == 0) {
+            if (player != null && !timer.finished && timer.ticks == 0) {
                 String name = timer.name;
-                String command = (isAlarm ? "quesoalarm dismiss " : "quesotimer dismiss ") + quoted(name, false);
 
-                sendOverlayMessage(player, Component.translatable("qualityofqueso.timer.triggered_overlay", id, name).withStyle(ChatFormatting.GREEN));
-                sendSystemMessage(player, Component.translatable("qualityofqueso.timer.triggered", id, name)
+                String dismissCommand = (isAlarm ? "queso_alarm dismiss " : "queso_timer dismiss ") + quoted(name, false);
+                String restartCommand = "queso_timer restart " + quoted(name, false);
+
+                sendOverlayMessage(player, Component.translatable("qualityofqueso.timer.triggered", id, name)
+                        .withStyle(ChatFormatting.GREEN)
+                );
+
+                Component triggeredAndDismissedMessage = Component.translatable("qualityofqueso.timer.triggered_and_dismiss_timer", id, name)
+                        .withStyle(ChatFormatting.GREEN);
+
+                sendSystemMessage(player, triggeredAndDismissedMessage.copy()
                         .setStyle(
                                 Style.EMPTY
                                         .withHoverEvent(
-                                                new HoverEvent.ShowText(Component.translatable("qualityofqueso.timer.dismiss_timer", id.toLowerCase(), name))
+                                                new HoverEvent.ShowText(
+                                                        Component.translatable("qualityofqueso.timer.dismiss_timer", id, name)
+                                                )
                                         )
                                         .withClickEvent(
-                                                new ClickEvent.RunCommand(command)
+                                                new ClickEvent.RunCommand(dismissCommand)
                                         )
                         )
                         .withStyle(ChatFormatting.GREEN)
                 );
 
-                ALARM_TRIGGERED = true;
+                Component restartMessage = Component.translatable("qualityofqueso.timer.restart_timer", id, name)
+                        .withStyle(ChatFormatting.AQUA);
 
-                timers.remove();
+                sendSystemMessage(player, restartMessage.copy()
+                        .setStyle(
+                                Style.EMPTY
+                                        .withHoverEvent(
+                                                new HoverEvent.ShowText(
+                                                        restartMessage
+                                                                .copy().withStyle(ChatFormatting.WHITE)
+                                                )
+                                        )
+                                        .withClickEvent(
+                                                new ClickEvent.RunCommand(restartCommand)
+                                        )
+                        )
+                        .withStyle(ChatFormatting.AQUA)
+                );
+
+                ALARM_TRIGGERED = true;
+                timer.finished = true;
             }
         }
     }
