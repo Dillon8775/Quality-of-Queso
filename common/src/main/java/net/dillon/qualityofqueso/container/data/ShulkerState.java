@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static net.dillon.qualityofqueso.container.ContainerSyncer.getDefaultSortingModeForContainer;
-import static net.dillon.qualityofqueso.option.eum.management.FilteringMode.unfiltered;
+import static net.dillon.qualityofqueso.option.custom.management.FilteringMode.unfiltered;
 
 /**
      * Runtime client cache for the currently known state of one shulker position.

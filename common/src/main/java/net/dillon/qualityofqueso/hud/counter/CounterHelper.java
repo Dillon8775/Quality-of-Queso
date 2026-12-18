@@ -2,7 +2,7 @@ package net.dillon.qualityofqueso.hud.counter;
 
 import net.dillon.dillonlib.client.component.TextureBuilder;
 import net.dillon.qualityofqueso.hud.ModHudElement;
-import net.dillon.qualityofqueso.option.eum.hud.ItemCounter;
+import net.dillon.qualityofqueso.option.custom.hud.ItemCounter;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;

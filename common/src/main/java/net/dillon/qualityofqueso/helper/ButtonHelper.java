@@ -111,7 +111,7 @@ public class ButtonHelper {
      * @return the path for a widget.
      */
     public static String getWidgetPath(boolean forSearchBar) {
-        String appended = !forSearchBar && client().misc().useLegacyTextures ? "legacy/" : "";
+        String appended = !forSearchBar && client().management().touchAndFeel.legacy() ? "legacy/" : "";
         return switch (client().general().theme) {
             case DARK, TRUE_DARK -> "dark/" + appended;
             case TRANSPARENT -> "transparent/";

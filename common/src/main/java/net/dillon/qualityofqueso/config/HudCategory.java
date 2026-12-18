@@ -5,7 +5,7 @@ import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
 import dev.isxander.yacl3.api.controller.DoubleSliderControllerBuilder;
 import dev.isxander.yacl3.api.controller.EnumControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
-import net.dillon.qualityofqueso.option.eum.hud.ArmorStatus;
+import net.dillon.qualityofqueso.option.custom.hud.ArmorStatus;
 import net.minecraft.network.chat.Component;
 
 import java.util.List;

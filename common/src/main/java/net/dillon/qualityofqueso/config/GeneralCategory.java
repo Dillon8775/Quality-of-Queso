@@ -7,8 +7,8 @@ import dev.isxander.yacl3.api.OptionGroup;
 import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
 import dev.isxander.yacl3.api.controller.EnumControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
-import net.dillon.qualityofqueso.option.eum.general.Theme;
-import net.dillon.qualityofqueso.option.eum.general.Tooltips;
+import net.dillon.qualityofqueso.option.custom.general.Theme;
+import net.dillon.qualityofqueso.option.custom.general.Tooltips;
 import net.minecraft.network.chat.Component;
 
 import static net.dillon.qualityofqueso.config.ConfigurationScreen.fixedSizeImage;

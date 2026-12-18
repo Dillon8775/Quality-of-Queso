@@ -8,7 +8,7 @@ import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
 import dev.isxander.yacl3.api.controller.EnumControllerBuilder;
 import dev.isxander.yacl3.api.controller.IntegerSliderControllerBuilder;
 import dev.isxander.yacl3.impl.controller.TickBoxControllerBuilderImpl;
-import net.dillon.qualityofqueso.option.eum.misc.ElytraAlarm;
+import net.dillon.qualityofqueso.option.custom.misc.ElytraAlarm;
 import net.minecraft.network.chat.Component;
 
 import java.util.List;

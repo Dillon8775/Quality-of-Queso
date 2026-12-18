@@ -2,7 +2,7 @@ package net.dillon.qualityofqueso.widget;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.dillon.dillonlib.client.component.TextureBuilder;
-import net.dillon.qualityofqueso.option.eum.general.Theme;
+import net.dillon.qualityofqueso.option.custom.general.Theme;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;

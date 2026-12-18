@@ -20,6 +20,7 @@ import static net.dillon.qualityofqueso.helper.ButtonHelper.getWidgetPath;
 import static net.dillon.qualityofqueso.helper.GuiHelper.drawTooltip;
 import static net.dillon.qualityofqueso.helper.ManagementHelper.*;
 import static net.dillon.qualityofqueso.helper.ModConstants.MOVE_ONE_PATH;
+import static net.dillon.qualityofqueso.helper.ModHelper.qoqIdentifier;
 import static net.dillon.qualityofqueso.helper.ModKeyMappingHelper.canScrollMoveAndHasScrollModifierDown;
 import static net.dillon.qualityofqueso.helper.ModKeyMappingHelper.hasAnyManagementModifierDown;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
@@ -246,10 +247,13 @@ public abstract class ManagementButton extends Button {
      */
     protected final WidgetSprites getBaseSprites() {
         String path = "base/" + getWidgetPath(false);
+        Identifier base = managementIdentifier(path + "button");
         return new WidgetSprites(
-                managementIdentifier(path + "button"),
+                base,
                 managementIdentifier(path + "button_inactive"),
-                managementIdentifier(path + "button_focused")
+                client().management().touchAndFeel.whiteOutline()
+                        ? base
+                        : managementIdentifier(path + "button_focused")
         );
     }
 
@@ -257,6 +261,17 @@ public abstract class ManagementButton extends Button {
      * Draws the texture for a {@code management button} with a sprite.
      */
     protected final void drawButtonTexture(GuiGraphicsExtractor graphics, Identifier sprite) {
+        extractButtonTexture(graphics, sprite);
+
+        if (client().management().touchAndFeel.whiteOutline() && isHovered()) {
+            extractButtonTexture(graphics, qoqIdentifier("textures/gui/sprites/button/base/button_focused_outline.png"));
+        }
+    }
+
+    /**
+     * Extracts a button texture for any management button.
+     */
+    protected final void extractButtonTexture(GuiGraphicsExtractor graphics, Identifier sprite) {
         TextureBuilder.create(
                 graphics,
                 sprite,

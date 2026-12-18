@@ -2,7 +2,7 @@ package net.dillon.qualityofqueso.event.management;
 
 import net.dillon.qualityofqueso.container.ContainerSyncer;
 import net.dillon.qualityofqueso.event.QuesoScreenHolder;
-import net.dillon.qualityofqueso.option.eum.management.FilteringMode;
+import net.dillon.qualityofqueso.option.custom.management.FilteringMode;
 import net.dillon.qualityofqueso.server.DedicatedServerStorage;
 import net.dillon.qualityofqueso.sound.BundleDropContentsSoundEvents;
 import net.dillon.qualityofqueso.sound.BundleInsertFailSoundEvents;

@@ -5,11 +5,11 @@ import dev.isxander.yacl3.api.controller.*;
 import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.keybind.ModKeyMappings;
 import net.dillon.qualityofqueso.option.ModClientOptions;
-import net.dillon.qualityofqueso.option.eum.management.*;
-import net.dillon.qualityofqueso.option.eum.management.sorting.CurrentSortingMode;
-import net.dillon.qualityofqueso.option.eum.management.sorting.DefaultSortingMode;
-import net.dillon.qualityofqueso.option.eum.management.sorting.GlobalSortingMode;
-import net.dillon.qualityofqueso.option.eum.management.sorting.Sorting;
+import net.dillon.qualityofqueso.option.custom.management.*;
+import net.dillon.qualityofqueso.option.custom.management.sorting.CurrentSortingMode;
+import net.dillon.qualityofqueso.option.custom.management.sorting.DefaultSortingMode;
+import net.dillon.qualityofqueso.option.custom.management.sorting.GlobalSortingMode;
+import net.dillon.qualityofqueso.option.custom.management.sorting.Sorting;
 import net.dillon.qualityofqueso.util.ModOptionUtil;
 import net.minecraft.network.chat.Component;
 
@@ -200,6 +200,16 @@ public class ManagementCategory {
                                                 .binding(true, () -> client().management().playSounds, v -> client().management().playSounds = v)
                                                 .controller(TickBoxControllerBuilder::create)
                                                 .build()
+                                )
+                                .option(
+                                        Option.<TouchAndFeel>createBuilder()
+                                                .name(Component.translatable("qualityofqueso.options.touch_and_feel"))
+                                                .description(OptionDescription.of(Component.translatable("qualityofqueso.options.touch_and_feel.description")))
+                                                .binding(TouchAndFeel.DEFAULT, () -> client().management().touchAndFeel, v -> client().management().touchAndFeel = v)
+                                                .controller(o -> EnumControllerBuilder.create(o)
+                                                        .enumClass(TouchAndFeel.class)
+                                                        .formatValue(v -> Component.literal(v.getSerializedName())))
+                                                        .build()
                                 )
                                 .build()
                 )

@@ -2,7 +2,7 @@ package net.dillon.qualityofqueso.event.management;
 
 import net.dillon.qualityofqueso.container.ContainerSyncer;
 import net.dillon.qualityofqueso.event.QuesoScreenHolder;
-import net.dillon.qualityofqueso.option.eum.management.sorting.CurrentSortingMode;
+import net.dillon.qualityofqueso.option.custom.management.sorting.CurrentSortingMode;
 import net.dillon.qualityofqueso.sound.BundleInsertFailSoundEvents;
 import net.dillon.qualityofqueso.sound.BundleInsertSoundEvents;
 import net.minecraft.client.Minecraft;

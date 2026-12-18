@@ -5,8 +5,8 @@ import dev.isxander.yacl3.api.Option;
 import dev.isxander.yacl3.api.OptionDescription;
 import dev.isxander.yacl3.api.OptionGroup;
 import dev.isxander.yacl3.api.controller.*;
-import net.dillon.qualityofqueso.option.eum.fov_effects.Bows;
-import net.dillon.qualityofqueso.option.eum.fov_effects.Potions;
+import net.dillon.qualityofqueso.option.custom.fov.Bows;
+import net.dillon.qualityofqueso.option.custom.fov.Potions;
 import net.dillon.qualityofqueso.platform.ModReferences;
 import net.minecraft.network.chat.Component;
 

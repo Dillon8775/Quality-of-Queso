@@ -4,7 +4,7 @@ import net.dillon.qualityofqueso.container.ContainerSyncer;
 import net.dillon.qualityofqueso.event.QuesoScreenHolder;
 import net.dillon.qualityofqueso.event.management.ManagementEvents;
 import net.dillon.qualityofqueso.helper.MethodHelper;
-import net.dillon.qualityofqueso.option.eum.management.FilteringMode;
+import net.dillon.qualityofqueso.option.custom.management.FilteringMode;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 
 import java.util.HashSet;

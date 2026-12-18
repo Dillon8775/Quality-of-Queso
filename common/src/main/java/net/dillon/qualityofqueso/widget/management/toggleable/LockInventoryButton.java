@@ -1,7 +1,7 @@
 package net.dillon.qualityofqueso.widget.management.toggleable;
 
 import net.dillon.qualityofqueso.option.ModClientOptions;
-import net.dillon.qualityofqueso.option.eum.management.LockInventory;
+import net.dillon.qualityofqueso.option.custom.management.LockInventory;
 import net.dillon.qualityofqueso.platform.QualityOfQuesoPlatforms;
 import net.dillon.qualityofqueso.widget.management.ManagementParams;
 import net.dillon.qualityofqueso.widget.management.ManagementSprites;

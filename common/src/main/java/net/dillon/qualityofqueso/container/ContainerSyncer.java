@@ -8,10 +8,10 @@ import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.option.ContainerData;
 import net.dillon.qualityofqueso.option.LockedContainerSlots;
 import net.dillon.qualityofqueso.option.LockedPlayerSlots;
-import net.dillon.qualityofqueso.option.eum.management.FilteringMode;
-import net.dillon.qualityofqueso.option.eum.management.sorting.CurrentSortingMode;
-import net.dillon.qualityofqueso.option.eum.management.sorting.DefaultSortingMode;
-import net.dillon.qualityofqueso.option.eum.management.sorting.Sorting;
+import net.dillon.qualityofqueso.option.custom.management.FilteringMode;
+import net.dillon.qualityofqueso.option.custom.management.sorting.CurrentSortingMode;
+import net.dillon.qualityofqueso.option.custom.management.sorting.DefaultSortingMode;
+import net.dillon.qualityofqueso.option.custom.management.sorting.Sorting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -32,7 +32,7 @@ import static net.dillon.dillonlib.task.ClientTasks.*;
 import static net.dillon.qualityofqueso.container.ShulkerSyncer.*;
 import static net.dillon.qualityofqueso.helper.SoundHelper.playLockSlotSound;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
-import static net.dillon.qualityofqueso.option.eum.management.FilteringMode.unfiltered;
+import static net.dillon.qualityofqueso.option.custom.management.FilteringMode.unfiltered;
 
 /**
  * Tracks client-selected containers.

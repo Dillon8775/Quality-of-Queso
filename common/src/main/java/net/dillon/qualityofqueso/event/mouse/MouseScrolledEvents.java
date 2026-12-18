@@ -4,8 +4,8 @@ import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import net.dillon.qualityofqueso.container.ContainerSyncer;
 import net.dillon.qualityofqueso.event.QuesoScreenHolder;
 import net.dillon.qualityofqueso.event.management.ManagementEvents;
-import net.dillon.qualityofqueso.option.eum.management.sorting.CurrentSortingMode;
-import net.dillon.qualityofqueso.option.eum.management.sorting.GlobalSortingMode;
+import net.dillon.qualityofqueso.option.custom.management.sorting.CurrentSortingMode;
+import net.dillon.qualityofqueso.option.custom.management.sorting.GlobalSortingMode;
 import net.dillon.qualityofqueso.sound.BundleRemoveOneSoundEvents;
 import net.minecraft.client.gui.components.inventory.SlotWidget;
 

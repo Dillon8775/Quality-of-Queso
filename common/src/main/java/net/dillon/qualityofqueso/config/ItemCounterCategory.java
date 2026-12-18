@@ -7,7 +7,7 @@ import dev.isxander.yacl3.api.OptionGroup;
 import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
 import dev.isxander.yacl3.api.controller.EnumControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
-import net.dillon.qualityofqueso.option.eum.hud.ItemCounter;
+import net.dillon.qualityofqueso.option.custom.hud.ItemCounter;
 import net.minecraft.network.chat.Component;
 
 import java.util.List;

@@ -1,6 +1,2 @@
-# Version 1.7.24 | Minecraft 26.4.x
-- Polish mod icon.
-- Timers, stopwatches and alarms are no longer removed if they "finish". They now display "Finished!" and go away when the player dismisses them.
-- You can now restart timers and stopwatches when they are triggered, or by using */queso_timer restart* or */queso_stopwatch restart*.
-- Added an option to display milliseconds for local time.
-- Final optimizations following new update.
+# Version 1.7.25 | Minecraft 26.4.x
+- Added a new management option, "Touch & Feel", which determines which Quality of Queso button textures to use. This replaces the "Use Legacy Button Textures" option entirely. You can set it to Default (which uses current, modern textures), "Outline", which uses a white outline when hovering over buttons, or "Legacy", which uses Quality of Queso's old button textures.

@@ -3,7 +3,7 @@ package net.dillon.qualityofqueso.event.management;
 import net.dillon.dillonlib.mixin.accessor.ScreenInvoker;
 import net.dillon.qualityofqueso.container.ContainerSyncer;
 import net.dillon.qualityofqueso.event.QuesoScreenHolder;
-import net.dillon.qualityofqueso.option.eum.management.IncludeHotbar;
+import net.dillon.qualityofqueso.option.custom.management.IncludeHotbar;
 import net.dillon.qualityofqueso.widget.management.*;
 import net.dillon.qualityofqueso.widget.management.toggleable.*;
 import net.minecraft.client.gui.GuiGraphicsExtractor;

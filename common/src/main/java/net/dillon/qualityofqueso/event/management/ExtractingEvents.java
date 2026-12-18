@@ -7,7 +7,7 @@ import net.dillon.dillonlib.client.component.TextureBuilder;
 import net.dillon.qualityofqueso.event.QuesoScreenHolder;
 import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.keybind.ModKeyMappings;
-import net.dillon.qualityofqueso.option.eum.general.Theme;
+import net.dillon.qualityofqueso.option.custom.general.Theme;
 import net.dillon.qualityofqueso.util.Overrides;
 import net.dillon.qualityofqueso.widget.management.SortButton;
 import net.minecraft.client.gui.GuiGraphicsExtractor;

@@ -8,7 +8,7 @@ import net.blay09.mods.balm.Balm;
 import net.dillon.dillonlib.client.util.DebugTextAlignment;
 import net.dillon.dillonlib.platform.info.Release;
 import net.dillon.qualityofqueso.option.CommonOptionInstances;
-import net.dillon.qualityofqueso.option.eum.general.Theme;
+import net.dillon.qualityofqueso.option.custom.general.Theme;
 import net.dillon.qualityofqueso.platform.QualityOfQuesoPlatforms;
 import net.dillon.qualityofqueso.util.ModOptionUtil;
 import net.minecraft.network.chat.Component;
@@ -29,14 +29,6 @@ public class MiscellaneousCategory {
                         OptionGroup.createBuilder()
                                 .name(Component.translatable("qualityofqueso.options.misc.user_accessible"))
                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.user_accessible.description")))
-                                .option(
-                                        Option.<Boolean>createBuilder()
-                                                .name(Component.translatable("qualityofqueso.options.use_legacy_textures"))
-                                                .description(OptionDescription.of(Component.translatable("qualityofqueso.options.use_legacy_textures.description")))
-                                                .binding(false, () -> client().misc().useLegacyTextures, v -> client().misc().useLegacyTextures = v)
-                                                .controller(TickBoxControllerBuilder::create)
-                                                .build()
-                                )
                                 .option(
                                         Option.<Boolean>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.reposition_bulk_craft_button"))

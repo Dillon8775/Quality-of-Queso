@@ -7,10 +7,10 @@ import dev.isxander.yacl3.api.OptionGroup;
 import dev.isxander.yacl3.api.controller.*;
 import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.keybind.ModKeyMappings;
-import net.dillon.qualityofqueso.option.eum.general.Theme;
-import net.dillon.qualityofqueso.option.eum.searching.QuickSearch;
-import net.dillon.qualityofqueso.option.eum.searching.SearchBarColor;
-import net.dillon.qualityofqueso.option.eum.searching.SearchBarPosition;
+import net.dillon.qualityofqueso.option.custom.general.Theme;
+import net.dillon.qualityofqueso.option.custom.searching.QuickSearch;
+import net.dillon.qualityofqueso.option.custom.searching.SearchBarColor;
+import net.dillon.qualityofqueso.option.custom.searching.SearchBarPosition;
 import net.dillon.qualityofqueso.util.ModOptionUtil;
 import net.minecraft.network.chat.Component;
 

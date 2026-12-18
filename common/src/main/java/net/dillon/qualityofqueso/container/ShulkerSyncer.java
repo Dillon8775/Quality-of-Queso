@@ -3,8 +3,8 @@ package net.dillon.qualityofqueso.container;
 import net.blay09.mods.balm.Balm;
 import net.dillon.qualityofqueso.container.data.FilteredContainer;
 import net.dillon.qualityofqueso.container.data.ShulkerState;
-import net.dillon.qualityofqueso.option.eum.management.FilteringMode;
-import net.dillon.qualityofqueso.option.eum.management.sorting.CurrentSortingMode;
+import net.dillon.qualityofqueso.option.custom.management.FilteringMode;
+import net.dillon.qualityofqueso.option.custom.management.sorting.CurrentSortingMode;
 import net.dillon.qualityofqueso.packet.clientbound.SyncShulkerStateS2CPacket;
 import net.dillon.qualityofqueso.packet.serverbound.RequestShulkerStateC2SPacket;
 import net.dillon.qualityofqueso.packet.serverbound.UpdateShulkerStateC2SPacket;
@@ -20,7 +20,7 @@ import java.util.stream.Collectors;
 import static net.dillon.qualityofqueso.container.ContainerSyncer.*;
 import static net.dillon.qualityofqueso.helper.SoundHelper.playLockSlotSound;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
-import static net.dillon.qualityofqueso.option.eum.management.FilteringMode.unfiltered;
+import static net.dillon.qualityofqueso.option.custom.management.FilteringMode.unfiltered;
 
 /**
  * Tracks client-to-server selected shulker boxes.

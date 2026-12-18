@@ -4,7 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.dillon.qualityofqueso.container.ContainerSyncer;
 import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.option.ModClientOptions;
-import net.dillon.qualityofqueso.option.eum.management.FilteringMode;
+import net.dillon.qualityofqueso.option.custom.management.FilteringMode;
 import net.dillon.qualityofqueso.screen.FilterItemsScreen;
 import net.dillon.qualityofqueso.widget.management.ManagementParams;
 import net.dillon.qualityofqueso.widget.management.ManagementSprites;

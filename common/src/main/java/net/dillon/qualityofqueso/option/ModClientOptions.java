@@ -3,21 +3,21 @@ package net.dillon.qualityofqueso.option;
 import net.dillon.dillonlib.client.util.DebugTextAlignment;
 import net.dillon.dillonlib.util.TickValue;
 import net.dillon.qualityofqueso.helper.ModConstants;
-import net.dillon.qualityofqueso.option.eum.fov_effects.Bows;
-import net.dillon.qualityofqueso.option.eum.fov_effects.Potions;
-import net.dillon.qualityofqueso.option.eum.general.Theme;
-import net.dillon.qualityofqueso.option.eum.general.Tooltips;
-import net.dillon.qualityofqueso.option.eum.hud.ArmorStatus;
-import net.dillon.qualityofqueso.option.eum.hud.ItemCounter;
-import net.dillon.qualityofqueso.option.eum.management.*;
-import net.dillon.qualityofqueso.option.eum.management.sorting.CurrentSortingMode;
-import net.dillon.qualityofqueso.option.eum.management.sorting.DefaultSortingMode;
-import net.dillon.qualityofqueso.option.eum.management.sorting.GlobalSortingMode;
-import net.dillon.qualityofqueso.option.eum.management.sorting.Sorting;
-import net.dillon.qualityofqueso.option.eum.misc.ElytraAlarm;
-import net.dillon.qualityofqueso.option.eum.searching.QuickSearch;
-import net.dillon.qualityofqueso.option.eum.searching.SearchBarColor;
-import net.dillon.qualityofqueso.option.eum.searching.SearchBarPosition;
+import net.dillon.qualityofqueso.option.custom.fov.Bows;
+import net.dillon.qualityofqueso.option.custom.fov.Potions;
+import net.dillon.qualityofqueso.option.custom.general.Theme;
+import net.dillon.qualityofqueso.option.custom.general.Tooltips;
+import net.dillon.qualityofqueso.option.custom.hud.ArmorStatus;
+import net.dillon.qualityofqueso.option.custom.hud.ItemCounter;
+import net.dillon.qualityofqueso.option.custom.management.*;
+import net.dillon.qualityofqueso.option.custom.management.sorting.CurrentSortingMode;
+import net.dillon.qualityofqueso.option.custom.management.sorting.DefaultSortingMode;
+import net.dillon.qualityofqueso.option.custom.management.sorting.GlobalSortingMode;
+import net.dillon.qualityofqueso.option.custom.management.sorting.Sorting;
+import net.dillon.qualityofqueso.option.custom.misc.ElytraAlarm;
+import net.dillon.qualityofqueso.option.custom.searching.QuickSearch;
+import net.dillon.qualityofqueso.option.custom.searching.SearchBarColor;
+import net.dillon.qualityofqueso.option.custom.searching.SearchBarPosition;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -189,6 +189,7 @@ public class ModClientOptions {
         // Appearance
         public Layout layout = Layout.HORIZONTAL;
         public boolean playSounds = true;
+        public TouchAndFeel touchAndFeel = TouchAndFeel.DEFAULT;
 
         // Basic
         public Transferring transferring = Transferring.BUTTON_OR_SHORTCUT_KEY;
@@ -418,7 +419,6 @@ public class ModClientOptions {
     }
 
     public static class MiscellaneousOptions {
-        public boolean useLegacyTextures = false;
         public boolean repositionBulkCraftButton = true;
         public boolean perpendicularQuickMoving = false;
         public boolean preventEFromTyping = true;
