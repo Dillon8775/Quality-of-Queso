@@ -1,2 +1,4 @@
-# Version 1.7.25 | Minecraft 26.4.x
-- Added a new management option, "Touch & Feel", which determines which Quality of Queso button textures to use. This replaces the "Use Legacy Button Textures" option entirely. You can set it to Default (which uses current, modern textures), "Outline", which uses a white outline when hovering over buttons, or "Legacy", which uses Quality of Queso's old button textures.
+# Version 1.7.26 | Minecraft 26.4.x
+
+## Bugs Fixed
+- [Bug #52](https://github.com/Dillon8775/Quality-of-Queso/issues/52): White outline still appears over buttons are inactive when "Touch & Feel" is set to "White Outline".

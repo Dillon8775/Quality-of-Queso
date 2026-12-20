@@ -263,7 +263,7 @@ public abstract class ManagementButton extends Button {
     protected final void drawButtonTexture(GuiGraphicsExtractor graphics, Identifier sprite) {
         extractButtonTexture(graphics, sprite);
 
-        if (client().management().touchAndFeel.whiteOutline() && isHovered()) {
+        if (client().management().touchAndFeel.whiteOutline() && buttonHoveredAndActive(this)) {
             extractButtonTexture(graphics, qoqIdentifier("textures/gui/sprites/button/base/button_focused_outline.png"));
         }
     }
