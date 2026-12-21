@@ -2,9 +2,9 @@ package net.dillon.qualityofqueso.widget;
 
 import com.mojang.blaze3d.Blaze3D;
 import com.mojang.blaze3d.platform.InputConstants;
-import net.dillon.dillonlib.client.component.SoundBuilder;
-import net.dillon.dillonlib.client.component.SpriteIconButtonWithSound;
-import net.dillon.dillonlib.client.component.TextureBuilder;
+import net.dillon.dillonlib.client.component.builder.SoundBuilder;
+import net.dillon.dillonlib.client.component.builder.TextureBuilder;
+import net.dillon.dillonlib.client.component.button.SpriteIconButtonWithSound;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;

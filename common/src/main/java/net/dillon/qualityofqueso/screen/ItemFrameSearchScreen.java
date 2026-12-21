@@ -2,7 +2,7 @@ package net.dillon.qualityofqueso.screen;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.blay09.mods.balm.Balm;
-import net.dillon.dillonlib.client.component.GridBuilder;
+import net.dillon.dillonlib.client.component.builder.GridBuilder;
 import net.dillon.dillonlib.client.screen.DillonLibScreen;
 import net.dillon.dillonlib.widespread.DillonsTexts;
 import net.dillon.qualityofqueso.packet.serverbound.GlowSearchC2SPacket;
@@ -18,7 +18,8 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 import org.jspecify.annotations.Nullable;
 
-import static net.dillon.dillonlib.client.component.GridBuilder.createRow;
+
+import static net.dillon.dillonlib.client.component.builder.GridBuilder.createRow;
 import static net.dillon.dillonlib.task.ClientTasks.*;
 import static net.dillon.dillonlib.widespread.DillonsWidgets.createMultiLineText;
 import static net.dillon.dillonlib.widespread.DillonsWidgets.createOption;

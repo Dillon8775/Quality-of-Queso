@@ -17,8 +17,9 @@ import net.minecraft.network.chat.Component;
 import java.awt.*;
 import java.util.List;
 
-import static net.dillon.qualityofqueso.config.ConfigurationScreen.fixedSizeImage;
-import static net.dillon.qualityofqueso.config.ConfigurationScreen.setOptionsAvailable;
+import static net.dillon.dillonlib.client.util.YaclUtil.fixedSizeImage;
+import static net.dillon.dillonlib.client.util.YaclUtil.setOptionsAvailable;
+import static net.dillon.qualityofqueso.config.ConfigurationScreen.configImagesPath;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
 import static net.dillon.qualityofqueso.option.CommonOptionInstances.common;
 
@@ -106,8 +107,8 @@ public class SearchingCategory {
                                                             .text(Component.translatable("qualityofqueso.options.search_bar_position.description"));
 
                                                     return switch (value) {
-                                                        case OVERLAY -> builder.customImage(fixedSizeImage("search_bar_overlay", 160, 90)).build();
-                                                        case TOP -> builder.customImage(fixedSizeImage("search_bar_top", 160, 90)).build();
+                                                        case OVERLAY -> builder.customImage(fixedSizeImage(configImagesPath("search_bar_overlay"), 160, 90)).build();
+                                                        case TOP -> builder.customImage(fixedSizeImage(configImagesPath("search_bar_top"), 160, 90)).build();
                                                     };
                                                 })
                                                 .binding(SearchBarPosition.OVERLAY, () -> client().searching().searchBarPosition, v -> client().searching().searchBarPosition = v)
@@ -124,9 +125,9 @@ public class SearchingCategory {
                                                             .text(Component.translatable("qualityofqueso.options.search_bar_color.description"));
 
                                                     return switch (value) {
-                                                        case DEFAULT -> builder.customImage(fixedSizeImage("search_bar_default", 117, 111)).build();
-                                                        case VANILLA -> builder.customImage(fixedSizeImage("search_bar_vanilla", 117, 111)).build();
-                                                        case BLACK -> builder.customImage(fixedSizeImage("search_bar_black", 117, 111)).build();
+                                                        case DEFAULT -> builder.customImage(fixedSizeImage(configImagesPath("search_bar_default"), 117, 111)).build();
+                                                        case VANILLA -> builder.customImage(fixedSizeImage(configImagesPath("search_bar_vanilla"), 117, 111)).build();
+                                                        case BLACK -> builder.customImage(fixedSizeImage(configImagesPath("search_bar_black"), 117, 111)).build();
                                                     };
                                                 })
                                                 .binding(SearchBarColor.DEFAULT, () -> client().searching().searchBarColor, v -> client().searching().searchBarColor = v)

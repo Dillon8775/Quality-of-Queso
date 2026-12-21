@@ -1,9 +1,9 @@
 package net.dillon.qualityofqueso.screen;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import net.dillon.dillonlib.client.component.DoneButtonBuilder;
-import net.dillon.dillonlib.client.component.GridBuilder;
-import net.dillon.dillonlib.client.component.TextureBuilder;
+import net.dillon.dillonlib.client.component.builder.DoneButtonBuilder;
+import net.dillon.dillonlib.client.component.builder.GridBuilder;
+import net.dillon.dillonlib.client.component.builder.TextureBuilder;
 import net.dillon.dillonlib.client.screen.DillonLibScreen;
 import net.dillon.dillonlib.widespread.DillonsTexts;
 import net.dillon.qualityofqueso.util.ListOptions;
@@ -17,8 +17,8 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
-import static net.dillon.dillonlib.client.component.GridBuilder.createColumn;
-import static net.dillon.dillonlib.client.component.GridBuilder.createRow;
+import static net.dillon.dillonlib.client.component.builder.GridBuilder.createColumn;
+import static net.dillon.dillonlib.client.component.builder.GridBuilder.createRow;
 import static net.dillon.dillonlib.task.ClientTasks.isCurrentLevelNull;
 import static net.dillon.dillonlib.task.ClientTasks.openScreen;
 import static net.dillon.dillonlib.widespread.DillonsWidgets.*;

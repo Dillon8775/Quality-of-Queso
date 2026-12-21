@@ -3,7 +3,7 @@ package net.dillon.qualityofqueso.event.management;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.cursor.CursorType;
 import com.mojang.blaze3d.platform.cursor.CursorTypes;
-import net.dillon.dillonlib.client.component.TextureBuilder;
+import net.dillon.dillonlib.client.component.builder.TextureBuilder;
 import net.dillon.qualityofqueso.event.QuesoScreenHolder;
 import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.keybind.ModKeyMappings;

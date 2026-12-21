@@ -1,9 +1,9 @@
 package net.dillon.qualityofqueso.screen;
 
-import net.dillon.dillonlib.client.component.BasicSpriteIconButtonBuilder;
-import net.dillon.dillonlib.client.component.DoneButtonBuilder;
-import net.dillon.dillonlib.client.component.GridBuilder;
-import net.dillon.dillonlib.client.component.SpriteIconButtonWithSound;
+import net.dillon.dillonlib.client.component.builder.BasicSpriteIconButtonBuilder;
+import net.dillon.dillonlib.client.component.builder.DoneButtonBuilder;
+import net.dillon.dillonlib.client.component.builder.GridBuilder;
+import net.dillon.dillonlib.client.component.button.SpriteIconButtonWithSound;
 import net.dillon.dillonlib.client.screen.DillonLibScreen;
 import net.dillon.dillonlib.client.util.KeybindScrollHelper;
 import net.dillon.dillonlib.task.ClientTasks;
@@ -26,7 +26,7 @@ import java.io.IOException;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
-import static net.dillon.dillonlib.client.component.GridBuilder.createRow;
+import static net.dillon.dillonlib.client.component.builder.GridBuilder.createRow;
 import static net.dillon.dillonlib.core.DillonLibModConfigLibs.isYaclLoaded;
 import static net.dillon.dillonlib.task.ClientTasks.*;
 import static net.dillon.dillonlib.widespread.DillonsWidgets.createMultiLineText;

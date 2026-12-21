@@ -1,6 +1,6 @@
 package net.dillon.qualityofqueso.hud.counter;
 
-import net.dillon.dillonlib.client.component.TextureBuilder;
+import net.dillon.dillonlib.client.component.builder.TextureBuilder;
 import net.dillon.qualityofqueso.container.EnderChestSyncer;
 import net.dillon.qualityofqueso.container.data.StoredEnderChestStack;
 import net.dillon.qualityofqueso.hud.ModHudElement;

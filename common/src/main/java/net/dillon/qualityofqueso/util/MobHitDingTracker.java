@@ -1,6 +1,6 @@
 package net.dillon.qualityofqueso.util;
 
-import net.dillon.dillonlib.client.component.SoundBuilder;
+import net.dillon.dillonlib.client.component.builder.SoundBuilder;
 import net.dillon.qualityofqueso.sound.OtherSoundEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;

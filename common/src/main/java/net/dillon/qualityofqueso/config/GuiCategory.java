@@ -16,8 +16,9 @@ import net.minecraft.network.chat.Component;
 import java.awt.*;
 import java.util.List;
 
+import static net.dillon.dillonlib.client.util.YaclUtil.*;
 import static net.dillon.dillonlib.task.ClientTasks.getMinecraft;
-import static net.dillon.qualityofqueso.config.ConfigurationScreen.*;
+import static net.dillon.qualityofqueso.config.ConfigurationScreen.configImagesPath;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.mixins;
 import static net.dillon.qualityofqueso.util.ModOptionUtil.fabricOption;
@@ -36,7 +37,7 @@ public class GuiCategory {
                 .description(
                         OptionDescription.createBuilder()
                                 .text(fabricOption(Component.translatable("qualityofqueso.options.show_damage_value.description")))
-                                .customImage(fixedSizeImage("durability_value", 152, 56))
+                                .customImage(fixedSizeImage(configImagesPath("durability_value"), 152, 56))
                                 .build()
                 )
                 .binding(true, () -> client().enhancedDurabilityTooltips().showDamageValue, v -> client().enhancedDurabilityTooltips().showDamageValue = v)
@@ -49,7 +50,7 @@ public class GuiCategory {
                 .description(
                         OptionDescription.createBuilder()
                                 .text(fabricOption(Component.translatable("qualityofqueso.options.show_percentage.description")))
-                                .customImage(fixedSizeImage("durability_percentage", 104, 56))
+                                .customImage(fixedSizeImage(configImagesPath("durability_percentage"), 104, 56))
                                 .build()
                 )
                 .binding(false, () -> client().enhancedDurabilityTooltips().showPercentage, v -> client().enhancedDurabilityTooltips().showPercentage = v)
@@ -62,7 +63,7 @@ public class GuiCategory {
                 .description(
                         OptionDescription.createBuilder()
                                 .text(fabricOption(Component.translatable("qualityofqueso.options.show_dot.description")))
-                                .customImage(fixedSizeImage("durability_dot", 102, 34))
+                                .customImage(fixedSizeImage(configImagesPath("durability_dot"), 102, 34))
                                 .build()
                 )
                 .binding(false, () -> client().enhancedDurabilityTooltips().showDot, v -> client().enhancedDurabilityTooltips().showDot = v)
@@ -107,7 +108,7 @@ public class GuiCategory {
                                                 .description(
                                                         OptionDescription.createBuilder()
                                                                 .text(Component.translatable("qualityofqueso.options.enchantment_helper.description"))
-                                                                .customImage(fixedSizeImage("enchantment_helper", 116, 88))
+                                                                .customImage(fixedSizeImage(configImagesPath("enchantment_helper"), 116, 88))
                                                                 .build()
                                                 )
                                                 .binding(true, () -> client().gui().enchantmentHelper, v -> client().gui().enchantmentHelper = v)
@@ -146,7 +147,7 @@ public class GuiCategory {
                                                                                 fullKumaKeyMappingAsString(ModKeyMappings.HIGHLIGHT_MATCHING_ITEMS)
                                                                         )
                                                                 )
-                                                                .customImage(fixedSizeImage("highlight_matching_items", 117, 111))
+                                                                .customImage(fixedSizeImage(configImagesPath("highlight_matching_items"), 117, 111))
                                                                 .build()
                                                 )
                                                 .binding(true, () -> client().gui().highlightMatchingItems, v -> client().gui().highlightMatchingItems = v)

@@ -1,6 +1,6 @@
 package net.dillon.qualityofqueso.widget.management;
 
-import net.dillon.dillonlib.client.component.TextureBuilder;
+import net.dillon.dillonlib.client.component.builder.TextureBuilder;
 import net.dillon.dillonlib.widespread.DillonsTexts;
 import net.dillon.qualityofqueso.event.management.ManagementEvents;
 import net.minecraft.ChatFormatting;

@@ -1,6 +1,6 @@
 package net.dillon.qualityofqueso.helper;
 
-import net.dillon.dillonlib.client.component.SoundBuilder;
+import net.dillon.dillonlib.client.component.builder.SoundBuilder;
 import net.dillon.qualityofqueso.container.ContainerSyncer;
 import net.dillon.qualityofqueso.sound.*;
 import net.minecraft.sounds.SoundEvent;

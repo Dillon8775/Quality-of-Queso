@@ -1,7 +1,7 @@
 package net.dillon.qualityofqueso.debug;
 
-import net.dillon.dillonlib.client.component.DebugBuilder;
-import net.dillon.dillonlib.client.component.LibDebugScreenEntry;
+import net.dillon.dillonlib.client.component.builder.DebugBuilder;
+import net.dillon.dillonlib.client.component.debug.LibDebugScreenEntry;
 import net.minecraft.client.gui.components.debug.DebugEntryCategory;
 import net.minecraft.client.gui.components.debug.DebugGroup;
 import net.minecraft.client.gui.components.debug.DebugScreenEntryStatus;
@@ -9,7 +9,7 @@ import net.minecraft.network.chat.Component;
 
 import java.util.List;
 
-import static net.dillon.dillonlib.client.component.DebugBuilder.basicDebugCategory;
+import static net.dillon.dillonlib.client.component.builder.DebugBuilder.basicDebugCategory;
 import static net.dillon.dillonlib.factory.ClientFactories.createLibDebugEntryKey;
 import static net.dillon.qualityofqueso.helper.ModHelper.qoqIdentifier;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;

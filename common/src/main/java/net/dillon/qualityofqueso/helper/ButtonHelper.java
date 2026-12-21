@@ -1,9 +1,9 @@
 package net.dillon.qualityofqueso.helper;
 
 import com.mojang.blaze3d.Blaze3D;
-import net.dillon.dillonlib.client.component.SoundBuilder;
-import net.dillon.dillonlib.client.component.SpriteIconButtonWithSound;
-import net.dillon.dillonlib.client.component.UpdatableSpriteButton;
+import net.dillon.dillonlib.client.component.builder.SoundBuilder;
+import net.dillon.dillonlib.client.component.button.SpriteIconButtonWithSound;
+import net.dillon.dillonlib.client.component.button.UpdatableSpriteButton;
 import net.dillon.dillonlib.core.DillonLibModReferences;
 import net.dillon.dillonlib.platform.info.ModReference;
 import net.dillon.qualityofqueso.screen.LastKnownEnderChestScreen;
@@ -38,7 +38,7 @@ public class ButtonHelper {
                         b -> openScreen(new MainMenuScreen(getScreen()))
                 )
                 .updateSupplier(MOD_INFO::hasUpdate)
-                .tooltip(Component.translatable("qualityofqueso.title"))
+                .message(Component.translatable("qualityofqueso.title"))
                 .build();
     }
 

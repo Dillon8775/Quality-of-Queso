@@ -17,8 +17,8 @@ import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 
-import static net.dillon.qualityofqueso.config.ConfigurationScreen.setOptionAvailable;
-import static net.dillon.qualityofqueso.config.ConfigurationScreen.setOptionsAvailable;
+import static net.dillon.dillonlib.client.util.YaclUtil.setOptionAvailable;
+import static net.dillon.dillonlib.client.util.YaclUtil.setOptionsAvailable;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
 import static net.dillon.qualityofqueso.option.CommonOptionInstances.common;
 import static net.dillon.qualityofqueso.util.ModOptionUtil.fullKumaKeyMappingAsString;

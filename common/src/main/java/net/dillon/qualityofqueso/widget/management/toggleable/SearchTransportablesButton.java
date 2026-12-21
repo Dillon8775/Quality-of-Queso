@@ -1,6 +1,6 @@
 package net.dillon.qualityofqueso.widget.management.toggleable;
 
-import net.dillon.dillonlib.client.component.SoundBuilder;
+import net.dillon.dillonlib.client.component.builder.SoundBuilder;
 import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.widget.SearchBar;
 import net.dillon.qualityofqueso.widget.management.ManagementParams;

@@ -1,7 +1,7 @@
 package net.dillon.qualityofqueso.helper;
 
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
-import net.dillon.dillonlib.client.component.TextureBuilder;
+import net.dillon.dillonlib.client.component.builder.TextureBuilder;
 import net.dillon.qualityofqueso.event.management.LockType;
 import net.dillon.qualityofqueso.option.custom.general.Theme;
 import net.dillon.qualityofqueso.screen.HudPositionsScreen;

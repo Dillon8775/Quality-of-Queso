@@ -11,7 +11,8 @@ import net.dillon.qualityofqueso.option.custom.general.Theme;
 import net.dillon.qualityofqueso.option.custom.general.Tooltips;
 import net.minecraft.network.chat.Component;
 
-import static net.dillon.qualityofqueso.config.ConfigurationScreen.fixedSizeImage;
+import static net.dillon.dillonlib.client.util.YaclUtil.fixedSizeImage;
+import static net.dillon.qualityofqueso.config.ConfigurationScreen.configImagesPath;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
 import static net.dillon.qualityofqueso.option.CommonOptionInstances.common;
 
@@ -45,13 +46,13 @@ public class GeneralCategory {
 
                                                     return switch (value) {
                                                         case VANILLA ->
-                                                                builder.customImage(fixedSizeImage("theme_vanilla", 36, 36)).build();
+                                                                builder.customImage(fixedSizeImage(configImagesPath("theme_vanilla"), 36, 36)).build();
                                                         case DARK ->
-                                                                builder.customImage(fixedSizeImage("theme_dark", 36, 36)).build();
+                                                                builder.customImage(fixedSizeImage(configImagesPath("theme_dark"), 36, 36)).build();
                                                         case TRUE_DARK ->
-                                                                builder.customImage(fixedSizeImage("theme_true_dark", 136, 36)).build();
+                                                                builder.customImage(fixedSizeImage(configImagesPath("theme_true_dark"), 136, 36)).build();
                                                         case TRANSPARENT ->
-                                                                builder.customImage(fixedSizeImage("theme_transparent", 36, 36)).build();
+                                                                builder.customImage(fixedSizeImage(configImagesPath("theme_transparent"), 36, 36)).build();
                                                     };
                                                 })
                                                 .binding(Theme.VANILLA, () -> client().general().theme, v -> client().general().theme = v)

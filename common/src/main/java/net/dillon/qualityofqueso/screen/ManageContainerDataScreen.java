@@ -1,6 +1,6 @@
 package net.dillon.qualityofqueso.screen;
 
-import net.dillon.dillonlib.client.component.GridBuilder;
+import net.dillon.dillonlib.client.component.builder.GridBuilder;
 import net.dillon.dillonlib.client.screen.DillonLibScreen;
 import net.dillon.dillonlib.platform.Platforms;
 import net.dillon.dillonlib.util.Arithmetics;

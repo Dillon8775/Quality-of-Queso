@@ -1,7 +1,7 @@
 package net.dillon.qualityofqueso.screen;
 
-import net.dillon.dillonlib.client.component.DoneButtonBuilder;
-import net.dillon.dillonlib.client.component.GridBuilder;
+import net.dillon.dillonlib.client.component.builder.DoneButtonBuilder;
+import net.dillon.dillonlib.client.component.builder.GridBuilder;
 import net.dillon.dillonlib.client.screen.LevelSelectorScreen;
 import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.option.ContainerData;
@@ -22,7 +22,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import static net.dillon.dillonlib.client.component.GridBuilder.createColumn;
+import static net.dillon.dillonlib.client.component.builder.GridBuilder.createColumn;
 import static net.dillon.dillonlib.task.ClientTasks.openScreen;
 import static net.dillon.dillonlib.widespread.DillonsWidgets.addTitleToHeader;
 import static net.dillon.dillonlib.widespread.DillonsWidgets.createMultiLineText;

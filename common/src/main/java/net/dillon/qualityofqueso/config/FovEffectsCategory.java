@@ -12,9 +12,9 @@ import net.minecraft.network.chat.Component;
 
 import java.util.List;
 
+import static net.dillon.dillonlib.client.util.YaclUtil.setOptionAvailable;
+import static net.dillon.dillonlib.client.util.YaclUtil.setOptionsAvailable;
 import static net.dillon.dillonlib.task.ClientTasks.getMinecraft;
-import static net.dillon.qualityofqueso.config.ConfigurationScreen.setOptionAvailable;
-import static net.dillon.qualityofqueso.config.ConfigurationScreen.setOptionsAvailable;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.mixins;
 
