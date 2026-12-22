@@ -9,23 +9,24 @@ import net.dillon.dillonlib.platform.Platforms;
 import net.dillon.dillonlib.platform.info.Release;
 import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.option.ModCommonOptions;
+import net.dillon.qualityofqueso.packet.ServerPacketHandlers;
+import net.dillon.qualityofqueso.packet.clientbound.SyncShulkerStateS2CPacket;
+import net.dillon.qualityofqueso.packet.serverbound.*;
 import net.dillon.qualityofqueso.platform.QualityOfQuesoPlatforms;
 import net.dillon.qualityofqueso.sound.ModSoundEvents;
 
 import java.util.Set;
 import java.util.TreeSet;
 
-import static net.dillon.qualityofqueso.main.CommonEvents.registerPackets;
-
 /**
- * The main entrypoint for Quality of Queso.
+ * The common entrypoint for them mod.
  */
 @Dill(env = DillEnv.COMMON)
 public class CommonMain {
     public static Set<String> MOD_IDS = new TreeSet<>();
 
     /**
-     * Initializes common (or server)-side features, and client-side features if environment is running on client.
+     * Initializes the common side of the mod, and client if environment is running on client.
      */
     public static void initializeAndC(BalmRegistrars registrars) {
         if (Platforms.getUniversalPlatform().isEnvironmentClient()) {
@@ -61,6 +62,55 @@ public class CommonMain {
         ReloadCommonConfigCommand.createReloadableForCommon(
                 ModConstants.MOD_ID,
                 ModCommonOptions.INSTANCE
+        );
+    }
+
+    /**
+     * Register all packets for the mod.
+     */
+    private static void registerPackets() {
+        Balm.networking().allowClientAndServerOnly(ModConstants.MOD_ID);
+
+        Balm.networking().registerServerboundPacket(
+                GlowSearchC2SPacket.PACKET_TYPE,
+                GlowSearchC2SPacket.class,
+                GlowSearchC2SPacket.CODEC,
+                ServerPacketHandlers::handleGlowPacket
+        );
+
+        Balm.networking().registerServerboundPacket(
+                ClientPreferencesC2SPacket.PACKET_TYPE,
+                ClientPreferencesC2SPacket.class,
+                ClientPreferencesC2SPacket.CODEC,
+                ServerPacketHandlers::handleClientToServerOptions
+        );
+
+        Balm.networking().registerServerboundPacket(
+                ManualItemPickupC2SPacket.PACKET_TYPE,
+                ManualItemPickupC2SPacket.class,
+                ManualItemPickupC2SPacket.CODEC,
+                ServerPacketHandlers::handleManualItemPickupIntent
+        );
+
+        Balm.networking().registerServerboundPacket(
+                RequestShulkerStateC2SPacket.PACKET_TYPE,
+                RequestShulkerStateC2SPacket.class,
+                RequestShulkerStateC2SPacket.CODEC,
+                ServerPacketHandlers::handleRequestShulkerState
+        );
+
+        Balm.networking().registerServerboundPacket(
+                UpdateShulkerStateC2SPacket.PACKET_TYPE,
+                UpdateShulkerStateC2SPacket.class,
+                UpdateShulkerStateC2SPacket.CODEC,
+                ServerPacketHandlers::handleUpdateShulkerState
+        );
+
+        Balm.networking().registerClientboundPacket(
+                SyncShulkerStateS2CPacket.PACKET_TYPE,
+                SyncShulkerStateS2CPacket.class,
+                SyncShulkerStateS2CPacket.CODEC,
+                ServerPacketHandlers::handleSyncShulkerState
         );
     }
 }

@@ -96,6 +96,17 @@ public class ItemTracker {
     }
 
     /**
+     * Resets all tracked item data.
+     */
+    public static void reset() {
+        expireTick = 0;
+        baseStackTick = 0;
+        shotArrowStackTick = 0;
+        baseStack = ItemStack.EMPTY;
+        shotArrowStack = ItemStack.EMPTY;
+    }
+
+    /**
      * @return if the animation/display time has ended for the counter.
      */
     private static boolean displayTimeEnded() {

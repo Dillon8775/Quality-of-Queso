@@ -1,7 +1,7 @@
 package net.dillon.qualityofqueso.event;
 
 import net.dillon.qualityofqueso.keybind.ModKeyMappings;
-import net.dillon.qualityofqueso.main.ClientEvents;
+import net.dillon.qualityofqueso.main.ClientMain;
 import net.dillon.qualityofqueso.platform.QualityOfQuesoPlatforms;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -22,24 +22,16 @@ public class FabricClientEvents {
      * Registers all {@code client-side events.}
      */
     public static void registerFabricClientEvents() {
-        ClientPlayConnectionEvents.DISCONNECT.register((listener, client) -> {
-            ClientEvents.onPlayerDisconnect(client);
-        });
+        ClientLevelEvents.AFTER_CLIENT_LEVEL_CHANGE.register((client, level) -> ClientMain.afterLevelChangeOrRespawn());
+
+        ClientPlayConnectionEvents.DISCONNECT.register((listener, client) -> ClientMain.playerDisconnect(client));
 
         ClientPlayConnectionEvents.JOIN.register((listener, sender, client) -> {
-            ClientEvents.onPlayerJoin(client);
+            ClientMain.playerJoin(client);
 
             if (!QualityOfQuesoPlatforms.getClientPlatform().canSendPacket(client.player)) {
-                ClientEvents.warnModNotPresent(client);
+                ClientMain.warnModNotPresent(client);
             }
-        });
-
-        ClientLevelEvents.AFTER_CLIENT_LEVEL_CHANGE.register((client, level) -> {
-            ClientEvents.afterLevelChangeOrRespawn();
-        });
-
-        ClientPlayConnectionEvents.DISCONNECT.register((listener, client) -> {
-            ClientEvents.onPlayerDisconnect(client);
         });
     }
 }

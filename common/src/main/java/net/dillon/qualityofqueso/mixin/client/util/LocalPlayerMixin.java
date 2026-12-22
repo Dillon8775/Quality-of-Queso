@@ -2,7 +2,7 @@ package net.dillon.qualityofqueso.mixin.client.util;
 
 import com.mojang.authlib.GameProfile;
 import net.dillon.qualityofqueso.hud.counter.ItemTracker;
-import net.dillon.qualityofqueso.main.ClientEvents;
+import net.dillon.qualityofqueso.main.ClientMain;
 import net.dillon.qualityofqueso.sound.OtherSoundEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -54,7 +54,7 @@ public class LocalPlayerMixin extends AbstractClientPlayer {
             return;
         }
 
-        ClientEvents.afterLevelChangeOrRespawn();
+        ClientMain.afterLevelChangeOrRespawn();
     }
 
     /**

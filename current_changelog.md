@@ -1,5 +1,4 @@
-# Version 1.7.26 | Minecraft 26.4.x
-### Requires [DillonLib](https://modrinth.com/mod/dillon-lib) version 1.3.2 or higher.
+# Version 1.7.27 | Minecraft 26.4.x
 
 ## Bugs Fixed
-- [Bug #52](https://github.com/Dillon8775/Quality-of-Queso/issues/52): White outline still appears over buttons are inactive when "Touch & Feel" is set to "White Outline".
+- [Bug #53](https://github.com/Dillon8775/Quality-of-Queso/issues/53): Item counter remains on screen when quickly changing worlds or dimensions.
