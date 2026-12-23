@@ -255,6 +255,8 @@
   "qualityofqueso.options.hide_search_transportables.description": "Hides the button to search inside transportable containers (like §dshulker boxes §r§fand §6bundles§r§f) when searching items.",
   "qualityofqueso.options.hide_lock_inventory": "Hide Lock Inventory",
   "qualityofqueso.options.hide_lock_inventory.description": "Hides the button to lock your inventory.",
+  "qualityofqueso.options.restore_arrangement_layout": "Restore Inventory Arrangement Button",
+  "qualityofqueso.options.restore_inventory_arrangement.description": "Displays the button to restore your last inventory arrangement before you died.\n\nNote: the button only displays if the player has picked up all lost items from last death.\n\n§aAlways → §r§7always display the restore inventory arrangement button§r§f\n\n§bOne-Time Use → §r§7once the button is pressed, the button disappears until the player dies again§r§f\n\nOFF → §7do not display the restore inventory arrangement button at all",
   "qualityofqueso.options.hide_always_quick_move": "Hide Always Quick Move",
   "qualityofqueso.options.hide_always_quick_move.description": "Hides the button to toggle the requirement of holding shift to quickly move items.",
   "qualityofqueso.options.hide_bulk_craft": "Hide Bulk Craft",
@@ -667,6 +669,8 @@
 
   "qualityofqueso.gui.bulk_craft": "Bulk crafting selected recipe",
   "qualityofqueso.gui.normal_craft": "Click to bulk craft selected recipe",
+
+  "qualityofqueso.gui.restore_inventory_arrangement": "Restore Inventory Arrangement",
 
   "qualityofqueso.gui.blacklisted_server_button_prefix": "§6§lQuality of Queso§r\n",
   "qualityofqueso.gui.add_blacklisted_server": "§aEnabled§r§f for this server\n",

@@ -20,7 +20,7 @@ public class ContainerData {
     /**
      * Stores list of cached inventory slots upon death to reorganize inventory.
      */
-    public List<CachedInventorySlot> cachedInventorySlots = new ArrayList<>();
+    public List<CachedInventorySlot> cachedInventoryBeforeLastDeath = new ArrayList<>();
 
     /// Mapped to world name -> list of full container data
     public Map<String, List<FilteredContainerData>> filteredContainers = new HashMap<>();

@@ -3,6 +3,7 @@ package net.dillon.qualityofqueso.util;
 
 import com.google.gson.JsonElement;
 import com.mojang.serialization.JsonOps;
+import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.option.ContainerData;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.RegistryOps;
@@ -11,6 +12,10 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.containerData;
 
 /**
  * Stores an item and its original inventory slot.
@@ -22,8 +27,9 @@ public record CachedInventorySlot(int slot, JsonElement stack) {
      */
     public static void captureSnapshot(LocalPlayer player) {
         ContainerData.INSTANCE.update(data ->
-                data.cachedInventorySlots = createList(player)
+                data.cachedInventoryBeforeLastDeath = createList(player)
         );
+        ModConstants.DIED = true;
     }
 
     /**
@@ -60,6 +66,15 @@ public record CachedInventorySlot(int slot, JsonElement stack) {
         return list;
     }
 
+    public static boolean cachedListMatchesInventory(LocalPlayer player) {
+        return containerData().cachedInventoryBeforeLastDeath.stream()
+                .map(CachedInventorySlot::stack)
+                .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
+                .equals(createList(player).stream()
+                        .map(CachedInventorySlot::stack)
+                        .collect(Collectors.groupingBy(Function.identity(), Collectors.counting())));
+    }
+
     public boolean matches(LocalPlayer player, ItemStack other) {
         if (other.isEmpty()) {
             return false;
@@ -76,20 +91,5 @@ public record CachedInventorySlot(int slot, JsonElement stack) {
                 .orElse(null);
 
         return stack.equals(otherSerialized);
-    }
-
-    /**
-     * Deserializes a cached item stack.
-     */
-    public ItemStack getStack(LocalPlayer player) {
-        var ops = RegistryOps.create(
-                JsonOps.INSTANCE,
-                player.level().registryAccess()
-        );
-
-        return ItemStack.CODEC
-                .parse(ops, stack)
-                .result()
-                .orElse(ItemStack.EMPTY);
     }
 }

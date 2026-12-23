@@ -70,6 +70,7 @@ public class ModConstants {
     public static final String TRANSFER_CONTAINER_BUTTON_SERIALIZED_NAME = "Transfer Container Button";
     public static final String TRANSFER_INVENTORY_BUTTON_SERIALIZED_NAME = "Transfer Inventory Button";
     public static final String LOCK_INVENTORY_BUTTON_SERIALIZED_NAME = "Lock Inventory Button";
+    public static final String RESTORE_INVENTORY_LAYOUT_BUTTON_SERIALIZED_NAME = "Restore Inventory Layout Button";
     public static final String INCLUDE_HOTBAR_BUTTON_SERIALIZED_NAME = "Include Hotbar Button";
     public static final String ALWAYS_QUICK_MOVE_BUTTON_SERIALIZED_NAME = "Always Quick Move Button";
     public static final String FILTERING_BUTTON_SERIALIZED_NAME = "Filtering Button";
@@ -103,11 +104,11 @@ public class ModConstants {
     public static int ALARM_TRIGGERED_COOLDOWN = DEFAULT_ALARM_TRIGGERED_COOLDOWN;
     public static final int DEFAULT_ONE_SECOND_PASSED_COOLDOWN = 20;
     public static int ONE_SECOND_PASSED = DEFAULT_ONE_SECOND_PASSED_COOLDOWN;
-    public static int ANTI_RAGE_QUIT_COOLDOWN = 0;
 
     // Other global variables
     public static Map<Integer, Set<Integer>> SAVED_EXCLUDED_SLOTS = new HashMap<>();
     public static CurrentSortingMode GLOBAL_SORTING_MODE;
+    public static boolean DIED;
 
     // Default Minecraft sprites
     public static final Identifier SEARCH_TEXTURE = Identifier.withDefaultNamespace("icon/search");
@@ -157,9 +158,6 @@ public class ModConstants {
     public static final Identifier ENDER_CHEST = qoqIdentifier("widget/ender_chest");
     public static final Identifier ITEM_FRAME_SEARCH = qoqIdentifier("widget/item_frame_search");
 
-    // Colors
-    public static final int SOFT_GREEN = new Color(0x94FF97).getRGB();
-
     // Config constants
     public static final String DEFAULT_CONFIG_DIR = "qualityofqueso";
     public static final String DEFAULT_CLIENT_CONFIG_FILE_NAME = "client.json";
@@ -203,6 +201,7 @@ public class ModConstants {
     public static final String LOCKED_SLOTS = "locked_slots";
 
     // Default colors
+    public static final int SOFT_GREEN = new Color(0x94FF97).getRGB();
     public static final int DEFAULT_TRANSPARENT_SEARCH_BAR_TEXT_COLOR = -12566464;
     public static final int DEFAULT_LOCKED_SLOT_COLOR = 1721803007;
     public static final int DEFAULT_MATCHING_ITEMS_COLOR = 1882627894;

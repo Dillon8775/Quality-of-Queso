@@ -22,4 +22,11 @@ public record ManagementSprites(Identifier enabled, Identifier disabled) {
     public static Identifier managementIdentifier(String id) {
         return qoqIdentifier("textures/gui/sprites/button/" + id + ".png");
     }
+
+    /**
+     * @return a basic management sprite with no custom texture based on enabled or disabled.
+     */
+    public static ManagementSprites basic(Identifier sprite) {
+        return new ManagementSprites(sprite, sprite);
+    }
 }

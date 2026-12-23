@@ -6,6 +6,7 @@ import net.minecraft.network.chat.Component;
 
 import static net.dillon.qualityofqueso.helper.ManagementHelper.isMerchantScreen;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.updateClient;
 import static net.dillon.qualityofqueso.widget.management.ManagementSprites.managementIdentifier;
 
 /**
@@ -14,16 +15,13 @@ import static net.dillon.qualityofqueso.widget.management.ManagementSprites.mana
 public class BulkButton extends ToggleableButton {
 
     public BulkButton(ManagementParams params) {
-        super(params, b -> {
-            params.managementEvents().sortingEvents().restoreInventoryLayout();
-//            updateClient(client -> {
-//                if (isMerchantScreen()) {
-//                    client.management().bulkTrading = !client.management().bulkTrading;
-//                } else {
-//                    client.management().bulkCrafting = !client.management().bulkCrafting;
-//                }
-//            });
-        });
+        super(params, b -> updateClient(client -> {
+            if (isMerchantScreen()) {
+                client.management().bulkTrading = !client.management().bulkTrading;
+            } else {
+                client.management().bulkCrafting = !client.management().bulkCrafting;
+            }
+        }));
     }
 
     @Override

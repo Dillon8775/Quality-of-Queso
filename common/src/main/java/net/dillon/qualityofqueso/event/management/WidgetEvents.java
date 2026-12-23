@@ -122,6 +122,12 @@ public class WidgetEvents extends ManagementEvents {
         );
     }
 
+    public void initRestoreInventoryLayout() {
+        holder().managementButtons().setRestoreInventoryLayout(
+                initButton(this::canInitRestoreInventoryLayout, createRestoreInventoryLayout())
+        );
+    }
+
     public void initLayout(GuiGraphicsExtractor graphics) {
         if (!(isValidScreen() || isOtherValidScreen() || isMerchantScreen() || isCraftingScreen())) {
             return;
@@ -160,6 +166,8 @@ public class WidgetEvents extends ManagementEvents {
                         finalLayout.add(holder().managementButtons().getTransferInventory());
                 case LOCK_INVENTORY_BUTTON_SERIALIZED_NAME ->
                         finalLayout.add(holder().managementButtons().getLockInventory());
+                case RESTORE_INVENTORY_LAYOUT_BUTTON_SERIALIZED_NAME ->
+                        finalLayout.add(holder().managementButtons().getRestoreInventoryLayout());
                 case INCLUDE_HOTBAR_BUTTON_SERIALIZED_NAME ->
                         finalLayout.add(holder().managementButtons().getIncludeHotbar());
                 case ALWAYS_QUICK_MOVE_BUTTON_SERIALIZED_NAME ->
@@ -278,6 +286,13 @@ public class WidgetEvents extends ManagementEvents {
      */
     private ManagementButton createLockInventory() {
         return createButton(LockInventoryButton::new);
+    }
+
+    /**
+     * @return the {@code restore inventory layout} button.
+     */
+    private ManagementButton createRestoreInventoryLayout() {
+        return createButton(RestoreInventoryArrangementButton::new);
     }
 
     /**
@@ -407,6 +422,13 @@ public class WidgetEvents extends ManagementEvents {
      */
     private boolean canInitLockInventoryButton() {
         return !client().display().hideLockInventory && isInventoryScreen();
+    }
+
+    /**
+     * @return if the {@link RestoreInventoryArrangementButton} can be {@code initialized}.
+     */
+    private boolean canInitRestoreInventoryLayout() {
+        return client().display().restoreInventoryArrangement.allowed();
     }
 
     /**

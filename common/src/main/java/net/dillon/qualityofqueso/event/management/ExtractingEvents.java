@@ -115,6 +115,8 @@ public class ExtractingEvents extends ManagementEvents {
 
         widgetEvents().initLockInventory();
 
+        widgetEvents().initRestoreInventoryLayout();
+
         widgetEvents().initLayout(graphics);
     }
 

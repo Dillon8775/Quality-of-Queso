@@ -14,12 +14,14 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.*;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 
 import static net.dillon.dillonlib.task.ClientTasks.*;
 import static net.dillon.qualityofqueso.helper.ModConstants.MOD_INFO;
 import static net.dillon.qualityofqueso.helper.ModHelper.*;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.updateClient;
 
 /**
  * The client entrypoint for the mod.
@@ -54,6 +56,16 @@ public class ClientMain {
         for (ModBaseOptionsHandler<?> handler : handlers) {
             handler.load();
             instances.add(handler);
+        }
+
+        if (!(new HashSet<>(client().management().horizontalButtonLayout).containsAll(ModClientOptions.DEFAULT_HORIZONTAL_BUTTON_LAYOUT))) {
+            updateClient(client -> client.management().horizontalButtonLayout = ModClientOptions.DEFAULT_HORIZONTAL_BUTTON_LAYOUT);
+            ModConstants.LOGGER.warn("Horizontal button layout is missing entries, resetting");
+        }
+
+        if (!(new HashSet<>(client().management().verticalButtonLayout).containsAll(ModClientOptions.DEFAULT_VERTICAL_BUTTON_LAYOUT))) {
+            updateClient(client -> client.management().verticalButtonLayout = ModClientOptions.DEFAULT_VERTICAL_BUTTON_LAYOUT);
+            ModConstants.LOGGER.warn("Vertical button layout is missing entries, resetting");
         }
 
         ModConstants.GLOBAL_SORTING_MODE = ModClientOptions.INSTANCE.get().sorting().currentSortingMode;

@@ -35,6 +35,7 @@ public class ModClientOptions {
             LOCK_INVENTORY_BUTTON_SERIALIZED_NAME,
             SORT_BUTTON_SERIALIZED_NAME,
             INCLUDE_HOTBAR_BUTTON_SERIALIZED_NAME,
+            RESTORE_INVENTORY_LAYOUT_BUTTON_SERIALIZED_NAME,
             ALWAYS_QUICK_MOVE_BUTTON_SERIALIZED_NAME,
             SWAP_BUTTON_SERIALIZED_NAME,
             TRANSFER_CONTAINER_BUTTON_SERIALIZED_NAME,
@@ -57,7 +58,8 @@ public class ModClientOptions {
             SWAP_BUTTON_SERIALIZED_NAME,
             BULK_CRAFT_BUTTON_SERIALIZED_NAME,
             SEARCH_TRANSPORTABLES_BUTTON_SERIALIZED_NAME,
-            CLEAR_EXCLUDED_SLOTS_BUTTON_SERIALIZED_NAME
+            CLEAR_EXCLUDED_SLOTS_BUTTON_SERIALIZED_NAME,
+            RESTORE_INVENTORY_LAYOUT_BUTTON_SERIALIZED_NAME
     );
     public static final ClientOptionsHandler INSTANCE = new ClientOptionsHandler();
 
@@ -298,10 +300,11 @@ public class ModClientOptions {
     public static class Display {
         public boolean hideSearchTransportables = false;
         public boolean hideLockInventory = false;
+        public RestoreInventoryArrangement restoreInventoryArrangement = RestoreInventoryArrangement.ONE_TIME_USE;
+        public boolean hideAlwaysQuickMove = true;
         public boolean hideBulkCraft = false;
         public boolean hideBulkTrade = false;
         public boolean safeBulk = true;
-        public boolean hideAlwaysQuickMove = true;
         public IncludeHotbar displayIncludeHotbar = IncludeHotbar.ALWAYS;
         public FilteringButton displayFiltering = FilteringButton.ALWAYS;
     }

@@ -18,6 +18,7 @@ public class ManagementButtons {
     private ManagementButton clearExcludedSlots;
     private ManagementButton bulk;
     private ManagementButton lockInventory;
+    private ManagementButton restoreInventoryLayout;
 
     public ManagementButton getTransferContainer() {
         return transferContainer;
@@ -67,6 +68,10 @@ public class ManagementButtons {
         return lockInventory;
     }
 
+    public ManagementButton getRestoreInventoryLayout() {
+        return restoreInventoryLayout;
+    }
+
     public void setTransferContainer(ManagementButton button) {
         transferContainer = button;
     }
@@ -113,5 +118,9 @@ public class ManagementButtons {
 
     public void setLockInventory(ManagementButton button) {
         lockInventory = button;
+    }
+
+    public void setRestoreInventoryLayout(ManagementButton button) {
+        restoreInventoryLayout = button;
     }
 }

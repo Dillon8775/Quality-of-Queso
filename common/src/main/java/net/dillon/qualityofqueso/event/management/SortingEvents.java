@@ -2,6 +2,7 @@ package net.dillon.qualityofqueso.event.management;
 
 import net.dillon.qualityofqueso.container.ContainerSyncer;
 import net.dillon.qualityofqueso.event.QuesoScreenHolder;
+import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.option.custom.management.sorting.CurrentSortingMode;
 import net.dillon.qualityofqueso.sound.BundleInsertFailSoundEvents;
 import net.dillon.qualityofqueso.sound.BundleInsertSoundEvents;
@@ -434,21 +435,17 @@ public class SortingEvents extends ManagementEvents {
     /**
      * Restores the inventory to its previously cached layout.
      */
-    public void restoreInventoryLayout() {
+    public void restoreLastKnownInventoryArrangement() {
         LocalPlayer player = getLocalPlayer();
 
-        if (player == null || getMinecraft().getConnection() == null) {
-            return;
-        }
-
-        if (!isInventoryScreen() || containerData().cachedInventorySlots.isEmpty()) {
+        if (player == null || !isInventoryScreen() || containerData().cachedInventoryBeforeLastDeath.isEmpty()) {
             return;
         }
 
         AbstractContainerMenu menu = holder().menu();
         Inventory inventory = player.getInventory();
 
-        // Maps actual player inventory indices to current menu slot indices.
+        // Maps actual player inventory indices to current menu slot indices
         Map<Integer, Integer> inventoryToMenu = new HashMap<>();
         List<Integer> availableSlots = new ArrayList<>();
 
@@ -461,23 +458,23 @@ public class SortingEvents extends ManagementEvents {
             availableSlots.add(slot.index);
         }
 
-        for (CachedInventorySlot cached : containerData().cachedInventorySlots) {
-            // Cached slot is an inventory index, not a menu index.
+        for (CachedInventorySlot cached : containerData().cachedInventoryBeforeLastDeath) {
+            // Cached slot is an inventory index, not a menu index
             Integer target = inventoryToMenu.get(cached.slot());
 
             if (target == null || !availableSlots.contains(target)) {
                 continue;
             }
 
-            // Check whether the desired stack is already in the correct slot.
+            // Check whether the desired stack is already in the correct slot
             if (cached.matches(player, menu.getSlot(target).getItem())) {
-                availableSlots.remove(Integer.valueOf(target));
+                availableSlots.remove(target);
                 continue;
             }
 
             int source = -1;
 
-            // Find the exact serialized stack elsewhere in the inventory.
+            // Find the exact serialized stack elsewhere in the inventory
             for (int slotIndex : availableSlots) {
                 if (slotIndex == target) {
                     continue;
@@ -493,18 +490,21 @@ public class SortingEvents extends ManagementEvents {
                 continue;
             }
 
-            // Swap the stack into its original position.
+            // Swap the stack into its original position
             transferEvents().swapSlots(source, target, availableSlots);
 
-            // Only mark the destination as restored if the swap actually worked.
+            // Only mark the destination as restored if the swap actually worked
             if (cached.matches(player, menu.getSlot(target).getItem())) {
-                availableSlots.remove(Integer.valueOf(target));
+                availableSlots.remove(target);
             }
 
             clearCarriedStack(availableSlots);
         }
 
         clearCarriedStack(availableSlots);
+
+        ModConstants.DIED = false;
+        playBundleInsertSound(BundleInsertSoundEvents.ITEMS_SORTED);
     }
 
     /**

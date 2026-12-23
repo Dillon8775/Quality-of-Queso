@@ -398,6 +398,16 @@ public class ManagementCategory {
                                                 .build()
                                 )
                                 .option(
+                                        Option.<RestoreInventoryArrangement>createBuilder()
+                                                .name(Component.translatable("qualityofqueso.options.restore_arrangement_layout"))
+                                                .description(OptionDescription.of(Component.translatable("qualityofqueso.options.restore_inventory_arrangement.description")))
+                                                .binding(RestoreInventoryArrangement.ONE_TIME_USE, () -> client().display().restoreInventoryArrangement, v -> client().display().restoreInventoryArrangement = v)
+                                                .controller(o -> EnumControllerBuilder.create(o)
+                                                        .enumClass(RestoreInventoryArrangement.class)
+                                                        .formatValue(v -> Component.literal(v.getSerializedName())))
+                                                .build()
+                                )
+                                .option(
                                         Option.<Boolean>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.hide_always_quick_move"))
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.hide_always_quick_move.description")))
