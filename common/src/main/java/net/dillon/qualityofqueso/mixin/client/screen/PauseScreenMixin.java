@@ -1,7 +1,8 @@
 package net.dillon.qualityofqueso.mixin.client.screen;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.dillon.dillonlib.util.TickValue;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.reporting.DraftIconButton;
@@ -12,13 +13,14 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import static net.dillon.dillonlib.task.ClientTasks.drawTooltip;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
 
 @Mixin(PauseScreen.class)
 public class PauseScreenMixin extends Screen {
     @Unique
     private DraftIconButton disconnectButton;
+    @Unique
+    private int disconnectButtonCooldown = -1;
 
     public PauseScreenMixin(Component pTitle) {
         super(pTitle);
@@ -34,20 +36,33 @@ public class PauseScreenMixin extends Screen {
             return button;
         }
 
+        int antiRageCooldown = client().gui().antiRageCooldown;
+        if (antiRageCooldown != 0) {
+            disconnectButtonCooldown = new TickValue(antiRageCooldown).toTicksSeconds();
+        }
+
         button.active = false;
+        button.setTooltip(Tooltip.create(Component.translatable("qualityofqueso.gui.disconnect")));
         disconnectButton = button;
         return button;
     }
 
     /**
-     * Manually renders a tooltip for the disconnect button if the anti-rage quit feature is enabled, because setting a tooltip doesn't work.
+     * Ticks the cooldown for the disconnect button to be active.
      */
-    @Inject(method = "extractRenderState", at = @At("TAIL"))
-    private void tooltipForDisconnectButton(GuiGraphicsExtractor graphics, CallbackInfo ci) {
-        if (!client().gui().antiRageQuit || !client().general().tooltips.enabled() || disconnectButton == null || !disconnectButton.isHovered()) {
+    @Inject(method = "tick", at = @At("TAIL"))
+    private void tickDisconnectButtonCooldown(CallbackInfo ci) {
+        if (!client().gui().antiRageQuit || client().gui().antiRageCooldown == 0 || disconnectButtonCooldown == -1 || disconnectButton == null) {
             return;
         }
 
-        drawTooltip(Component.translatable("qualityofqueso.gui.disconnect"), graphics);
+        if (disconnectButtonCooldown > 0) {
+            disconnectButtonCooldown--;
+        }
+
+        if (disconnectButtonCooldown == 0) {
+            disconnectButton.active = true;
+            disconnectButtonCooldown = client().gui().antiRageCooldown;
+        }
     }
 }

@@ -154,6 +154,7 @@ public class ItemCounterCategory {
                                                                         countContainers,
                                                                         countEnderChest,
                                                                         onlyCountMatchingItems,
+                                                                        indicators,
 
                                                                         displayOnPickup,
                                                                         displayOnThrow,
@@ -162,8 +163,7 @@ public class ItemCounterCategory {
                                                                         arrowCounter,
                                                                         countAllArrows,
                                                                         onlyShowArrowCounter,
-                                                                        alwaysShowArrowCounter,
-                                                                        indicators
+                                                                        alwaysShowArrowCounter
                                                                 )
                                                         )
                                                 )
@@ -177,6 +177,9 @@ public class ItemCounterCategory {
                                 )
                                 .option(
                                         onlyCountMatchingItems
+                                )
+                                .option(
+                                        indicators
                                 )
                                 .build()
                 )
@@ -195,9 +198,6 @@ public class ItemCounterCategory {
                                 )
                                 .option(
                                         alwaysShowArrowCounter
-                                )
-                                .option(
-                                        indicators
                                 )
                                 .build()
                 )

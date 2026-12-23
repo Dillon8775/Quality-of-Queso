@@ -93,6 +93,16 @@ public class SearchingCategory {
                                                 .controller(BooleanControllerBuilder::create)
                                                 .build()
                                 )
+                                .option(
+                                        Option.<QuickSearch>createBuilder()
+                                                .name(Component.translatable("qualityofqueso.options.quick_search"))
+                                                .description(OptionDescription.of(Component.translatable("qualityofqueso.options.quick_search.description")))
+                                                .binding(QuickSearch.EVERYWHERE, () -> client().searching().quickSearch, v -> client().searching().quickSearch = v)
+                                                .controller(o -> EnumControllerBuilder.create(o)
+                                                        .enumClass(QuickSearch.class)
+                                                        .formatValue(v -> Component.literal(v.getSerializedName())))
+                                                .build()
+                                )
                                 .build()
                 )
                 .group(
@@ -191,30 +201,6 @@ public class SearchingCategory {
                                 )
                                 .option(
                                         itemFrameSearchGlowDuration
-                                )
-                                .build()
-                )
-                .group(
-                        OptionGroup.createBuilder()
-                                .name(Component.translatable("qualityofqueso.options.searching.misc"))
-                                .description(OptionDescription.of(Component.translatable("qualityofqueso.options.searching.misc.description")))
-                                .option(
-                                        Option.<QuickSearch>createBuilder()
-                                                .name(Component.translatable("qualityofqueso.options.quick_search"))
-                                                .description(OptionDescription.of(Component.translatable("qualityofqueso.options.quick_search.description")))
-                                                .binding(QuickSearch.EVERYWHERE, () -> client().searching().quickSearch, v -> client().searching().quickSearch = v)
-                                                .controller(o -> EnumControllerBuilder.create(o)
-                                                        .enumClass(QuickSearch.class)
-                                                        .formatValue(v -> Component.literal(v.getSerializedName())))
-                                                .build()
-                                )
-                                .option(
-                                        Option.<Boolean>createBuilder()
-                                                .name(Component.translatable("qualityofqueso.options.save_search_text"))
-                                                .description(OptionDescription.of(Component.translatable("qualityofqueso.options.save_search_text.description")))
-                                                .binding(false, () -> client().searching().saveSearchText, v -> client().searching().saveSearchText = v)
-                                                .controller(TickBoxControllerBuilder::create)
-                                                .build()
                                 )
                                 .build()
                 )

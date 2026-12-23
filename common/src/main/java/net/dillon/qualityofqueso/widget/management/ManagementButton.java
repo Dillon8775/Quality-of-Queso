@@ -3,6 +3,7 @@ package net.dillon.qualityofqueso.widget.management;
 import net.dillon.dillonlib.client.component.builder.TextureBuilder;
 import net.dillon.dillonlib.widespread.DillonsTexts;
 import net.dillon.qualityofqueso.event.management.ManagementEvents;
+import net.dillon.qualityofqueso.option.custom.general.Theme;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -251,7 +252,7 @@ public abstract class ManagementButton extends Button {
         return new WidgetSprites(
                 base,
                 managementIdentifier(path + "button_inactive"),
-                client().management().touchAndFeel.whiteOutline()
+                client().management().touchAndFeel.whiteOutline() || client().general().theme == Theme.TRANSPARENT
                         ? base
                         : managementIdentifier(path + "button_focused")
         );
@@ -263,7 +264,7 @@ public abstract class ManagementButton extends Button {
     protected final void drawButtonTexture(GuiGraphicsExtractor graphics, Identifier sprite) {
         extractButtonTexture(graphics, sprite);
 
-        if (client().management().touchAndFeel.whiteOutline() && buttonHoveredAndActive(this)) {
+        if ((client().management().touchAndFeel.whiteOutline() || client().general().theme == Theme.TRANSPARENT) && buttonHoveredAndActive(this)) {
             extractButtonTexture(graphics, qoqIdentifier("textures/gui/sprites/button/base/button_focused_outline.png"));
         }
     }

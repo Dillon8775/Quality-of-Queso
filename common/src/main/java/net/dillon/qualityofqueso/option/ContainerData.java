@@ -4,7 +4,9 @@ import net.dillon.qualityofqueso.container.data.ContainerSortModes;
 import net.dillon.qualityofqueso.container.data.FilteredContainerData;
 import net.dillon.qualityofqueso.container.data.StoredEnderChestStack;
 import net.dillon.qualityofqueso.helper.ModConstants;
+import net.dillon.qualityofqueso.util.CachedInventorySlot;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -14,6 +16,11 @@ import java.util.Map;
  */
 public class ContainerData {
     public static final ContainerDataHandler INSTANCE = new ContainerDataHandler();
+
+    /**
+     * Stores list of cached inventory slots upon death to reorganize inventory.
+     */
+    public List<CachedInventorySlot> cachedInventorySlots = new ArrayList<>();
 
     /// Mapped to world name -> list of full container data
     public Map<String, List<FilteredContainerData>> filteredContainers = new HashMap<>();

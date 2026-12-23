@@ -5,10 +5,12 @@ import net.dillon.qualityofqueso.event.QuesoScreenHolder;
 import net.dillon.qualityofqueso.option.custom.management.sorting.CurrentSortingMode;
 import net.dillon.qualityofqueso.sound.BundleInsertFailSoundEvents;
 import net.dillon.qualityofqueso.sound.BundleInsertSoundEvents;
+import net.dillon.qualityofqueso.util.CachedInventorySlot;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.multiplayer.ClientPacketListener;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
@@ -23,6 +25,7 @@ import static net.dillon.qualityofqueso.helper.ManagementHelper.isInventoryScree
 import static net.dillon.qualityofqueso.helper.SoundHelper.playBundleInsertSound;
 import static net.dillon.qualityofqueso.helper.SoundHelper.playButtonInactiveSound;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.containerData;
 
 /**
  * Handles sorting features.
@@ -426,6 +429,82 @@ public class SortingEvents extends ManagementEvents {
                 }
             }
         }
+    }
+
+    /**
+     * Restores the inventory to its previously cached layout.
+     */
+    public void restoreInventoryLayout() {
+        LocalPlayer player = getLocalPlayer();
+
+        if (player == null || getMinecraft().getConnection() == null) {
+            return;
+        }
+
+        if (!isInventoryScreen() || containerData().cachedInventorySlots.isEmpty()) {
+            return;
+        }
+
+        AbstractContainerMenu menu = holder().menu();
+        Inventory inventory = player.getInventory();
+
+        // Maps actual player inventory indices to current menu slot indices.
+        Map<Integer, Integer> inventoryToMenu = new HashMap<>();
+        List<Integer> availableSlots = new ArrayList<>();
+
+        for (Slot slot : menu.slots) {
+            if (slot.container != inventory) {
+                continue;
+            }
+
+            inventoryToMenu.put(slot.getContainerSlot(), slot.index);
+            availableSlots.add(slot.index);
+        }
+
+        for (CachedInventorySlot cached : containerData().cachedInventorySlots) {
+            // Cached slot is an inventory index, not a menu index.
+            Integer target = inventoryToMenu.get(cached.slot());
+
+            if (target == null || !availableSlots.contains(target)) {
+                continue;
+            }
+
+            // Check whether the desired stack is already in the correct slot.
+            if (cached.matches(player, menu.getSlot(target).getItem())) {
+                availableSlots.remove(Integer.valueOf(target));
+                continue;
+            }
+
+            int source = -1;
+
+            // Find the exact serialized stack elsewhere in the inventory.
+            for (int slotIndex : availableSlots) {
+                if (slotIndex == target) {
+                    continue;
+                }
+
+                if (cached.matches(player, menu.getSlot(slotIndex).getItem())) {
+                    source = slotIndex;
+                    break;
+                }
+            }
+
+            if (source == -1) {
+                continue;
+            }
+
+            // Swap the stack into its original position.
+            transferEvents().swapSlots(source, target, availableSlots);
+
+            // Only mark the destination as restored if the swap actually worked.
+            if (cached.matches(player, menu.getSlot(target).getItem())) {
+                availableSlots.remove(Integer.valueOf(target));
+            }
+
+            clearCarriedStack(availableSlots);
+        }
+
+        clearCarriedStack(availableSlots);
     }
 
     /**

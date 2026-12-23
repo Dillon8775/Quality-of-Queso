@@ -1,12 +1,14 @@
 package net.dillon.qualityofqueso.mixin.client.util;
 
 import net.dillon.qualityofqueso.hud.counter.ItemTracker;
+import net.dillon.qualityofqueso.util.CachedInventorySlot;
 import net.dillon.qualityofqueso.util.MobHitDingTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.protocol.game.ClientboundDamageEventPacket;
+import net.minecraft.network.protocol.game.ClientboundPlayerCombatKillPacket;
 import net.minecraft.network.protocol.game.ClientboundTakeItemEntityPacket;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -29,6 +31,18 @@ import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
 public class ClientPacketListenerMixin {
     @Shadow
     private ClientLevel level;
+
+    /**
+     * Records the player inventory with the corresponding slots to the player can easily re-organize their inventory upon restoring all items.
+     */
+    @Inject(method = "handlePlayerCombatKill", at = @At("HEAD"))
+    private void cacheInventorySlots(ClientboundPlayerCombatKillPacket packet, CallbackInfo ci) {
+        LocalPlayer player = getLocalPlayer();
+        if (player == null || packet.playerId() != player.getId()) {
+            return;
+        }
+        CachedInventorySlot.captureSnapshot(player);
+    }
 
     /**
      * Tracks the item that was {@code picked up} to display near the hotbar.

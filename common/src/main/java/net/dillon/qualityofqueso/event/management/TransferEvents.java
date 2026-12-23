@@ -845,7 +845,11 @@ public class TransferEvents extends ManagementEvents {
 
         // Bundle interactions can consume carried items, so route these swaps
         // through an empty temp slot to force a true swap.
-        if (isBundle(aStack) || isBundle(bStack)) {
+        if (isBundle(aStack)
+                || isBundle(bStack)
+                || aStack.has(DataComponents.CONTAINER)
+                || bStack.has(DataComponents.CONTAINER)
+        ) {
             int temp = findTemporaryEmptySlotForBundle(a, b, sortableSlots);
             if (temp != -1) {
                 clickSlot(a);

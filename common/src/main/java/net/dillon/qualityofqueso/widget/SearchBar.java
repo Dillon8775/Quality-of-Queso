@@ -2,6 +2,7 @@ package net.dillon.qualityofqueso.widget;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.dillon.dillonlib.client.component.builder.TextureBuilder;
+import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.option.custom.general.Theme;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -16,8 +17,7 @@ import net.minecraft.util.FormattedCharSequence;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.asm.mixin.injection.callback.CancellationException;
 
-import static net.dillon.dillonlib.task.ClientTasks.getFont;
-import static net.dillon.dillonlib.task.ClientTasks.getScreen;
+import static net.dillon.dillonlib.task.ClientTasks.*;
 import static net.dillon.qualityofqueso.helper.ButtonHelper.getWidgetPath;
 import static net.dillon.qualityofqueso.helper.GuiHelper.drawTooltip;
 import static net.dillon.qualityofqueso.helper.ModConstants.DEFAULT_TRANSPARENT_SEARCH_BAR_TEXT_COLOR;
@@ -27,17 +27,20 @@ import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.updateClient;
 
 /**
- * An representation of a search bar.
+ * The search bar, offering many ways to search items and manage inventories.
  */
 public class SearchBar extends EditBox {
     private static final int OVERLAY_WIDTH = 96;
     private static final int OVERLAY_HEIGHT = 18;
+    private boolean changedSaveSearchText = false;
+    private boolean italic = true;
 
     public SearchBar(int x, int y) {
         super(getFont(), x, y, 90, 12, Component.empty());
 
         if (client().searching().saveSearchText) {
             this.setValue(client().searching().savedSearchText);
+            this.addFormatter((text, offset) -> FormattedCharSequence.forward(text, Style.EMPTY.withItalic(italic)));
         }
 
         this.setMaxLength(50);
@@ -89,6 +92,7 @@ public class SearchBar extends EditBox {
     @Override
     public void insertText(String input) {
         super.insertText(input);
+        italic = false;
         updateClient(client -> client.searching().savedSearchText = this.getValue());
     }
 
@@ -96,8 +100,17 @@ public class SearchBar extends EditBox {
     public boolean mouseClicked(MouseButtonEvent click, boolean doubled) {
         if (this.isHovered()) {
             if (click.button() == InputConstants.MOUSE_BUTTON_RIGHT) {
-                this.setValue("");
-                this.setFocused(false);
+                if (hasShiftDown()) {
+                    updateClient(client -> {
+                        client.searching().saveSearchText = !client.searching().saveSearchText;
+                        italic = client.searching().saveSearchText;
+                    });
+                    changedSaveSearchText = true;
+                    playButtonClickSound(getSoundManager());
+                } else {
+                    this.setValue("");
+                    this.setFocused(false);
+                }
                 return true;
             } else if (click.button() == InputConstants.MOUSE_BUTTON_LEFT) {
                 this.setFocused(true);
@@ -137,6 +150,7 @@ public class SearchBar extends EditBox {
                         OVERLAY_HEIGHT
                 ).buildAndBlit(true);
             }
+
             if (!this.isFocused() && this.getValue().isEmpty() && client().general().theme.searchBarTransparent()) {
                 TextureBuilder.create(
                         graphics,
@@ -151,15 +165,26 @@ public class SearchBar extends EditBox {
 
         super.extractWidgetRenderState(graphics);
 
-        if (client().general().tooltips.enabled() && this.isHovered() && this.getValue().isEmpty()) {
-            Component matchCase = Component.literal(":").withStyle(ChatFormatting.BOLD).withColor(0xC4FFD7);
-            Component multiple = Component.literal(",").withStyle(ChatFormatting.ITALIC);
-            Component tag = Component.literal("#").withStyle(ChatFormatting.ITALIC).withColor(0x7FFFFF);
-            Component exclude = Component.literal("!").withStyle(ChatFormatting.BOLD).withColor(0xFF4242);
-            Component mod = Component.literal("@").withStyle(ChatFormatting.ITALIC);
-            drawTooltip(Component.translatable("qualityofqueso.gui.chest_search.search_filtering",
-                    multiple.copy(), tag.copy(), matchCase.copy(), exclude.copy(), mod.copy()
-            ), graphics, true);
+        if (this.isHovered()) {
+            if (changedSaveSearchText) {
+                Component pinned = client().searching().saveSearchText
+                        ? Component.literal("Pinned").withColor(ModConstants.MATCH_CASE_COLOR)
+                        : Component.literal("Unpinned").withStyle(ChatFormatting.RED);
+
+                drawTooltip(Component.translatable("qualityofqueso.gui.search_filtering.pin",
+                        pinned
+                ), graphics, true);
+            } else if (client().general().tooltips.enabled() && this.getValue().isEmpty()) {
+                Component matchCase = Component.literal(":").withStyle(ChatFormatting.BOLD).withColor(ModConstants.MATCH_CASE_COLOR);
+                Component multiple = Component.literal(",").withStyle(ChatFormatting.ITALIC);
+                Component tag = Component.literal("#").withStyle(ChatFormatting.ITALIC).withColor(ModConstants.TAG_COLOR);
+                Component exclude = Component.literal("!").withStyle(ChatFormatting.BOLD).withColor(ModConstants.EXCLUDE_COLOR);
+                Component mod = Component.literal("@").withStyle(ChatFormatting.ITALIC);
+
+                drawTooltip(Component.translatable("qualityofqueso.gui.search_filtering",
+                        multiple.copy(), tag.copy(), matchCase.copy(), exclude.copy(), mod.copy()
+                ), graphics, true);
+            }
         }
     }
 }

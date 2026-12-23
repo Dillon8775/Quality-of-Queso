@@ -6,6 +6,7 @@ import dev.isxander.yacl3.api.OptionDescription;
 import dev.isxander.yacl3.api.OptionGroup;
 import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
 import dev.isxander.yacl3.api.controller.ColorControllerBuilder;
+import dev.isxander.yacl3.api.controller.IntegerSliderControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
 import dev.isxander.yacl3.impl.controller.TickBoxControllerBuilderImpl;
 import net.dillon.qualityofqueso.helper.ModConstants;
@@ -81,6 +82,23 @@ public class GuiCategory {
                 )
                 .controller(o -> ColorControllerBuilder.create(o)
                         .allowAlpha(true))
+                .build();
+
+        Option<Integer> antiRageCooldown = Option.<Integer>createBuilder()
+                .name(Component.translatable("qualityofqueso.options.anti_rage_cooldown"))
+                .description(OptionDescription.of(Component.translatable("qualityofqueso.options.anti_rage_cooldown.description")))
+                .binding(10, () -> client().gui().antiRageCooldown, v -> client().gui().antiRageCooldown = v)
+                .controller(o -> IntegerSliderControllerBuilder.create(o)
+                        .range(0, 10)
+                        .step(1)
+                        .formatValue(v -> {
+                            if (v == 0) {
+                                return Component.literal("No Cooldown");
+                            }
+
+                            return Component.literal(v + " second(s)");
+                        })
+                )
                 .build();
 
         Option<Boolean> forceAntiRageQuit = Option.<Boolean>createBuilder()
@@ -199,13 +217,19 @@ public class GuiCategory {
                                                 .binding(false, () -> client().gui().antiRageQuit, v -> client().gui().antiRageQuit = v)
                                                 .controller(BooleanControllerBuilder::create)
                                                 .addListener((controller, event) ->
-                                                        setOptionAvailable(
+                                                        setOptionsAvailable(
                                                                 controller,
                                                                 event,
-                                                                forceAntiRageQuit
+                                                                List.of(
+                                                                        antiRageCooldown,
+                                                                        forceAntiRageQuit
+                                                                )
                                                         )
                                                 )
                                                 .build()
+                                )
+                                .option(
+                                        antiRageCooldown
                                 )
                                 .option(
                                         forceAntiRageQuit

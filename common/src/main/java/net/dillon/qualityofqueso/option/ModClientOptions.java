@@ -153,13 +153,13 @@ public class ModClientOptions {
     public static class SearchingOptions {
         public boolean containerSearching = true;
         public boolean inventorySearching = true;
+        public QuickSearch quickSearch = QuickSearch.EVERYWHERE;
 
         public SearchBarPosition searchBarPosition = SearchBarPosition.OVERLAY;
         public SearchBarColor searchBarColor = SearchBarColor.DEFAULT;
         public int searchBarTextColor = DEFAULT_TRANSPARENT_SEARCH_BAR_TEXT_COLOR;
         public boolean underlineText = false;
 
-        public QuickSearch quickSearch = QuickSearch.EVERYWHERE;
         public boolean saveSearchText = false;
         public String savedSearchText = "";
         public String savedItemFrameSearchText = "";
@@ -335,6 +335,7 @@ public class ModClientOptions {
         public boolean autoCloseRecipeBook = true;
 
         public boolean antiRageQuit = false;
+        public int antiRageCooldown = 11;
         public boolean forceAntiRageQuit = false;
     }
 

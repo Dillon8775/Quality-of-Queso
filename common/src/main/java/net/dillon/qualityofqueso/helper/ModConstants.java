@@ -103,6 +103,7 @@ public class ModConstants {
     public static int ALARM_TRIGGERED_COOLDOWN = DEFAULT_ALARM_TRIGGERED_COOLDOWN;
     public static final int DEFAULT_ONE_SECOND_PASSED_COOLDOWN = 20;
     public static int ONE_SECOND_PASSED = DEFAULT_ONE_SECOND_PASSED_COOLDOWN;
+    public static int ANTI_RAGE_QUIT_COOLDOWN = 0;
 
     // Other global variables
     public static Map<Integer, Set<Integer>> SAVED_EXCLUDED_SLOTS = new HashMap<>();
@@ -207,4 +208,6 @@ public class ModConstants {
     public static final int DEFAULT_MATCHING_ITEMS_COLOR = 1882627894;
     public static final int TAG_COLOR = 0x7FFFFF;
     public static final int ITEM_COLOR = 0x96FFB7;
+    public static final int MATCH_CASE_COLOR = 0xC4FFD7;
+    public static final int EXCLUDE_COLOR = 0xFF4242;
 }

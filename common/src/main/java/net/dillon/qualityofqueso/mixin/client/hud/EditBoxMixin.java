@@ -34,6 +34,9 @@ public abstract class EditBoxMixin extends AbstractWidget {
     @Shadow
     public abstract int getInnerWidth();
 
+    @Shadow
+    public abstract String getValue();
+
     public EditBoxMixin(int x, int y, int width, int height, Component message) {
         super(x, y, width, height, message);
     }
@@ -51,7 +54,7 @@ public abstract class EditBoxMixin extends AbstractWidget {
             return original;
         }
 
-        Identifier newId = SearchBar.getSprites().get(this.isActive(), this.isFocused());
+        Identifier newId = SearchBar.getSprites().get(this.isActive(), this.isFocused() || (client().searching().saveSearchText && !this.getValue().isEmpty()));
         if (client().searching().searchBarColor.black()) {
             return original;
         } else if (client().general().theme.searchBarTransparent()) {
