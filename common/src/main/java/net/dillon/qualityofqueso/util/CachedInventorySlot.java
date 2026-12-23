@@ -12,6 +12,7 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -33,15 +34,49 @@ public record CachedInventorySlot(int slot, JsonElement stack) {
     }
 
     /**
+     * @return if the player's inventory contains all items in the last cached inventory.
+     */
+    public static boolean cachedListMatchesInventory(LocalPlayer player) {
+        return collectionOfCachedSlots(containerData().cachedInventoryBeforeLastDeath)
+                .equals(collectionOfCachedSlots(createList(player)));
+    }
+
+    /**
+     * @return a collection of cached slots.
+     */
+    private static Map<JsonElement, Long> collectionOfCachedSlots(List<CachedInventorySlot> list) {
+        return list.stream()
+                .map(CachedInventorySlot::stack)
+                .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
+    }
+
+    /**
+     * @return a json op to use to parse items from player inventory.
+     */
+    private static RegistryOps<JsonElement> getJsonOp(LocalPlayer player) {
+        return RegistryOps.create(
+                JsonOps.INSTANCE,
+                player.level().registryAccess()
+        );
+    }
+
+    /**
+     * @return a serialized json element from an item stack.
+     */
+    private static JsonElement getSerializedJson(RegistryOps<JsonElement> jsonOp, ItemStack stack) {
+        return ItemStack.CODEC
+                .encodeStart(jsonOp, stack.copy())
+                .result()
+                .orElse(null);
+    }
+
+    /**
      * Creates a list containing the player's inventory layout.
      */
     private static List<CachedInventorySlot> createList(LocalPlayer player) {
         List<CachedInventorySlot> list = new ArrayList<>();
 
-        var ops = RegistryOps.create(
-                JsonOps.INSTANCE,
-                player.level().registryAccess()
-        );
+        var ops = getJsonOp(player);
 
         for (Slot slot : player.inventoryMenu.slots) {
             ItemStack stack = slot.getItem();
@@ -50,10 +85,7 @@ public record CachedInventorySlot(int slot, JsonElement stack) {
                 continue;
             }
 
-            JsonElement serialized = ItemStack.CODEC
-                    .encodeStart(ops, stack.copy())
-                    .result()
-                    .orElse(null);
+            JsonElement serialized = getSerializedJson(ops, stack);
 
             if (serialized != null) {
                 list.add(new CachedInventorySlot(
@@ -66,29 +98,17 @@ public record CachedInventorySlot(int slot, JsonElement stack) {
         return list;
     }
 
-    public static boolean cachedListMatchesInventory(LocalPlayer player) {
-        return containerData().cachedInventoryBeforeLastDeath.stream()
-                .map(CachedInventorySlot::stack)
-                .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
-                .equals(createList(player).stream()
-                        .map(CachedInventorySlot::stack)
-                        .collect(Collectors.groupingBy(Function.identity(), Collectors.counting())));
-    }
-
+    /**
+     * @return if {@code other} stack matches the stack in the player's inventory.
+     */
     public boolean matches(LocalPlayer player, ItemStack other) {
         if (other.isEmpty()) {
             return false;
         }
 
-        var ops = RegistryOps.create(
-                JsonOps.INSTANCE,
-                player.level().registryAccess()
-        );
+        var ops = getJsonOp(player);
 
-        JsonElement otherSerialized = ItemStack.CODEC
-                .encodeStart(ops, other.copy())
-                .result()
-                .orElse(null);
+        JsonElement otherSerialized = getSerializedJson(ops, other);
 
         return stack.equals(otherSerialized);
     }
