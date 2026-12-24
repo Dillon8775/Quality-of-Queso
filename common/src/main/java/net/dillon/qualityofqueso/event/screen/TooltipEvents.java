@@ -4,7 +4,7 @@ import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import net.dillon.qualityofqueso.event.QuesoScreenHolder;
 import net.dillon.qualityofqueso.event.management.ManagementEvents;
-import net.dillon.qualityofqueso.util.EnchantingHelper;
+import net.dillon.qualityofqueso.util.data.EnchantingHelper;
 import net.dillon.qualityofqueso.widget.management.QuickDropButton;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -32,7 +32,7 @@ import static net.dillon.qualityofqueso.helper.ManagementHelper.*;
 import static net.dillon.qualityofqueso.helper.ModConstants.MOVE_AMOUNT;
 import static net.dillon.qualityofqueso.helper.ModKeyMappingHelper.*;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
-import static net.dillon.qualityofqueso.util.EnchantingHelper.isEnchantmentInGroup;
+import static net.dillon.qualityofqueso.util.data.EnchantingHelper.isEnchantmentInGroup;
 
 /**
  * Handles tooltips rendering for this mod.

@@ -3,12 +3,12 @@ package net.dillon.qualityofqueso.option;
 import com.google.gson.Gson;
 import net.dillon.dillonlib.util.BaseOptions;
 import net.dillon.qualityofqueso.helper.ModConstants;
-import net.dillon.qualityofqueso.util.CustomItemGroup;
+import net.dillon.qualityofqueso.util.data.CustomItemGroup;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import static net.dillon.qualityofqueso.util.CustomItemGroup.EXAMPLE_ITEM_GROUP;
+import static net.dillon.qualityofqueso.util.data.CustomItemGroup.EXAMPLE_ITEM_GROUP;
 
 /**
  * Stores all user-created custom item groups.

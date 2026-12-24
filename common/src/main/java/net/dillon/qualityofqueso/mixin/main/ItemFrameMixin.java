@@ -2,7 +2,7 @@ package net.dillon.qualityofqueso.mixin.main;
 
 import net.dillon.dillonlib.annotation.Dill;
 import net.dillon.dillonlib.annotation.DillEnv;
-import net.dillon.qualityofqueso.util.GlowCountdown;
+import net.dillon.qualityofqueso.util.tracker.GlowCountdown;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.decoration.HangingEntity;
 import net.minecraft.world.entity.decoration.ItemFrame;

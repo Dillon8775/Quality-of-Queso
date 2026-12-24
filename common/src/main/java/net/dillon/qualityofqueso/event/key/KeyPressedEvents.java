@@ -7,6 +7,7 @@ import net.dillon.qualityofqueso.event.management.ManagementEvents;
 import net.dillon.qualityofqueso.helper.GuiHelper;
 import net.dillon.qualityofqueso.helper.MethodHelper;
 import net.dillon.qualityofqueso.keybind.ModKeyMappings;
+import net.dillon.qualityofqueso.util.recipe.RecipeNavigator;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -47,6 +48,25 @@ public class KeyPressedEvents extends ManagementEvents {
         super(screen);
         this.event = event;
         this.cir = cir;
+    }
+
+    /**
+     * Handles Recipe Navigator keys. The left and right arrows navigate recipes (holding shift or ctrl still edits the text), and tab inputs the selected recipe (holding shift inputs as many as possible).
+     * Enter crafts the selected recipe once (or bulk crafts it, if enabled), and ctrl + enter crafts up to a full stack of ingredients.
+     */
+    private boolean handleRecipeNavigator() {
+        if (!(holder().screen() instanceof AbstractRecipeBookScreen<?> recipeBookScreen)) {
+            return false;
+        }
+
+        RecipeNavigator navigator = (RecipeNavigator) getRecipeBookComponent(recipeBookScreen);
+        return switch (event.key()) {
+            case InputConstants.KEY_LEFT -> !event.hasShiftDown() && !event.hasControlDown() && navigator.arrowNavigator(false);
+            case InputConstants.KEY_RIGHT -> !event.hasShiftDown() && !event.hasControlDown() && navigator.arrowNavigator(true);
+            case InputConstants.KEY_TAB -> navigator.placeNavigatorRecipe(event.hasShiftDown());
+            case InputConstants.KEY_RETURN, InputConstants.KEY_NUMPADENTER -> navigator.craftNavigatorRecipe(event.hasControlDown(), event.repeat());
+            default -> false;
+        };
     }
 
     /**
@@ -297,6 +317,12 @@ public class KeyPressedEvents extends ManagementEvents {
      * Handles key pressing events, such as management keybinds, quick searching into different search bars, and correct closing of screens.
      */
     public void handleKeyPressing() {
+        // Navigate or input recipes with Recipe Navigator
+        if (handleRecipeNavigator()) {
+            cir.setReturnValue(true);
+            return;
+        }
+
         // Return key pressed cannot quick drop but attempted
         if (isContainerScreen() && hoveredSlotHasItem(holder().getHoveredSlotWidget()) && hasAllQuickDropModifiersDown() && !shouldButtonBeActive(false, null)) {
             cir.setReturnValue(true);
@@ -380,7 +406,7 @@ public class KeyPressedEvents extends ManagementEvents {
                         }
                     }
 
-                    if (hasShiftDown() || unfocus) {
+                    if (unfocus) {
                         getSearchBoxInsideRecipeBook(recipeScreen).setFocused(false);
                         return;
                     }

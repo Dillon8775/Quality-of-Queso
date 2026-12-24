@@ -45,14 +45,14 @@ public class SearchBar extends EditBox {
 
         this.setMaxLength(50);
 
-        if (client().general().theme.searchBarTransparent() && !client().searching().searchBarColor.black()) {
+        if (client().general().theme.searchBarTransparent() && !client().searching().searchBarAppearance.black()) {
             this.setTextShadow(false);
             int textColor = client().searching().searchBarTextColor;
             if (client().searching().searchBarTextColor == DEFAULT_TRANSPARENT_SEARCH_BAR_TEXT_COLOR
-                    && (client().general().theme != Theme.VANILLA || client().searching().searchBarColor.transparent())) {
+                    && (client().general().theme != Theme.VANILLA || client().searching().searchBarAppearance.transparent())) {
                 textColor = CommonColors.WHITE;
             }
-            if (client().general().theme == Theme.VANILLA && client().searching().searchBarColor.transparent()) {
+            if (client().general().theme == Theme.VANILLA && client().searching().searchBarAppearance.transparent()) {
                 textColor = client().searching().searchBarTextColor;
             }
             this.setTextColor(textColor);
@@ -130,7 +130,7 @@ public class SearchBar extends EditBox {
             return false;
         }
 
-        if (!client().searching().searchBarPosition.top() || client().searching().searchBarColor.black()) {
+        if (!client().searching().searchBarPosition.top() || client().searching().searchBarAppearance.black()) {
             return super.isMouseOver(mouseX, mouseY);
         }
 
@@ -139,8 +139,8 @@ public class SearchBar extends EditBox {
 
     @Override
     public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
-        if (!client().searching().searchBarColor.black()) {
-            if ((this.isFocused() || !client().searching().searchBarColor.transparent()) && client().searching().searchBarPosition.top()) {
+        if (!client().searching().searchBarAppearance.black()) {
+            if ((this.isFocused() || !client().searching().searchBarAppearance.transparent()) && client().searching().searchBarPosition.top()) {
                 TextureBuilder.create(
                         graphics,
                         qoqIdentifier("widget/search/" + getWidgetPath(true) + "search_bar_overlay"),

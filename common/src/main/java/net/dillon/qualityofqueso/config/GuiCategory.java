@@ -38,7 +38,7 @@ public class GuiCategory {
                 .description(
                         OptionDescription.createBuilder()
                                 .text(fabricOption(Component.translatable("qualityofqueso.options.show_damage_value.description")))
-                                .customImage(fixedSizeImage(configImagesPath("durability_value"), 152, 56))
+                                .customImage(yaclImage(configImagesPath("durability_value"), 152))
                                 .build()
                 )
                 .binding(true, () -> client().enhancedDurabilityTooltips().showDamageValue, v -> client().enhancedDurabilityTooltips().showDamageValue = v)
@@ -51,7 +51,7 @@ public class GuiCategory {
                 .description(
                         OptionDescription.createBuilder()
                                 .text(fabricOption(Component.translatable("qualityofqueso.options.show_percentage.description")))
-                                .customImage(fixedSizeImage(configImagesPath("durability_percentage"), 104, 56))
+                                .customImage(yaclImage(configImagesPath("durability_percentage"), 104))
                                 .build()
                 )
                 .binding(false, () -> client().enhancedDurabilityTooltips().showPercentage, v -> client().enhancedDurabilityTooltips().showPercentage = v)
@@ -64,7 +64,7 @@ public class GuiCategory {
                 .description(
                         OptionDescription.createBuilder()
                                 .text(fabricOption(Component.translatable("qualityofqueso.options.show_dot.description")))
-                                .customImage(fixedSizeImage(configImagesPath("durability_dot"), 102, 34))
+                                .customImage(yaclImage(configImagesPath("durability_dot"), 102))
                                 .build()
                 )
                 .binding(false, () -> client().enhancedDurabilityTooltips().showDot, v -> client().enhancedDurabilityTooltips().showDot = v)
@@ -126,7 +126,7 @@ public class GuiCategory {
                                                 .description(
                                                         OptionDescription.createBuilder()
                                                                 .text(Component.translatable("qualityofqueso.options.enchantment_helper.description"))
-                                                                .customImage(fixedSizeImage(configImagesPath("enchantment_helper"), 116, 88))
+                                                                .customImage(yaclImage(configImagesPath("enchantment_helper"), 116))
                                                                 .build()
                                                 )
                                                 .binding(true, () -> client().gui().enchantmentHelper, v -> client().gui().enchantmentHelper = v)
@@ -153,41 +153,16 @@ public class GuiCategory {
                 )
                 .group(
                         OptionGroup.createBuilder()
-                                .name(Component.translatable("qualityofqueso.options.gui.matching_items"))
-                                .description(OptionDescription.of(Component.translatable("qualityofqueso.options.gui.matching_items.description")))
-                                .option(
-                                        Option.<Boolean>createBuilder()
-                                                .name(Component.translatable("qualityofqueso.options.highlight_matching_items"))
-                                                .description(
-                                                        OptionDescription.createBuilder()
-                                                                .text(
-                                                                        Component.translatable("qualityofqueso.options.highlight_matching_items.description",
-                                                                                fullKumaKeyMappingAsString(ModKeyMappings.HIGHLIGHT_MATCHING_ITEMS)
-                                                                        )
-                                                                )
-                                                                .customImage(fixedSizeImage(configImagesPath("highlight_matching_items"), 117, 111))
-                                                                .build()
-                                                )
-                                                .binding(true, () -> client().gui().highlightMatchingItems, v -> client().gui().highlightMatchingItems = v)
-                                                .controller(TickBoxControllerBuilder::create)
-                                                .addListener((controller, event) ->
-                                                        setOptionAvailable(
-                                                             controller,
-                                                             event,
-                                                             matchingItemsColorOption
-                                                        )
-                                                )
-                                                .build()
-                                )
-                                .option(
-                                        matchingItemsColorOption
-                                )
-                                .build()
-                )
-                .group(
-                        OptionGroup.createBuilder()
                                 .name(Component.translatable("qualityofqueso.options.gui.recipe_book"))
                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.gui.recipe_book.description")))
+                                .option(
+                                        Option.<Boolean>createBuilder()
+                                                .name(Component.translatable("qualityofqueso.options.recipe_navigator"))
+                                                .description(OptionDescription.of(Component.translatable("qualityofqueso.options.recipe_navigator.description")))
+                                                .binding(true, () -> client().gui().recipeNavigator, v -> client().gui().recipeNavigator = v)
+                                                .controller(BooleanControllerBuilder::create)
+                                                .build()
+                                )
                                 .option(
                                         Option.<Boolean>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.no_recipe_book_shift"))
@@ -203,6 +178,39 @@ public class GuiCategory {
                                                 .binding(true, () -> client().gui().autoCloseRecipeBook, v -> client().gui().autoCloseRecipeBook = v)
                                                 .controller(TickBoxControllerBuilder::create)
                                                 .build()
+                                )
+                                .build()
+                )
+                .group(
+                        OptionGroup.createBuilder()
+                                .name(Component.translatable("qualityofqueso.options.gui.matching_items"))
+                                .description(OptionDescription.of(Component.translatable("qualityofqueso.options.gui.matching_items.description")))
+                                .option(
+                                        Option.<Boolean>createBuilder()
+                                                .name(Component.translatable("qualityofqueso.options.highlight_matching_items"))
+                                                .description(
+                                                        OptionDescription.createBuilder()
+                                                                .text(
+                                                                        Component.translatable("qualityofqueso.options.highlight_matching_items.description",
+                                                                                fullKumaKeyMappingAsString(ModKeyMappings.HIGHLIGHT_MATCHING_ITEMS)
+                                                                        )
+                                                                )
+                                                                .customImage(yaclImage(configImagesPath("highlight_matching_items"), 117))
+                                                                .build()
+                                                )
+                                                .binding(true, () -> client().gui().highlightMatchingItems, v -> client().gui().highlightMatchingItems = v)
+                                                .controller(TickBoxControllerBuilder::create)
+                                                .addListener((controller, event) ->
+                                                        setOptionAvailable(
+                                                                controller,
+                                                                event,
+                                                                matchingItemsColorOption
+                                                        )
+                                                )
+                                                .build()
+                                )
+                                .option(
+                                        matchingItemsColorOption
                                 )
                                 .build()
                 )

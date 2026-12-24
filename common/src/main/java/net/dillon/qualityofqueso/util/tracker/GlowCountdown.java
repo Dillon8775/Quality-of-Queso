@@ -1,4 +1,4 @@
-package net.dillon.qualityofqueso.util;
+package net.dillon.qualityofqueso.util.tracker;
 
 import net.dillon.dillonlib.annotation.Dill;
 import net.dillon.dillonlib.annotation.DillEnv;

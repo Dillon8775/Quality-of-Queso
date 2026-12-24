@@ -8,7 +8,7 @@ import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.hud.counter.ItemTracker;
 import net.dillon.qualityofqueso.option.*;
 import net.dillon.qualityofqueso.sound.ModSoundEvents;
-import net.dillon.qualityofqueso.util.CustomItemGroup;
+import net.dillon.qualityofqueso.util.data.CustomItemGroup;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.*;

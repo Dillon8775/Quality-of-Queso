@@ -11,7 +11,7 @@ import net.dillon.qualityofqueso.server.DedicatedServerStorage;
 import net.dillon.qualityofqueso.server.LockedInventoryStorage;
 import net.dillon.qualityofqueso.server.PendingManualPickup;
 import net.dillon.qualityofqueso.sound.OtherSoundEvents;
-import net.dillon.qualityofqueso.util.GlowCountdown;
+import net.dillon.qualityofqueso.util.tracker.GlowCountdown;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;

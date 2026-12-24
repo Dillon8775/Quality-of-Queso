@@ -1,5 +1,5 @@
 
-package net.dillon.qualityofqueso.util;
+package net.dillon.qualityofqueso.util.data;
 
 import com.google.gson.JsonElement;
 import com.mojang.serialization.JsonOps;

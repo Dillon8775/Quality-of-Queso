@@ -1,7 +1,7 @@
 package net.dillon.qualityofqueso.mixin.client.util;
 
 import net.dillon.dillonlib.mixinplugin.Predicated;
-import net.dillon.qualityofqueso.util.VisualTimeTracker;
+import net.dillon.qualityofqueso.util.tracker.VisualTimeTracker;
 import net.minecraft.client.ClientClockManager;
 import net.minecraft.client.Minecraft;
 import org.spongepowered.asm.mixin.Mixin;

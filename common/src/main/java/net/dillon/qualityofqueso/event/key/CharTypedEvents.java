@@ -23,7 +23,7 @@ public class CharTypedEvents extends ManagementEvents {
     }
 
     /**
-     * Ensures variables and stored values aren't lost during resizing of window.
+     * Handles all basic char typing events for individual features.
      */
     public boolean handleCharTyped(CharacterEvent event, BooleanSupplier superCharTyped) {
         if (!modEnabled()) {
@@ -35,12 +35,12 @@ public class CharTypedEvents extends ManagementEvents {
         }
 
         if (isInventoryScreen()) {
-            if (holder().screen() instanceof AbstractRecipeBookScreen<?> recipeScreen
-                    && getRecipeBookComponent(recipeScreen).isVisible()
+            if (holder().screen() instanceof AbstractRecipeBookScreen<?> abstractRecipeBookScreen
+                    && getRecipeBookComponent(abstractRecipeBookScreen).isVisible()
                     && holder().searchFields().inventory() != null
                     && holder().searchFields().inventory().isFocused()) {
                 String text = holder().searchFields().searchText();
-                getRecipeBookComponent(recipeScreen).toggleVisibility();
+                getRecipeBookComponent(abstractRecipeBookScreen).toggleVisibility();
                 MethodHelper.refreshWidgets(holder().screen());
                 if (holder().searchFields().inventory() != null) {
                     holder().searchFields().inventory().setValue(text);

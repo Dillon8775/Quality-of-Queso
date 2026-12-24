@@ -6,7 +6,7 @@ import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import net.dillon.dillonlib.annotation.Dill;
 import net.dillon.dillonlib.annotation.DillEnv;
 import net.dillon.dillonlib.mixinplugin.Predicated;
-import net.dillon.qualityofqueso.util.CustomItemGroup;
+import net.dillon.qualityofqueso.util.data.CustomItemGroup;
 import net.minecraft.commands.arguments.item.ItemArgument;
 import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.core.registries.BuiltInRegistries;

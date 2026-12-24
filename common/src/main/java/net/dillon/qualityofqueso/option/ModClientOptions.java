@@ -16,7 +16,7 @@ import net.dillon.qualityofqueso.option.custom.management.sorting.GlobalSortingM
 import net.dillon.qualityofqueso.option.custom.management.sorting.Sorting;
 import net.dillon.qualityofqueso.option.custom.misc.ElytraAlarm;
 import net.dillon.qualityofqueso.option.custom.searching.QuickSearch;
-import net.dillon.qualityofqueso.option.custom.searching.SearchBarColor;
+import net.dillon.qualityofqueso.option.custom.searching.SearchBarAppearance;
 import net.dillon.qualityofqueso.option.custom.searching.SearchBarPosition;
 
 import java.util.ArrayList;
@@ -158,7 +158,7 @@ public class ModClientOptions {
         public QuickSearch quickSearch = QuickSearch.EVERYWHERE;
 
         public SearchBarPosition searchBarPosition = SearchBarPosition.OVERLAY;
-        public SearchBarColor searchBarColor = SearchBarColor.DEFAULT;
+        public SearchBarAppearance searchBarAppearance = SearchBarAppearance.DEFAULT;
         public int searchBarTextColor = DEFAULT_TRANSPARENT_SEARCH_BAR_TEXT_COLOR;
         public boolean underlineText = false;
 
@@ -331,14 +331,15 @@ public class ModClientOptions {
         public boolean enhancedCursor = true;
         public boolean quickGuiExit = true;
 
-        public boolean highlightMatchingItems = true;
-        public int matchingItemsColor = DEFAULT_MATCHING_ITEMS_COLOR;
-
+        public boolean recipeNavigator = true;
         public boolean noRecipeBookShift = false;
         public boolean autoCloseRecipeBook = true;
 
+        public boolean highlightMatchingItems = true;
+        public int matchingItemsColor = DEFAULT_MATCHING_ITEMS_COLOR;
+
         public boolean antiRageQuit = false;
-        public int antiRageCooldown = 11;
+        public int antiRageCooldown = 10;
         public boolean forceAntiRageQuit = false;
     }
 

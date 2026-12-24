@@ -14,7 +14,6 @@ import static net.dillon.dillonlib.client.util.YaclUtil.*;
 import static net.dillon.dillonlib.util.Arithmetics.roundToHundredths;
 import static net.dillon.dillonlib.util.Arithmetics.roundToTenths;
 import static net.dillon.qualityofqueso.config.ConfigurationScreen.configImagesPath;
-import static net.dillon.qualityofqueso.helper.ModHelper.qoqIdentifier;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
 
 /**
@@ -30,7 +29,7 @@ public class HudCategory {
                             .text(Component.translatable("qualityofqueso.options.armor_hotbar.description"));
 
                     String location = value ? "armor_hotbar" : "no_armor_hotbar";
-                    return builder.customImage(fixedSizeImage(configImagesPath(location), 82, 21)).build();
+                    return builder.customImage(yaclImage(configImagesPath(location), 82)).build();
                 })
                 .binding(true, () -> client().hud().armorHotbar, v -> client().hud().armorHotbar = v)
                 .controller(TickBoxControllerBuilder::create)
@@ -43,7 +42,7 @@ public class HudCategory {
                             .text(Component.translatable("qualityofqueso.options.highlight_armor.description"));
 
                     String location = value ? "highlight_armor" : "armor_hotbar";
-                    return builder.customImage(fixedSizeImage(configImagesPath(location), 82, 21)).build();
+                    return builder.customImage(yaclImage(configImagesPath(location), 82)).build();
                 })
                 .binding(true, () -> client().hud().highlightArmor, v -> client().hud().highlightArmor = v)
                 .controller(TickBoxControllerBuilder::create)
@@ -56,7 +55,7 @@ public class HudCategory {
                             .text(Component.translatable("qualityofqueso.options.empty_slots.description"));
 
                     String location = value ? "empty_slots" : "no_empty_slots";
-                    return builder.customImage(fixedSizeImage(configImagesPath(location), 82, 21)).build();
+                    return builder.customImage(yaclImage(configImagesPath(location), 82)).build();
                 })
                 .binding(true, () -> client().hud().emptySlots, v -> client().hud().emptySlots = v)
                 .controller(TickBoxControllerBuilder::create)
@@ -86,7 +85,7 @@ public class HudCategory {
                                                 .description(
                                                         OptionDescription.createBuilder()
                                                                 .text(Component.translatable("qualityofqueso.options.armor_status.description"))
-                                                                .customImage(fixedSizeWebpImage(qoqIdentifier("textures/gui/sprites/config_images/armor_status.webp"), 142))
+                                                                .customImage(yaclGif("https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/armor_status.gif?raw=true", "armor_status", 142))
                                                                 .build()
                                                 )
                                                 .binding(ArmorStatus.ALWAYS, () -> client().hud().armorStatus, v -> client().hud().armorStatus = v)
@@ -149,7 +148,7 @@ public class HudCategory {
                                                 .description(
                                                         OptionDescription.createBuilder()
                                                                 .text(Component.translatable("qualityofqueso.options.colored_highlighting.description"))
-                                                                .customImage(fixedSizeImage(configImagesPath("colored_highlighting"), 29, 28))
+                                                                .customImage(yaclImage(configImagesPath("colored_highlighting"), 29))
                                                                 .build())
                                                 .binding(true, () -> client().hud().coloredHighlighting, v -> client().hud().coloredHighlighting = v)
                                                 .controller(BooleanControllerBuilder::create)
@@ -160,7 +159,7 @@ public class HudCategory {
                                                 .name(Component.translatable("qualityofqueso.options.warning_indicators"))
                                                 .description(OptionDescription.createBuilder()
                                                         .text(Component.translatable("qualityofqueso.options.warning_indicators.description"))
-                                                        .customImage(fixedSizeImage(configImagesPath("warning_indicators"), 29, 28))
+                                                        .customImage(yaclImage(configImagesPath("warning_indicators"), 29))
                                                         .build())
                                                 .binding(true, () -> client().hud().warningIndicators, v -> client().hud().warningIndicators = v)
                                                 .controller(BooleanControllerBuilder::create)

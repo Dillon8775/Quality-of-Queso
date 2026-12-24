@@ -18,7 +18,7 @@ import java.util.function.Function;
 import static net.dillon.dillonlib.task.ClientTasks.getLocalPlayer;
 import static net.dillon.qualityofqueso.helper.ModHelper.modEnabled;
 import static net.dillon.qualityofqueso.sound.ModSoundEvents.getSoundFromRegistration;
-import static net.dillon.qualityofqueso.util.CustomItemGroup.filePath;
+import static net.dillon.qualityofqueso.util.data.CustomItemGroup.filePath;
 
 /**
  * The command to open the custom item groups file.

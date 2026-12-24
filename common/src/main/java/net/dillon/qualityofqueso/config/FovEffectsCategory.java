@@ -4,7 +4,10 @@ import dev.isxander.yacl3.api.ConfigCategory;
 import dev.isxander.yacl3.api.Option;
 import dev.isxander.yacl3.api.OptionDescription;
 import dev.isxander.yacl3.api.OptionGroup;
-import dev.isxander.yacl3.api.controller.*;
+import dev.isxander.yacl3.api.controller.DoubleSliderControllerBuilder;
+import dev.isxander.yacl3.api.controller.EnumControllerBuilder;
+import dev.isxander.yacl3.api.controller.IntegerSliderControllerBuilder;
+import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
 import net.dillon.qualityofqueso.option.custom.fov.Bows;
 import net.dillon.qualityofqueso.option.custom.fov.Potions;
 import net.dillon.qualityofqueso.platform.ModReferences;
@@ -135,7 +138,7 @@ public class FovEffectsCategory {
                                                         .name(Component.translatable("qualityofqueso.options.fov_effects.lock_fov"))
                                                         .description(OptionDescription.of(Component.translatable("qualityofqueso.options.fov_effects.lock_fov.description")))
                                                         .binding(false, () -> client().fovEffects().lockFov, v -> client().fovEffects().lockFov = v)
-                                                        .controller(BooleanControllerBuilder::create)
+                                                        .controller(TickBoxControllerBuilder::create)
                                                         .addListener((controller, event) ->
                                                                 setOptionsAvailable(
                                                                         event,

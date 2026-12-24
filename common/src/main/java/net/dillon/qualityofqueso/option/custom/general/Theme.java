@@ -20,7 +20,7 @@ public enum Theme implements StringRepresentable {
     }
 
     public boolean searchBarTransparent() {
-        return client().searching().searchBarColor.transparent() || this == TRANSPARENT;
+        return client().searching().searchBarAppearance.transparent() || this == TRANSPARENT;
     }
 
     @Override

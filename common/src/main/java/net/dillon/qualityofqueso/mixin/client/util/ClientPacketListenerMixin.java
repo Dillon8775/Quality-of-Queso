@@ -1,8 +1,8 @@
 package net.dillon.qualityofqueso.mixin.client.util;
 
 import net.dillon.qualityofqueso.hud.counter.ItemTracker;
-import net.dillon.qualityofqueso.util.CachedInventorySlot;
-import net.dillon.qualityofqueso.util.MobHitDingTracker;
+import net.dillon.qualityofqueso.util.data.CachedInventorySlot;
+import net.dillon.qualityofqueso.util.tracker.MobHitDingTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.ClientPacketListener;

@@ -11,7 +11,7 @@ import net.dillon.qualityofqueso.packet.serverbound.ClientPreferencesC2SPacket;
 import net.dillon.qualityofqueso.packet.serverbound.ManualItemPickupC2SPacket;
 import net.dillon.qualityofqueso.sound.OtherSoundEvents;
 import net.dillon.qualityofqueso.timer.Timers;
-import net.dillon.qualityofqueso.util.MobHitDingTracker;
+import net.dillon.qualityofqueso.util.tracker.MobHitDingTracker;
 import net.dillon.qualityofqueso.widget.management.SwapButton;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.fog.FogData;

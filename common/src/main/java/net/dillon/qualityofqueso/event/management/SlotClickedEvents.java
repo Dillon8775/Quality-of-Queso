@@ -120,7 +120,7 @@ public class SlotClickedEvents extends ManagementEvents {
             return;
         }
 
-        if ((!client().management().bulkCrafting || client().display().hideBulkCraft) || !(isCraftingScreen() || isInventoryScreen())) {
+        if (!isBulkCraftingEnabled() || !(isCraftingScreen() || isInventoryScreen())) {
             return;
         }
 
@@ -151,7 +151,28 @@ public class SlotClickedEvents extends ManagementEvents {
 
         // Cancel the original click and process craft-all via paced client ticks.
         ci.cancel();
-        activeBulkCraftTask = new ActiveBulkCraftTask(menu.containerId, recipeId, 256, 0);
+        startBulkCraftTask(menu.containerId, recipeId);
+    }
+
+    /**
+     * @return if bulk crafting is enabled.
+     */
+    public static boolean isBulkCraftingEnabled() {
+        return client().management().bulkCrafting && !client().display().hideBulkCraft;
+    }
+
+    /**
+     * @return if a recipe is currently being bulk crafted.
+     */
+    public static boolean isBulkCraftTaskActive() {
+        return activeBulkCraftTask != null;
+    }
+
+    /**
+     * Starts bulk crafting a recipe.
+     */
+    public static void startBulkCraftTask(int containerId, RecipeDisplayId recipeId) {
+        activeBulkCraftTask = new ActiveBulkCraftTask(containerId, recipeId, 256, 0);
     }
 
     /**

@@ -2,7 +2,7 @@ package net.dillon.qualityofqueso.option.custom.management;
 
 import com.mojang.serialization.Codec;
 import net.dillon.qualityofqueso.helper.ModConstants;
-import net.dillon.qualityofqueso.util.CachedInventorySlot;
+import net.dillon.qualityofqueso.util.data.CachedInventorySlot;
 import net.minecraft.util.StringRepresentable;
 
 import static net.dillon.dillonlib.task.ClientTasks.getLocalPlayer;

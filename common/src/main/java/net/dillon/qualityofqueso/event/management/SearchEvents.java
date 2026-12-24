@@ -38,7 +38,7 @@ public class SearchEvents extends ManagementEvents {
     public SearchBar initializeSearchField(boolean inventory) {
         return new SearchBar(
                 holder().screen().width / 2 +  getBarWidth(getImageWidth(holder().screen())) / 2 - (inventory ? 60 : 64),
-                getTopPos(holder().screen()) + getTitleLabelY(holder().screen()) - 2 + (client().searching().searchBarPosition.top() ? (client().searching().searchBarColor.black() ? -19 : -21) : 0));
+                getTopPos(holder().screen()) + getTitleLabelY(holder().screen()) - 2 + (client().searching().searchBarPosition.top() ? (client().searching().searchBarAppearance.black() ? -19 : -21) : 0));
     }
 
     /**

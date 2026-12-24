@@ -12,8 +12,8 @@ import net.minecraft.network.chat.Component;
 
 import java.util.List;
 
-import static net.dillon.dillonlib.client.util.YaclUtil.fixedSizeImage;
 import static net.dillon.dillonlib.client.util.YaclUtil.setOptionsAvailable;
+import static net.dillon.dillonlib.client.util.YaclUtil.yaclImage;
 import static net.dillon.qualityofqueso.config.ConfigurationScreen.configImagesPath;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
 
@@ -63,7 +63,7 @@ public class ItemCounterCategory {
                 .description(
                         OptionDescription.createBuilder()
                                 .text(Component.translatable("qualityofqueso.options.display_total_with_stacks.description"))
-                                .customImage(fixedSizeImage(configImagesPath("item_counter_total_with_stacks"), 75, 32))
+                                .customImage(yaclImage(configImagesPath("item_counter_total_with_stacks"), 75))
                                 .build()
                 )
                 .binding(false, () -> client().itemCounter().displayTotalWithStacks, v -> client().itemCounter().displayTotalWithStacks = v)
@@ -96,7 +96,7 @@ public class ItemCounterCategory {
                 .description(
                         OptionDescription.createBuilder()
                                 .text(Component.translatable("qualityofqueso.options.indicators.description"))
-                                .customImage(fixedSizeImage(configImagesPath("item_counter_indicators"), 165, 106))
+                                .customImage(yaclImage(configImagesPath("item_counter_indicators"), 165))
                                 .build()
                 )
                 .binding(true, () -> client().itemCounter().indicators, v -> client().itemCounter().indicators = v)
@@ -137,8 +137,8 @@ public class ItemCounterCategory {
                                                             .text(Component.translatable("qualityofqueso.options.item_counter.description"));
 
                                                     return switch (value) {
-                                                        case TOTAL -> builder.customImage(fixedSizeImage(configImagesPath("item_counter_total"), 75, 27)).build();
-                                                        case STACKS -> builder.customImage(fixedSizeImage(configImagesPath("item_counter_stacks"), 75, 27)).build();
+                                                        case TOTAL -> builder.customImage(yaclImage(configImagesPath("item_counter_total"), 75)).build();
+                                                        case STACKS -> builder.customImage(yaclImage(configImagesPath("item_counter_stacks"), 75)).build();
                                                         default -> builder.build();
                                                     };
                                                 })

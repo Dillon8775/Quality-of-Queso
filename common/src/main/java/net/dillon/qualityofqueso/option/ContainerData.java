@@ -4,7 +4,7 @@ import net.dillon.qualityofqueso.container.data.ContainerSortModes;
 import net.dillon.qualityofqueso.container.data.FilteredContainerData;
 import net.dillon.qualityofqueso.container.data.StoredEnderChestStack;
 import net.dillon.qualityofqueso.helper.ModConstants;
-import net.dillon.qualityofqueso.util.CachedInventorySlot;
+import net.dillon.qualityofqueso.util.data.CachedInventorySlot;
 
 import java.util.ArrayList;
 import java.util.HashMap;

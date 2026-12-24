@@ -91,7 +91,7 @@ public class MiscellaneousCategory {
                                                 .name(Component.translatable("qualityofqueso.options.beta_warning"))
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.beta_warning.description")))
                                                 .binding(true, () -> client().misc().betaWarning, v -> client().misc().betaWarning = v)
-                                                .controller(BooleanControllerBuilder::create)
+                                                .controller(TickBoxControllerBuilder::create)
                                                 .available(QualityOfQuesoPlatforms.getPlatform().release() != Release.STABLE)
                                                 .build()
                                 )
@@ -100,7 +100,7 @@ public class MiscellaneousCategory {
                                                 .name(Component.translatable("qualityofqueso.options.server_warnings"))
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.server_warnings.description")))
                                                 .binding(true, () -> client().misc().serverWarnings, v -> client().misc().serverWarnings = v)
-                                                .controller(BooleanControllerBuilder::create)
+                                                .controller(TickBoxControllerBuilder::create)
                                                 .build()
                                 )
                                 .option(

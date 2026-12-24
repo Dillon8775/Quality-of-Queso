@@ -7,9 +7,12 @@ import net.dillon.qualityofqueso.event.management.ManagementEvents;
 import net.dillon.qualityofqueso.option.custom.management.sorting.CurrentSortingMode;
 import net.dillon.qualityofqueso.option.custom.management.sorting.GlobalSortingMode;
 import net.dillon.qualityofqueso.sound.BundleRemoveOneSoundEvents;
+import net.dillon.qualityofqueso.util.recipe.RecipeNavigator;
 import net.minecraft.client.gui.components.inventory.SlotWidget;
+import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 
 import static net.dillon.qualityofqueso.helper.ManagementHelper.*;
+import static net.dillon.qualityofqueso.helper.MethodHelper.getRecipeBookComponent;
 import static net.dillon.qualityofqueso.helper.ModConstants.MOVE_AMOUNT;
 import static net.dillon.qualityofqueso.helper.ModKeyMappingHelper.canScrollMoveAndHasScrollModifierDown;
 import static net.dillon.qualityofqueso.helper.ModKeyMappingHelper.hasDropOnlyOneItemModifierDown;
@@ -29,7 +32,11 @@ public class MouseScrolledEvents extends ManagementEvents {
     /**
      * All mouse scrolled events.
      */
-    public boolean handle(double scrollY) {
+    public boolean handle(double mouseX, double mouseY, double scrollY) {
+        if (navigateRecipes(mouseX, mouseY, scrollY)) {
+            return true;
+        }
+
         if (changeSortMode(scrollY)) {
             return true;
         }
@@ -39,6 +46,15 @@ public class MouseScrolledEvents extends ManagementEvents {
         }
 
         return moveSingularHoveredItem(scrollY);
+    }
+
+    /**
+     * Navigates recipes when scrolling over the recipe book search bar, or over a recipe button.
+     */
+    private boolean navigateRecipes(double mouseX, double mouseY, double scrollY) {
+        return client().gui().recipeNavigator
+                && holder().screen() instanceof AbstractRecipeBookScreen<?> recipeBookScreen
+                && ((RecipeNavigator) getRecipeBookComponent(recipeBookScreen)).scrollNavigator(mouseX, mouseY, scrollY);
     }
 
     /**

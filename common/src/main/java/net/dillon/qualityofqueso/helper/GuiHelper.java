@@ -5,7 +5,7 @@ import net.dillon.dillonlib.client.component.builder.TextureBuilder;
 import net.dillon.qualityofqueso.event.management.LockType;
 import net.dillon.qualityofqueso.option.custom.general.Theme;
 import net.dillon.qualityofqueso.screen.HudPositionsScreen;
-import net.dillon.qualityofqueso.util.VisualTimeTracker;
+import net.dillon.qualityofqueso.util.tracker.VisualTimeTracker;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -427,11 +427,34 @@ public class GuiHelper {
                 return;
             }
 
-            if (!event.hasShiftDown()) {
+            if (event.hasShiftDown()) {
+                input = applyShift(input);
+            } else {
                 input = input.toLowerCase();
             }
 
             editBox.setValue(editBox.getValue() + input);
         }
+    }
+
+    /**
+     * @return the default shift apply method to use when auto focusing into search bars.
+     */
+    @SuppressWarnings("unchecked")
+    private static String applyShift(String input) {
+        return switch (input) {
+            case "." -> ">";
+            case "," -> "<";
+            case "/" -> "?";
+            case ";" -> ":";
+            case "'" -> "\"";
+            case "[" -> "{";
+            case "]" -> "}";
+            case "\\" -> "|";
+            case "-" -> "_";
+            case "=" -> "+";
+            case "`" -> "~";
+            default -> input.toUpperCase();
+        };
     }
 }

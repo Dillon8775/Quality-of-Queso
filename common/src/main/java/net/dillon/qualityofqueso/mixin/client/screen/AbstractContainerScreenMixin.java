@@ -323,7 +323,7 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
         }
 
         // Handle scrolling events
-        if (events().mouseScrolled().handle(scrollY)) {
+        if (events().mouseScrolled().handle(x, y, scrollY)) {
             return true;
         }
 

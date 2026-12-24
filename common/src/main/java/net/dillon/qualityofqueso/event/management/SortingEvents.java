@@ -6,7 +6,7 @@ import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.option.custom.management.sorting.CurrentSortingMode;
 import net.dillon.qualityofqueso.sound.BundleInsertFailSoundEvents;
 import net.dillon.qualityofqueso.sound.BundleInsertSoundEvents;
-import net.dillon.qualityofqueso.util.CachedInventorySlot;
+import net.dillon.qualityofqueso.util.data.CachedInventorySlot;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;

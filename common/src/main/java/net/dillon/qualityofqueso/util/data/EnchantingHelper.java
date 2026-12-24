@@ -1,4 +1,4 @@
-package net.dillon.qualityofqueso.util;
+package net.dillon.qualityofqueso.util.data;
 
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import net.minecraft.core.Holder;

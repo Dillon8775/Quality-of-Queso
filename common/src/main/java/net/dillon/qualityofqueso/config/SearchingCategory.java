@@ -4,12 +4,15 @@ import dev.isxander.yacl3.api.ConfigCategory;
 import dev.isxander.yacl3.api.Option;
 import dev.isxander.yacl3.api.OptionDescription;
 import dev.isxander.yacl3.api.OptionGroup;
-import dev.isxander.yacl3.api.controller.*;
+import dev.isxander.yacl3.api.controller.ColorControllerBuilder;
+import dev.isxander.yacl3.api.controller.EnumControllerBuilder;
+import dev.isxander.yacl3.api.controller.IntegerSliderControllerBuilder;
+import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
 import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.keybind.ModKeyMappings;
 import net.dillon.qualityofqueso.option.custom.general.Theme;
 import net.dillon.qualityofqueso.option.custom.searching.QuickSearch;
-import net.dillon.qualityofqueso.option.custom.searching.SearchBarColor;
+import net.dillon.qualityofqueso.option.custom.searching.SearchBarAppearance;
 import net.dillon.qualityofqueso.option.custom.searching.SearchBarPosition;
 import net.dillon.qualityofqueso.util.ModOptionUtil;
 import net.minecraft.network.chat.Component;
@@ -17,8 +20,7 @@ import net.minecraft.network.chat.Component;
 import java.awt.*;
 import java.util.List;
 
-import static net.dillon.dillonlib.client.util.YaclUtil.fixedSizeImage;
-import static net.dillon.dillonlib.client.util.YaclUtil.setOptionsAvailable;
+import static net.dillon.dillonlib.client.util.YaclUtil.*;
 import static net.dillon.qualityofqueso.config.ConfigurationScreen.configImagesPath;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
 import static net.dillon.qualityofqueso.option.CommonOptionInstances.common;
@@ -38,7 +40,7 @@ public class SearchingCategory {
                         v -> client().searching().searchBarTextColor = v.getRGB()
                 )
                 .controller(ColorControllerBuilder::create)
-                .available(client().searching().searchBarColor.transparent())
+                .available(client().searching().searchBarAppearance.transparent())
                 .build();
 
         Option<Boolean> underlineTextOption = Option.<Boolean>createBuilder()
@@ -80,17 +82,27 @@ public class SearchingCategory {
                                 .option(
                                         Option.<Boolean>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.container_searching"))
-                                                .description(OptionDescription.of(Component.translatable("qualityofqueso.options.container_searching.description")))
+                                                .description(
+                                                        OptionDescription.createBuilder()
+                                                                .text(Component.translatable("qualityofqueso.options.container_searching.description"))
+                                                                .customImage(yaclGif("https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/searching/basic.gif?raw=true", "container_searching", 125))
+                                                                .build()
+                                                )
                                                 .binding(true, () -> client().searching().containerSearching, v -> client().searching().containerSearching = v)
-                                                .controller(BooleanControllerBuilder::create)
+                                                .controller(TickBoxControllerBuilder::create)
                                                 .build()
                                 )
                                 .option(
                                         Option.<Boolean>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.inventory_searching"))
-                                                .description(OptionDescription.of(Component.translatable("qualityofqueso.options.inventory_searching.description")))
+                                                .description(
+                                                        OptionDescription.createBuilder()
+                                                                .text(Component.translatable("qualityofqueso.options.inventory_searching.description"))
+                                                                .customImage(yaclGif("https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/searching/inventory.gif?raw=true", "inventory_searching", 125))
+                                                                .build()
+                                                )
                                                 .binding(true, () -> client().searching().inventorySearching, v -> client().searching().inventorySearching = v)
-                                                .controller(BooleanControllerBuilder::create)
+                                                .controller(TickBoxControllerBuilder::create)
                                                 .build()
                                 )
                                 .option(
@@ -117,8 +129,10 @@ public class SearchingCategory {
                                                             .text(Component.translatable("qualityofqueso.options.search_bar_position.description"));
 
                                                     return switch (value) {
-                                                        case OVERLAY -> builder.customImage(fixedSizeImage(configImagesPath("search_bar_overlay"), 160, 90)).build();
-                                                        case TOP -> builder.customImage(fixedSizeImage(configImagesPath("search_bar_top"), 160, 90)).build();
+                                                        case OVERLAY ->
+                                                                builder.customImage(yaclImage(configImagesPath("search_bar_overlay"), 135)).build();
+                                                        case TOP ->
+                                                                builder.customImage(yaclImage(configImagesPath("search_bar_top"), 135)).build();
                                                     };
                                                 })
                                                 .binding(SearchBarPosition.OVERLAY, () -> client().searching().searchBarPosition, v -> client().searching().searchBarPosition = v)
@@ -128,21 +142,24 @@ public class SearchingCategory {
                                                 .build()
                                 )
                                 .option(
-                                        Option.<SearchBarColor>createBuilder()
-                                                .name(Component.translatable("qualityofqueso.options.search_bar_color"))
+                                        Option.<SearchBarAppearance>createBuilder()
+                                                .name(Component.translatable("qualityofqueso.options.search_bar_appearance"))
                                                 .description(value -> {
                                                     var builder = OptionDescription.createBuilder()
-                                                            .text(Component.translatable("qualityofqueso.options.search_bar_color.description"));
+                                                            .text(Component.translatable("qualityofqueso.options.search_bar_appearance.description"));
 
                                                     return switch (value) {
-                                                        case DEFAULT -> builder.customImage(fixedSizeImage(configImagesPath("search_bar_default"), 117, 111)).build();
-                                                        case VANILLA -> builder.customImage(fixedSizeImage(configImagesPath("search_bar_vanilla"), 117, 111)).build();
-                                                        case BLACK -> builder.customImage(fixedSizeImage(configImagesPath("search_bar_black"), 117, 111)).build();
+                                                        case DEFAULT ->
+                                                                builder.customImage(yaclImage(configImagesPath("search_bar_default"), 135)).build();
+                                                        case VANILLA ->
+                                                                builder.customImage(yaclImage(configImagesPath("search_bar_vanilla"), 135)).build();
+                                                        case BLACK ->
+                                                                builder.customImage(yaclImage(configImagesPath("search_bar_black"), 135)).build();
                                                     };
                                                 })
-                                                .binding(SearchBarColor.DEFAULT, () -> client().searching().searchBarColor, v -> client().searching().searchBarColor = v)
+                                                .binding(SearchBarAppearance.DEFAULT, () -> client().searching().searchBarAppearance, v -> client().searching().searchBarAppearance = v)
                                                 .controller(o -> EnumControllerBuilder.create(o)
-                                                        .enumClass(SearchBarColor.class)
+                                                        .enumClass(SearchBarAppearance.class)
                                                         .formatValue(v -> Component.literal(v.getSerializedName())))
                                                 .addListener((controller, event) ->
                                                         setOptionsAvailable(
@@ -176,14 +193,19 @@ public class SearchingCategory {
                                 .option(
                                         Option.<Boolean>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.item_frame_searching"))
-                                                .description(OptionDescription.of(
-                                                        ModOptionUtil.serverSideOption(
-                                                                Component.translatable("qualityofqueso.options.item_frame_searching.description",
-                                                                        ModOptionUtil.kumaKeyMappingAsString(ModKeyMappings.OPEN_ITEM_FRAME_SEARCH_GUI, false))
-                                                        )
-                                                ))
+                                                .description(
+                                                        OptionDescription.createBuilder()
+                                                                .text(
+                                                                        ModOptionUtil.serverSideOption(
+                                                                                Component.translatable("qualityofqueso.options.item_frame_searching.description",
+                                                                                        ModOptionUtil.kumaKeyMappingAsString(ModKeyMappings.OPEN_ITEM_FRAME_SEARCH_GUI, false))
+                                                                        )
+                                                                )
+                                                                .customImage(yaclGif("https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/item_frame_searching.gif?raw=true", "item_frame_searching", 150))
+                                                                .build()
+                                                )
                                                 .binding(true, () -> common().itemFrameSearching, v -> common().itemFrameSearching = v)
-                                                .controller(BooleanControllerBuilder::create)
+                                                .controller(TickBoxControllerBuilder::create)
                                                 .addListener((controller, event) ->
                                                         setOptionsAvailable(
                                                                 controller,

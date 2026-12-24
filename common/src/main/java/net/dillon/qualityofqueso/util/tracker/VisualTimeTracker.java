@@ -1,4 +1,4 @@
-package net.dillon.qualityofqueso.util;
+package net.dillon.qualityofqueso.util.tracker;
 
 import net.minecraft.client.Minecraft;
 

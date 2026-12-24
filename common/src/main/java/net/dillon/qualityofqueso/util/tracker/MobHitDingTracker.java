@@ -1,4 +1,4 @@
-package net.dillon.qualityofqueso.util;
+package net.dillon.qualityofqueso.util.tracker;
 
 import net.dillon.dillonlib.client.component.builder.SoundBuilder;
 import net.dillon.qualityofqueso.sound.OtherSoundEvents;

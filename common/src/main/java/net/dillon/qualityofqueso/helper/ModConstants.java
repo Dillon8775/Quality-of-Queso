@@ -60,6 +60,7 @@ public class ModConstants {
     public static final String ASCENDING_SERIALIZED_NAME = "§2Ascending";
     public static final String CREATIVE_MENU_SERIALIZED_NAME = "§aC§br§5e§6a§7t§di§ev§9e§r§f Menu";
     public static final String INFINITY_SYMBOL = "∞";
+    public static final String NAVIGATOR_PREFIX = ">";
     public static boolean SHOWN_BETA_TOAST = false;
     public static boolean ALARM_TRIGGERED;
     public static List<Timer> TIMERS = new ArrayList<>();

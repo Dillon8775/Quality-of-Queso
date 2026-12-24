@@ -6,7 +6,7 @@ import net.dillon.dillonlib.annotation.Dill;
 import net.dillon.dillonlib.annotation.DillEnv;
 import net.dillon.dillonlib.mixinplugin.Predicated;
 import net.dillon.qualityofqueso.main.CommonMain;
-import net.dillon.qualityofqueso.util.CustomItemGroup;
+import net.dillon.qualityofqueso.util.data.CustomItemGroup;
 import net.minecraft.commands.arguments.item.ItemInput;
 import net.minecraft.commands.arguments.item.ItemParser;
 import net.minecraft.core.Holder;
