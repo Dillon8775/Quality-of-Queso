@@ -11,7 +11,6 @@ import net.dillon.qualityofqueso.option.custom.general.Theme;
 import net.dillon.qualityofqueso.util.Overrides;
 import net.dillon.qualityofqueso.widget.management.SortButton;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
@@ -161,14 +160,6 @@ public class ExtractingEvents extends ManagementEvents {
         // Always set the cursor to crosshair if the user is attempting to quick drop
         if (hasAllQuickDropModifiersDown()) {
             graphics.requestCursor(CursorTypes.CROSSHAIR);
-        }
-
-        // Set to scrolling if hovering over recipe book search bar or recipe box
-        if (client().gui().recipeNavigator && holder().screen() instanceof AbstractRecipeBookScreen<?> abstractRecipeBookScreen) {
-            EditBox searchBoxInsideRecipeBook = getSearchBoxInsideRecipeBook(abstractRecipeBookScreen);
-            if (searchBoxInsideRecipeBook != null && searchBoxInsideRecipeBook.isHovered()) {
-                graphics.requestCursor(CursorTypes.RESIZE_NS);
-            }
         }
 
         // Check if user has hovered slot

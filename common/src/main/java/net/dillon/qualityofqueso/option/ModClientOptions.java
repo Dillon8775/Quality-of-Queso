@@ -333,7 +333,7 @@ public class ModClientOptions {
 
         public boolean recipeNavigator = true;
         public boolean noRecipeBookShift = false;
-        public boolean autoCloseRecipeBook = true;
+        public boolean autoCloseRecipeBook = false;
 
         public boolean highlightMatchingItems = true;
         public int matchingItemsColor = DEFAULT_MATCHING_ITEMS_COLOR;

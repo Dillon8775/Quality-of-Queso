@@ -3,6 +3,7 @@ package net.dillon.qualityofqueso.widget.management.toggleable;
 import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.widget.management.ManagementParams;
 import net.dillon.qualityofqueso.widget.management.ManagementSprites;
+import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;
 
@@ -28,8 +29,16 @@ public class RestoreInventoryArrangementButton extends ToggleableButton {
     }
 
     @Override
+    protected WidgetSprites getBaseSprites() {
+        return new WidgetSprites(
+                managementIdentifier("restore_inventory_arrangement/button"),
+                managementIdentifier("restore_inventory_arrangement/button_focused")
+        );
+    }
+
+    @Override
     protected ManagementSprites getManagementSprites() {
-        return basic(managementIdentifier("restore_inventory_arrangement"));
+        return basic(managementIdentifier("restore_inventory_arrangement/overlay"));
     }
 
     @Override

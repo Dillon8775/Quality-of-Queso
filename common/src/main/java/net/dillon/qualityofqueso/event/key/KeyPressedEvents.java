@@ -9,6 +9,7 @@ import net.dillon.qualityofqueso.helper.MethodHelper;
 import net.dillon.qualityofqueso.keybind.ModKeyMappings;
 import net.dillon.qualityofqueso.util.recipe.RecipeNavigator;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
@@ -52,7 +53,7 @@ public class KeyPressedEvents extends ManagementEvents {
 
     /**
      * Handles Recipe Navigator keys. The left and right arrows navigate recipes (holding shift or ctrl still edits the text), and tab inputs the selected recipe (holding shift inputs as many as possible).
-     * Enter crafts the selected recipe once (or bulk crafts it, if enabled), and ctrl + enter crafts up to a full stack of ingredients.
+     * Enter crafts the selected recipe once, shift + enter crafts up to a full stack of ingredients, and ctrl + enter bulk crafts it.
      */
     private boolean handleRecipeNavigator() {
         if (!(holder().screen() instanceof AbstractRecipeBookScreen<?> recipeBookScreen)) {
@@ -64,9 +65,30 @@ public class KeyPressedEvents extends ManagementEvents {
             case InputConstants.KEY_LEFT -> !event.hasShiftDown() && !event.hasControlDown() && navigator.arrowNavigator(false);
             case InputConstants.KEY_RIGHT -> !event.hasShiftDown() && !event.hasControlDown() && navigator.arrowNavigator(true);
             case InputConstants.KEY_TAB -> navigator.placeNavigatorRecipe(event.hasShiftDown());
-            case InputConstants.KEY_RETURN, InputConstants.KEY_NUMPADENTER -> navigator.craftNavigatorRecipe(event.hasControlDown(), event.repeat());
+            case InputConstants.KEY_RETURN, InputConstants.KEY_NUMPADENTER -> navigator.craftNavigatorRecipe(event.hasShiftDown(), event.hasControlDown(), event.repeat());
             default -> false;
         };
+    }
+
+    /**
+     * Focuses the recipe book search bar and selects all of its text when pressing ctrl + a, unless the inventory search bar is being used.
+     */
+    private boolean handleRecipeBookSelectAll() {
+        if (!event.isSelectAll()
+                || !(holder().screen() instanceof AbstractRecipeBookScreen<?> recipeBookScreen)
+                || !getRecipeBookComponent(recipeBookScreen).isVisible()
+                || (holder().searchFields().inventory() != null && holder().searchFields().inventory().isFocused())) {
+            return false;
+        }
+
+        EditBox searchBox = getSearchBoxInsideRecipeBook(recipeBookScreen);
+        if (searchBox == null) {
+            return false;
+        }
+
+        GuiHelper.focusRecipeBookSearchBox(recipeBookScreen);
+        searchBox.setCanChangeValue(true);
+        return searchBox.keyPressed(event);
     }
 
     /**
@@ -346,6 +368,12 @@ public class KeyPressedEvents extends ManagementEvents {
             return;
         }
 
+        // Select all text inside the recipe book search bar
+        if (handleRecipeBookSelectAll()) {
+            cir.setReturnValue(true);
+            return;
+        }
+
         // If a "disallowed key that blocks auto-focusing" is pressed, blockRecipeBookTyping and blockContainerTyping become true
         handleAllDisallowedKeys();
 
@@ -406,7 +434,7 @@ public class KeyPressedEvents extends ManagementEvents {
                         }
                     }
 
-                    if (unfocus) {
+                    if ((hasShiftDown() && !getRecipeBookComponent(recipeScreen).isHovered()) || unfocus) {
                         getSearchBoxInsideRecipeBook(recipeScreen).setFocused(false);
                         return;
                     }

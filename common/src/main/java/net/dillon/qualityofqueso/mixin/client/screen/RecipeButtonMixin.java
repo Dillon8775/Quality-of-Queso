@@ -27,8 +27,6 @@ import java.util.List;
 
 import static net.dillon.dillonlib.task.ClientTasks.getScreen;
 import static net.dillon.qualityofqueso.helper.MethodHelper.getRecipeBookComponent;
-import static net.dillon.qualityofqueso.helper.MethodHelper.getSearchBoxInsideRecipeBook;
-import static net.dillon.qualityofqueso.helper.ModConstants.NAVIGATOR_PREFIX;
 import static net.dillon.qualityofqueso.helper.ModHelper.modEnabled;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
 
@@ -36,6 +34,8 @@ import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
 public abstract class RecipeButtonMixin extends AbstractWidget {
     @Shadow
     public abstract RecipeDisplayId getCurrentRecipe();
+    @Shadow
+    public abstract boolean isOnlyOption();
     @Shadow
     private RecipeCollection collection;
 
@@ -119,14 +119,13 @@ public abstract class RecipeButtonMixin extends AbstractWidget {
     @Override
     protected void handleCursor(GuiGraphicsExtractor graphics) {
         if (this.isHovered()
+                && !this.isOnlyOption()
                 && modEnabled()
                 && client().gui().recipeNavigator
                 && client().gui().enhancedCursor
-                && getScreen() instanceof AbstractRecipeBookScreen<?> recipeBookScreen
-                && getSearchBoxInsideRecipeBook(recipeBookScreen) != null
-                && getSearchBoxInsideRecipeBook(recipeBookScreen).getValue().startsWith(NAVIGATOR_PREFIX)
+                && getScreen() instanceof AbstractRecipeBookScreen<?>
         ) {
-            // Draw scrolling cursor for recipe navigator
+            // Draw scrolling cursor for recipe navigator, only if there are variants to scroll through
             graphics.requestCursor(CursorTypes.RESIZE_NS);
         } else {
             super.handleCursor(graphics);

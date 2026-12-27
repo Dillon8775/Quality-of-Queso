@@ -1,15 +1,41 @@
-<h1>Version 1.8 | Minecraft 26.4.x</h1>
+<h1>Edition 1.8 | Minecraft 26.4.x</h1>
 
-<h3>Now requires [DillonLib](https://modrinth.com/mod/dillon-lib) version 1.3.4 or higher.</h3>
+<h3>Requires [DillonLib](https://modrinth.com/mod/dillon-lib) version 1.4 or higher!</h3>
 
 <hr>
 
-<h2>Restore Inventory Arrangement</h2>
+<h1>Recipe Navigator</h1>
+
+<img src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/recipe_navigator.gif?raw=true" width="500" alt="Recipe Navigator Usage">
+
+- A brand-new GUI feature, which makes navigating and crafting recipes in the Recipe Book much easier.
+- Simply scroll on the search bar or use arrow keys < > to navigate recipes.
+- Hover over a recipe to "select" it.
+- Once selected, press Enter to craft it! (if you have the ingredients).
+- You can also press Shift + Enter to craft up to a stack of the selected recipe, or press Ctrl + Enter to bulk craft the selected recipe.
+- Press Tab to input the ingredients for the selected recipe into the grid, without actually crafting the item.
+- While idling, the navigator will cycle through all listed recipes in the book.
+- You can also right-click a recipe to preview it in the grid.
+- For recipes that have variants (ex. oak planks can be crafted multiple ways), you can scroll over the recipe to navigate through it's crafting variants.
+- Once you select your variant recipe, you can right-click it to preview in the grid, or use the other keys to decide what to do next. (Enter / left-click to craft, or tab to input ingredients)
+- You can configure this feature in the mod's GUI tab.
+
+<hr>
+
+<h1>Restore Inventory Arrangement</h1>
+
+<img src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/restore_inventory_arrangement.gif?raw=true" width="500" alt="Restore Inventory Management Usage">
+
 - A new management feature that captures the player's inventory layout right before they die so that when they rescue their items, they can easily press a button to re-arrange their inventory!
-- You can configure this button under Management → Display.
+- You can configure this feature under the Management tab → Display.
 - You must restore all lost items in order to use this feature!
 
-<h2>Pin Search Queries</h2>
+<hr>
+
+<h1>Pin Search Queries</h1>
+
+<img src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/searching/pin_query.gif?raw=true" width="500" alt="Restore Inventory Management Usage">
+
 - Shift and Right-click on the search bar to pin search queries! (this replaces the Save Search Text option)
 - Doing this will display a "Pinned" or "Unpinned" tooltip next to the search bar.
 - Opening a new container with the pinned query will show with italic formatting. Once the user types anything else into the search query, the italic formatting is removed.
@@ -22,6 +48,7 @@
 - Renamed Search Bar Color to Search Bar Appearance.
 - Moved the Indicators option to the top of the Item Counter category.
 - GUI category now comes after Management, and Hud and Item Counter come after the GUI category.
+- Auto-Close Recipe Book is now disabled by default.
 
 <hr>
 Created by Dillon8775. All rights reserved unless explicitly stated.

@@ -6,7 +6,7 @@ import net.minecraft.util.StringRepresentable;
 
 public enum FilteringButton implements StringRepresentable {
     ALWAYS(ModConstants.ALWAYS_SERIALIZED_NAME),
-    FILTERED_CONTAINERS_ONLY("§6Filtered Containers §6§oOnly");
+    FILTERED_CONTAINERS_ONLY("§6Filtered Containers Only");
 
     public static final Codec<FilteringButton> CODEC = StringRepresentable.fromEnum(FilteringButton::values);
     private final String name;

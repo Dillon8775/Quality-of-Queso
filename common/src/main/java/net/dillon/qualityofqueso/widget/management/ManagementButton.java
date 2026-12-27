@@ -246,7 +246,7 @@ public abstract class ManagementButton extends Button {
     /**
      * @return the base sprite to render for this button.
      */
-    protected final WidgetSprites getBaseSprites() {
+    protected WidgetSprites getBaseSprites() {
         String path = "base/" + getWidgetPath(false);
         Identifier base = managementIdentifier(path + "button");
         return new WidgetSprites(
@@ -264,7 +264,7 @@ public abstract class ManagementButton extends Button {
     protected final void drawButtonTexture(GuiGraphicsExtractor graphics, Identifier sprite) {
         extractButtonTexture(graphics, sprite);
 
-        if ((client().management().touchAndFeel.whiteOutline() || client().general().theme == Theme.TRANSPARENT) && buttonHoveredAndActive(this)) {
+        if (buttonHoveredAndActive(this) && (client().management().touchAndFeel.whiteOutline() || client().general().theme == Theme.TRANSPARENT)) {
             extractButtonTexture(graphics, qoqIdentifier("textures/gui/sprites/button/base/button_focused_outline.png"));
         }
     }

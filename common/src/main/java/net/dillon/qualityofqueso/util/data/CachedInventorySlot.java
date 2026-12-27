@@ -27,6 +27,10 @@ public record CachedInventorySlot(int slot, JsonElement stack) {
      * Captures a snapshot of the player's inventory.
      */
     public static void captureSnapshot(LocalPlayer player) {
+        if (player.getInventory().isEmpty()) {
+            return;
+        }
+
         ContainerData.INSTANCE.update(data ->
                 data.cachedInventoryBeforeLastDeath = createList(player)
         );

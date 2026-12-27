@@ -16,6 +16,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 import net.minecraft.client.gui.screens.inventory.ContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.Holder;
@@ -391,6 +392,22 @@ public class GuiHelper {
                 10,
                 10
         ).buildAndBlit(false);
+    }
+
+    /**
+     * Focuses the search box inside the recipe book.
+     * <p>The screen has to be focused first, because changing its focus also unfocuses the previously focused element, which can be the search box itself.</p>
+     */
+    public static void focusRecipeBookSearchBox(AbstractRecipeBookScreen<?> recipeBookScreen) {
+        EditBox searchBox = MethodHelper.getSearchBoxInsideRecipeBook(recipeBookScreen);
+        if (searchBox == null) {
+            return;
+        }
+
+        RecipeBookComponent<?> component = MethodHelper.getRecipeBookComponent(recipeBookScreen);
+        recipeBookScreen.setFocused(component);
+        component.setFocused(searchBox);
+        searchBox.setFocused(true); // The component ignores the line above if it already has the search box as its focused element
     }
 
     /**

@@ -62,7 +62,10 @@ public class TooltipEvents extends ManagementEvents {
             return null;
         }
 
-        return hoveredSlotWidget.slot().getItem().getTooltipLines(Item.TooltipContext.EMPTY, getLocalPlayer(), getMinecraft().options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
+        return hoveredSlotWidget.slot().getItem().getTooltipLines(Item.TooltipContext.EMPTY, getLocalPlayer(), getMinecraft().options.advancedItemTooltips
+                ? TooltipFlag.ADVANCED
+                : TooltipFlag.NORMAL
+        );
     }
 
     /**

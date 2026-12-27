@@ -158,7 +158,12 @@ public class GuiCategory {
                                 .option(
                                         Option.<Boolean>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.recipe_navigator"))
-                                                .description(OptionDescription.of(Component.translatable("qualityofqueso.options.recipe_navigator.description")))
+                                                .description(
+                                                        OptionDescription.createBuilder()
+                                                                .text(Component.translatable("qualityofqueso.options.recipe_navigator.description"))
+                                                                .customImage(yaclGif("https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/recipe_navigator.gif?raw=true", "recipe_navigator", 150))
+                                                                .build()
+                                                )
                                                 .binding(true, () -> client().gui().recipeNavigator, v -> client().gui().recipeNavigator = v)
                                                 .controller(BooleanControllerBuilder::create)
                                                 .build()
@@ -175,7 +180,7 @@ public class GuiCategory {
                                         Option.<Boolean>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.auto_close_recipe_book"))
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.auto_close_recipe_book.description")))
-                                                .binding(true, () -> client().gui().autoCloseRecipeBook, v -> client().gui().autoCloseRecipeBook = v)
+                                                .binding(false, () -> client().gui().autoCloseRecipeBook, v -> client().gui().autoCloseRecipeBook = v)
                                                 .controller(TickBoxControllerBuilder::create)
                                                 .build()
                                 )

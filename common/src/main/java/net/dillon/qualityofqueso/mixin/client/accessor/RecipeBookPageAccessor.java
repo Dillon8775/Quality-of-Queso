@@ -18,6 +18,9 @@ public interface RecipeBookPageAccessor {
     List<RecipeButton> getButtons();
 
     @Accessor("currentPage")
+    int getCurrentPageIndex();
+
+    @Accessor("currentPage")
     void setCurrentPage(int page);
 
     @Invoker("updateButtonsForPage")

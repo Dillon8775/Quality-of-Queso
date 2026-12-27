@@ -207,7 +207,7 @@ public class MainMenuScreen extends DillonLibScreen {
                 ModHelper::modEnabled
         );
 
-        FocusableTextWidget versionLabel = DillonsWidgets.createVersionLabel(MOD_INFO, this);
+        FocusableTextWidget versionLabel = DillonsWidgets.createEditionLabel(MOD_INFO, this);
 
         GridBuilder builder = GridBuilder.create(this)
                 .setRowSpacing(4)

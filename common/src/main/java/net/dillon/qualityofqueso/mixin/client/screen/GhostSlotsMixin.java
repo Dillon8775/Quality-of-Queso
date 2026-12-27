@@ -7,13 +7,16 @@ import com.llamalad7.mixinextras.sugar.Local;
 import net.dillon.qualityofqueso.util.recipe.GhostIngredientFilter;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.recipebook.GhostSlots;
+import net.minecraft.client.gui.screens.recipebook.SlotSelectTime;
 import net.minecraft.util.context.ContextMap;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
 import org.jetbrains.annotations.Nullable;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -27,6 +30,10 @@ import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
 
 @Mixin(GhostSlots.class)
 public class GhostSlotsMixin implements GhostIngredientFilter {
+    @Shadow
+    @Final
+    private SlotSelectTime slotSelectTime;
+
     @Unique
     private static final int AVAILABLE_COLOR = 0x3000FF00; // Same opacity as the vanilla red background (0x30FF0000)
 
@@ -36,6 +43,10 @@ public class GhostSlotsMixin implements GhostIngredientFilter {
 
     @Unique
     private final Map<Slot, Set<Item>> ghostIngredients = new LinkedHashMap<>(); // All items that each ghost ingredient accepts
+    @Unique
+    private final Map<Slot, List<ItemStack>> displayedIngredients = new HashMap<>(); // All items that each ghost ingredient cycles through
+    @Unique
+    private final Set<Item> ownedItems = new HashSet<>(); // All items the player can use as ingredients
     @Unique
     @Nullable
     private Slot ghostResultSlot;
@@ -48,14 +59,23 @@ public class GhostSlotsMixin implements GhostIngredientFilter {
     }
 
     /**
-     * Replaces the red background with green, if the player has the slot's ingredient. The first two fills are the big result slot and regular slots.
+     * Replaces the red background with green, if the player has the ingredient that the slot is currently displaying. The first two fills are the big result slot and regular slots.
      */
     @WrapOperation(method = "lambda$extractRenderState$0", at = {
             @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;fill(IIIII)V", ordinal = 0),
             @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;fill(IIIII)V", ordinal = 1)
     })
     private void extractCraftableBackground(GuiGraphicsExtractor graphics, int x0, int y0, int x1, int y1, int color, Operation<Void> original, @Local(argsOnly = true) Slot slot) {
-        original.call(graphics, x0, y0, x1, y1, this.availableSlots.contains(slot) ? AVAILABLE_COLOR : color);
+        original.call(graphics, x0, y0, x1, y1, this.availableSlots.contains(slot) && this.isDisplayedItemOwned(slot) ? AVAILABLE_COLOR : color);
+    }
+
+    /**
+     * @return if the player has the item that a slot is currently displaying, since ingredients can cycle through items that the player doesn't have. Always {@code true} for the result slot.
+     */
+    @Unique
+    private boolean isDisplayedItemOwned(Slot slot) {
+        List<ItemStack> displayed = this.displayedIngredients.get(slot);
+        return displayed == null || this.ownedItems.contains(displayed.get(this.slotSelectTime.currentIndex() % displayed.size()).getItem());
     }
 
     /**
@@ -68,6 +88,8 @@ public class GhostSlotsMixin implements GhostIngredientFilter {
         }
 
         this.ghostIngredients.clear();
+        this.displayedIngredients.clear();
+        this.ownedItems.clear();
         this.ghostResultSlot = null;
         this.availableSlots.clear();
     }
@@ -82,6 +104,8 @@ public class GhostSlotsMixin implements GhostIngredientFilter {
         }
 
         this.availableSlots.clear();
+        this.ownedItems.clear();
+        inventory.forEach(stack -> this.ownedItems.add(stack.getItem()));
 
         if (craftable && !usesFuel) {
             this.availableSlots.addAll(this.ghostIngredients.keySet());
@@ -119,11 +143,13 @@ public class GhostSlotsMixin implements GhostIngredientFilter {
             this.ghostIngredients.put(slot, original.stream().map(ItemStack::getItem).collect(Collectors.toSet()));
         }
 
-        if (this.ingredientFilter == null || isResult) {
+        if (isResult || original.isEmpty()) {
             return original;
         }
 
-        List<ItemStack> filtered = original.stream().filter(this.ingredientFilter).toList();
-        return filtered.isEmpty() ? original : filtered;
+        List<ItemStack> filtered = this.ingredientFilter == null ? original : original.stream().filter(this.ingredientFilter).toList();
+        List<ItemStack> displayed = filtered.isEmpty() ? original : filtered;
+        this.displayedIngredients.put(slot, displayed);
+        return displayed;
     }
 }

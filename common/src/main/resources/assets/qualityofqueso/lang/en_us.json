@@ -258,7 +258,7 @@
   "qualityofqueso.options.restore_arrangement_layout": "Restore Inventory Arrangement Button",
   "qualityofqueso.options.restore_inventory_arrangement.description": "Displays the button to restore your last inventory arrangement before you died.\n\nNote: the button only displays if the player has picked up all lost items from last death.\n\n§aAlways → §r§7always display the restore inventory arrangement button§r§f\n\n§bOne-Time Use → §r§7once the button is pressed, the button disappears until the player dies again§r§f\n\nOFF → §7do not display the restore inventory arrangement button at all",
   "qualityofqueso.options.hide_always_quick_move": "Hide Always Quick Move",
-  "qualityofqueso.options.hide_always_quick_move.description": "Hides the button to toggle the requirement of holding shift to quickly move items.",
+  "qualityofqueso.options.hide_always_quick_move.description": "Hides the button to always quickly move items.",
   "qualityofqueso.options.hide_bulk_craft": "Hide Bulk Craft",
   "qualityofqueso.options.hide_bulk_craft.description": "Hides the button to bulk craft a selected recipe.",
   "qualityofqueso.options.hide_bulk_trade": "Hide Bulk Trade",
@@ -298,8 +298,8 @@
   "qualityofqueso.options.quick_gui_exit.description": "Close any GUI menu by clicking outside of the GUI screen.",
   "qualityofqueso.options.gui.recipe_book": "Recipe Book",
   "qualityofqueso.options.gui.recipe_book.description": "Configure recipe book related features.",
-  "qualityofqueso.options.recipe_navigator": "Recipe Navigator §l>",
-  "qualityofqueso.options.recipe_navigator.description": "Easily navigate recipes in the Recipe Book by typing §l>§r§f followed by your search query.\n\n§aScroll§r§f over the §6search bar§r§f to navigate each recipe.\n§aScroll§r§f over a §brecipe button§r§f to navigate each sub recipe.\n\nPress §aTab§r§f to input ingredients for the selected recipe (if you can craft it).\n\nPress §aEnter§r§f to craft the selected recipe.\nPress §aCtrl + Enter§r§f to bulk craft the selected recipe.\n\n§7Available ingredients display in green and missing ingredients display in red. If the recipe is not craftable, the result slot always displays red.",
+  "qualityofqueso.options.recipe_navigator": "Recipe Navigator",
+  "qualityofqueso.options.recipe_navigator.description": "Easily navigate and craft recipes from the Recipe Book.\n\nSimply hover over a recipe to select it.\n\n§aEnter§r§f to craft the selected recipe once.\n§aShift + Enter§r§f to craft up to a stack of the selected recipe.\n§aCtrl + Enter§r§f to bulk craft the selected recipe.\n\n§aTab§r§f to input ingredients for the selected recipe. §7§o(if craftable)§r§f\n\nUse §a< > keys §for §aScroll §fto navigate recipes.\n§aScroll§r§f over a §brecipe§r§f to navigate through it's variants.",
   "qualityofqueso.options.no_recipe_book_shift": "No Recipe Book Shift",
   "qualityofqueso.options.no_recipe_book_shift.description": "Prevents the screen from shifting when opening the recipe book.",
   "qualityofqueso.options.auto_close_recipe_book": "Auto-Close Recipe Book",
@@ -491,7 +491,7 @@
   "qualityofqueso.options.search_inventory": "Search Inventory",
   "qualityofqueso.options.search_inventory.description": "Searches the player's inventory in addition to searching for items in a container.",
   "qualityofqueso.options.beta_warning": "Beta Warning",
-  "qualityofqueso.options.beta_warning.description": "Displays a beta warning on game startup of the current Quality of Queso version is in a beta state.\n§7If this option is grayed out, your current Quality of Queso version is stable.",
+  "qualityofqueso.options.beta_warning.description": "Displays a beta warning on game startup of the current Quality of Queso edition is in a beta state.\n§7If this option is grayed out, your current Quality of Queso edition is stable.",
   "qualityofqueso.options.server_warnings": "Server Warnings",
   "qualityofqueso.options.server_warnings.description": "Sends warning messages to the player upon joining a server that does not have Quality of Queso installed, or joining a server that bans certain Quality of Queso features.",
   "qualityofqueso.options.optimize_item_argument": "Optimize Item Argument",
@@ -722,5 +722,5 @@
   "qualityofqueso.gui.disconnect": "Control that anger of yours!\n\nManny struggles with this...",
 
   "qualityofqueso.toast.title.beta_or_alpha": "Mod Warning",
-  "qualityofqueso.toast.beta_or_alpha": "Please be aware that the current Quality of Queso version you are using is in a beta state, so be aware of bugs!"
+  "qualityofqueso.toast.beta_or_alpha": "Please be aware that the current Quality of Queso edition you are using is in a beta state, so be aware of bugs!"
 }

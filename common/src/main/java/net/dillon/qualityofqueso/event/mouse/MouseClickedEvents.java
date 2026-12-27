@@ -40,14 +40,13 @@ public class MouseClickedEvents extends ManagementEvents {
     /**
      * All mouse clicking events.
      */
-    public void handle(MouseButtonEvent event, boolean doubleClick, CallbackInfoReturnable<Boolean> cir) {
+    public void handle(MouseButtonEvent event, CallbackInfoReturnable<Boolean> cir) {
         lockContainer(event, cir);
         trySelectingOrLockingSlot(event, cir);
         tryQuickMoveSameItems(event, cir);
         moveHalf(event, cir);
         resetMoveAmount(event, cir);
         quickEquipItem(event, cir);
-        handleInventorySearchFieldClicking(event, doubleClick);
         handleButtonInactiveSounds();
     }
 
@@ -94,15 +93,6 @@ public class MouseClickedEvents extends ManagementEvents {
         if (event.button() == InputConstants.MOUSE_BUTTON_RIGHT && hoveredSlotWidget != null && quickEquipEvents().isQuicklyEquippable(hoveredSlotWidget.slot().getItem())) {
             quickEquipEvents().quickEquipItem();
             cir.setReturnValue(true);
-        }
-    }
-
-    /**
-     * Refocus fromInventory search field if clicked.
-     */
-    private void handleInventorySearchFieldClicking(MouseButtonEvent event, boolean doubleClick) {
-        if (holder().searchFields().inventory() != null && holder().searchFields().inventory().mouseClicked(event, doubleClick)) {
-            holder().searchFields().inventory().setFocused(true);
         }
     }
 

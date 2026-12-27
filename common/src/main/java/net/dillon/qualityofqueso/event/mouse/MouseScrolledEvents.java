@@ -49,7 +49,7 @@ public class MouseScrolledEvents extends ManagementEvents {
     }
 
     /**
-     * Navigates recipes when scrolling over the recipe book search bar, or over a recipe button.
+     * Navigates recipes when scrolling over the recipe book search bar or toggle button, or over a recipe button.
      */
     private boolean navigateRecipes(double mouseX, double mouseY, double scrollY) {
         return client().gui().recipeNavigator

@@ -40,7 +40,7 @@ public class CommonMain {
 
         QualityOfQuesoPlatforms.getPlatformHelper().addModIds();
 
-        ModConstants.LOGGER.info("Quality of Queso version {} (for {}) loaded successfully!", QualityOfQuesoPlatforms.getPlatform().modVersion(), Balm.platform().name());
+        ModConstants.LOGGER.info("Quality of Queso version {} (for {}) loaded successfully!", QualityOfQuesoPlatforms.getPlatform().edition(), Balm.platform().name());
 
         if (QualityOfQuesoPlatforms.getPlatform().release() == Release.BETA) {
             ModConstants.LOGGER.warn("Please be aware that this version of Quality of Queso is marked as beta, use at your own risk!");

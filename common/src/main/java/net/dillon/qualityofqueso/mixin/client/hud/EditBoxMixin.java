@@ -1,7 +1,7 @@
 package net.dillon.qualityofqueso.mixin.client.hud;
 
 import com.mojang.blaze3d.platform.cursor.CursorType;
-import com.mojang.blaze3d.platform.cursor.CursorTypes;
+import net.dillon.qualityofqueso.util.recipe.RecipeNavigator;
 import net.dillon.qualityofqueso.widget.SearchBar;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -19,8 +19,8 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import static net.dillon.dillonlib.task.ClientTasks.getScreen;
+import static net.dillon.qualityofqueso.helper.MethodHelper.getRecipeBookComponent;
 import static net.dillon.qualityofqueso.helper.MethodHelper.getSearchBoxInsideRecipeBook;
-import static net.dillon.qualityofqueso.helper.ModConstants.NAVIGATOR_PREFIX;
 import static net.dillon.qualityofqueso.helper.ModHelper.modEnabled;
 import static net.dillon.qualityofqueso.helper.ModHelper.qoqIdentifier;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
@@ -70,13 +70,8 @@ public abstract class EditBoxMixin extends AbstractWidget {
             return cursorType;
         }
 
-        // Cancel out if not using navigator feature
-        if (!this.getValue().startsWith(NAVIGATOR_PREFIX)) {
-            return cursorType;
-        }
-
-        // Return scroll cursor
-        return CursorTypes.RESIZE_NS;
+        // Return scroll or arrow key cursor
+        return ((RecipeNavigator) getRecipeBookComponent(abstractRecipeBookScreen)).getNavigatorCursor();
     }
 
     /**

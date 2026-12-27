@@ -310,7 +310,7 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
             return;
         }
 
-        events().mouseClicked().handle(event, doubleClick, cir);
+        events().mouseClicked().handle(event, cir);
     }
 
     /**
