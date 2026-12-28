@@ -3,7 +3,6 @@ package net.dillon.qualityofqueso.widget;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.dillon.dillonlib.client.component.builder.TextureBuilder;
 import net.dillon.qualityofqueso.helper.ModConstants;
-import net.dillon.qualityofqueso.option.custom.general.Theme;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
@@ -49,10 +48,10 @@ public class SearchBar extends EditBox {
             this.setTextShadow(false);
             int textColor = client().searching().searchBarTextColor;
             if (client().searching().searchBarTextColor == DEFAULT_TRANSPARENT_SEARCH_BAR_TEXT_COLOR
-                    && (client().general().theme != Theme.VANILLA || client().searching().searchBarAppearance.transparent())) {
+                    && (!client().general().theme.vanilla() || client().searching().searchBarAppearance.transparent())) {
                 textColor = CommonColors.WHITE;
             }
-            if (client().general().theme == Theme.VANILLA && client().searching().searchBarAppearance.transparent()) {
+            if (client().general().theme.vanilla() && client().searching().searchBarAppearance.transparent()) {
                 textColor = client().searching().searchBarTextColor;
             }
             this.setTextColor(textColor);

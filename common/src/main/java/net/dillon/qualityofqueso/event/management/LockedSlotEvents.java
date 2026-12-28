@@ -7,6 +7,8 @@ import net.dillon.qualityofqueso.helper.GuiHelper;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
@@ -55,6 +57,29 @@ public class LockedSlotEvents extends ManagementEvents {
             int playerSlotId = toPlayerLockSlotId(slotIndex);
             return playerSlotId != -1 && getLockedPlayerSlots().contains(playerSlotId);
         }
+    }
+
+    /**
+     * Works both in-game and in any screen, unlike {@link #isLockedSlot(int)}.
+     *
+     * @return if the armor or offhand slot is locked and has an item in it. Empty locked slots can still be equipped to.
+     */
+    public static boolean isLockedAndEquipped(Player player, EquipmentSlot equipmentSlot) {
+        if (!client().lockedSlots().lockedSlots || player.isSpectator()) {
+            return false;
+        }
+
+        int playerSlotId = switch (equipmentSlot) {
+            case FEET -> 36;
+            case LEGS -> 37;
+            case CHEST -> 38;
+            case HEAD -> 39;
+            case OFFHAND -> 40;
+            default -> -1;
+        };
+        return playerSlotId != -1
+                && !player.getItemBySlot(equipmentSlot).isEmpty()
+                && ContainerSyncer.getLockedSlots(false).contains(playerSlotId);
     }
 
     /**
@@ -182,9 +207,10 @@ public class LockedSlotEvents extends ManagementEvents {
 
     /**
      * Maps a screen-specific slot index to a stable player lock-slot id.
-     * Hotbar slots map to 0-8 and main inventory to 9-35.
+     * Hotbar slots map to 0-8, main inventory to 9-35, armor to 36-39 (feet to head), and offhand to 40.
+     * These match the slot indices used by the player's {@code Inventory}.
      *
-     * @return -1 for non-player-storage slots (armor/crafting/offhand/etc).
+     * @return -1 for non-player slots (crafting/etc).
      */
     private int toPlayerLockSlotId(int slotIndex) {
         if (isInventoryScreen()) {
@@ -193,6 +219,13 @@ public class LockedSlotEvents extends ManagementEvents {
             }
             if (slotIndex >= 9 && slotIndex <= 35) {
                 return slotIndex;
+            }
+            if (isArmorSlot(slotIndex)) {
+                // Armor is ordered head to feet (5-8) in the menu, but feet to head (36-39) in the inventory
+                return 44 - slotIndex;
+            }
+            if (isOffhandSlot(slotIndex)) {
+                return 40;
             }
             return -1;
         }

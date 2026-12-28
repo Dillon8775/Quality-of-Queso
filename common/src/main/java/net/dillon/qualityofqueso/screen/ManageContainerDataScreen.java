@@ -1,10 +1,12 @@
 package net.dillon.qualityofqueso.screen;
 
+import net.dillon.dillonlib.client.component.builder.DoneButtonBuilder;
 import net.dillon.dillonlib.client.component.builder.GridBuilder;
 import net.dillon.dillonlib.client.screen.DillonLibScreen;
 import net.dillon.dillonlib.platform.Platforms;
 import net.dillon.dillonlib.util.Arithmetics;
 import net.dillon.qualityofqueso.helper.ModConstants;
+import net.dillon.qualityofqueso.widget.ManageConfigAndLevelButton;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.MultiLineTextWidget;
 import net.minecraft.client.gui.screens.Screen;
@@ -16,8 +18,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 import static net.dillon.dillonlib.task.ClientTasks.openScreen;
-import static net.dillon.dillonlib.widespread.DillonsWidgets.addTitleToHeader;
-import static net.dillon.dillonlib.widespread.DillonsWidgets.createMultiLineText;
+import static net.dillon.dillonlib.widespread.DillonsWidgets.*;
 import static net.dillon.qualityofqueso.screen.ManageContainerDataScreen.KbAndMb.bytesToKb;
 import static net.dillon.qualityofqueso.screen.ManageContainerDataScreen.KbAndMb.kbToMb;
 
@@ -38,7 +39,7 @@ public class ManageContainerDataScreen extends DillonLibScreen {
 
     @Override
     public void onClose() {
-        openScreen(this.parent);
+        openScreen(parent);
     }
 
     /**
@@ -113,18 +114,23 @@ public class ManageContainerDataScreen extends DillonLibScreen {
         );
 
         builder.getCurrentRow().addChild(
-                Button.builder(Component.translatable("qualityofqueso.gui.clear_data"), b -> openScreen(new ConfirmClearContainerDataScreen(this)))
+                Button.builder(Component.translatable("qualityofqueso.gui.backup_data"), b -> ManageConfigAndLevelButton.backupConfigs(ModConstants.CONTAINER_DATA_CONFIGS))
                         .size(150, 20)
                         .build()
         );
 
         builder.getCurrentRow().addChild(
-                Button.builder(Component.translatable("gui.done"), b -> openScreen(this.parent))
+                Button.builder(Component.translatable("qualityofqueso.gui.clear_data"), b -> openScreen(new ConfirmClearContainerDataScreen(this)))
                         .size(150, 20)
                         .build()
         );
 
-        builder.buildAndCenter();
+        addTitleToHeader(this);
+        headerAndFooterLayout.addToFooter(DoneButtonBuilder.buildBasic(this));
+        finalizeHeaderAndFooter(this, headerAndFooterLayout);
+
+        builder.setVerticalAlignment(0.45F).buildAndAlign();
+        // builder.buildAndCenter();
     }
 
     /**

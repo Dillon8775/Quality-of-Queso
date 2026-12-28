@@ -1,6 +1,7 @@
 package net.dillon.qualityofqueso.event.management;
 
 import net.dillon.qualityofqueso.event.QuesoScreenHolder;
+import net.dillon.qualityofqueso.sound.BundleInsertFailSoundEvents;
 import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -10,9 +11,9 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 import static net.dillon.dillonlib.task.ClientTasks.getLocalPlayer;
-import static net.dillon.qualityofqueso.helper.ManagementHelper.isMountingMenu;
-import static net.dillon.qualityofqueso.helper.ManagementHelper.isValidMenuForQuickEquipping;
+import static net.dillon.qualityofqueso.helper.ManagementHelper.*;
 import static net.dillon.qualityofqueso.helper.ModKeyMappingHelper.hasSelectSlotsModifierDown;
+import static net.dillon.qualityofqueso.helper.SoundHelper.playButtonInactiveSound;
 import static net.dillon.qualityofqueso.helper.SoundHelper.playQuickEquipSound;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
 
@@ -86,6 +87,28 @@ public class QuickEquipEvents extends ManagementEvents {
     }
 
     /**
+     * @return the equipment slot that {@code stack} would be quickly equipped to.
+     */
+    private EquipmentSlot getTargetEquipmentSlot(ItemStack stack) {
+        return isNotEquippable(stack) ? EquipmentSlot.OFFHAND : stack.get(DataComponents.EQUIPPABLE).slot();
+    }
+
+    /**
+     * @return if quick equipping {@code stack} would swap out an item in a locked armor or offhand slot.
+     */
+    public boolean wouldSwapLockedSlot(ItemStack stack) {
+        // Armor and offhand slots can only be locked from the inventory screen
+        if (!isInventoryScreen() || !isQuicklyEquippable(stack)) {
+            return false;
+        }
+
+        int targetSlot = findEquipmentSlotForPlayer(getTargetEquipmentSlot(stack));
+        return targetSlot != -1
+                && holder().menu().getSlot(targetSlot).hasItem()
+                && lockedSlotEvents().isLockedSlot(targetSlot);
+    }
+
+    /**
      * Quickly equips the hovered item, based on the current menu.
      */
     public void quickEquipItem() {
@@ -108,11 +131,17 @@ public class QuickEquipEvents extends ManagementEvents {
             return;
         }
 
+        // Never swap out items in locked armor or offhand slots
+        if (wouldSwapLockedSlot(stack)) {
+            playButtonInactiveSound(BundleInsertFailSoundEvents.SWAP_REJECTED);
+            return;
+        }
+
         // Check if item isn't equippable
         boolean notEquippable = isNotEquippable(stack);
 
         // Get the target equipment slot for the hovered item
-        EquipmentSlot targetEquipmentSlot = notEquippable ? EquipmentSlot.OFFHAND : stack.get(DataComponents.EQUIPPABLE).slot();
+        EquipmentSlot targetEquipmentSlot = getTargetEquipmentSlot(stack);
 
         // Get the player's currently equipped stack, based on hovered item
         ItemStack equippedStack = getLocalPlayer().getItemBySlot(targetEquipmentSlot);

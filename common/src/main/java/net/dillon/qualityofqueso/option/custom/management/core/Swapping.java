@@ -1,18 +1,18 @@
-package net.dillon.qualityofqueso.option.custom.management;
+package net.dillon.qualityofqueso.option.custom.management.core;
 
 import com.mojang.serialization.Codec;
 import net.dillon.qualityofqueso.helper.ModConstants;
 import net.minecraft.util.StringRepresentable;
 
-public enum Transferring implements StringRepresentable {
+public enum Swapping implements StringRepresentable {
     BUTTON_OR_SHORTCUT_KEY(ModConstants.BUTTON_OR_SHORTCUT_KEY_SERIALIZED_NAME),
     SHORTCUT_KEY_ONLY(ModConstants.SHORTCUT_KEY_ONLY_SERIALIZED_NAME),
     OFF(ModConstants.OFF_SERIALIZED_NAME);
 
-    public static final Codec<Transferring> CODEC = StringRepresentable.fromEnum(Transferring::values);
+    public static final Codec<Swapping> CODEC = StringRepresentable.fromEnum(Swapping::values);
     private final String name;
 
-    Transferring(final String name) {
+    Swapping(final String name) {
         this.name = name;
     }
 

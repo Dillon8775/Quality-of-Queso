@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import net.dillon.qualityofqueso.container.ContainerSyncer;
 import net.dillon.qualityofqueso.event.QuesoScreenHolder;
+import net.dillon.qualityofqueso.event.key.KeyPressedEvents;
 import net.dillon.qualityofqueso.event.management.ManagementEvents;
 import net.dillon.qualityofqueso.sound.BundleInsertFailSoundEvents;
 import net.dillon.qualityofqueso.sound.BundleRemoveOneSoundEvents;
@@ -41,6 +42,7 @@ public class MouseClickedEvents extends ManagementEvents {
      * All mouse clicking events.
      */
     public void handle(MouseButtonEvent event, CallbackInfoReturnable<Boolean> cir) {
+        KeyPressedEvents.resetShiftDoubleTap(); // Rapidly shift-clicking shouldn't count as double-tapping shift
         lockContainer(event, cir);
         trySelectingOrLockingSlot(event, cir);
         tryQuickMoveSameItems(event, cir);

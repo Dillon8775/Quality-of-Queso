@@ -3,7 +3,7 @@ package net.dillon.qualityofqueso.helper;
 import net.dillon.dillonlib.platform.Platforms;
 import net.dillon.dillonlib.platform.info.ModInfo;
 import net.dillon.dillonlib.util.TickValue;
-import net.dillon.qualityofqueso.option.custom.management.sorting.CurrentSortingMode;
+import net.dillon.qualityofqueso.option.custom.management.core.sorting.CurrentSortingMode;
 import net.dillon.qualityofqueso.timer.Alarm;
 import net.dillon.qualityofqueso.timer.Stopwatch;
 import net.dillon.qualityofqueso.timer.Timer;
@@ -52,7 +52,7 @@ public class ModConstants {
     public static final String ALWAYS_SERIALIZED_NAME = "§aAlways";
     public static final String EVERYWHERE_SERIALiZED_NAME = "§aEverywhere";
     public static final String ENABLED_SERIALiZED_NAME = "§aEnabled";
-    public static final String OFF_SERIALIZED_NAME = "§7OFF";
+    public static final String OFF_SERIALIZED_NAME = "OFF";
     public static final String VANILLA_SERIALIZED_NAME = "Vanilla";
     public static final String ALPHABETICALLY_SERIALIZED_NAME = "§aAlphabetically";
     public static final String BY_TAG_SERIALIZED_NAME = "§bBy Tag";
@@ -72,7 +72,7 @@ public class ModConstants {
     public static final String LOCK_INVENTORY_BUTTON_SERIALIZED_NAME = "Lock Inventory Button";
     public static final String RESTORE_INVENTORY_LAYOUT_BUTTON_SERIALIZED_NAME = "Restore Inventory Layout Button";
     public static final String INCLUDE_HOTBAR_BUTTON_SERIALIZED_NAME = "Include Hotbar Button";
-    public static final String ALWAYS_QUICK_MOVE_BUTTON_SERIALIZED_NAME = "Always Quick Move Button";
+    public static final String CONSTANT_QUICK_MOVE_BUTTON_SERIALIZED_NAME = "Constant Quick Move Button";
     public static final String FILTERING_BUTTON_SERIALIZED_NAME = "Filtering Button";
     public static final String SORT_BUTTON_SERIALIZED_NAME = "Sort Button";
     public static final String BULK_CRAFT_BUTTON_SERIALIZED_NAME = "Bulk Craft Button";

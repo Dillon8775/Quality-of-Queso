@@ -5,7 +5,7 @@ import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import net.dillon.qualityofqueso.container.ContainerSyncer;
 import net.dillon.qualityofqueso.event.ModEvent;
 import net.dillon.qualityofqueso.event.QuesoScreenHolder;
-import net.dillon.qualityofqueso.option.custom.management.FilteringMode;
+import net.dillon.qualityofqueso.option.custom.management.stored.FilteringMode;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractFurnaceScreen;
@@ -178,7 +178,7 @@ public class ManagementEvents implements ModEvent {
                 && !isExcludingOrLockingSlots()
                 && holder().managementButtons().getAlwaysQuickMove() != null
                 && !transferEvents().canSingularMove()
-                ? client().isAlwaysQuickMove() || event.hasShiftDown()
+                ? client().isConstantQuickMoving() || event.hasShiftDown()
                 : event.hasShiftDown();
     }
 
@@ -248,7 +248,7 @@ public class ManagementEvents implements ModEvent {
      */
     public boolean isAnySlotFilled(boolean checkHotbar, int start, int end) {
         for (int i = start; i <
-                (client().management().includingHotbar && checkHotbar
+                (client().management().isIncludingHotbar && checkHotbar
                         ? end + 9
                         : end
                 ); i++) {
@@ -300,7 +300,7 @@ public class ManagementEvents implements ModEvent {
      */
     public boolean canMoveCursorItem(Slot fromSlot, boolean ignoreComponents, boolean isPlayerInventory) {
         // Cannot move excluded hotbar slot
-        if (!client().management().includingHotbar
+        if (!client().management().isIncludingHotbar
                 && isPlayerInventory
                 && isHotbarSlot(getTotalSlots(), fromSlot.index)
         ) {
@@ -694,7 +694,7 @@ public class ManagementEvents implements ModEvent {
 
         int containerSize = getContainerSize();
 
-        int inventorySize = options.management().includingHotbar ? 36 : 27;
+        int inventorySize = options.management().isIncludingHotbar ? 36 : 27;
         int inventoryEnd = containerSize + inventorySize;
 
         int fromStart = inventory ? containerSize : 0;

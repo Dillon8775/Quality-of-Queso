@@ -3,7 +3,7 @@ package net.dillon.qualityofqueso.event.management;
 import net.dillon.qualityofqueso.container.ContainerSyncer;
 import net.dillon.qualityofqueso.event.QuesoScreenHolder;
 import net.dillon.qualityofqueso.helper.ModConstants;
-import net.dillon.qualityofqueso.option.custom.management.sorting.CurrentSortingMode;
+import net.dillon.qualityofqueso.option.custom.management.core.sorting.CurrentSortingMode;
 import net.dillon.qualityofqueso.sound.BundleInsertFailSoundEvents;
 import net.dillon.qualityofqueso.sound.BundleInsertSoundEvents;
 import net.dillon.qualityofqueso.util.data.CachedInventorySlot;
@@ -55,7 +55,7 @@ public class SortingEvents extends ManagementEvents {
         boolean inventory = isInventoryScreen();
         int sortStart = inventory ? 9 : 0;
         int sortEnd = inventory
-                ? (client().management().includingHotbar ? 45 : 36)
+                ? (client().management().isIncludingHotbar ? 45 : 36)
                 : getSortableContainerSize();
 
         boolean hasSortableItem = false;
@@ -138,7 +138,7 @@ public class SortingEvents extends ManagementEvents {
 
         if (inventoryScreen) {
             Set<Integer> lockedPlayerSlots = lockedSlotEvents().getLockedPlayerSlots();
-            int end = client().management().includingHotbar ? 45 : 36;
+            int end = client().management().isIncludingHotbar ? 45 : 36;
             for (int slotIndex = 9; slotIndex < end; slotIndex++) {
                 int playerSlotId = slotIndex >= 36 ? slotIndex - 36 : slotIndex;
                 if (!lockedPlayerSlots.contains(playerSlotId) && !(isExcludedSlot(slotIndex) && holder().menu().getSlot(slotIndex).hasItem())) {

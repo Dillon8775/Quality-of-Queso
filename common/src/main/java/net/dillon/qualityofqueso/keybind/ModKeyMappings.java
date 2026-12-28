@@ -27,6 +27,11 @@ public class ModKeyMappings {
     public static void initKeybinds() {
     }
 
+    public static final ManagedKeyMapping TOGGLE_CONSTANT_QUICK_MOVING = Kuma.createKeyMapping(qoqIdentifier("toggle_constant_quick_moving"))
+            .overrideCategory(QOQ_KEY_CATEGORY)
+            .withDefault(InputBinding.key(InputConstants.KEY_LSHIFT))
+            .build();
+
     public static final ManagedKeyMapping HIGHLIGHT_MATCHING_ITEMS = Kuma.createKeyMapping(qoqIdentifier("highlight_matching_items"))
             .overrideCategory(QOQ_KEY_CATEGORY)
             .withDefault(InputBinding.key(InputConstants.KEY_H, KeyModifiers.of(KeyModifier.CONTROL)))

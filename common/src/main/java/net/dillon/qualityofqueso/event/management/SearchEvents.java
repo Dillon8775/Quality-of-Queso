@@ -110,7 +110,7 @@ public class SearchEvents extends ManagementEvents {
 
         // The "search inventory" option only gates container-screen player inventory scanning.
         // InventoryScreen should always keep its own hotbar/include behavior.
-        if (!client().management().includingHotbar
+        if (!client().management().isIncludingHotbar
                 && isHotbarSlot(holder().menu().slots.size(), dropping ? slot.index + 1 : slot.index)
                 && (!dropping || !isInventoryScreen() || slot.index != INVENTORY_OFFHAND_SLOT_INDEX)) {
             boolean applyHotbarFilter = client().misc().searchInventory || isInventoryScreen();

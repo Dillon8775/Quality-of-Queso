@@ -15,12 +15,12 @@ import static net.dillon.qualityofqueso.widget.management.ManagementSprites.mana
 public class AlwaysQuickMoveButton extends ToggleableButton {
 
     public AlwaysQuickMoveButton(ManagementParams params) {
-        super(params, b -> updateClient(ModClientOptions::toggleAlwaysQuickMove));
+        super(params, b -> updateClient(ModClientOptions::toggleConstantQuickMoving));
     }
 
     @Override
     protected boolean toggle() {
-        return client().getAlwaysQuickMove();
+        return client().management().isConstantQuickMoving;
     }
 
     @Override

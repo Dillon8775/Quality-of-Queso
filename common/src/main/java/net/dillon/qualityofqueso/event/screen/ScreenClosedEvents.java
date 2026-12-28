@@ -4,7 +4,7 @@ import net.dillon.qualityofqueso.container.ContainerSyncer;
 import net.dillon.qualityofqueso.event.QuesoScreenHolder;
 import net.dillon.qualityofqueso.event.management.ManagementEvents;
 import net.dillon.qualityofqueso.helper.MethodHelper;
-import net.dillon.qualityofqueso.option.custom.management.FilteringMode;
+import net.dillon.qualityofqueso.option.custom.management.stored.FilteringMode;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 
 import java.util.HashSet;
@@ -72,8 +72,8 @@ public class ScreenClosedEvents extends ManagementEvents {
         }
 
         updateClient(client -> {
-            client.management().bulkCrafting = false;
-            client.management().bulkTrading = false;
+            client.management().isBulkCrafting = false;
+            client.management().isBulkTrading = false;
         });
     }
 
@@ -95,7 +95,7 @@ public class ScreenClosedEvents extends ManagementEvents {
     private void handleTrackedContainers() {
         if (holder().getDisableFilteringOnClose()) {
             updateClient(client -> {
-                client.management().filteringMode = FilteringMode.NONE;
+                client.management().cachedFilteringMode = FilteringMode.NONE;
             });
         }
 

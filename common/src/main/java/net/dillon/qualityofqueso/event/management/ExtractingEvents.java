@@ -192,7 +192,7 @@ public class ExtractingEvents extends ManagementEvents {
             boolean requestSwapCursor = (quickEquipEvents().isNotEquippable(hoveredStack) && !player.getItemBySlot(EquipmentSlot.OFFHAND).isEmpty())
                     || (equippable && !player.getItemBySlot(EquipmentSlot.CHEST).isEmpty());
 
-            if (getCursorStack().isEmpty() && requestSwapCursor) {
+            if (getCursorStack().isEmpty() && requestSwapCursor && !quickEquipEvents().wouldSwapLockedSlot(hoveredStack)) {
                 graphics.requestCursor(CursorTypes.RESIZE_EW);
             }
         }
@@ -239,7 +239,7 @@ public class ExtractingEvents extends ManagementEvents {
                     alreadyExcluded = true;
                 }
                 // Otherwise, gray out slots that don't match the search
-                else if (!client().management().includingHotbar
+                else if (!client().management().isIncludingHotbar
                         && (isInventoryScreen() ? isInventoryHotbarSlot(true, slot.index) : isHotbarSlot(holder().menu().slots.size(), slot.index))
                         && (client().management().transferring.enabled() || client().management().scrollMoving)) {
                     if (shouldGrayout(slot)) {

@@ -3,7 +3,6 @@ package net.dillon.qualityofqueso.event.management;
 import net.dillon.dillonlib.mixin.accessor.ScreenInvoker;
 import net.dillon.qualityofqueso.container.ContainerSyncer;
 import net.dillon.qualityofqueso.event.QuesoScreenHolder;
-import net.dillon.qualityofqueso.option.custom.management.IncludeHotbar;
 import net.dillon.qualityofqueso.widget.management.*;
 import net.dillon.qualityofqueso.widget.management.toggleable.*;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -26,6 +25,7 @@ import static net.dillon.qualityofqueso.helper.MethodHelper.getTopPos;
 import static net.dillon.qualityofqueso.helper.ModConstants.*;
 import static net.dillon.qualityofqueso.helper.ModKeyMappingHelper.hasAllQuickDropModifiersDown;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.CommonOptionInstances.common;
 
 /**
  * Handles all widget events.
@@ -170,7 +170,7 @@ public class WidgetEvents extends ManagementEvents {
                         finalLayout.add(holder().managementButtons().getRestoreInventoryLayout());
                 case INCLUDE_HOTBAR_BUTTON_SERIALIZED_NAME ->
                         finalLayout.add(holder().managementButtons().getIncludeHotbar());
-                case ALWAYS_QUICK_MOVE_BUTTON_SERIALIZED_NAME ->
+                case CONSTANT_QUICK_MOVE_BUTTON_SERIALIZED_NAME ->
                         finalLayout.add(holder().managementButtons().getAlwaysQuickMove());
                 case FILTERING_BUTTON_SERIALIZED_NAME -> finalLayout.add(holder().managementButtons().getFiltering());
                 case BULK_CRAFT_BUTTON_SERIALIZED_NAME -> finalLayout.add(holder().managementButtons().getBulk());
@@ -219,7 +219,7 @@ public class WidgetEvents extends ManagementEvents {
      * @return the {@code include hotbar} button.
      */
     private ManagementButton createIncludeHotbar() {
-        return createButton(IncludeHotbarButton::new);
+        return createButton(net.dillon.qualityofqueso.widget.management.toggleable.IncludeHotbarButton::new);
     }
 
     /**
@@ -311,7 +311,7 @@ public class WidgetEvents extends ManagementEvents {
     }
 
     /**
-     * @return if the {@link IncludeHotbarButton} can be {@code initialized}.
+     * @return if the {@link net.dillon.qualityofqueso.widget.management.toggleable.IncludeHotbarButton} can be {@code initialized}.
      */
     private boolean canInitIncludeHotbarButton() {
         if (!isValidScreen()) {
@@ -319,7 +319,7 @@ public class WidgetEvents extends ManagementEvents {
         }
 
         if (isContainerScreen() && client().management().transferring.enabled() || client().management().quickDrop.enabled()) {
-            return client().display().displayIncludeHotbar != IncludeHotbar.OFF
+            return client().display().displayIncludeHotbar != net.dillon.qualityofqueso.option.custom.management.display.IncludeHotbarButton.OFF
                     && (!isInventoryScreen() || !client().display().displayIncludeHotbar.containerScreensOnly());
         }
 
@@ -366,7 +366,8 @@ public class WidgetEvents extends ManagementEvents {
      * @return if the {@link AlwaysQuickMoveButton} can be {@code initialized}.
      */
     private boolean canInitAlwaysQuickMoveButton() {
-        return !client().display().hideAlwaysQuickMove && isValidScreenForSingularMoving(true);
+        return client().management().constantQuickMoving && (client().display().constantQuickMoveButton.always() || client().management().isConstantQuickMoving)
+                && isValidScreenForSingularMoving(true);
     }
 
     /**
@@ -421,7 +422,7 @@ public class WidgetEvents extends ManagementEvents {
      * @return if the {@link LockInventoryButton} can be {@code initialized}.
      */
     private boolean canInitLockInventoryButton() {
-        return !client().display().hideLockInventory && isInventoryScreen();
+        return common().inventoryLocking && !client().display().hideLockInventory && isInventoryScreen();
     }
 
     /**

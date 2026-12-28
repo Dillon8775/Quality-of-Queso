@@ -3,11 +3,14 @@ package net.dillon.qualityofqueso.event.management;
 import net.dillon.qualityofqueso.event.QuesoScreenHolder;
 import net.dillon.qualityofqueso.mixin.client.accessor.MerchantScreenAccessor;
 import net.dillon.qualityofqueso.mixin.client.accessor.RecipeBookComponentAccessor;
+import net.dillon.qualityofqueso.sound.BundleInsertFailSoundEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 import net.minecraft.client.gui.screens.inventory.MerchantScreen;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.protocol.game.ServerboundSelectTradePacket;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.MerchantMenu;
@@ -21,6 +24,7 @@ import static net.dillon.qualityofqueso.helper.ManagementHelper.isCraftingScreen
 import static net.dillon.qualityofqueso.helper.ManagementHelper.isInventoryScreen;
 import static net.dillon.qualityofqueso.helper.MethodHelper.getRecipeBookComponent;
 import static net.dillon.qualityofqueso.helper.MethodHelper.performClickSlot;
+import static net.dillon.qualityofqueso.helper.SoundHelper.playButtonInactiveSound;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
 
 /**
@@ -45,6 +49,7 @@ public class SlotClickedEvents extends ManagementEvents {
     public void handle(Slot slot, int slotId, int buttonNum, ContainerInput containerInput, CallbackInfo ci) {
         outOfBoundsClick(slot, buttonNum);
         handleHardLockedSlots(slot, ci);
+        preventSwappingLockedOffhand(buttonNum, containerInput, ci);
         tradeAllForSelectedOffer(slotId, containerInput, ci);
         bulkCraftForSelectedRecipe(slotId, containerInput, ci);
     }
@@ -63,12 +68,27 @@ public class SlotClickedEvents extends ManagementEvents {
      */
     private void handleHardLockedSlots(Slot slot, CallbackInfo ci) {
         // Skip further injection if hard lock slots are disabled, but continue if always quick move is enabled (they are by default)
-        if (slot == null || !client().lockedSlots().lockedSlots || (!client().lockedSlots().hardLockSlots && !client().isAlwaysQuickMove())) {
+        if (slot == null || !client().lockedSlots().lockedSlots || (!client().lockedSlots().hardLockSlots && !client().isConstantQuickMoving())) {
             return;
         }
 
         // Prevents any interaction on locked slots
         if (lockedSlotEvents().isLockedSlot(slot.index)) {
+            ci.cancel();
+        }
+    }
+
+    /**
+     * Prevents the swap item key from swapping out an item in a locked offhand slot.
+     */
+    private void preventSwappingLockedOffhand(int buttonNum, ContainerInput containerInput, CallbackInfo ci) {
+        // Button 40 is the offhand slot, 0-8 are the hotbar keys
+        LocalPlayer player = getLocalPlayer();
+        if (containerInput == ContainerInput.SWAP && buttonNum == 40
+                && player != null
+                && LockedSlotEvents.isLockedAndEquipped(player, EquipmentSlot.OFFHAND)
+        ) {
+            playButtonInactiveSound(BundleInsertFailSoundEvents.SWAP_REJECTED);
             ci.cancel();
         }
     }
@@ -81,7 +101,7 @@ public class SlotClickedEvents extends ManagementEvents {
             return;
         }
 
-        if ((!client().management().bulkTrading || client().display().hideBulkTrade) || !(holder().screen() instanceof MerchantScreen merchantScreen)) {
+        if ((!client().management().isBulkTrading || client().display().hideBulkTrade) || !(holder().screen() instanceof MerchantScreen merchantScreen)) {
             return;
         }
 
@@ -158,7 +178,7 @@ public class SlotClickedEvents extends ManagementEvents {
      * @return if bulk crafting is enabled.
      */
     public static boolean isBulkCraftingEnabled() {
-        return client().management().bulkCrafting && !client().display().hideBulkCraft;
+        return client().management().isBulkCrafting && !client().display().hideBulkCraft;
     }
 
     /**

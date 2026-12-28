@@ -11,6 +11,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ScaledWidgetSprites;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.WidgetSprites;
+import net.minecraft.client.gui.components.toasts.SystemToast;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;
@@ -124,6 +125,11 @@ public class ManageConfigAndLevelButton extends SpriteIconButtonWithSound {
                 );
             }
 
+            getMinecraft().gui.toastManager().addToast(new SystemToast(
+                    SystemToast.SystemToastId.WORLD_BACKUP,
+                    Component.translatable("qualityofqueso.toast.title.backed_up"),
+                    Component.translatable("qualityofqueso.toast.backed_up")
+            ));
             executeIfClientPlayer(localPlayer -> localPlayer.sendSystemMessage(Component.translatable("qualityofqueso.backed_up")));
         } catch (IOException e) {
             e.printStackTrace();

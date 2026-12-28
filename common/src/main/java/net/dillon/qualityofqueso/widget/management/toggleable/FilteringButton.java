@@ -4,7 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.dillon.qualityofqueso.container.ContainerSyncer;
 import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.option.ModClientOptions;
-import net.dillon.qualityofqueso.option.custom.management.FilteringMode;
+import net.dillon.qualityofqueso.option.custom.management.stored.FilteringMode;
 import net.dillon.qualityofqueso.screen.FilterItemsScreen;
 import net.dillon.qualityofqueso.widget.management.ManagementParams;
 import net.dillon.qualityofqueso.widget.management.ManagementSprites;
@@ -35,7 +35,7 @@ public class FilteringButton extends ToggleableButton {
     @Override
     protected boolean toggle() {
         boolean trackedFilteringEnabled = ContainerSyncer.isTrackedFilteringActive();
-        return trackedFilteringEnabled || client().management().filteringMode.matchingOrCurrentStacks();
+        return trackedFilteringEnabled || client().management().cachedFilteringMode.matchingOrCurrentStacks();
     }
 
     @Override
@@ -44,7 +44,7 @@ public class FilteringButton extends ToggleableButton {
 
         boolean trackedFilteringEnabled = ContainerSyncer.isTrackedFilteringActive();
         if (!trackedFilteringEnabled) {
-            enabledSprite = switch (client().management().filteringMode) {
+            enabledSprite = switch (client().management().cachedFilteringMode) {
                 case NONE -> "move_anything";
                 case MATCHING -> "move_matching_items";
                 case CURRENT_STACKS -> "current_stacks";
@@ -67,7 +67,7 @@ public class FilteringButton extends ToggleableButton {
     @Override
     protected Component getDefaultTooltip() {
         Component original;
-        switch (client().management().filteringMode) {
+        switch (client().management().cachedFilteringMode) {
             case MATCHING -> original = Component.translatable("qualityofqueso.gui.move_matching");
             case CURRENT_STACKS -> original = Component.translatable("qualityofqueso.gui.move_current_stacks");
             default -> original = Component.translatable("qualityofqueso.gui.move_anything");

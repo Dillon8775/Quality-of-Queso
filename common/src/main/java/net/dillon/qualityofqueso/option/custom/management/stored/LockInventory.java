@@ -1,4 +1,4 @@
-package net.dillon.qualityofqueso.option.custom.management;
+package net.dillon.qualityofqueso.option.custom.management.stored;
 
 import com.mojang.serialization.Codec;
 import net.minecraft.util.StringRepresentable;

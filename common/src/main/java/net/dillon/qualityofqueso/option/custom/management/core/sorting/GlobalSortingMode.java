@@ -1,4 +1,4 @@
-package net.dillon.qualityofqueso.option.custom.management.sorting;
+package net.dillon.qualityofqueso.option.custom.management.core.sorting;
 
 import com.mojang.serialization.Codec;
 import net.dillon.qualityofqueso.helper.ModConstants;

@@ -1,4 +1,4 @@
-<h1>Edition 1.8 | Minecraft 26.4.x</h1>
+<h1>Edition 1.8 | Minecraft 26.4.x and 1.21.1</h1>
 
 <h3>Requires [DillonLib](https://modrinth.com/mod/dillon-lib) version 1.4 or higher!</h3>
 
@@ -42,7 +42,24 @@
 
 <hr>
 
+<h1>Locked Armor and Offhand Slots</h1>
+
+- Lock your armor and offhand slots like any other slot, to prevent accidental swapping or equipping of unwanted armor.
+- If the user attempts to Quick Equip a piece of armor, it will not equip if the armor slot is locked.
+- If the user attempts to swap out something while their offhand slot is locked.
+- If any armor or offhand slot is locked but empty, it will act as if it's unlocked.
+
+<hr>
+
+<h1>Constant Quick Moving</h1>
+
+- Always Quick Move has been renamed to Constant Quick Moving, and has more versatility.
+- You can now double-tab shift to toggle Constant Quick Moving, and you can also configure when the button to toggle it should display.
+
+<hr>
+
 <h3>Configuration</h3>
+- Added a Backup Data button to the Manage Container Data screen.
 - Overhauled the configuration screen with better descriptions, toggles and more descriptive images.
 - Moved the Quick Search option to the top of the Searching category, due to the removal of Save Search Text being replaced with pinning.
 - Renamed Search Bar Color to Search Bar Appearance.

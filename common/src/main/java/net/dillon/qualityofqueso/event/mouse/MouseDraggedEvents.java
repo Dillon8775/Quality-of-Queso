@@ -50,7 +50,7 @@ public class MouseDraggedEvents extends ManagementEvents {
                 && !isExcludingOrLockingSlots()
                 && !lockedSlotEvents().isLockedSlot(hoveredSlot.index)
                 && !isExcludedSlot(hoveredSlot.index)
-                && (client().isAlwaysQuickMove() || (client().management().dragMoving && event.hasShiftDown()))) {
+                && (client().isConstantQuickMoving() || (client().management().dragMoving && event.hasShiftDown()))) {
             sendClickSlotPacket(hoveredSlot.index, ContainerInput.QUICK_MOVE);
         }
     }

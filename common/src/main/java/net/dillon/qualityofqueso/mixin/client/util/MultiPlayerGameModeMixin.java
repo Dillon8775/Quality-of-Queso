@@ -1,6 +1,7 @@
 package net.dillon.qualityofqueso.mixin.client.util;
 
 import net.dillon.qualityofqueso.container.ContainerSyncer;
+import net.dillon.qualityofqueso.event.management.LockedSlotEvents;
 import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.hud.counter.ItemTracker;
 import net.dillon.qualityofqueso.sound.BundleInsertFailSoundEvents;
@@ -17,6 +18,7 @@ import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.minecart.AbstractMinecartContainer;
 import net.minecraft.world.inventory.ContainerInput;
@@ -24,6 +26,7 @@ import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ChargedProjectiles;
+import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.EnderChestBlockEntity;
@@ -98,25 +101,43 @@ public class MultiPlayerGameModeMixin {
     }
 
     /**
-     * Tracks arrows to display total count near hotbar when a charged crossbow is fired.
+     * Handles use-item events when right-clicking and cancels out when needed.
      */
-    @Inject(method = "useItem", at = @At("HEAD"))
-    private void onCrossbowUse(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
-        if (!(player instanceof LocalPlayer localPlayer)) {
+    @Inject(method = "useItem", at = @At("HEAD"), cancellable = true)
+    private void preventUseItems(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
+        if (!modEnabled() || !(player instanceof LocalPlayer localPlayer) || !localPlayer.gameMode().isSurvival() || !localPlayer.level().isClientSide()) {
             return;
         }
 
-        if (!modEnabled() || localPlayer.isCreative() || !localPlayer.level().isClientSide() || !client().itemCounter().arrowCounter) {
+        // Update arrow counter tracker when using a crossbow
+        ItemStack stack = localPlayer.getItemInHand(hand);
+        if (client().itemCounter().arrowCounter
+                && stack.getItem() instanceof CrossbowItem
+                && CrossbowItem.isCharged(stack)
+        ) {
+            ChargedProjectiles chargedProjectiles = player.getItemInHand(hand).get(DataComponents.CHARGED_PROJECTILES);
+            ItemTracker.setShotStack(chargedProjectiles.isEmpty() ? new ItemStack(Items.ARROW) : chargedProjectiles.itemCopies().toList().getFirst());
+        }
+
+        // Get equippable component from stack in hand
+        Equippable equippable = stack.get(DataComponents.EQUIPPABLE);
+        if (equippable == null) {
             return;
         }
 
-        ItemStack used = localPlayer.getItemInHand(hand);
-        if (!(used.getItem() instanceof CrossbowItem) || !CrossbowItem.isCharged(used)) {
-            return;
-        }
+        // Get equipment slot from stack in hand
+        EquipmentSlot equipmentSlot = equippable.slot();
 
-        ChargedProjectiles chargedProjectiles = player.getItemInHand(hand).get(DataComponents.CHARGED_PROJECTILES);
-        ItemTracker.setShotStack(chargedProjectiles.isEmpty() ? new ItemStack(Items.ARROW) : chargedProjectiles.itemCopies().toList().getFirst());
+        // Prevent locked slots from equipping
+        if (equippable.swappable()
+                && !stack.has(DataComponents.CONSUMABLE)
+                && player.canUseSlot(equipmentSlot)
+                && equippable.canBeEquippedBy(player.typeHolder())
+                && LockedSlotEvents.isLockedAndEquipped(player, equipmentSlot)
+        ) {
+            playButtonInactiveSound(BundleInsertFailSoundEvents.SWAP_REJECTED);
+            cir.setReturnValue(InteractionResult.FAIL);
+        }
     }
 
     /**

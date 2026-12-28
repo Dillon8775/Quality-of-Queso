@@ -100,7 +100,7 @@ public abstract class RecipeButtonMixin extends AbstractWidget {
     private void extractSelectedRecipe(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         if (!modEnabled()
                 || !(getScreen() instanceof AbstractRecipeBookScreen<?> recipeBookScreen)
-                || !client().management().bulkCrafting
+                || !client().management().isBulkCrafting
                 || client().display().hideBulkCraft
         ) {
             return;

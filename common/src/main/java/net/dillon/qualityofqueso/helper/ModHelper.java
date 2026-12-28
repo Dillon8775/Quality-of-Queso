@@ -86,8 +86,8 @@ public class ModHelper {
      */
     public static void sendClientPreferencesToServer() {
         Balm.networking().sendToServer(new ClientPreferencesC2SPacket(
-                client().management().includingHotbar,
-                !client().management().includingHotbar || client().misc().perpendicularQuickMoving,
+                client().management().isIncludingHotbar,
+                !client().management().isIncludingHotbar || client().misc().perpendicularQuickMoving,
                 client().display().hideLockInventory ? "UNLOCKED" : client().management().lockInventory.name()
         ));
     }

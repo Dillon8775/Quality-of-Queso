@@ -7,6 +7,7 @@ import net.dillon.qualityofqueso.event.management.ManagementEvents;
 import net.dillon.qualityofqueso.helper.GuiHelper;
 import net.dillon.qualityofqueso.helper.MethodHelper;
 import net.dillon.qualityofqueso.keybind.ModKeyMappings;
+import net.dillon.qualityofqueso.option.ModClientOptions;
 import net.dillon.qualityofqueso.util.recipe.RecipeNavigator;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.EditBox;
@@ -15,6 +16,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.input.KeyEvent;
+import net.minecraft.util.Util;
 import net.minecraft.world.inventory.ContainerInput;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
@@ -26,13 +28,18 @@ import static net.dillon.qualityofqueso.helper.MethodHelper.*;
 import static net.dillon.qualityofqueso.helper.ModHelper.allDisallowedAutoFocusKeys;
 import static net.dillon.qualityofqueso.helper.ModHelper.popularKeys;
 import static net.dillon.qualityofqueso.helper.ModKeyMappingHelper.*;
+import static net.dillon.qualityofqueso.helper.SoundHelper.playDefaultSound;
 import static net.dillon.qualityofqueso.keybind.ModKeyMappings.QUICK_DROP;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.updateClient;
 
 /**
  * Handles all key pressing events.
  */
 public class KeyPressedEvents extends ManagementEvents {
+    private static final long DOUBLE_TAP_SHIFT_MILLIS = 250L;
+    private static long lastShiftTap; // The time of the last shift tap, or 0 if the next tap should count as the first
+
     private final KeyEvent event;
     private final CallbackInfoReturnable<Boolean> cir;
 
@@ -49,6 +56,36 @@ public class KeyPressedEvents extends ManagementEvents {
         super(screen);
         this.event = event;
         this.cir = cir;
+    }
+
+    /**
+     * Resets the shift double-tap, so that the next shift tap counts as the first one.
+     */
+    public static void resetShiftDoubleTap() {
+        lastShiftTap = 0L;
+    }
+
+    /**
+     * Toggles always quick moving when double-tapping shift, as long as the always quick move button is present.
+     */
+    private void handleShiftDoubleTap() {
+        // Holding down shift sends repeated key presses, which aren't taps
+        if (!client().management().constantQuickMoving || event.repeat()) {
+            return;
+        }
+
+        if (kumaKeyPressed(ModKeyMappings.TOGGLE_CONSTANT_QUICK_MOVING, event)) {
+            long now = Util.getMillis();
+            if (lastShiftTap != 0L && now - lastShiftTap <= DOUBLE_TAP_SHIFT_MILLIS) {
+                resetShiftDoubleTap();
+                updateClient(ModClientOptions::toggleConstantQuickMoving);
+                playDefaultSound();
+            } else {
+                lastShiftTap = now;
+            }
+        } else {
+            resetShiftDoubleTap();
+        }
     }
 
     /**
@@ -339,6 +376,9 @@ public class KeyPressedEvents extends ManagementEvents {
      * Handles key pressing events, such as management keybinds, quick searching into different search bars, and correct closing of screens.
      */
     public void handleKeyPressing() {
+        // Toggle always quick moving when double-tapping shift
+        handleShiftDoubleTap();
+
         // Navigate or input recipes with Recipe Navigator
         if (handleRecipeNavigator()) {
             cir.setReturnValue(true);

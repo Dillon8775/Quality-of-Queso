@@ -2,20 +2,33 @@ package net.dillon.qualityofqueso.config;
 
 import dev.isxander.yacl3.api.*;
 import dev.isxander.yacl3.api.controller.*;
+import dev.isxander.yacl3.gui.image.ImageRenderer;
 import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.keybind.ModKeyMappings;
 import net.dillon.qualityofqueso.option.ModClientOptions;
-import net.dillon.qualityofqueso.option.custom.management.*;
-import net.dillon.qualityofqueso.option.custom.management.sorting.CurrentSortingMode;
-import net.dillon.qualityofqueso.option.custom.management.sorting.DefaultSortingMode;
-import net.dillon.qualityofqueso.option.custom.management.sorting.GlobalSortingMode;
-import net.dillon.qualityofqueso.option.custom.management.sorting.Sorting;
+import net.dillon.qualityofqueso.option.custom.general.Theme;
+import net.dillon.qualityofqueso.option.custom.management.appearance.Layout;
+import net.dillon.qualityofqueso.option.custom.management.appearance.TouchAndFeel;
+import net.dillon.qualityofqueso.option.custom.management.core.QuickDrop;
+import net.dillon.qualityofqueso.option.custom.management.core.Swapping;
+import net.dillon.qualityofqueso.option.custom.management.core.Transferring;
+import net.dillon.qualityofqueso.option.custom.management.core.sorting.CurrentSortingMode;
+import net.dillon.qualityofqueso.option.custom.management.core.sorting.DefaultSortingMode;
+import net.dillon.qualityofqueso.option.custom.management.core.sorting.GlobalSortingMode;
+import net.dillon.qualityofqueso.option.custom.management.core.sorting.Sorting;
+import net.dillon.qualityofqueso.option.custom.management.display.ConstantQuickMoveButton;
+import net.dillon.qualityofqueso.option.custom.management.display.FilteringButton;
+import net.dillon.qualityofqueso.option.custom.management.display.IncludeHotbarButton;
+import net.dillon.qualityofqueso.option.custom.management.display.RestoreInventoryArrangementButton;
+import net.dillon.qualityofqueso.option.custom.management.locked_slots.ShowLock;
 import net.dillon.qualityofqueso.util.ModOptionUtil;
 import net.minecraft.network.chat.Component;
 
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
+import java.util.concurrent.CompletableFuture;
 
 import static net.dillon.dillonlib.client.util.YaclUtil.*;
 import static net.dillon.qualityofqueso.config.ConfigurationScreen.configImagesPath;
@@ -27,6 +40,10 @@ import static net.dillon.qualityofqueso.util.ModOptionUtil.fullKumaKeyMappingAsS
  * The management options category for the {@link ConfigurationScreen}.
  */
 public class ManagementCategory {
+
+    private static CompletableFuture<Optional<ImageRenderer>> constantQuickMoving() {
+        return yaclGif("https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/always_quick_move.gif?raw=true", "constant_quick_moving", 100);
+    }
 
     protected static ConfigCategory create() {
         Option<DefaultSortingMode> defaultSortingModeOption = Option.<DefaultSortingMode>createBuilder()
@@ -124,6 +141,32 @@ public class ManagementCategory {
                 .controller(TickBoxControllerBuilder::create)
                 .build();
 
+        Option<Boolean> hideLockInventory = Option.<Boolean>createBuilder()
+                .name(Component.translatable("qualityofqueso.options.hide_lock_inventory"))
+                .description(
+                        OptionDescription.createBuilder()
+                                .text(Component.translatable("qualityofqueso.options.hide_lock_inventory.description"))
+                                .customImage(yaclGif("https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/inventory_locking.gif?raw=true", "inventory_locking", 150))
+                                .build()
+                )
+                .binding(false, () -> client().display().hideLockInventory, v -> client().display().hideLockInventory = v)
+                .controller(TickBoxControllerBuilder::create)
+                .build();
+
+        Option<ConstantQuickMoveButton> constantQuickMoveButton = Option.<ConstantQuickMoveButton>createBuilder()
+                .name(Component.translatable("qualityofqueso.options.constant_quick_move_button"))
+                .description(
+                        OptionDescription.createBuilder()
+                                .text(Component.translatable("qualityofqueso.options.constant_quick_move_button.description"))
+                                .customImage(constantQuickMoving())
+                                .build()
+                )
+                .binding(ConstantQuickMoveButton.WHEN_TOGGLED, () -> client().display().constantQuickMoveButton, v -> client().display().constantQuickMoveButton = v)
+                .controller(o -> EnumControllerBuilder.create(o)
+                        .enumClass(ConstantQuickMoveButton.class)
+                        .formatValue(v -> Component.literal(v.getSerializedName())))
+                .build();
+
         ListOption<String> horizontalButtonLayout = ListOption.<String>createBuilder()
                 .name(Component.translatable("qualityofqueso.options.management.button_order.horizontal"))
                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.management.button_order.horiztonal.description")))
@@ -214,8 +257,31 @@ public class ManagementCategory {
                                 .option(
                                         Option.<TouchAndFeel>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.touch_and_feel"))
-                                                .description(OptionDescription.of(Component.translatable("qualityofqueso.options.touch_and_feel.description")))
+                                                .description(value -> {
+                                                    var builder = OptionDescription.createBuilder()
+                                                            .text(Component.translatable("qualityofqueso.options.touch_and_feel.description"));
+
+                                                    if (client().general().theme.vanilla()) {
+                                                        return switch (value) {
+                                                            case DEFAULT -> builder.customImage(yaclImage(configImagesPath("touch_and_feel_default_vanilla"), 36)).build();
+                                                            case WHITE_OUTLINE -> builder.customImage(yaclImage(configImagesPath("touch_and_feel_white_outline_vanilla"), 36)).build();
+                                                            case LEGACY -> builder.customImage(yaclImage(configImagesPath("touch_and_feel_legacy_vanilla"), 36)).build();
+                                                        };
+                                                    } else if (client().general().theme.dark()) {
+                                                        return switch (value) {
+                                                            case DEFAULT ->
+                                                                    builder.customImage(yaclImage(configImagesPath("touch_and_feel_default_dark"), 36)).build();
+                                                            case WHITE_OUTLINE ->
+                                                                    builder.customImage(yaclImage(configImagesPath("touch_and_feel_white_outline_dark"), 36)).build();
+                                                            case LEGACY ->
+                                                                    builder.customImage(yaclImage(configImagesPath("touch_and_feel_legacy_dark"), 36)).build();
+                                                        };
+                                                    } else {
+                                                        return builder.customImage(yaclImage(configImagesPath("touch_and_feel_transparent"), 36)).build();
+                                                    }
+                                                })
                                                 .binding(TouchAndFeel.DEFAULT, () -> client().management().touchAndFeel, v -> client().management().touchAndFeel = v)
+                                                .available(client().general().theme != Theme.TRANSPARENT)
                                                 .controller(o -> EnumControllerBuilder.create(o)
                                                         .enumClass(TouchAndFeel.class)
                                                         .formatValue(v -> Component.literal(v.getSerializedName())))
@@ -225,8 +291,8 @@ public class ManagementCategory {
                 )
                 .group(
                         OptionGroup.createBuilder()
-                                .name(Component.translatable("qualityofqueso.options.management.basic"))
-                                .description(OptionDescription.of(Component.translatable("qualityofqueso.options.management.basic.description")))
+                                .name(Component.translatable("qualityofqueso.options.management.core_modules"))
+                                .description(OptionDescription.of(Component.translatable("qualityofqueso.options.management.core_modules.description")))
                                 .option(
                                         Option.<Transferring>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.transferring"))
@@ -241,6 +307,22 @@ public class ManagementCategory {
                                                 .binding(Transferring.BUTTON_OR_SHORTCUT_KEY, () -> client().management().transferring, v -> client().management().transferring = v)
                                                 .controller(o -> EnumControllerBuilder.create(o)
                                                         .enumClass(Transferring.class)
+                                                        .formatValue(v -> Component.literal(v.getSerializedName())))
+                                                .build()
+                                )
+                                .option(
+                                        Option.<Sorting>createBuilder()
+                                                .name(Component.translatable("qualityofqueso.options.sorting"))
+                                                .description(
+                                                        OptionDescription.of(
+                                                                Component.translatable("qualityofqueso.options.sorting.description",
+                                                                        fullKumaKeyMappingAsString(ModKeyMappings.SORT)
+                                                                )
+                                                        )
+                                                )
+                                                .binding(Sorting.BUTTON_OR_SHORTCUT_KEY, () -> client().sorting().sorting, v -> client().sorting().sorting = v)
+                                                .controller(o -> EnumControllerBuilder.create(o)
+                                                        .enumClass(Sorting.class)
                                                         .formatValue(v -> Component.literal(v.getSerializedName())))
                                                 .build()
                                 )
@@ -261,21 +343,30 @@ public class ManagementCategory {
                                                 .build()
                                 )
                                 .option(
-                                        Option.<Sorting>createBuilder()
-                                                .name(Component.translatable("qualityofqueso.options.sorting"))
+                                        Option.<Swapping>createBuilder()
+                                                .name(Component.translatable("qualityofqueso.options.swapping"))
                                                 .description(
-                                                        OptionDescription.of(
-                                                                Component.translatable("qualityofqueso.options.sorting.description",
-                                                                        fullKumaKeyMappingAsString(ModKeyMappings.SORT)
+                                                        OptionDescription.createBuilder()
+                                                                .text(
+                                                                        Component.translatable("qualityofqueso.options.swapping.description",
+                                                                                fullKumaKeyMappingAsString(ModKeyMappings.SWAP_ITEMS)
+                                                                        )
                                                                 )
-                                                        )
+                                                                .customImage(yaclGif("https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/swapping.gif?raw=true", "swapping", 100))
+                                                                .build()
                                                 )
-                                                .binding(Sorting.BUTTON_OR_SHORTCUT_KEY, () -> client().sorting().sorting, v -> client().sorting().sorting = v)
+                                                .binding(Swapping.OFF, () -> client().management().swapping, v -> client().management().swapping = v)
                                                 .controller(o -> EnumControllerBuilder.create(o)
-                                                        .enumClass(Sorting.class)
+                                                        .enumClass(Swapping.class)
                                                         .formatValue(v -> Component.literal(v.getSerializedName())))
                                                 .build()
                                 )
+                                .build()
+                )
+                .group(
+                        OptionGroup.createBuilder()
+                                .name(Component.translatable("qualityofqueso.options.management.productivity"))
+                                .description(OptionDescription.of(Component.translatable("qualityofqueso.options.management.productivity.description")))
                                 .option(
                                         Option.<Boolean>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.container_filtering"))
@@ -304,6 +395,13 @@ public class ManagementCategory {
                                                 )
                                                 .binding(true, () -> common().inventoryLocking, v -> common().inventoryLocking = v)
                                                 .controller(TickBoxControllerBuilder::create)
+                                                .addListener((event, controller) ->
+                                                        setOptionAvailable(
+                                                                event,
+                                                                controller,
+                                                                hideLockInventory
+                                                        )
+                                                )
                                                 .build()
                                 )
                                 .option(
@@ -366,6 +464,30 @@ public class ManagementCategory {
                                                 )
                                                 .binding(true, () -> client().management().halfMoving, v -> client().management().halfMoving = v)
                                                 .controller(TickBoxControllerBuilder::create)
+                                                .build()
+                                )
+                                .option(
+                                        Option.<Boolean>createBuilder()
+                                                .name(Component.translatable("qualityofqueso.options.constant_quick_moving"))
+                                                .description(
+                                                        OptionDescription.createBuilder()
+                                                                .text(
+                                                                        Component.translatable("qualityofqueso.options.constant_quick_moving.description",
+                                                                                fullKumaKeyMappingAsString(ModKeyMappings.TOGGLE_CONSTANT_QUICK_MOVING)
+                                                                        )
+                                                                )
+                                                                .customImage(constantQuickMoving())
+                                                                .build()
+                                                )
+                                                .binding(true, () -> client().management().constantQuickMoving, v -> client().management().constantQuickMoving = v)
+                                                .controller(TickBoxControllerBuilder::create)
+                                                .addListener((event, controller) ->
+                                                        setOptionAvailable(
+                                                                event,
+                                                                controller,
+                                                                constantQuickMoveButton
+                                                        )
+                                                )
                                                 .build()
                                 )
                                 .option(
@@ -448,19 +570,6 @@ public class ManagementCategory {
                                 )
                                 .option(
                                         Option.<Boolean>createBuilder()
-                                                .name(Component.translatable("qualityofqueso.options.hide_always_quick_move"))
-                                                .description(
-                                                        OptionDescription.createBuilder()
-                                                                .text(Component.translatable("qualityofqueso.options.hide_always_quick_move.description"))
-                                                                .customImage(yaclGif("https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/always_quick_move.gif?raw=true", "always_quick_move", 100))
-                                                                .build()
-                                                )
-                                                .binding(true, () -> client().display().hideAlwaysQuickMove, v -> client().display().hideAlwaysQuickMove = v)
-                                                .controller(TickBoxControllerBuilder::create)
-                                                .build()
-                                )
-                                .option(
-                                        Option.<Boolean>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.hide_bulk_craft"))
                                                 .description(
                                                         OptionDescription.createBuilder()
@@ -494,47 +603,40 @@ public class ManagementCategory {
                                                 .build()
                                 )
                                 .option(
-                                        Option.<Boolean>createBuilder()
-                                                .name(Component.translatable("qualityofqueso.options.hide_lock_inventory"))
-                                                .description(
-                                                        OptionDescription.createBuilder()
-                                                                .text(Component.translatable("qualityofqueso.options.hide_lock_inventory.description"))
-                                                                .customImage(yaclGif("https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/inventory_locking.gif?raw=true", "inventory_locking", 150))
-                                                                .build()
-                                                )
-                                                .binding(false, () -> client().display().hideLockInventory, v -> client().display().hideLockInventory = v)
-                                                .controller(TickBoxControllerBuilder::create)
-                                                .build()
+                                        hideLockInventory
                                 )
                                 .option(
-                                        Option.<RestoreInventoryArrangement>createBuilder()
-                                                .name(Component.translatable("qualityofqueso.options.restore_arrangement_layout"))
+                                        Option.<RestoreInventoryArrangementButton>createBuilder()
+                                                .name(Component.translatable("qualityofqueso.options.restore_arrangement_arrangement_button"))
                                                 .description(
                                                         OptionDescription.createBuilder()
-                                                                .text(Component.translatable("qualityofqueso.options.restore_inventory_arrangement.description"))
+                                                                .text(Component.translatable("qualityofqueso.options.restore_inventory_arrangement_button.description"))
                                                                 .customImage(yaclGif("https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/restore_inventory_arrangement.gif?raw=true", "restore_inventory_arrangement", 150))
                                                                 .build()
                                                 )
-                                                .binding(RestoreInventoryArrangement.ONE_TIME_USE, () -> client().display().restoreInventoryArrangement, v -> client().display().restoreInventoryArrangement = v)
+                                                .binding(RestoreInventoryArrangementButton.ONE_TIME_USE, () -> client().display().restoreInventoryArrangement, v -> client().display().restoreInventoryArrangement = v)
                                                 .controller(o -> EnumControllerBuilder.create(o)
-                                                        .enumClass(RestoreInventoryArrangement.class)
+                                                        .enumClass(RestoreInventoryArrangementButton.class)
                                                         .formatValue(v -> Component.literal(v.getSerializedName())))
                                                 .build()
                                 )
                                 .option(
-                                        Option.<IncludeHotbar>createBuilder()
-                                                .name(Component.translatable("qualityofqueso.options.include_hotbar"))
-                                                .description(OptionDescription.of(Component.translatable("qualityofqueso.options.include_hotbar.description")))
-                                                .binding(IncludeHotbar.ALWAYS, () -> client().display().displayIncludeHotbar, v -> client().display().displayIncludeHotbar = v)
+                                        constantQuickMoveButton
+                                )
+                                .option(
+                                        Option.<IncludeHotbarButton>createBuilder()
+                                                .name(Component.translatable("qualityofqueso.options.include_hotbar_button"))
+                                                .description(OptionDescription.of(Component.translatable("qualityofqueso.options.include_hotbar_button.description")))
+                                                .binding(IncludeHotbarButton.ALWAYS, () -> client().display().displayIncludeHotbar, v -> client().display().displayIncludeHotbar = v)
                                                 .controller(o -> EnumControllerBuilder.create(o)
-                                                        .enumClass(IncludeHotbar.class)
+                                                        .enumClass(IncludeHotbarButton.class)
                                                         .formatValue(v -> Component.literal(v.getSerializedName())))
                                                 .build()
                                 )
                                 .option(
                                         Option.<FilteringButton>createBuilder()
-                                                .name(Component.translatable("qualityofqueso.options.filtering"))
-                                                .description(OptionDescription.of(Component.translatable("qualityofqueso.options.filtering.description")))
+                                                .name(Component.translatable("qualityofqueso.options.filtering_button"))
+                                                .description(OptionDescription.of(Component.translatable("qualityofqueso.options.filtering_button.description")))
                                                 .binding(FilteringButton.ALWAYS, () -> client().display().displayFiltering, v -> client().display().displayFiltering = v)
                                                 .controller(o -> EnumControllerBuilder.create(o)
                                                         .enumClass(FilteringButton.class)
@@ -547,22 +649,6 @@ public class ManagementCategory {
                         OptionGroup.createBuilder()
                                 .name(Component.translatable("qualityofqueso.options.management.advanced"))
                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.management.advanced.description")))
-                                .option(
-                                        Option.<Swapping>createBuilder()
-                                                .name(Component.translatable("qualityofqueso.options.swapping"))
-                                                .description(
-                                                        OptionDescription.of(
-                                                                Component.translatable("qualityofqueso.options.swapping.description",
-                                                                        fullKumaKeyMappingAsString(ModKeyMappings.SWAP_ITEMS)
-                                                                )
-                                                        )
-                                                )
-                                                .binding(Swapping.OFF, () -> client().management().swapping, v -> client().management().swapping = v)
-                                                .controller(o -> EnumControllerBuilder.create(o)
-                                                        .enumClass(Swapping.class)
-                                                        .formatValue(v -> Component.literal(v.getSerializedName())))
-                                                .build()
-                                )
                                 .option(
                                         Option.<Boolean>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.drag_sorting"))

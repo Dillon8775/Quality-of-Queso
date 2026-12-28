@@ -5,7 +5,7 @@ import net.dillon.qualityofqueso.event.QuesoScreenHolder;
 import net.dillon.qualityofqueso.event.management.ManagementEvents;
 import net.dillon.qualityofqueso.helper.MethodHelper;
 import net.dillon.qualityofqueso.helper.ModConstants;
-import net.dillon.qualityofqueso.option.custom.management.FilteringMode;
+import net.dillon.qualityofqueso.option.custom.management.stored.FilteringMode;
 import net.minecraft.client.gui.screens.inventory.*;
 
 import static net.dillon.dillonlib.task.ClientTasks.getLocalPlayer;
@@ -58,7 +58,7 @@ public class ScreenInitializedEvents extends ManagementEvents {
                 if (client().management().containerFiltering) {
                     updateClient(client -> {
                         if (!client.isFiltering()) {
-                            client.management().filteringMode = FilteringMode.MATCHING;
+                            client.management().cachedFilteringMode = FilteringMode.MATCHING;
                             holder().setDisableFilteringOnClose(true);
                         }
                     });

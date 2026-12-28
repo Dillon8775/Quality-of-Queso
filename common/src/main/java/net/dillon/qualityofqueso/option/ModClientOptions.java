@@ -9,11 +9,22 @@ import net.dillon.qualityofqueso.option.custom.general.Theme;
 import net.dillon.qualityofqueso.option.custom.general.Tooltips;
 import net.dillon.qualityofqueso.option.custom.hud.ArmorStatus;
 import net.dillon.qualityofqueso.option.custom.hud.ItemCounter;
-import net.dillon.qualityofqueso.option.custom.management.*;
-import net.dillon.qualityofqueso.option.custom.management.sorting.CurrentSortingMode;
-import net.dillon.qualityofqueso.option.custom.management.sorting.DefaultSortingMode;
-import net.dillon.qualityofqueso.option.custom.management.sorting.GlobalSortingMode;
-import net.dillon.qualityofqueso.option.custom.management.sorting.Sorting;
+import net.dillon.qualityofqueso.option.custom.management.appearance.Layout;
+import net.dillon.qualityofqueso.option.custom.management.appearance.TouchAndFeel;
+import net.dillon.qualityofqueso.option.custom.management.core.QuickDrop;
+import net.dillon.qualityofqueso.option.custom.management.core.Swapping;
+import net.dillon.qualityofqueso.option.custom.management.core.Transferring;
+import net.dillon.qualityofqueso.option.custom.management.core.sorting.CurrentSortingMode;
+import net.dillon.qualityofqueso.option.custom.management.core.sorting.DefaultSortingMode;
+import net.dillon.qualityofqueso.option.custom.management.core.sorting.GlobalSortingMode;
+import net.dillon.qualityofqueso.option.custom.management.core.sorting.Sorting;
+import net.dillon.qualityofqueso.option.custom.management.display.ConstantQuickMoveButton;
+import net.dillon.qualityofqueso.option.custom.management.display.FilteringButton;
+import net.dillon.qualityofqueso.option.custom.management.display.IncludeHotbarButton;
+import net.dillon.qualityofqueso.option.custom.management.display.RestoreInventoryArrangementButton;
+import net.dillon.qualityofqueso.option.custom.management.locked_slots.ShowLock;
+import net.dillon.qualityofqueso.option.custom.management.stored.FilteringMode;
+import net.dillon.qualityofqueso.option.custom.management.stored.LockInventory;
 import net.dillon.qualityofqueso.option.custom.misc.ElytraAlarm;
 import net.dillon.qualityofqueso.option.custom.searching.QuickSearch;
 import net.dillon.qualityofqueso.option.custom.searching.SearchBarAppearance;
@@ -36,13 +47,13 @@ public class ModClientOptions {
             SORT_BUTTON_SERIALIZED_NAME,
             INCLUDE_HOTBAR_BUTTON_SERIALIZED_NAME,
             RESTORE_INVENTORY_LAYOUT_BUTTON_SERIALIZED_NAME,
-            ALWAYS_QUICK_MOVE_BUTTON_SERIALIZED_NAME,
             SWAP_BUTTON_SERIALIZED_NAME,
             TRANSFER_CONTAINER_BUTTON_SERIALIZED_NAME,
             TRANSFER_INVENTORY_BUTTON_SERIALIZED_NAME,
             FILTERING_BUTTON_SERIALIZED_NAME,
             QUICK_DROP_BUTTON_SERIALIZED_NAME,
             BULK_CRAFT_BUTTON_SERIALIZED_NAME,
+            CONSTANT_QUICK_MOVE_BUTTON_SERIALIZED_NAME,
             SEARCH_TRANSPORTABLES_BUTTON_SERIALIZED_NAME,
             CLEAR_EXCLUDED_SLOTS_BUTTON_SERIALIZED_NAME
     );
@@ -53,10 +64,10 @@ public class ModClientOptions {
             SORT_BUTTON_SERIALIZED_NAME,
             INCLUDE_HOTBAR_BUTTON_SERIALIZED_NAME,
             FILTERING_BUTTON_SERIALIZED_NAME,
-            ALWAYS_QUICK_MOVE_BUTTON_SERIALIZED_NAME,
             QUICK_DROP_BUTTON_SERIALIZED_NAME,
             SWAP_BUTTON_SERIALIZED_NAME,
             BULK_CRAFT_BUTTON_SERIALIZED_NAME,
+            CONSTANT_QUICK_MOVE_BUTTON_SERIALIZED_NAME,
             SEARCH_TRANSPORTABLES_BUTTON_SERIALIZED_NAME,
             CLEAR_EXCLUDED_SLOTS_BUTTON_SERIALIZED_NAME,
             RESTORE_INVENTORY_LAYOUT_BUTTON_SERIALIZED_NAME
@@ -193,21 +204,24 @@ public class ModClientOptions {
         public boolean playSounds = true;
         public TouchAndFeel touchAndFeel = TouchAndFeel.DEFAULT;
 
-        // Basic
+        // Core modules
         public Transferring transferring = Transferring.BUTTON_OR_SHORTCUT_KEY;
         public QuickDrop quickDrop = QuickDrop.SHORTCUT_KEY_ONLY;
+        public Swapping swapping = Swapping.OFF;
+
+        // Productivity
         public boolean containerFiltering = true;
         public LockInventory lockInventory = LockInventory.UNLOCKED;
         public boolean quickEquip = true;
 
         // Moving
+        public boolean constantQuickMoving = true;
         public boolean scrollMoving = true;
         public boolean ctrlMoving = true;
         public boolean halfMoving = true;
         public boolean dragMoving = true;
 
         // Advanced
-        public Swapping swapping = Swapping.OFF;
         public boolean dragSorting = false;
 
         // Button layouts
@@ -215,32 +229,32 @@ public class ModClientOptions {
         public List<String> verticalButtonLayout = new ArrayList<>(DEFAULT_VERTICAL_BUTTON_LAYOUT);
 
         // Stored values
-        public boolean includingHotbar = true;
-        public boolean bulkTrading = false;
-        public boolean bulkCrafting = false;
-        protected boolean alwaysQuickMove = false;
-        public FilteringMode filteringMode = FilteringMode.NONE;
+        public boolean isIncludingHotbar = true;
+        public boolean isBulkTrading = false;
+        public boolean isBulkCrafting = false;
+        public boolean isConstantQuickMoving = false;
+        public FilteringMode cachedFilteringMode = FilteringMode.NONE;
     }
 
     /**
      * @return if move-matching behavior is enabled.
      */
     public boolean isFiltering() {
-        return this.managementOptions.filteringMode.matchingOrCurrentStacks();
+        return this.managementOptions.cachedFilteringMode.matchingOrCurrentStacks();
     }
 
     /**
      * @return if fill current stacks behavior is enabled.
      */
     public boolean isFillingCurrentStacks() {
-        return this.managementOptions.filteringMode == FilteringMode.CURRENT_STACKS;
+        return this.managementOptions.cachedFilteringMode == FilteringMode.CURRENT_STACKS;
     }
 
     /**
      * Cycles filtering mode for the combined filtering button.
      */
     public void cycleFilteringMode() {
-        this.managementOptions.filteringMode = switch (this.managementOptions.filteringMode) {
+        this.managementOptions.cachedFilteringMode = switch (this.managementOptions.cachedFilteringMode) {
             case NONE -> FilteringMode.MATCHING;
             case MATCHING -> FilteringMode.CURRENT_STACKS;
             case CURRENT_STACKS -> FilteringMode.NONE;
@@ -259,24 +273,17 @@ public class ModClientOptions {
     }
 
     /**
-     * @return if always quick move is enabled.
+     * @return if user should constantly be quick moving.
      */
-    public boolean isAlwaysQuickMove() {
-        return !this.display.hideAlwaysQuickMove && this.managementOptions.alwaysQuickMove;
+    public boolean isConstantQuickMoving() {
+        return this.managementOptions.constantQuickMoving && this.managementOptions.isConstantQuickMoving;
     }
 
     /**
-     * @return always quick moving.
+     * Toggles constant quick moving.
      */
-    public boolean getAlwaysQuickMove() {
-        return this.managementOptions.alwaysQuickMove;
-    }
-
-    /**
-     * Toggles always quick moving.
-     */
-    public void toggleAlwaysQuickMove() {
-        this.managementOptions.alwaysQuickMove = !this.managementOptions.alwaysQuickMove;
+    public void toggleConstantQuickMoving() {
+        this.managementOptions.isConstantQuickMoving = !this.managementOptions.isConstantQuickMoving;
     }
 
     public static class SortingOptions {
@@ -299,13 +306,13 @@ public class ModClientOptions {
 
     public static class Display {
         public boolean hideSearchTransportables = false;
-        public boolean hideLockInventory = false;
-        public RestoreInventoryArrangement restoreInventoryArrangement = RestoreInventoryArrangement.ONE_TIME_USE;
-        public boolean hideAlwaysQuickMove = true;
         public boolean hideBulkCraft = false;
         public boolean hideBulkTrade = false;
         public boolean safeBulk = true;
-        public IncludeHotbar displayIncludeHotbar = IncludeHotbar.ALWAYS;
+        public boolean hideLockInventory = false;
+        public RestoreInventoryArrangementButton restoreInventoryArrangement = RestoreInventoryArrangementButton.ONE_TIME_USE;
+        public ConstantQuickMoveButton constantQuickMoveButton = ConstantQuickMoveButton.WHEN_TOGGLED;
+        public IncludeHotbarButton displayIncludeHotbar = IncludeHotbarButton.ALWAYS;
         public FilteringButton displayFiltering = FilteringButton.ALWAYS;
     }
 
