@@ -10,12 +10,13 @@ import net.dillon.qualityofqueso.packet.serverbound.*;
 import net.dillon.qualityofqueso.server.DedicatedServerStorage;
 import net.dillon.qualityofqueso.server.LockedInventoryStorage;
 import net.dillon.qualityofqueso.server.PendingManualPickup;
-import net.dillon.qualityofqueso.sound.OtherSoundEvents;
+import net.dillon.qualityofqueso.sound.ModSoundEvents;
 import net.dillon.qualityofqueso.util.tracker.GlowCountdown;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -42,8 +43,8 @@ public class ServerPacketHandlers {
     /**
      * Plays feedback sound at the player's location.
      */
-    private static void playSound(ServerPlayer player, OtherSoundEvents otherSoundEvent, float volume) {
-        CommonTasks.playSoundFromLiving(player, otherSoundEvent.sound(), SoundSource.PLAYERS, volume, 1.0F);
+    private static void playSound(ServerPlayer player, SoundEvent sound, float volume) {
+        CommonTasks.playSoundFromLiving(player, sound, SoundSource.PLAYERS, volume, 1.0F);
     }
 
     /**
@@ -211,7 +212,7 @@ public class ServerPacketHandlers {
 
         if (clear) {
             player.sendSystemMessage(Component.translatable("qualityofqueso.item_frame_searcher.cleared", searched).withStyle(ChatFormatting.BLUE), false);
-            playSound(player, OtherSoundEvents.ITEM_FRAMES_GLOW_REMOVED, 1.0F);
+            playSound(player, ModSoundEvents.ITEM_FRAME_SEARCH_CLEAR, 1.0F);
             return;
         }
 
@@ -219,7 +220,7 @@ public class ServerPacketHandlers {
             player.sendSystemMessage(matchCase ?
                     Component.translatable("qualityofqueso.item_frame_searcher.found_none.match_case", searched, query).withStyle(ChatFormatting.RED) :
                     Component.translatable("qualityofqueso.item_frame_searcher.found_none", searched, query).withStyle(ChatFormatting.RED), false);
-            playSound(player, OtherSoundEvents.ITEM_FRAME_SEARCH_FAILED, 2.0F);
+            playSound(player, ModSoundEvents.ITEM_FRAME_SEARCH_FAILED, 2.0F);
             return;
         }
 
@@ -233,6 +234,6 @@ public class ServerPacketHandlers {
                     Component.translatable("qualityofqueso.item_frame_searcher.with_timer.match_case", searched, query, formattedTime).withStyle(ChatFormatting.GREEN) :
                     Component.translatable("qualityofqueso.item_frame_searcher.with_timer", searched, query, formattedTime).withStyle(ChatFormatting.GREEN), false);
         }
-        playSound(player, OtherSoundEvents.ITEM_FRAMES_FOUND, 1.0F);
+        playSound(player, ModSoundEvents.DING, 1.0F);
     }
 }

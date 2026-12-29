@@ -3,7 +3,6 @@ package net.dillon.qualityofqueso.screen;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.dillon.qualityofqueso.container.ContainerSyncer;
 import net.dillon.qualityofqueso.helper.ModConstants;
-import net.dillon.qualityofqueso.sound.BundleInsertSoundEvents;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
@@ -181,7 +180,7 @@ public class FilterItemsScreen extends Screen {
         ContainerSyncer.setCurrentPlaceholderStacks(this.placeholders);
         ContainerSyncer.RETURNING_FROM_PLACEHOLDER_SCREEN = true;
         openScreen(this.parentScreen);
-        playBundleInsertSound(BundleInsertSoundEvents.CLOSED_FILTER_SCREEN);
+        playBundleInsertSound();
     }
 
     /**
@@ -202,7 +201,7 @@ public class FilterItemsScreen extends Screen {
      */
     @Override
     protected void init() {
-        playBundleInsertSound(BundleInsertSoundEvents.OPENED_FILTER_SCREEN);
+        playBundleInsertSound();
         this.placeholders.clear();
         this.scrollRow = 0;
         int size = MAX_PLACEHOLDER_SLOTS;
@@ -248,7 +247,7 @@ public class FilterItemsScreen extends Screen {
                         this.placeholders.set(placeholderSlot, copy);
                         this.selectedStack = ItemStack.EMPTY;
                         this.selectedSourceSlot = -1;
-                        playBundleInsertSound(BundleInsertSoundEvents.PLACE_FILTER_ITEM);
+                        playBundleInsertSound();
                     }
                     return true;
                 }
@@ -257,7 +256,7 @@ public class FilterItemsScreen extends Screen {
                 copy.setCount(1);
                 this.selectedStack = copy;
                 this.selectedSourceSlot = sourceSlot;
-                playBundleInsertSound(BundleInsertSoundEvents.PICKUP_FILTER_ITEM);
+                playBundleInsertSound();
             }
             return true;
         }
@@ -266,7 +265,7 @@ public class FilterItemsScreen extends Screen {
         if (placeholderSlot >= 0) {
             if (event.button() == InputConstants.MOUSE_BUTTON_RIGHT && !this.placeholders.get(placeholderSlot).isEmpty()) {
                 this.placeholders.set(placeholderSlot, ItemStack.EMPTY);
-                playBundleInsertSound(BundleInsertSoundEvents.REMOVE_FILTER_ITEM);
+                playBundleInsertSound();
                 return true;
             }
             if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
@@ -279,7 +278,7 @@ public class FilterItemsScreen extends Screen {
                     this.placeholders.set(placeholderSlot, copy);
                     this.selectedStack = ItemStack.EMPTY;
                     this.selectedSourceSlot = -1;
-                    playBundleInsertSound(BundleInsertSoundEvents.PLACE_FILTER_ITEM);
+                    playBundleInsertSound();
                 }
                 return true;
             }
@@ -287,7 +286,7 @@ public class FilterItemsScreen extends Screen {
 
         if (event.button() == InputConstants.MOUSE_BUTTON_RIGHT) {
             if (!this.selectedStack.isEmpty()) {
-                playBundleInsertSound(BundleInsertSoundEvents.REMOVE_FILTER_ITEM);
+                playBundleInsertSound();
             }
             this.selectedStack = ItemStack.EMPTY;
             this.selectedSourceSlot = -1;

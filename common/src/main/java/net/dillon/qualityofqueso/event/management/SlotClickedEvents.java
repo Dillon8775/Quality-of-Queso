@@ -3,7 +3,6 @@ package net.dillon.qualityofqueso.event.management;
 import net.dillon.qualityofqueso.event.QuesoScreenHolder;
 import net.dillon.qualityofqueso.mixin.client.accessor.MerchantScreenAccessor;
 import net.dillon.qualityofqueso.mixin.client.accessor.RecipeBookComponentAccessor;
-import net.dillon.qualityofqueso.sound.BundleInsertFailSoundEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
@@ -88,7 +87,7 @@ public class SlotClickedEvents extends ManagementEvents {
                 && player != null
                 && LockedSlotEvents.isLockedAndEquipped(player, EquipmentSlot.OFFHAND)
         ) {
-            playButtonInactiveSound(BundleInsertFailSoundEvents.SWAP_REJECTED);
+            playButtonInactiveSound();
             ci.cancel();
         }
     }

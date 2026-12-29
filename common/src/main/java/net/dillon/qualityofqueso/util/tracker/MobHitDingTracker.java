@@ -1,7 +1,7 @@
 package net.dillon.qualityofqueso.util.tracker;
 
 import net.dillon.dillonlib.client.component.builder.SoundBuilder;
-import net.dillon.qualityofqueso.sound.OtherSoundEvents;
+import net.dillon.qualityofqueso.sound.ModSoundEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -58,12 +58,12 @@ public class MobHitDingTracker {
 
             boolean isPlayer = pendingHit.wasPlayer() || entity instanceof Player;
             if (!isPlayer) {
-                SoundBuilder.create(OtherSoundEvents.MOB_HIT.sound())
+                SoundBuilder.create(ModSoundEvents.DING)
                         .volume(0.18F)
                         .buildAndPlay();
             }
             if (deadOrRemoved) {
-                SoundBuilder.create(OtherSoundEvents.ENTITY_KILLED.sound())
+                SoundBuilder.create(ModSoundEvents.ENTITY_KILLED)
                         .volume(0.32F)
                         .buildAndPlay();
             } else if (isPlayer && currentTime < pendingHit.expireAtGameTime()) {

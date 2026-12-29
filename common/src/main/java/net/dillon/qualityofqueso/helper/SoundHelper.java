@@ -2,7 +2,7 @@ package net.dillon.qualityofqueso.helper;
 
 import net.dillon.dillonlib.client.component.builder.SoundBuilder;
 import net.dillon.qualityofqueso.container.ContainerSyncer;
-import net.dillon.qualityofqueso.sound.*;
+import net.dillon.qualityofqueso.sound.ModSoundEvents;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 
@@ -17,8 +17,8 @@ public class SoundHelper {
     /**
      * Plays a generic ding sound.
      */
-    public static void playDingSound(OtherSoundEvents dingSoundEvent) {
-        SoundBuilder.create(dingSoundEvent.sound())
+    public static void playDingSound() {
+        SoundBuilder.create(ModSoundEvents.DING)
                 .volume(0.72F)
                 .pitch(0.2F)
                 .buildAndPlay();
@@ -52,37 +52,37 @@ public class SoundHelper {
     /**
      * Plays the {@link SoundEvents#BUNDLE_INSERT} sound.
      */
-    public static void playBundleInsertSound(BundleInsertSoundEvents bundleInsertSound) {
-        playBundleSound(bundleInsertSound.sound());
+    public static void playBundleInsertSound() {
+        playBundleSound(ModSoundEvents.BUNDLE_INSERT);
     }
 
     /**
      * Plays the {@link SoundEvents#BUNDLE_DROP_CONTENTS} sound.
      */
-    public static void playBundleDropContentsSound(BundleDropContentsSoundEvents bundleDropContentsSound) {
-        playBundleSound(bundleDropContentsSound.sound());
+    public static void playBundleDropContentsSound() {
+        playBundleSound(ModSoundEvents.BUNDLE_DROP_CONTENTS);
     }
 
     /**
      * Plays the {@link SoundEvents#BUNDLE_REMOVE_ONE} with a cooldown.
      */
-    public static void playSafeSortSound(BundleRemoveOneSoundEvents bundleRemoveOneSound) {
+    public static void playSafeSortSound() {
         if (SORT_SOUND_COOLDOWN == 0) {
             SORT_SOUND_COOLDOWN = DEFAULT_SORT_SOUND_COOLDOWN;
-            playBundleSound(bundleRemoveOneSound.sound());
+            playBundleSound(ModSoundEvents.BUNDLE_REMOVE_ONE);
         }
     }
 
     /**
      * Plays the disabled bundle sound.
      */
-    public static void playButtonInactiveSound(BundleInsertFailSoundEvents bundleInsertFailSound) {
+    public static void playButtonInactiveSound() {
         if (!client().management().playSounds || !ContainerSyncer.CAN_PLAY_INACTIVE_SOUND) {
             ContainerSyncer.CAN_PLAY_INACTIVE_SOUND = true;
             return;
         }
 
-        SoundBuilder.create(bundleInsertFailSound.sound())
+        SoundBuilder.create(ModSoundEvents.BUNDLE_INSERT_FAIL)
                 .volume(0.6F)
                 .buildAndPlay();
     }

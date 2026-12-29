@@ -58,6 +58,12 @@
 
 <hr>
 
+<h3>Sound Simplified</h3>
+
+- All Quality of Queso sounds have been simplified to not use subtitles and only play their respective sounds. Players who do not have the mod installed on their end will simply not hear the sounds.
+
+<hr>
+
 <h3>Configuration</h3>
 - Added a Backup Data button to the Manage Container Data screen.
 - Overhauled the configuration screen with better descriptions, toggles and more descriptive images.

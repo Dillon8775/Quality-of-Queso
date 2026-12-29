@@ -4,8 +4,6 @@ import net.dillon.qualityofqueso.container.ContainerSyncer;
 import net.dillon.qualityofqueso.event.management.LockedSlotEvents;
 import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.hud.counter.ItemTracker;
-import net.dillon.qualityofqueso.sound.BundleInsertFailSoundEvents;
-import net.dillon.qualityofqueso.sound.BundleInsertSoundEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.MultiPlayerGameMode;
@@ -135,7 +133,7 @@ public class MultiPlayerGameModeMixin {
                 && equippable.canBeEquippedBy(player.typeHolder())
                 && LockedSlotEvents.isLockedAndEquipped(player, equipmentSlot)
         ) {
-            playButtonInactiveSound(BundleInsertFailSoundEvents.SWAP_REJECTED);
+            playButtonInactiveSound();
             cir.setReturnValue(InteractionResult.FAIL);
         }
     }
@@ -150,7 +148,7 @@ public class MultiPlayerGameModeMixin {
         }
 
         if (isLockedHotbarSlot(true) && !hasAltDown()) {
-            playButtonInactiveSound(BundleInsertFailSoundEvents.DROP_REJECTED);
+            playButtonInactiveSound();
             ci.cancel();
         }
     }
@@ -229,7 +227,7 @@ public class MultiPlayerGameModeMixin {
                 pos.getZ(),
                 filteredContainer
         ));
-        playBundleInsertSound(tracked ? BundleInsertSoundEvents.CONTAINER_FILTERED : BundleInsertSoundEvents.CONTAINER_UNFILTERED);
+        playBundleInsertSound();
         TRACKED_CONTAINER_COOLDOWN = DEFAULT_TRACKED_CONTAINER_COOLDOWN;
     }
 

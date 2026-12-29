@@ -6,7 +6,6 @@ import net.dillon.qualityofqueso.event.QuesoScreenHolder;
 import net.dillon.qualityofqueso.event.management.ManagementEvents;
 import net.dillon.qualityofqueso.option.custom.management.core.sorting.CurrentSortingMode;
 import net.dillon.qualityofqueso.option.custom.management.core.sorting.GlobalSortingMode;
-import net.dillon.qualityofqueso.sound.BundleRemoveOneSoundEvents;
 import net.dillon.qualityofqueso.util.recipe.RecipeNavigator;
 import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
@@ -78,7 +77,7 @@ public class MouseScrolledEvents extends ManagementEvents {
                 }
             });
             ContainerSyncer.storeActiveSortMode(nextMode);
-            playSafeSortSound(BundleRemoveOneSoundEvents.SORT_MODE_CHANGED);
+            playSafeSortSound();
             return true;
         }
 
@@ -102,7 +101,7 @@ public class MouseScrolledEvents extends ManagementEvents {
         }
 
         ContainerSyncer.toggleCurrentFilterMode();
-        playSafeSortSound(BundleRemoveOneSoundEvents.FILTER_MODE_CHANGED);
+        playSafeSortSound();
         return true;
     }
 
@@ -178,7 +177,7 @@ public class MouseScrolledEvents extends ManagementEvents {
                 && transferEvents().tryMoveSingleFromScroll(holder().getHoveredSlotWidget(), scrollY)) {
             // Single move item, return true that moved
             extractingEvents().setNextCursor(CursorTypes.RESIZE_NS);
-            playSafeSortSound(BundleRemoveOneSoundEvents.SINGLE_MOVE);
+            playSafeSortSound();
             return true;
         } else {
             // Set move amount for other reasons (hovered buttons)

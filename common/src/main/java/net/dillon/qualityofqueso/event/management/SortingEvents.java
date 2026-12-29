@@ -4,8 +4,6 @@ import net.dillon.qualityofqueso.container.ContainerSyncer;
 import net.dillon.qualityofqueso.event.QuesoScreenHolder;
 import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.option.custom.management.core.sorting.CurrentSortingMode;
-import net.dillon.qualityofqueso.sound.BundleInsertFailSoundEvents;
-import net.dillon.qualityofqueso.sound.BundleInsertSoundEvents;
 import net.dillon.qualityofqueso.util.data.CachedInventorySlot;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -80,9 +78,9 @@ public class SortingEvents extends ManagementEvents {
     public void trySort() {
         if (canSort()) {
             sortItems();
-            playBundleInsertSound(BundleInsertSoundEvents.ITEMS_SORTED);
+            playBundleInsertSound();
         } else {
-            playButtonInactiveSound(BundleInsertFailSoundEvents.SORT_REJECTED);
+            playButtonInactiveSound();
         }
     }
 
@@ -504,7 +502,7 @@ public class SortingEvents extends ManagementEvents {
         clearCarriedStack(availableSlots);
 
         ModConstants.DIED = false;
-        playBundleInsertSound(BundleInsertSoundEvents.ITEMS_SORTED);
+        playBundleInsertSound();
     }
 
     /**

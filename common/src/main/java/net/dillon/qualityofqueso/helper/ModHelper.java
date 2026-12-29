@@ -9,7 +9,6 @@ import net.dillon.qualityofqueso.option.ModClientOptions;
 import net.dillon.qualityofqueso.option.ModCommonOptions;
 import net.dillon.qualityofqueso.packet.serverbound.ClientPreferencesC2SPacket;
 import net.dillon.qualityofqueso.packet.serverbound.ManualItemPickupC2SPacket;
-import net.dillon.qualityofqueso.sound.OtherSoundEvents;
 import net.dillon.qualityofqueso.timer.Timers;
 import net.dillon.qualityofqueso.util.tracker.MobHitDingTracker;
 import net.dillon.qualityofqueso.widget.management.SwapButton;
@@ -180,7 +179,7 @@ public class ModHelper {
 
         // Play alarm triggered sound
         if (client().dingsAndAlarms().alarmSounds && ALARM_TRIGGERED && ALARM_TRIGGERED_COOLDOWN == 0) {
-            playDingSound(OtherSoundEvents.ALARM_RINGING);
+            playDingSound();
             ALARM_TRIGGERED_COOLDOWN = DEFAULT_ALARM_TRIGGERED_COOLDOWN;
         }
     }

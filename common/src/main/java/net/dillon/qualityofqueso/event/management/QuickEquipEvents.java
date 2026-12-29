@@ -1,7 +1,6 @@
 package net.dillon.qualityofqueso.event.management;
 
 import net.dillon.qualityofqueso.event.QuesoScreenHolder;
-import net.dillon.qualityofqueso.sound.BundleInsertFailSoundEvents;
 import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -133,7 +132,7 @@ public class QuickEquipEvents extends ManagementEvents {
 
         // Never swap out items in locked armor or offhand slots
         if (wouldSwapLockedSlot(stack)) {
-            playButtonInactiveSound(BundleInsertFailSoundEvents.SWAP_REJECTED);
+            playButtonInactiveSound();
             return;
         }
 

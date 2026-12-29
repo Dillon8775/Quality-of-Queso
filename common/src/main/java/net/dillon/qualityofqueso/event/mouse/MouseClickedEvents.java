@@ -6,8 +6,6 @@ import net.dillon.qualityofqueso.container.ContainerSyncer;
 import net.dillon.qualityofqueso.event.QuesoScreenHolder;
 import net.dillon.qualityofqueso.event.key.KeyPressedEvents;
 import net.dillon.qualityofqueso.event.management.ManagementEvents;
-import net.dillon.qualityofqueso.sound.BundleInsertFailSoundEvents;
-import net.dillon.qualityofqueso.sound.BundleRemoveOneSoundEvents;
 import net.dillon.qualityofqueso.widget.SearchBar;
 import net.dillon.qualityofqueso.widget.management.ManagementButton;
 import net.dillon.qualityofqueso.widget.management.WidgetLayout;
@@ -102,14 +100,13 @@ public class MouseClickedEvents extends ManagementEvents {
      * Handles clicking disabled buttons.
      */
     private void handleButtonInactiveSounds() {
-        if (buttonHoveredButInactive(holder().managementButtons().getTransferContainer()) || buttonHoveredButInactive(holder().managementButtons().getTransferInventory())) {
-            playButtonInactiveSound(BundleInsertFailSoundEvents.MOVE_REJECTED);
-        } else if (buttonHoveredButInactive(holder().managementButtons().getQuickDrop())) {
-            playButtonInactiveSound(BundleInsertFailSoundEvents.DROP_REJECTED);
-        } else if (buttonHoveredButInactive(holder().managementButtons().getSort())) {
-            playButtonInactiveSound(BundleInsertFailSoundEvents.SORT_REJECTED);
-        } else if (buttonHoveredButInactive(holder().managementButtons().getSwap())) {
-            playButtonInactiveSound(BundleInsertFailSoundEvents.SWAP_REJECTED);
+        if (
+                (buttonHoveredButInactive(holder().managementButtons().getTransferContainer()) || buttonHoveredButInactive(holder().managementButtons().getTransferInventory()))
+                || buttonHoveredButInactive(holder().managementButtons().getQuickDrop())
+                || buttonHoveredButInactive(holder().managementButtons().getSort())
+                || buttonHoveredButInactive(holder().managementButtons().getSwap())
+        ) {
+            playButtonInactiveSound();
         }
     }
 
@@ -130,7 +127,7 @@ public class MouseClickedEvents extends ManagementEvents {
         boolean fromInventory = isPlayerInventorySlot(hoveredSlot);
 
         if (transferEvents().moveHalfFromSourceSlot(hoveredSlot, !fromInventory)) {
-            playSafeSortSound(BundleRemoveOneSoundEvents.ITEMS_MOVED);
+            playSafeSortSound();
             extractingEvents().setNextCursor(CursorTypes.RESIZE_NS);
             cir.setReturnValue(true);
         }
@@ -243,7 +240,7 @@ public class MouseClickedEvents extends ManagementEvents {
 
         // Play sound if moved
         if (moved) {
-            playSafeSortSound(BundleRemoveOneSoundEvents.ITEMS_MOVED);
+            playSafeSortSound();
         }
 
         // Return true for mouse clicked

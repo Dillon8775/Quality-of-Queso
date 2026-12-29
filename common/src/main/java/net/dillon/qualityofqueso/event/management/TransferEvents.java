@@ -4,9 +4,6 @@ import net.dillon.qualityofqueso.container.ContainerSyncer;
 import net.dillon.qualityofqueso.event.QuesoScreenHolder;
 import net.dillon.qualityofqueso.option.custom.management.stored.FilteringMode;
 import net.dillon.qualityofqueso.server.DedicatedServerStorage;
-import net.dillon.qualityofqueso.sound.BundleDropContentsSoundEvents;
-import net.dillon.qualityofqueso.sound.BundleInsertFailSoundEvents;
-import net.dillon.qualityofqueso.sound.BundleInsertSoundEvents;
 import net.dillon.qualityofqueso.widget.management.SwapButton;
 import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractFurnaceScreen;
@@ -228,15 +225,15 @@ public class TransferEvents extends ManagementEvents {
 
         if (movedItem) {
             if (drop) {
-                playBundleDropContentsSound(BundleDropContentsSoundEvents.ITEMS_DROPPED);
+                playBundleDropContentsSound();
             } else {
-                playBundleInsertSound(BundleInsertSoundEvents.ITEMS_MOVED);
+                playBundleInsertSound();
             }
         } else {
             if (drop) {
-                playButtonInactiveSound(BundleInsertFailSoundEvents.DROP_REJECTED);
+                playButtonInactiveSound();
             } else {
-                playButtonInactiveSound(BundleInsertFailSoundEvents.MOVE_REJECTED);
+                playButtonInactiveSound();
             }
         }
     }
@@ -939,9 +936,9 @@ public class TransferEvents extends ManagementEvents {
         }
 
         if (swappedItem) {
-            playBundleInsertSound(BundleInsertSoundEvents.ITEMS_SWAPPED);
+            playBundleInsertSound();
         } else {
-            playButtonInactiveSound(BundleInsertFailSoundEvents.SWAP_REJECTED);
+            playButtonInactiveSound();
         }
     }
 
@@ -965,7 +962,7 @@ public class TransferEvents extends ManagementEvents {
             swapItems();
             SwapButton.resetCooldown();
         } else {
-            playButtonInactiveSound(BundleInsertFailSoundEvents.SWAP_REJECTED);
+            playButtonInactiveSound();
         }
     }
 

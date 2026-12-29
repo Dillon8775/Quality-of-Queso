@@ -3,7 +3,6 @@ package net.dillon.qualityofqueso.mixin.client.util;
 import net.dillon.qualityofqueso.event.management.LockedSlotEvents;
 import net.dillon.qualityofqueso.keybind.ModKeyMappings;
 import net.dillon.qualityofqueso.screen.ItemFrameSearchScreen;
-import net.dillon.qualityofqueso.sound.BundleInsertFailSoundEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
 import net.minecraft.client.player.LocalPlayer;
@@ -50,7 +49,7 @@ public abstract class MinecraftMixin {
         if (LockedSlotEvents.isLockedAndEquipped(player, EquipmentSlot.OFFHAND)) {
             // Consume the clicks before vanilla does, so that the swap packet is never sent
             while (this.options.keySwapOffhand.consumeClick()) {
-                playButtonInactiveSound(BundleInsertFailSoundEvents.SWAP_REJECTED);
+                playButtonInactiveSound();
             }
         }
     }

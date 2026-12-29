@@ -1,6 +1,21 @@
 {
-  "qualityofqueso.bundle_insert.pickup_filter_item": {
-    "subtitle": "qualityofqueso.sound.bundle_insert.pickup_filter_item",
+  "qualityofqueso.slot_locked": {
+    "sounds": [
+      {
+        "name": "qualityofqueso:slot_locked",
+        "type": "event"
+      }
+    ]
+  },
+  "qualityofqueso.slot_unlocked": {
+    "sounds": [
+      {
+        "name": "qualityofqueso:slot_unlocked",
+        "type": "event"
+      }
+    ]
+  },
+  "qualityofqueso.bundle_insert": {
     "sounds": [
       {
         "name": "minecraft:item.bundle.insert",
@@ -8,89 +23,15 @@
       }
     ]
   },
-  "qualityofqueso.bundle_insert.place_filter_item": {
-    "subtitle": "qualityofqueso.sound.bundle_insert.place_filter_item",
+  "qualityofqueso.bundle_insert_fail": {
     "sounds": [
       {
-        "name": "minecraft:item.bundle.insert",
+        "name": "minecraft:item.bundle.insert_fail",
         "type": "event"
       }
     ]
   },
-  "qualityofqueso.bundle_insert.remove_filter_item": {
-    "subtitle": "qualityofqueso.sound.bundle_insert.remove_filter_item",
-    "sounds": [
-      {
-        "name": "minecraft:item.bundle.insert",
-        "type": "event"
-      }
-    ]
-  },
-  "qualityofqueso.bundle_insert.opened_filter_screen": {
-    "subtitle": "qualityofqueso.sound.bundle_insert.opened_filter_screen",
-    "sounds": [
-      {
-        "name": "minecraft:item.bundle.insert",
-        "type": "event"
-      }
-    ]
-  },
-  "qualityofqueso.bundle_insert.closed_filter_screen": {
-    "subtitle": "qualityofqueso.sound.bundle_insert.closed_filter_screen",
-    "sounds": [
-      {
-        "name": "minecraft:item.bundle.insert",
-        "type": "event"
-      }
-    ]
-  },
-  "qualityofqueso.bundle_insert.container_filtered": {
-    "subtitle": "qualityofqueso.sound.bundle_insert.container_filtered",
-    "sounds": [
-      {
-        "name": "minecraft:item.bundle.insert",
-        "type": "event"
-      }
-    ]
-  },
-  "qualityofqueso.bundle_insert.container_unfiltered": {
-    "subtitle": "qualityofqueso.sound.bundle_insert.container_unfiltered",
-    "sounds": [
-      {
-        "name": "minecraft:item.bundle.insert",
-        "type": "event"
-      }
-    ]
-  },
-  "qualityofqueso.bundle_insert.items_swapped": {
-    "subtitle": "qualityofqueso.sound.bundle_insert.items_swapped",
-    "sounds": [
-      {
-        "name": "minecraft:item.bundle.insert",
-        "type": "event"
-      }
-    ]
-  },
-  "qualityofqueso.bundle_insert.items_sorted": {
-    "subtitle": "qualityofqueso.sound.bundle_insert.items_sorted",
-    "sounds": [
-      {
-        "name": "minecraft:item.bundle.insert",
-        "type": "event"
-      }
-    ]
-  },
-  "qualityofqueso.bundle_insert.items_moved": {
-    "subtitle": "qualityofqueso.sound.bundle_insert.items_moved",
-    "sounds": [
-      {
-        "name": "minecraft:item.bundle.insert",
-        "type": "event"
-      }
-    ]
-  },
-  "qualityofqueso.bundle_drop_contents.items_dropped": {
-    "subtitle": "qualityofqueso.sound.bundle_drop_contents.items_dropped",
+  "qualityofqueso.bundle_drop_contents": {
     "sounds": [
       {
         "name": "minecraft:item.bundle.drop_contents",
@@ -98,44 +39,7 @@
       }
     ]
   },
-  "qualityofqueso.bundle_insert_fail.move_rejected": {
-    "subtitle": "qualityofqueso.sound.bundle_insert_fail.move_rejected",
-    "sounds": [
-      {
-        "name": "minecraft:item.bundle.insert_fail",
-        "type": "event"
-      }
-    ]
-  },
-  "qualityofqueso.bundle_insert_fail.swap_rejected": {
-    "subtitle": "qualityofqueso.sound.bundle_insert_fail.swap_rejected",
-    "sounds": [
-      {
-        "name": "minecraft:item.bundle.insert_fail",
-        "type": "event"
-      }
-    ]
-  },
-  "qualityofqueso.bundle_insert_fail.sort_rejected": {
-    "subtitle": "qualityofqueso.sound.bundle_insert_fail.sort_rejected",
-    "sounds": [
-      {
-        "name": "minecraft:item.bundle.insert_fail",
-        "type": "event"
-      }
-    ]
-  },
-  "qualityofqueso.bundle_insert_fail.drop_rejected": {
-    "subtitle": "qualityofqueso.sound.bundle_insert_fail.drop_rejected",
-    "sounds": [
-      {
-        "name": "minecraft:item.bundle.insert_fail",
-        "type": "event"
-      }
-    ]
-  },
-  "qualityofqueso.bundle_remove_one.single_move": {
-    "subtitle": "qualityofqueso.sound.bundle_remove_one.single_move",
+  "qualityofqueso.bundle_remove_one": {
     "sounds": [
       {
         "name": "minecraft:item.bundle.remove_one",
@@ -143,47 +47,7 @@
       }
     ]
   },
-  "qualityofqueso.bundle_remove_one.sort_mode_changed": {
-    "subtitle": "qualityofqueso.sound.bundle_remove_one.sort_mode_changed",
-    "sounds": [
-      {
-        "name": "minecraft:item.bundle.remove_one",
-        "type": "event"
-      }
-    ]
-  },
-  "qualityofqueso.bundle_remove_one.filter_mode_changed": {
-    "subtitle": "qualityofqueso.sound.bundle_remove_one.filter_mode_changed",
-    "sounds": [
-      {
-        "name": "minecraft:item.bundle.remove_one",
-        "type": "event"
-      }
-    ]
-  },
-  "qualityofqueso.bundle_remove_one.items_moved": {
-    "subtitle": "qualityofqueso.sound.bundle_remove_one.items_moved",
-    "sounds": [
-      {
-        "name": "minecraft:item.bundle.remove_one",
-        "type": "event"
-      }
-    ]
-  },
-  "qualityofqueso.management.slot_locked": {
-    "subtitle": "qualityofqueso.sound.slot_locked",
-    "sounds": [
-      "qualityofqueso:slot_locked"
-    ]
-  },
-  "qualityofqueso.management.slot_unlocked": {
-    "subtitle": "qualityofqueso.sound.slot_unlocked",
-    "sounds": [
-      "qualityofqueso:slot_unlocked"
-    ]
-  },
-  "qualityofqueso.other.elytra_alarm_ringing": {
-    "subtitle": "qualityofqueso.sound.elytra_alarm_ringing",
+  "qualityofqueso.ding": {
     "sounds": [
       {
         "name": "minecraft:entity.arrow.hit_player",
@@ -191,62 +55,7 @@
       }
     ]
   },
-  "qualityofqueso.other.armor_ding_dinging": {
-    "subtitle": "qualityofqueso.sound.armor_ding_dinging",
-    "sounds": [
-      {
-        "name": "minecraft:entity.arrow.hit_player",
-        "type": "event"
-      }
-    ]
-  },
-  "qualityofqueso.other.alarm_ringing": {
-    "subtitle": "qualityofqueso.sound.alarm_ringing",
-    "sounds": [
-      {
-        "name": "minecraft:entity.arrow.hit_player",
-        "type": "event"
-      }
-    ]
-  },
-  "qualityofqueso.other.item_frames_found": {
-    "subtitle": "qualityofqueso.sound.item_frames_found",
-    "sounds": [
-      {
-        "name": "minecraft:entity.arrow.hit_player",
-        "type": "event"
-      }
-    ]
-  },
-  "qualityofqueso.other.item_frames_glow_removed": {
-    "subtitle": "qualityofqueso.sound.item_frames_glow_removed",
-    "sounds": [
-      {
-        "name": "minecraft:entity.player.splash",
-        "type": "event"
-      }
-    ]
-  },
-  "qualityofqueso.other.item_frame_search_failed": {
-    "subtitle": "qualityofqueso.sound.item_frame_search_failed",
-    "sounds": [
-      {
-        "name": "minecraft:block.note_block.bass",
-        "type": "event"
-      }
-    ]
-  },
-  "qualityofqueso.other.mob_hit": {
-    "subtitle": "qualityofqueso.sound.mob_hit",
-    "sounds": [
-      {
-        "name": "minecraft:entity.arrow.hit_player",
-        "type": "event"
-      }
-    ]
-  },
-  "qualityofqueso.other.entity_killed": {
-    "subtitle": "qualityofqueso.sound.entity_killed",
+  "qualityofqueso.entity_killed": {
     "sounds": [
       {
         "name": "minecraft:entity.player.levelup",
@@ -254,11 +63,18 @@
       }
     ]
   },
-  "qualityofqueso.other.file_opened": {
-    "subtitle": "qualityofqueso.sound.file_opened",
+  "qualityofqueso.item_frame_search_clear": {
     "sounds": [
       {
-        "name": "minecraft:entity.arrow.hit_player",
+        "name": "minecraft:entity.player.splash",
+        "type": "event"
+      }
+    ]
+  },
+  "qualityofqueso.item_frame_search_failed": {
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.bass",
         "type": "event"
       }
     ]

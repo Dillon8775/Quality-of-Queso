@@ -3,7 +3,6 @@ package net.dillon.qualityofqueso.mixin.client.util;
 import com.mojang.authlib.GameProfile;
 import net.dillon.qualityofqueso.hud.counter.ItemTracker;
 import net.dillon.qualityofqueso.main.ClientMain;
-import net.dillon.qualityofqueso.sound.OtherSoundEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -124,7 +123,7 @@ public class LocalPlayerMixin extends AbstractClientPlayer {
 
             // Play one shared ding queue for armor warnings
             if (this.armorTimesToPlay > 0 && this.armorDingCooldown == 0) {
-                playDingSound(OtherSoundEvents.ARMOR_DING_DINGING);
+                playDingSound();
                 this.armorTimesToPlay--;
                 this.armorDingCooldown = 3;
             }
@@ -168,7 +167,7 @@ public class LocalPlayerMixin extends AbstractClientPlayer {
         }
 
         if (this.elytraWarningCooldown <= 0) {
-            playDingSound(OtherSoundEvents.ELYTRA_ALARM_RINGING);
+            playDingSound();
             this.elytraWarningCooldown = client().elytraAlarm().elytraAlarmSoundDelayTicks;
             return;
         }
