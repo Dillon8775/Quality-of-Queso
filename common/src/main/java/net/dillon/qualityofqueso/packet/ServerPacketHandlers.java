@@ -31,7 +31,6 @@ import java.util.List;
 import static net.dillon.qualityofqueso.container.ShulkerSyncer.*;
 import static net.dillon.qualityofqueso.option.CommonOptionInstances.common;
 import static net.dillon.qualityofqueso.option.ModClientOptions.getFormattedGlowDuration;
-import static net.dillon.qualityofqueso.sound.ModSoundEvents.getSoundFromRegistration;
 
 /**
  * Server-safe packet handlers used during common packet registration.
@@ -44,7 +43,7 @@ public class ServerPacketHandlers {
      * Plays feedback sound at the player's location.
      */
     private static void playSound(ServerPlayer player, OtherSoundEvents otherSoundEvent, float volume) {
-        CommonTasks.playSoundFromLiving(player, getSoundFromRegistration(otherSoundEvent.sound()), SoundSource.PLAYERS, volume, 1.0F);
+        CommonTasks.playSoundFromLiving(player, otherSoundEvent.sound(), SoundSource.PLAYERS, volume, 1.0F);
     }
 
     /**

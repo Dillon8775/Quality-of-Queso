@@ -13,7 +13,6 @@ import net.dillon.qualityofqueso.packet.ServerPacketHandlers;
 import net.dillon.qualityofqueso.packet.clientbound.SyncShulkerStateS2CPacket;
 import net.dillon.qualityofqueso.packet.serverbound.*;
 import net.dillon.qualityofqueso.platform.QualityOfQuesoPlatforms;
-import net.dillon.qualityofqueso.sound.ModSoundEvents;
 
 import java.util.Set;
 import java.util.TreeSet;
@@ -30,10 +29,8 @@ public class CommonMain {
      */
     public static void initializeAndC(BalmRegistrars registrars) {
         if (Platforms.getUniversalPlatform().isEnvironmentClient()) {
-            ClientMain.cInitialize(registrars);
+            ClientMain.cInitialize();
         }
-
-        ModSoundEvents.registerCommonSounds(registrars);
 
         registerPackets();
         loadCommonConfigs();

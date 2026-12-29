@@ -1,6 +1,5 @@
 package net.dillon.qualityofqueso.sound;
 
-import net.blay09.mods.balm.core.BalmHolderRegistration;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 
@@ -18,13 +17,13 @@ public enum OtherSoundEvents {
     ENTITY_KILLED(ModSoundEvents.Other.ENTITY_KILLED),
     FILE_OPENED(ModSoundEvents.Other.FILE_OPENED);
 
-    private final BalmHolderRegistration<SoundEvent> sound;
+    private final SoundEvent sound;
 
-    OtherSoundEvents(final BalmHolderRegistration<SoundEvent> sound) {
+    OtherSoundEvents(final SoundEvent sound) {
         this.sound = sound;
     }
 
-    public BalmHolderRegistration<SoundEvent> sound() {
+    public SoundEvent sound() {
         return this.sound;
     }
 }

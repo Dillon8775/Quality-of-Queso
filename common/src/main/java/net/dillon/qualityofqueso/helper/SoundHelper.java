@@ -8,7 +8,6 @@ import net.minecraft.sounds.SoundEvents;
 
 import static net.dillon.qualityofqueso.helper.ModConstants.*;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
-import static net.dillon.qualityofqueso.sound.ModSoundEvents.getSoundFromRegistration;
 
 /**
  * Helper class for playing sounds.
@@ -19,7 +18,7 @@ public class SoundHelper {
      * Plays a generic ding sound.
      */
     public static void playDingSound(OtherSoundEvents dingSoundEvent) {
-        SoundBuilder.create(getSoundFromRegistration(dingSoundEvent.sound()))
+        SoundBuilder.create(dingSoundEvent.sound())
                 .volume(0.72F)
                 .pitch(0.2F)
                 .buildAndPlay();
@@ -54,14 +53,14 @@ public class SoundHelper {
      * Plays the {@link SoundEvents#BUNDLE_INSERT} sound.
      */
     public static void playBundleInsertSound(BundleInsertSoundEvents bundleInsertSound) {
-        playBundleSound(getSoundFromRegistration(bundleInsertSound.sound()));
+        playBundleSound(bundleInsertSound.sound());
     }
 
     /**
      * Plays the {@link SoundEvents#BUNDLE_DROP_CONTENTS} sound.
      */
     public static void playBundleDropContentsSound(BundleDropContentsSoundEvents bundleDropContentsSound) {
-        playBundleSound(getSoundFromRegistration(bundleDropContentsSound.sound()));
+        playBundleSound(bundleDropContentsSound.sound());
     }
 
     /**
@@ -70,7 +69,7 @@ public class SoundHelper {
     public static void playSafeSortSound(BundleRemoveOneSoundEvents bundleRemoveOneSound) {
         if (SORT_SOUND_COOLDOWN == 0) {
             SORT_SOUND_COOLDOWN = DEFAULT_SORT_SOUND_COOLDOWN;
-            playBundleSound(getSoundFromRegistration(bundleRemoveOneSound.sound()));
+            playBundleSound(bundleRemoveOneSound.sound());
         }
     }
 
@@ -83,7 +82,7 @@ public class SoundHelper {
             return;
         }
 
-        SoundBuilder.create(getSoundFromRegistration(bundleInsertFailSound.sound()))
+        SoundBuilder.create(bundleInsertFailSound.sound())
                 .volume(0.6F)
                 .buildAndPlay();
     }
@@ -96,7 +95,7 @@ public class SoundHelper {
             return;
         }
 
-        SoundBuilder.create(lock ? getSoundFromRegistration(ModSoundEvents.SLOT_LOCKED) : getSoundFromRegistration(ModSoundEvents.SLOT_UNLOCKED))
+        SoundBuilder.create(lock ? ModSoundEvents.SLOT_LOCKED : ModSoundEvents.SLOT_UNLOCKED)
                 .volume(0.10F)
                 .buildAndPlay();
         LOCKED_SLOT_SOUND_COOLDOWN = DEFAULT_LOCKED_SLOT_SOUND_COOLDOWN;

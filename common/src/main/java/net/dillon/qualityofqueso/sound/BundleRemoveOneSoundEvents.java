@@ -1,6 +1,5 @@
 package net.dillon.qualityofqueso.sound;
 
-import net.blay09.mods.balm.core.BalmHolderRegistration;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 
@@ -13,13 +12,13 @@ public enum BundleRemoveOneSoundEvents {
     FILTER_MODE_CHANGED(ModSoundEvents.BundleRemoveOne.FILTER_MODE_CHANGED),
     ITEMS_MOVED(ModSoundEvents.BundleRemoveOne.ITEMS_MOVED);
 
-    private final BalmHolderRegistration<SoundEvent> sound;
+    private final SoundEvent sound;
 
-    BundleRemoveOneSoundEvents(final BalmHolderRegistration<SoundEvent> sound) {
+    BundleRemoveOneSoundEvents(final SoundEvent sound) {
         this.sound = sound;
     }
 
-    public BalmHolderRegistration<SoundEvent> sound() {
+    public SoundEvent sound() {
         return this.sound;
     }
 }
