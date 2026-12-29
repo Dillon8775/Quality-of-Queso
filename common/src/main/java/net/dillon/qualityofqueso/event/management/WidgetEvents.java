@@ -366,7 +366,7 @@ public class WidgetEvents extends ManagementEvents {
      * @return if the {@link AlwaysQuickMoveButton} can be {@code initialized}.
      */
     private boolean canInitAlwaysQuickMoveButton() {
-        return client().management().constantQuickMoving && (client().display().constantQuickMoveButton.always() || client().management().isConstantQuickMoving)
+        return client().management().constantQuickMoving && (client().display().constantQuickMoveButton.always() || client().mutable().isConstantQuickMoving)
                 && isValidScreenForSingularMoving(true);
     }
 

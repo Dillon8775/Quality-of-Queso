@@ -103,7 +103,7 @@ public class ClientMain {
 
         executeIfClientPlayer(localPlayer -> {
             if (client().misc().serverWarnings && isOnServer()) {
-                for (String server : client().misc().bannedServers) {
+                for (String server : client().mutable().bannedServers) {
                     String serverIp = getCurrentServerIp(false);
 
                     if (serverIp.contains(server)) {

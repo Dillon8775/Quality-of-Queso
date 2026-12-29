@@ -20,7 +20,7 @@ public class AlwaysQuickMoveButton extends ToggleableButton {
 
     @Override
     protected boolean toggle() {
-        return client().management().isConstantQuickMoving;
+        return client().mutable().isConstantQuickMoving;
     }
 
     @Override

@@ -248,7 +248,7 @@ public class ManagementEvents implements ModEvent {
      */
     public boolean isAnySlotFilled(boolean checkHotbar, int start, int end) {
         for (int i = start; i <
-                (client().management().isIncludingHotbar && checkHotbar
+                (client().mutable().isIncludingHotbar && checkHotbar
                         ? end + 9
                         : end
                 ); i++) {
@@ -300,7 +300,7 @@ public class ManagementEvents implements ModEvent {
      */
     public boolean canMoveCursorItem(Slot fromSlot, boolean ignoreComponents, boolean isPlayerInventory) {
         // Cannot move excluded hotbar slot
-        if (!client().management().isIncludingHotbar
+        if (!client().mutable().isIncludingHotbar
                 && isPlayerInventory
                 && isHotbarSlot(getTotalSlots(), fromSlot.index)
         ) {
@@ -694,7 +694,7 @@ public class ManagementEvents implements ModEvent {
 
         int containerSize = getContainerSize();
 
-        int inventorySize = options.management().isIncludingHotbar ? 36 : 27;
+        int inventorySize = options.mutable().isIncludingHotbar ? 36 : 27;
         int inventoryEnd = containerSize + inventorySize;
 
         int fromStart = inventory ? containerSize : 0;

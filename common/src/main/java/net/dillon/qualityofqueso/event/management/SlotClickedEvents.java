@@ -101,7 +101,7 @@ public class SlotClickedEvents extends ManagementEvents {
             return;
         }
 
-        if ((!client().management().isBulkTrading || client().display().hideBulkTrade) || !(holder().screen() instanceof MerchantScreen merchantScreen)) {
+        if ((!client().mutable().isBulkTrading || client().display().hideBulkTrade) || !(holder().screen() instanceof MerchantScreen merchantScreen)) {
             return;
         }
 
@@ -178,7 +178,7 @@ public class SlotClickedEvents extends ManagementEvents {
      * @return if bulk crafting is enabled.
      */
     public static boolean isBulkCraftingEnabled() {
-        return client().management().isBulkCrafting && !client().display().hideBulkCraft;
+        return client().mutable().isBulkCrafting && !client().display().hideBulkCraft;
     }
 
     /**

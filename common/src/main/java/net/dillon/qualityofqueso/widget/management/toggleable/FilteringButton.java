@@ -35,7 +35,7 @@ public class FilteringButton extends ToggleableButton {
     @Override
     protected boolean toggle() {
         boolean trackedFilteringEnabled = ContainerSyncer.isTrackedFilteringActive();
-        return trackedFilteringEnabled || client().management().cachedFilteringMode.matchingOrCurrentStacks();
+        return trackedFilteringEnabled || client().mutable().cachedFilteringMode.matchingOrCurrentStacks();
     }
 
     @Override
@@ -44,7 +44,7 @@ public class FilteringButton extends ToggleableButton {
 
         boolean trackedFilteringEnabled = ContainerSyncer.isTrackedFilteringActive();
         if (!trackedFilteringEnabled) {
-            enabledSprite = switch (client().management().cachedFilteringMode) {
+            enabledSprite = switch (client().mutable().cachedFilteringMode) {
                 case NONE -> "move_anything";
                 case MATCHING -> "move_matching_items";
                 case CURRENT_STACKS -> "current_stacks";
@@ -67,7 +67,7 @@ public class FilteringButton extends ToggleableButton {
     @Override
     protected Component getDefaultTooltip() {
         Component original;
-        switch (client().management().cachedFilteringMode) {
+        switch (client().mutable().cachedFilteringMode) {
             case MATCHING -> original = Component.translatable("qualityofqueso.gui.move_matching");
             case CURRENT_STACKS -> original = Component.translatable("qualityofqueso.gui.move_current_stacks");
             default -> original = Component.translatable("qualityofqueso.gui.move_anything");

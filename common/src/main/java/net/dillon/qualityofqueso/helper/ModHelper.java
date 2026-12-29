@@ -78,7 +78,7 @@ public class ModHelper {
         }
 
         // Search through the blacklisted servers lists, and see if current IP address is in the list. Return true if present
-        return client().general().blacklistedServers.contains(minecraft.getCurrentServer().ip);
+        return client().mutable().blacklistedServers.contains(minecraft.getCurrentServer().ip);
     }
 
     /**
@@ -86,8 +86,8 @@ public class ModHelper {
      */
     public static void sendClientPreferencesToServer() {
         Balm.networking().sendToServer(new ClientPreferencesC2SPacket(
-                client().management().isIncludingHotbar,
-                !client().management().isIncludingHotbar || client().misc().perpendicularQuickMoving,
+                client().mutable().isIncludingHotbar,
+                !client().mutable().isIncludingHotbar || client().misc().perpendicularQuickMoving,
                 client().display().hideLockInventory ? "UNLOCKED" : client().management().lockInventory.name()
         ));
     }
@@ -170,7 +170,7 @@ public class ModHelper {
         if (ONE_SECOND_PASSED > 0) {
             ONE_SECOND_PASSED--;
         } else if (!isCurrentLevelNull()) {
-            client().misc().levelPlaytimes.merge(getLevelKey(true), 1L, Long::sum);
+            client().mutable().levelPlaytimes.merge(getLevelKey(true), 1L, Long::sum);
             ONE_SECOND_PASSED = DEFAULT_ONE_SECOND_PASSED_COOLDOWN;
         }
 

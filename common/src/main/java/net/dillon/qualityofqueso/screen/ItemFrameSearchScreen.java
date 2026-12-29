@@ -53,7 +53,7 @@ public class ItemFrameSearchScreen extends DillonLibScreen {
      * Handles closing the screen.
      */
     private void close(boolean backToParent) {
-        updateClient(client -> client.searching().savedItemFrameSearchText = this.searchField.getValue());
+        updateClient(client -> client.mutable().savedItemFrameSearchText = this.searchField.getValue());
         if (backToParent && this.parent != null) {
             openScreen(this.parent);
         } else {
@@ -114,7 +114,7 @@ public class ItemFrameSearchScreen extends DillonLibScreen {
     private EditBox searchField() {
         EditBox searchField = new EditBox(this.font, 200, 20, Component.empty());
         if (client().searching().saveSearchText) {
-            searchField.setValue(client().searching().savedItemFrameSearchText);
+            searchField.setValue(client().mutable().savedItemFrameSearchText);
         }
 
         searchField.setMaxLength(50);

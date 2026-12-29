@@ -149,7 +149,7 @@ public class TransferEvents extends ManagementEvents {
 
             if (searchEvents().isFilteredBySearch(fromSlot, false)) {
                 continue; // Then skip container slot if query not found via search
-            } else if (!client().management().isIncludingHotbar) {
+            } else if (!client().mutable().isIncludingHotbar) {
                 if (drop) {
                     if (isExcludedInventorySlot(fromSlot.index) || isInventoryHotbarSlot(isInventoryScreen(), fromSlot.index)) {
                         continue; // If dropping from InventoryScreen, and it's an excluded slot AND fromInventory hotbar slot, skip slot and continue
@@ -922,7 +922,7 @@ public class TransferEvents extends ManagementEvents {
                 continue;
             }
 
-            if (!client().management().isIncludingHotbar && isHotbarSlot(menu.slots.size(), playerSlot.index)) {
+            if (!client().mutable().isIncludingHotbar && isHotbarSlot(menu.slots.size(), playerSlot.index)) {
                 continue;
             }
 

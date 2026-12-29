@@ -37,8 +37,8 @@ public class SearchBar extends EditBox {
     public SearchBar(int x, int y) {
         super(getFont(), x, y, 90, 12, Component.empty());
 
-        if (client().searching().saveSearchText) {
-            this.setValue(client().searching().savedSearchText);
+        if (client().mutable().pinnedQuery) {
+            this.setValue(client().mutable().pinnedText);
             this.addFormatter((text, offset) -> FormattedCharSequence.forward(text, Style.EMPTY.withItalic(italic)));
         }
 
@@ -92,7 +92,7 @@ public class SearchBar extends EditBox {
     public void insertText(String input) {
         super.insertText(input);
         italic = false;
-        updateClient(client -> client.searching().savedSearchText = this.getValue());
+        updateClient(client -> client.mutable().pinnedText = this.getValue());
     }
 
     @Override
@@ -101,15 +101,21 @@ public class SearchBar extends EditBox {
             if (click.button() == InputConstants.MOUSE_BUTTON_RIGHT) {
                 if (hasShiftDown()) {
                     updateClient(client -> {
-                        client.searching().saveSearchText = !client.searching().saveSearchText;
-                        italic = client.searching().saveSearchText;
+                        client.mutable().pinnedQuery = !client.mutable().pinnedQuery;
+                        italic = client.mutable().pinnedQuery;
                     });
+
+                    if (this.getValue().isBlank()) {
+                        this.setValue(client().mutable().pinnedText);
+                    }
+
                     changedSaveSearchText = true;
                     playButtonClickSound(getSoundManager());
                 } else {
                     this.setValue("");
                     this.setFocused(false);
                 }
+
                 return true;
             } else if (click.button() == InputConstants.MOUSE_BUTTON_LEFT) {
                 this.setFocused(true);
@@ -166,7 +172,7 @@ public class SearchBar extends EditBox {
 
         if (this.isHovered()) {
             if (changedSaveSearchText) {
-                Component pinned = client().searching().saveSearchText
+                Component pinned = client().mutable().pinnedQuery
                         ? Component.literal("Pinned").withColor(ModConstants.MATCH_CASE_COLOR)
                         : Component.literal("Unpinned").withStyle(ChatFormatting.RED);
 

@@ -5,6 +5,7 @@ import net.dillon.qualityofqueso.event.QuesoScreenHolder;
 import net.dillon.qualityofqueso.event.management.ManagementEvents;
 import net.dillon.qualityofqueso.helper.MethodHelper;
 import net.dillon.qualityofqueso.option.custom.management.stored.FilteringMode;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 
 import java.util.HashSet;
@@ -30,7 +31,7 @@ public class ScreenClosedEvents extends ManagementEvents {
      */
     public void handle() {
         putExcludedSlots();
-        saveSearchText();
+        pinQuery();
         finalizeClose();
         autoCloseRecipeBook();
         handleTrackedContainers();
@@ -46,16 +47,20 @@ public class ScreenClosedEvents extends ManagementEvents {
     }
 
     /**
-     * Saves the search text for search fields.
+     * Pins queries for search fields.
      */
-    private void saveSearchText() {
-        if (client().searching().saveSearchText) {
-            if (isInventoryScreen() && holder().searchFields().inventory() != null) {
-                updateClient(client -> client.searching().savedSearchText = holder().searchFields().inventory().getValue());
-            } else if (isContainerScreen() && holder().searchFields().container() != null) {
+    private void pinQuery() {
+        if (!client().mutable().pinnedQuery) {
+            return;
+        }
 
-                updateClient(client -> client.searching().savedSearchText = holder().searchFields().container().getValue());
-            }
+        EditBox inventorySearchField = holder().searchFields().inventory();
+        EditBox containerSearchField = holder().searchFields().container();
+
+        if (isInventoryScreen() && inventorySearchField != null) {
+            updateClient(client -> client.mutable().pinnedText = holder().searchFields().inventory().getValue());
+        } else if (isContainerScreen() && containerSearchField != null) {
+            updateClient(client -> client.mutable().pinnedText = holder().searchFields().container().getValue());
         }
     }
 
@@ -72,8 +77,8 @@ public class ScreenClosedEvents extends ManagementEvents {
         }
 
         updateClient(client -> {
-            client.management().isBulkCrafting = false;
-            client.management().isBulkTrading = false;
+            client.mutable().isBulkCrafting = false;
+            client.mutable().isBulkTrading = false;
         });
     }
 
@@ -95,7 +100,7 @@ public class ScreenClosedEvents extends ManagementEvents {
     private void handleTrackedContainers() {
         if (holder().getDisableFilteringOnClose()) {
             updateClient(client -> {
-                client.management().cachedFilteringMode = FilteringMode.NONE;
+                client.mutable().cachedFilteringMode = FilteringMode.NONE;
             });
         }
 

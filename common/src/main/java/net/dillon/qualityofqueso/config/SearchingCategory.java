@@ -115,6 +115,14 @@ public class SearchingCategory {
                                                         .formatValue(v -> Component.literal(v.getSerializedName())))
                                                 .build()
                                 )
+                                .option(
+                                        Option.<Boolean>createBuilder()
+                                                .name(Component.translatable("qualityofqueso.options.save_search_text"))
+                                                .description(OptionDescription.of(Component.translatable("qualityofqueso.options.save_search_text.description")))
+                                                .binding(false, () -> client().searching().saveSearchText, v -> client().searching().saveSearchText = v)
+                                                .controller(TickBoxControllerBuilder::create)
+                                                .build()
+                                )
                                 .build()
                 )
                 .group(

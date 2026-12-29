@@ -58,7 +58,7 @@ public class ScreenInitializedEvents extends ManagementEvents {
                 if (client().management().containerFiltering) {
                     updateClient(client -> {
                         if (!client.isFiltering()) {
-                            client.management().cachedFilteringMode = FilteringMode.MATCHING;
+                            client.mutable().cachedFilteringMode = FilteringMode.MATCHING;
                             holder().setDisableFilteringOnClose(true);
                         }
                     });

@@ -53,10 +53,10 @@ public class ButtonHelper {
                     if (isCurrentLevelNull()) {
                         ManageConfigAndLevelButton.openConfigDirectory();
                     } else if (isOnServer()) {
-                        if (client().general().blacklistedServers.contains(address)) {
-                            client().general().blacklistedServers.remove(address);
+                        if (client().mutable().blacklistedServers.contains(address)) {
+                            client().mutable().blacklistedServers.remove(address);
                         } else {
-                            client().general().blacklistedServers.add(address);
+                            client().mutable().blacklistedServers.add(address);
                         }
                         saveAndApplyChanges();
                     } else {

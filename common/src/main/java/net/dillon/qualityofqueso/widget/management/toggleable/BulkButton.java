@@ -17,16 +17,16 @@ public class BulkButton extends ToggleableButton {
     public BulkButton(ManagementParams params) {
         super(params, b -> updateClient(client -> {
             if (isMerchantScreen()) {
-                client.management().isBulkTrading = !client.management().isBulkTrading;
+                client.mutable().isBulkTrading = !client.mutable().isBulkTrading;
             } else {
-                client.management().isBulkCrafting = !client.management().isBulkCrafting;
+                client.mutable().isBulkCrafting = !client.mutable().isBulkCrafting;
             }
         }));
     }
 
     @Override
     protected boolean toggle() {
-        return isMerchantScreen() ? client().management().isBulkTrading : client().management().isBulkCrafting;
+        return isMerchantScreen() ? client().mutable().isBulkTrading : client().mutable().isBulkCrafting;
     }
 
     @Override

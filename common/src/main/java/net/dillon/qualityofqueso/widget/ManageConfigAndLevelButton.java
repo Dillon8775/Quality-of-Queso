@@ -183,6 +183,6 @@ public class ManageConfigAndLevelButton extends SpriteIconButtonWithSound {
      * Checks if a server is blacklisted or not.
      */
     private static boolean isServerBlacklisted(String serverAddress) {
-        return client().general().blacklistedServers.contains(serverAddress);
+        return client().mutable().blacklistedServers.contains(serverAddress);
     }
 }

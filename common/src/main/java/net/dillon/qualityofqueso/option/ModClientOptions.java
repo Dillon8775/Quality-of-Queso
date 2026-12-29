@@ -79,17 +79,18 @@ public class ModClientOptions {
     private final ManagementOptions managementOptions = new ManagementOptions();
     private final SortingOptions sortingOptions = new SortingOptions();
     private final LockedSlotOptions lockedSlotOptions = new LockedSlotOptions();
-    private final Display display = new Display();
+    private final DisplayOptions displayOptions = new DisplayOptions();
     private final HudOptions hudOptions = new HudOptions();
     private final GuiOptions guiOptions = new GuiOptions();
     private final ItemCounterOptions itemCounterOptions = new ItemCounterOptions();
     private final ElytraAlarmOptions elytraAlarmOptions = new ElytraAlarmOptions();
-    private final DingsAndAlarms dingsAndAlarms = new DingsAndAlarms();
-    private final EnhancedDurabilityTooltips enhancedDurabilityTooltips = new EnhancedDurabilityTooltips();
+    private final DingAndAlarmOptions dingAndAlarmOptions = new DingAndAlarmOptions();
+    private final EnhancedDurabilityTooltipOptions enhancedDurabilityTooltipOptions = new EnhancedDurabilityTooltipOptions();
     private final VisualTimeOptions visualTimeOptions = new VisualTimeOptions();
     private final FogOptions fogOptions = new FogOptions();
-    private final FovEffectOptions fovEffects = new FovEffectOptions();
-    private final MiscellaneousOptions miscellaneous = new MiscellaneousOptions();
+    private final FovEffectOptions fovEffectOptions = new FovEffectOptions();
+    private final MiscellaneousOptions miscellaneousOptions = new MiscellaneousOptions();
+    private final Mutable mutable = new Mutable();
 
     public GeneralOptions general() {
         return this.generalOptions;
@@ -111,8 +112,8 @@ public class ModClientOptions {
         return this.lockedSlotOptions;
     }
 
-    public Display display() {
-        return this.display;
+    public DisplayOptions display() {
+        return this.displayOptions;
     }
 
     public HudOptions hud() {
@@ -131,12 +132,12 @@ public class ModClientOptions {
         return this.elytraAlarmOptions;
     }
 
-    public DingsAndAlarms dingsAndAlarms() {
-        return this.dingsAndAlarms;
+    public DingAndAlarmOptions dingsAndAlarms() {
+        return this.dingAndAlarmOptions;
     }
 
-    public EnhancedDurabilityTooltips enhancedDurabilityTooltips() {
-        return this.enhancedDurabilityTooltips;
+    public EnhancedDurabilityTooltipOptions enhancedDurabilityTooltips() {
+        return this.enhancedDurabilityTooltipOptions;
     }
 
     public VisualTimeOptions visualTime() {
@@ -148,35 +149,33 @@ public class ModClientOptions {
     }
 
     public FovEffectOptions fovEffects() {
-        return this.fovEffects;
+        return this.fovEffectOptions;
     }
 
     public MiscellaneousOptions misc() {
-        return this.miscellaneous;
+        return this.miscellaneousOptions;
+    }
+
+    public Mutable mutable() {
+        return this.mutable;
     }
 
     public static class GeneralOptions {
         public Tooltips tooltips = Tooltips.DEFAULT;
         public Theme theme = Theme.VANILLA;
         public boolean proTips = true;
-
-        public List<String> blacklistedServers = new ArrayList<>();
     }
 
     public static class SearchingOptions {
         public boolean containerSearching = true;
         public boolean inventorySearching = true;
         public QuickSearch quickSearch = QuickSearch.EVERYWHERE;
+        public boolean saveSearchText = false;
 
         public SearchBarPosition searchBarPosition = SearchBarPosition.OVERLAY;
         public SearchBarAppearance searchBarAppearance = SearchBarAppearance.DEFAULT;
         public int searchBarTextColor = DEFAULT_TRANSPARENT_SEARCH_BAR_TEXT_COLOR;
         public boolean underlineText = false;
-
-        public boolean saveSearchText = false;
-        public String savedSearchText = "";
-        public String savedItemFrameSearchText = "";
-        public String savedCreativeMenuText = "";
 
         public int itemFrameSearchGlowDuration = 0;
         public int itemFrameSearchRadius = 150;
@@ -227,34 +226,27 @@ public class ModClientOptions {
         // Button layouts
         public List<String> horizontalButtonLayout = new ArrayList<>(DEFAULT_HORIZONTAL_BUTTON_LAYOUT);
         public List<String> verticalButtonLayout = new ArrayList<>(DEFAULT_VERTICAL_BUTTON_LAYOUT);
-
-        // Stored values
-        public boolean isIncludingHotbar = true;
-        public boolean isBulkTrading = false;
-        public boolean isBulkCrafting = false;
-        public boolean isConstantQuickMoving = false;
-        public FilteringMode cachedFilteringMode = FilteringMode.NONE;
     }
 
     /**
      * @return if move-matching behavior is enabled.
      */
     public boolean isFiltering() {
-        return this.managementOptions.cachedFilteringMode.matchingOrCurrentStacks();
+        return this.mutable.cachedFilteringMode.matchingOrCurrentStacks();
     }
 
     /**
      * @return if fill current stacks behavior is enabled.
      */
     public boolean isFillingCurrentStacks() {
-        return this.managementOptions.cachedFilteringMode == FilteringMode.CURRENT_STACKS;
+        return this.mutable.cachedFilteringMode == FilteringMode.CURRENT_STACKS;
     }
 
     /**
      * Cycles filtering mode for the combined filtering button.
      */
     public void cycleFilteringMode() {
-        this.managementOptions.cachedFilteringMode = switch (this.managementOptions.cachedFilteringMode) {
+        this.mutable.cachedFilteringMode = switch (this.mutable.cachedFilteringMode) {
             case NONE -> FilteringMode.MATCHING;
             case MATCHING -> FilteringMode.CURRENT_STACKS;
             case CURRENT_STACKS -> FilteringMode.NONE;
@@ -276,14 +268,14 @@ public class ModClientOptions {
      * @return if user should constantly be quick moving.
      */
     public boolean isConstantQuickMoving() {
-        return this.managementOptions.constantQuickMoving && this.managementOptions.isConstantQuickMoving;
+        return this.managementOptions.constantQuickMoving && this.mutable.isConstantQuickMoving;
     }
 
     /**
      * Toggles constant quick moving.
      */
     public void toggleConstantQuickMoving() {
-        this.managementOptions.isConstantQuickMoving = !this.managementOptions.isConstantQuickMoving;
+        this.mutable.isConstantQuickMoving = !this.mutable.isConstantQuickMoving;
     }
 
     public static class SortingOptions {
@@ -304,7 +296,7 @@ public class ModClientOptions {
         public boolean hardLockSlots = false;
     }
 
-    public static class Display {
+    public static class DisplayOptions {
         public boolean hideSearchTransportables = false;
         public boolean hideBulkCraft = false;
         public boolean hideBulkTrade = false;
@@ -383,7 +375,7 @@ public class ModClientOptions {
         ));
     }
 
-    public static class DingsAndAlarms {
+    public static class DingAndAlarmOptions {
         public boolean armorDing = true;
         public boolean mobHitDing = true;
         public int minMobHitDingDistance = 15;
@@ -393,7 +385,7 @@ public class ModClientOptions {
         public boolean msForStopwatches = true;
     }
 
-    public static class EnhancedDurabilityTooltips {
+    public static class EnhancedDurabilityTooltipOptions {
         public boolean enableEnhancedDurabilityTooltips = true;
         public boolean showDamageValue = true;
         public boolean showPercentage = false;
@@ -431,6 +423,7 @@ public class ModClientOptions {
     }
 
     public static class MiscellaneousOptions {
+        // User-Accessible
         public boolean repositionBulkCraftButton = true;
         public boolean perpendicularQuickMoving = false;
         public boolean preventEFromTyping = true;
@@ -440,15 +433,33 @@ public class ModClientOptions {
         public boolean serverWarnings = true;
         public boolean ignoreFabricTags = false;
 
+        // Other
         public boolean msForLocalTime = false;
         public boolean redArmorTint = false;
         public boolean darkerOverlay = false;
         public DebugTextAlignment debugTextAlignment = DebugTextAlignment.AUTO;
+    }
 
-        public Map<String, Long> levelPlaytimes = new HashMap<>();
+    public static class Mutable {
+        // Searching
+        public boolean pinnedQuery = false;
+        public String pinnedText = "";
+        public String savedItemFrameSearchText = "";
+        public String savedCreativeMenuText = "";
+
+        // Management
+        public boolean isIncludingHotbar = true;
+        public boolean isBulkTrading = false;
+        public boolean isBulkCrafting = false;
+        public boolean isConstantQuickMoving = false;
+        public FilteringMode cachedFilteringMode = FilteringMode.NONE;
+
+        // Other
+        public List<String> blacklistedServers = new ArrayList<>();
         public String[] bannedServers = new String[]{
                 "hypixel"
         };
+        public Map<String, Long> levelPlaytimes = new HashMap<>();
     }
 
     public static class ClientOptionsHandler extends ModBaseOptionsHandler<ModClientOptions> {

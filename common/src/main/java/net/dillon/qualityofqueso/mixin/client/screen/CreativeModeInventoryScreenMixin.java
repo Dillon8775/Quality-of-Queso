@@ -57,7 +57,7 @@ public abstract class CreativeModeInventoryScreenMixin extends AbstractContainer
     @Override
     public void onClose() {
         if (this.searchBox != null) {
-            updateClient(client -> client.searching().savedCreativeMenuText = this.searchBox.getValue());
+            updateClient(client -> client.mutable().savedCreativeMenuText = this.searchBox.getValue());
         }
         super.onClose();
     }
@@ -79,7 +79,7 @@ public abstract class CreativeModeInventoryScreenMixin extends AbstractContainer
             return;
         }
 
-        this.searchBox.setValue(client().searching().savedCreativeMenuText);
+        this.searchBox.setValue(client().mutable().savedCreativeMenuText);
         this.refreshSearchResults();
     }
 

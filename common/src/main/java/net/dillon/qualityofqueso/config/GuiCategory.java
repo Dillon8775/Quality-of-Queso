@@ -171,7 +171,11 @@ public class GuiCategory {
                                 .option(
                                         Option.<Boolean>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.no_recipe_book_shift"))
-                                                .description(OptionDescription.of(Component.translatable("qualityofqueso.options.no_recipe_book_shift.description")))
+                                                .description(value -> OptionDescription.createBuilder()
+                                                        .text(Component.translatable("qualityofqueso.options.no_recipe_book_shift.description"))
+                                                        .customImage(yaclImage(configImagesPath("no_recipe_book_shift_" + (value ? "on" : "off")), 150))
+                                                        .build()
+                                                )
                                                 .binding(false, () -> client().gui().noRecipeBookShift, v -> client().gui().noRecipeBookShift = v)
                                                 .controller(TickBoxControllerBuilder::create)
                                                 .build()

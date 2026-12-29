@@ -239,7 +239,7 @@ public class ExtractingEvents extends ManagementEvents {
                     alreadyExcluded = true;
                 }
                 // Otherwise, gray out slots that don't match the search
-                else if (!client().management().isIncludingHotbar
+                else if (!client().mutable().isIncludingHotbar
                         && (isInventoryScreen() ? isInventoryHotbarSlot(true, slot.index) : isHotbarSlot(holder().menu().slots.size(), slot.index))
                         && (client().management().transferring.enabled() || client().management().scrollMoving)) {
                     if (shouldGrayout(slot)) {

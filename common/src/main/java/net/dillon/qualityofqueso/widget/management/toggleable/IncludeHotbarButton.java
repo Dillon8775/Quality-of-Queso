@@ -16,14 +16,14 @@ public class IncludeHotbarButton extends ToggleableButton {
 
     public IncludeHotbarButton(ManagementParams params) {
         super(params, b -> {
-            updateClient(client -> client.management().isIncludingHotbar = !client.management().isIncludingHotbar);
+            updateClient(client -> client.mutable().isIncludingHotbar = !client.mutable().isIncludingHotbar);
             sendClientPreferencesToServer();
         });
     }
 
     @Override
     protected boolean toggle() {
-        return client().management().isIncludingHotbar;
+        return client().mutable().isIncludingHotbar;
     }
 
     @Override
