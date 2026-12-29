@@ -17,7 +17,6 @@ import java.util.function.Function;
 
 import static net.dillon.dillonlib.task.ClientTasks.getLocalPlayer;
 import static net.dillon.qualityofqueso.helper.ModHelper.modEnabled;
-import static net.dillon.qualityofqueso.sound.ModSoundEvents.getSoundFromRegistration;
 import static net.dillon.qualityofqueso.util.CustomItemGroup.filePath;
 
 /**
@@ -72,7 +71,7 @@ public class QuesoCustomItemGroupsCommand {
                         .withStyle(ChatFormatting.RED)
         );
 
-        ClientTasks.playLocalSoundToLocalPlayer(getSoundFromRegistration(OtherSoundEvents.FILE_OPENED.sound()), 0.2F, 1.0F);
+        ClientTasks.playLocalSoundToLocalPlayer(OtherSoundEvents.FILE_OPENED.sound(), 0.2F, 1.0F);
     }
 
     /**

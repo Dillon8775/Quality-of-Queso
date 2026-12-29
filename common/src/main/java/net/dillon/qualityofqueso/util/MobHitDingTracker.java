@@ -12,7 +12,6 @@ import java.util.Iterator;
 import java.util.Map;
 
 import static net.dillon.dillonlib.task.ClientTasks.isCurrentLevelNull;
-import static net.dillon.qualityofqueso.sound.ModSoundEvents.getSoundFromRegistration;
 
 /**
  * Tracks the mob hit ding, to play the correct sound upon hitting an entity.
@@ -59,12 +58,12 @@ public class MobHitDingTracker {
 
             boolean isPlayer = pendingHit.wasPlayer() || entity instanceof Player;
             if (!isPlayer) {
-                SoundBuilder.create(getSoundFromRegistration(OtherSoundEvents.MOB_HIT.sound()))
+                SoundBuilder.create(OtherSoundEvents.MOB_HIT.sound())
                         .volume(0.18F)
                         .buildAndPlay();
             }
             if (deadOrRemoved) {
-                SoundBuilder.create(getSoundFromRegistration(OtherSoundEvents.ENTITY_KILLED.sound()))
+                SoundBuilder.create(OtherSoundEvents.ENTITY_KILLED.sound())
                         .volume(0.32F)
                         .buildAndPlay();
             } else if (isPlayer && currentTime < pendingHit.expireAtGameTime()) {

@@ -1,13 +1,11 @@
 package net.dillon.qualityofqueso.main;
 
-import net.blay09.mods.balm.core.BalmRegistrars;
 import net.dillon.dillonlib.command.ReloadClientConfigCommand;
 import net.dillon.dillonlib.task.CommonTasks;
 import net.dillon.dillonlib.util.BaseOptions;
 import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.hud.counter.ItemTracker;
 import net.dillon.qualityofqueso.option.*;
-import net.dillon.qualityofqueso.sound.ModSoundEvents;
 import net.dillon.qualityofqueso.util.CustomItemGroup;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -29,9 +27,7 @@ public class ClientMain {
     /**
      * Initializes the client of the mod.
      */
-    protected static void cInitialize(BalmRegistrars registrars) {
-        ModSoundEvents.registerClientSounds(registrars);
-
+    protected static void cInitialize() {
         loadClientConfigs();
 
         CustomItemGroup.registerCustomItemGroups();

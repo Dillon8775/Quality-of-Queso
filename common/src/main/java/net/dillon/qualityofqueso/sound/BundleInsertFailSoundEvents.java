@@ -1,6 +1,5 @@
 package net.dillon.qualityofqueso.sound;
 
-import net.blay09.mods.balm.core.BalmHolderRegistration;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 
@@ -13,13 +12,13 @@ public enum BundleInsertFailSoundEvents {
     SORT_REJECTED(ModSoundEvents.BundleInsertFail.SORT_REJECTED),
     DROP_REJECTED(ModSoundEvents.BundleInsertFail.DROP_REJECTED);
 
-    private final BalmHolderRegistration<SoundEvent> sound;
+    private final SoundEvent sound;
 
-    BundleInsertFailSoundEvents(final BalmHolderRegistration<SoundEvent> sound) {
+    BundleInsertFailSoundEvents(final SoundEvent sound) {
         this.sound = sound;
     }
 
-    public BalmHolderRegistration<SoundEvent> sound() {
+    public SoundEvent sound() {
         return this.sound;
     }
 }
