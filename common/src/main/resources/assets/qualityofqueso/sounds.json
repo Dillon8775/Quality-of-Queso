@@ -1,18 +1,12 @@
 {
   "qualityofqueso.slot_locked": {
     "sounds": [
-      {
-        "name": "qualityofqueso:slot_locked",
-        "type": "event"
-      }
+      "qualityofqueso:slot_locked"
     ]
   },
   "qualityofqueso.slot_unlocked": {
     "sounds": [
-      {
-        "name": "qualityofqueso:slot_unlocked",
-        "type": "event"
-      }
+      "qualityofqueso:slot_unlocked"
     ]
   },
   "qualityofqueso.bundle_insert": {

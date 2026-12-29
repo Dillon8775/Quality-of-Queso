@@ -35,6 +35,7 @@ import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
  * Handles transferring/basic management related things.
  */
 public class TransferEvents extends ManagementEvents {
+    private static final int MERCHANT_RESULT_SLOT = 2;
 
     public TransferEvents(QuesoScreenHolder screen) {
         super(screen);
@@ -300,6 +301,10 @@ public class TransferEvents extends ManagementEvents {
             return moveSingleCraftingResult(hoveredSlot);
         }
 
+        if (hoveredSlot.index == MERCHANT_RESULT_SLOT && isMerchantScreen()) {
+            return moveSingleTradeResult(hoveredSlot);
+        }
+
         boolean toContainer = scrollY > 0;
         boolean toInventory = !toContainer;
         int totalSlots = getTotalSlots();
@@ -558,6 +563,70 @@ public class TransferEvents extends ManagementEvents {
     }
 
     /**
+     * Performs exactly one trade and moves the result into the player's inventory.
+     *
+     * <p>The result slot never accepts items back, and clicking it again would trade again,
+     * so nothing is picked up unless the entire result fits.</p>
+     */
+    private boolean moveSingleTradeResult(Slot resultSlot) {
+        LocalPlayer player = getLocalPlayer();
+        if (player == null || !resultSlot.hasItem() || !getCursorStack().isEmpty()) {
+            return false;
+        }
+
+        ItemStack result = resultSlot.getItem().copy();
+        List<Slot> matchingSlots = new ArrayList<>();
+        List<Slot> emptySlots = new ArrayList<>();
+        int room = 0;
+
+        for (int i = MERCHANT_RESULT_SLOT + 1; i < getTotalSlots(); i++) {
+            Slot slot = holder().menu().getSlot(i);
+            if (!slot.mayPlace(result)) {
+                continue;
+            }
+
+            if (!slot.hasItem()) {
+                emptySlots.add(slot);
+                room += slot.getMaxStackSize(result);
+            } else if (ItemStack.isSameItemSameComponents(slot.getItem(), result)) {
+                int slotRoom = slot.getMaxStackSize(result) - slot.getItem().getCount();
+                if (slotRoom > 0) {
+                    matchingSlots.add(slot);
+                    room += slotRoom;
+                }
+            }
+        }
+
+        if (room < result.getCount()) {
+            return false;
+        }
+
+        // Fill from the end of the hotbar like vanilla, unless perpendicular quick moving is enabled
+        if (!DedicatedServerStorage.PERPENDICULAR_QUICK_MOVING.get(player.getUUID())) {
+            Collections.reverse(matchingSlots);
+            Collections.reverse(emptySlots);
+        }
+
+        // Take the result of one trade (vanilla handles the payment)
+        performClickSlot(holder().screen(), resultSlot.index, 0, ContainerInput.PICKUP);
+        if (getCursorStack().isEmpty()) {
+            return false;
+        }
+
+        // Existing stacks first, then empty slots
+        List<Slot> targets = new ArrayList<>(matchingSlots);
+        targets.addAll(emptySlots);
+        for (Slot target : targets) {
+            if (getCursorStack().isEmpty()) {
+                break;
+            }
+            performClickSlot(holder().screen(), target.index, 0, ContainerInput.PICKUP);
+        }
+
+        return true;
+    }
+
+    /**
      * @return the container/player boundary index used for single-item moving.
      */
     private int getContainerBoundaryForSingleMove() {
@@ -607,6 +676,10 @@ public class TransferEvents extends ManagementEvents {
             return false;
         }
         if (!ItemStack.isSameItemSameComponents(sourceSlot.getItem(), targetItem)) {
+            return false;
+        }
+        // Never trade while scrolling over a different slot
+        if (sourceSlot.index == MERCHANT_RESULT_SLOT && isMerchantScreen()) {
             return false;
         }
         if (isExcludedSlot(sourceSlot.index)) {

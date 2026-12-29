@@ -58,7 +58,13 @@
 
 <hr>
 
-<h3>Sound Simplified</h3>
+<h2>Scroll Move Villager Trades</h2>
+
+- You can now use the scroll moving feature to single move a villager trade into your inventory.
+
+<hr>
+
+<h3>Sounds Simplified</h3>
 
 - All Quality of Queso sounds have been simplified to not use subtitles and only play their respective sounds. Players who do not have the mod installed on their end will simply not hear the sounds.
 
