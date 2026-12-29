@@ -70,6 +70,7 @@ public class CommonMain {
      */
     private static void registerPackets() {
         Balm.networking().allowClientAndServerOnly(ModConstants.MOD_ID);
+        Balm.networking().defineNetworkVersion(ModConstants.MOD_ID, ModConstants.NETWORK_VERSION);
 
         Balm.networking().registerServerboundPacket(
                 GlowSearchC2SPacket.PACKET_TYPE,

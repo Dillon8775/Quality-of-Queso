@@ -29,6 +29,7 @@ import static net.dillon.qualityofqueso.helper.ModHelper.qoqIdentifier;
 public class ModConstants {
     public static final String MOD_ID = "qualityofqueso";
     // Common constants
+    public static final String NETWORK_VERSION = "1";
     public static final ModInfo MOD_INFO = ModInfo.create(
             MOD_ID,
             "quality-of-queso",
