@@ -10,7 +10,6 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
-import static net.dillon.dillonlib.task.ClientTasks.isCurrentLevelNull;
 import static net.dillon.dillonlib.task.ClientTasks.openScreen;
 import static net.dillon.dillonlib.widespread.DillonsWidgets.createMultiLineText;
 import static net.dillon.dillonlib.widespread.DillonsWidgets.finalizeHeaderAndFooter;
@@ -39,14 +38,14 @@ public class TimeManagementScreen extends DillonLibScreen {
                 ).tooltip(
                         Tooltip.create(Component.translatable("qualityofqueso.menu.visual_time.tooltip"))
                 ).width(defaultButtonWidth()).build(),
-                () -> modEnabled() && mixins().clockManagerMixin && !isCurrentLevelNull()
+                () -> modEnabled() && mixins().clockManagerMixin
         );
 
         AbstractWidget manageCountdowns = createWidget(
-                Button.builder(Component.translatable("qualityofqueso.menu.manage_countdowns"),
-                        button -> openScreen(new ManageCountdownsScreen(this))
+                Button.builder(Component.translatable("qualityofqueso.menu.manage_tickers"),
+                        button -> openScreen(new ManageTickersScreen(this))
                 ).tooltip(
-                        Tooltip.create(Component.translatable("qualityofqueso.menu.manage_countdowns.tooltip"))
+                        Tooltip.create(Component.translatable("qualityofqueso.menu.manage_tickers.tooltip"))
                 ).width(defaultButtonWidth()).build(),
                 ModHelper::modEnabled
         );

@@ -7,7 +7,6 @@ import net.dillon.qualityofqueso.timer.Timer;
 import net.dillon.qualityofqueso.timer.Timers;
 import net.minecraft.network.chat.Component;
 
-import java.util.Objects;
 import java.util.function.Function;
 
 import static net.dillon.qualityofqueso.helper.ModConstants.TIMERS;

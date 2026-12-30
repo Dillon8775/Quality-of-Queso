@@ -8,7 +8,7 @@
   "qualityofqueso.backed_up": "Backed up all Quality of Queso config files.",
   "qualityofqueso.open_config_directory": "Open Config Directory",
   "qualityofqueso.open_screenshots_folder": "Open Screenshots Folder",
-  "qualityofqueso.time_management": "Time Management",
+  "qualityofqueso.time_management": "Open Time Management",
   "qualityofqueso.item_frame_search_gui": "Open Item Frame Search GUI",
   "qualityofqueso.item_frame_search_gui.off": "Item Frame Searching is disabled",
   "qualityofqueso.item_frame_search_gui.disabled": "Unable to Search Item Frames at this moment",
@@ -16,7 +16,7 @@
   "qualityofqueso.title": "Quality of Queso Main Menu",
   "qualityofqueso.title.more": "§6Quality of Queso Resources",
   "qualityofqueso.title.time_management": "Time Management",
-  "qualityofqueso.title.manage_countdowns": "Manage Countdowns",
+  "qualityofqueso.title.manage_tickers": "Alarms, Timers & Stopwatches",
   "qualityofqueso.title.manage_container_data": "Manage Container Data",
 
   "qualityofqueso.header.settings": "§l§nSettings",
@@ -31,8 +31,8 @@
   "qualityofqueso.menu.debug_huds.tooltip": "Display local time, world time, and more...",
   "qualityofqueso.menu.visual_time": "Visual Time...",
   "qualityofqueso.menu.visual_time.tooltip": "Open Visual Time GUI...",
-  "qualityofqueso.menu.manage_countdowns": "Manage Countdowns...",
-  "qualityofqueso.menu.manage_countdowns.tooltip": "Manage your alarms, timers and stopwatches...",
+  "qualityofqueso.menu.manage_tickers": "Alarms, Timers & Stopwatches...",
+  "qualityofqueso.menu.manage_tickers.tooltip": "Manage your alarms, timers and stopwatches...",
   "qualityofqueso.menu.resources": "Resources...",
   "qualityofqueso.menu.resources.tooltip": "Create custom item groups, download resource pack template, and more...",
   "qualityofqueso.menu.resource_pack_template": "Download Resource Pack Template...",
@@ -45,16 +45,6 @@
   "qualityofqueso.menu.report_a_bug.tooltip": "Found a bug? Report it to the mod's GitHub page!",
   "qualityofqueso.menu.learn_more": "Learn more...",
   "qualityofqueso.menu.learn_more.tooltip": "Learn more from the mod's Modrinth page...",
-
-  "qualityofqueso.gui.create_alarm": "Create Alarm",
-  "qualityofqueso.gui.create_timer": "Create Timer",
-  "qualityofqueso.gui.create_stopwatch": "Create Stopwatch",
-
-  "qualityofqueso.gui.add_minute_to_timer": "Add 1min to %s",
-  "qualityofqueso.gui.pause_timer": "Pause %s",
-  "qualityofqueso.gui.pause_timer.game": "Pause %s\n§7§o(already paused from game)",
-  "qualityofqueso.gui.unpause_timer": "Unpause %s",
-  "qualityofqueso.gui.dismiss_timer": "Dismiss %s",
 
   "qualityofqueso.pro_tip_failed": "§oFailed to load pro-tip.",
 
@@ -133,6 +123,16 @@
   "qualityofqueso.timer.triggered_and_dismiss_timer": "%s %s is up! Click here to dismiss.",
   "qualityofqueso.timer.dismiss_timer": "Click here to dismiss %s %s.",
   "qualityofqueso.timer.restart_timer": "Click here to restart %s %s.",
+
+  "qualityofqueso.gui.create_alarm": "Create Alarm",
+  "qualityofqueso.gui.create_timer": "Create Timer",
+  "qualityofqueso.gui.create_stopwatch": "Create Stopwatch",
+
+  "qualityofqueso.gui.add_minute_to_timer": "Add 1min to %s",
+  "qualityofqueso.gui.pause_timer": "Pause %s",
+  "qualityofqueso.gui.pause_timer.game": "Pause %s\n§7§o(already paused from game)",
+  "qualityofqueso.gui.unpause_timer": "Unpause %s",
+  "qualityofqueso.gui.dismiss_timer": "Dismiss %s",
 
   "qualityofqueso.gui.visual_time.description": "Override the client time as a visual effect...\n\nThis does not change the actual time in your world or server...\n\nIt's only a §ovisual.",
   "qualityofqueso.options.override_client_time": "Override Client-Time",

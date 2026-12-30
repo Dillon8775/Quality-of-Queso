@@ -17,7 +17,6 @@ import net.minecraft.world.level.Level;
 import static net.dillon.dillonlib.client.component.builder.GridBuilder.createColumn;
 import static net.dillon.dillonlib.client.component.builder.GridBuilder.createRow;
 import static net.dillon.dillonlib.task.ClientTasks.isCurrentLevelNull;
-import static net.dillon.dillonlib.task.ClientTasks.openScreen;
 import static net.dillon.dillonlib.widespread.DillonsWidgets.createMultiLineText;
 import static net.dillon.dillonlib.widespread.DillonsWidgets.createOption;
 import static net.dillon.qualityofqueso.helper.GuiHelper.drawVisualTimeClock;

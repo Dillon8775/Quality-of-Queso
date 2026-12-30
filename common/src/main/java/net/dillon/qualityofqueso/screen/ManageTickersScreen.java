@@ -25,12 +25,12 @@ import static net.dillon.qualityofqueso.helper.ModConstants.*;
 /**
  * Manages all your alarms, timers and stopwatches.
  */
-public class ManageCountdownsScreen extends DillonLibMenuScreen {
+public class ManageTickersScreen extends DillonLibMenuScreen {
     private final List<TimerButton> timerButtons = new ArrayList<>();
     private boolean refreshList;
 
-    public ManageCountdownsScreen(Screen lastScreen) {
-        super(lastScreen, Component.translatable("qualityofqueso.title.manage_countdowns"));
+    public ManageTickersScreen(Screen lastScreen) {
+        super(lastScreen, Component.translatable("qualityofqueso.title.manage_tickers"));
     }
 
     /**

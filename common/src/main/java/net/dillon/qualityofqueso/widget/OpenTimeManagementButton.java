@@ -2,7 +2,6 @@ package net.dillon.qualityofqueso.widget;
 
 import net.dillon.dillonlib.widespread.DillonsTexts;
 import net.dillon.qualityofqueso.screen.TimeManagementScreen;
-import net.dillon.qualityofqueso.screen.VisualTimeScreen;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.Tooltip;

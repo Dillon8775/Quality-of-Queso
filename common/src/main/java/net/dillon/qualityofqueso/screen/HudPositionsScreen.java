@@ -20,7 +20,6 @@ import net.minecraft.network.chat.Component;
 import static net.dillon.dillonlib.client.component.builder.GridBuilder.createColumn;
 import static net.dillon.dillonlib.client.component.builder.GridBuilder.createRow;
 import static net.dillon.dillonlib.task.ClientTasks.isCurrentLevelNull;
-import static net.dillon.dillonlib.task.ClientTasks.openScreen;
 import static net.dillon.dillonlib.widespread.DillonsWidgets.*;
 import static net.dillon.qualityofqueso.helper.GuiHelper.drawVisualTimeClock;
 import static net.dillon.qualityofqueso.helper.GuiHelper.getArmorHotbarTexture;
