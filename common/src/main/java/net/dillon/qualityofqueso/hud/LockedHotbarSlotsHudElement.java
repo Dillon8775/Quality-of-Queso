@@ -11,7 +11,8 @@ import static net.dillon.dillonlib.task.ClientTasks.getGuiWidth;
 import static net.dillon.qualityofqueso.helper.GuiHelper.isPositioningElements;
 import static net.dillon.qualityofqueso.helper.ModConstants.LOCKED_SLOT_TEXTURE;
 import static net.dillon.qualityofqueso.helper.ModHelper.qoqIdentifier;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.hud;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.lockedSlots;
 
 /**
  * Holds {@code Locked Hotbar Slots} to extract.
@@ -23,7 +24,7 @@ public class LockedHotbarSlotsHudElement extends ModHudElement {
      */
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics) {
-        if (!isPositioningElements() && (!client().lockedSlots().lockedSlots || !client().lockedSlots().showLock.inHud() || minecraft.player == null)) {
+        if (!isPositioningElements() && (!lockedSlots().lockedSlots || !lockedSlots().showLock.inHud() || minecraft.player == null)) {
             return;
         }
 
@@ -36,7 +37,7 @@ public class LockedHotbarSlotsHudElement extends ModHudElement {
         for (int slot = 0; slot < 9; slot++) {
             if (!lockedPlayerSlots.contains(slot)) {
                 if (positioningElements) {
-                    this.renderWarningIndicator(graphics, slot, 0, null, client().hud().otherElementsY);
+                    this.renderWarningIndicator(graphics, slot, 0, null, hud().otherElementsY);
                 }
                 continue;
             }
@@ -49,7 +50,7 @@ public class LockedHotbarSlotsHudElement extends ModHudElement {
                     graphics,
                     qoqIdentifier(LOCKED_SLOT_TEXTURE),
                     getGuiWidth(graphics) - 91 + (slot * 20),
-                    (getGuiHeight(graphics) + 11) + client().hud().otherElementsY,
+                    (getGuiHeight(graphics) + 11) + hud().otherElementsY,
                     10,
                     10
             ).buildAndBlit(true);

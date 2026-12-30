@@ -28,7 +28,7 @@ import java.util.List;
 import static net.dillon.dillonlib.task.ClientTasks.getScreen;
 import static net.dillon.qualityofqueso.helper.MethodHelper.getRecipeBookComponent;
 import static net.dillon.qualityofqueso.helper.ModHelper.modEnabled;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 
 @Mixin(RecipeButton.class)
 public abstract class RecipeButtonMixin extends AbstractWidget {
@@ -48,7 +48,7 @@ public abstract class RecipeButtonMixin extends AbstractWidget {
      */
     @ModifyExpressionValue(method = "extractContents", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/recipebook/RecipeButton;isHighlighted()Z"))
     private boolean highlightNavigatorRecipe(boolean original) {
-        if (!client().gui().recipeNavigator) {
+        if (!gui().recipeNavigator) {
             return original;
         }
 
@@ -61,7 +61,7 @@ public abstract class RecipeButtonMixin extends AbstractWidget {
     @ModifyExpressionValue(method = {"getCurrentRecipe", "getDisplayStack"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/recipebook/SlotSelectTime;currentIndex()I"))
     private int displayNavigatorRecipe(int original) {
         RecipeNavigator navigator = this.getNavigator();
-        if (!client().gui().recipeNavigator || navigator == null) {
+        if (!gui().recipeNavigator || navigator == null) {
             return original;
         }
 
@@ -100,8 +100,8 @@ public abstract class RecipeButtonMixin extends AbstractWidget {
     private void extractSelectedRecipe(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         if (!modEnabled()
                 || !(getScreen() instanceof AbstractRecipeBookScreen<?> recipeBookScreen)
-                || !client().mutable().isBulkCrafting
-                || client().display().hideBulkCraft
+                || !mutable().isBulkCrafting
+                || display().hideBulkCraft
         ) {
             return;
         }
@@ -121,8 +121,8 @@ public abstract class RecipeButtonMixin extends AbstractWidget {
         if (this.isHovered()
                 && !this.isOnlyOption()
                 && modEnabled()
-                && client().gui().recipeNavigator
-                && client().gui().enhancedCursor
+                && gui().recipeNavigator
+                && gui().enhancedCursor
                 && getScreen() instanceof AbstractRecipeBookScreen<?>
         ) {
             // Draw scrolling cursor for recipe navigator, only if there are variants to scroll through

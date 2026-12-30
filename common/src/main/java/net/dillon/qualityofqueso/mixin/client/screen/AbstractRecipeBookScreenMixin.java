@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import static net.dillon.qualityofqueso.helper.ModHelper.modEnabled;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.gui;
 
 @Mixin(AbstractRecipeBookScreen.class)
 public class AbstractRecipeBookScreenMixin<T extends RecipeBookMenu> extends AbstractContainerScreen<T> implements RecipeBookToggleGetter {
@@ -61,7 +61,7 @@ public class AbstractRecipeBookScreenMixin<T extends RecipeBookMenu> extends Abs
      */
     @Inject(method = "updateScreenPositions", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;updateScreenPositions()V"))
     private void stopRecipeBookShift(CallbackInfo ci) {
-        if (!client().gui().noRecipeBookShift) {
+        if (!gui().noRecipeBookShift) {
             return;
         }
 

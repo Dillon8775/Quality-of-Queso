@@ -31,7 +31,7 @@ import static net.dillon.qualityofqueso.helper.GuiHelper.*;
 import static net.dillon.qualityofqueso.helper.ManagementHelper.*;
 import static net.dillon.qualityofqueso.helper.ModConstants.MOVE_AMOUNT;
 import static net.dillon.qualityofqueso.helper.ModKeyMappingHelper.*;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 import static net.dillon.qualityofqueso.util.data.EnchantingHelper.isEnchantmentInGroup;
 
 /**
@@ -147,7 +147,7 @@ public class TooltipEvents extends ManagementEvents {
 
         // The boolean expression to modify tooltips based on the conditions above
         // We can modify tooltips if we are attempting to drop one, or if we have a shortcut key down and one of the buttons are hovered/the hovered slot has an item (for quick dropping)
-        boolean modifyTooltips = client().management().scrollMoving
+        boolean modifyTooltips = management().scrollMoving
                 &&
                 (droppingOne
                         || (hasKeyDown && (buttonHovered || hoveredSlotHasItem))
@@ -201,7 +201,7 @@ public class TooltipEvents extends ManagementEvents {
             // Create temp boolean to determine if we can continue adding tooltips after the fact, if the hovered item is found in the container (for quick dropping only)
             boolean skipInstructions = false;
             // Create ignores locked slots variable
-            Component ignoresLockedSlots = Component.translatable("qualityofqueso.gui.move_amount.ignores_locked_slot").withColor(client().lockedSlots().lockedSlotColor);
+            Component ignoresLockedSlots = Component.translatable("qualityofqueso.gui.move_amount.ignores_locked_slot").withColor(lockedSlots().lockedSlotColor);
 
             // If the quick drop keys are down and the hovered slot has an item, continue through this statement
             if (hasAllQuickDropModifiersDown() && hoveredSlotHasItem(hoveredSlotWidget)) {
@@ -269,7 +269,7 @@ public class TooltipEvents extends ManagementEvents {
             }
 
             // Add those helper tooltips to the rendered tooltips if we can
-            if (client().general().tooltips.enabled() && !skipInstructions) {
+            if (general().tooltips.enabled() && !skipInstructions) {
                 if (!(hoveredSlotHasItem(hoveredSlotWidget) && (canScrollMoveAndHasScrollModifierDown() && !hasDropOnlyOneItemModifierDown()))) {
                     moveAmountTooltip.add(Component.translatable("qualityofqueso.gui.scroll_to_change_amount"));
                     moveAmountTooltip.add(Component.translatable("qualityofqueso.gui.move_amount.reset"));
@@ -320,7 +320,7 @@ public class TooltipEvents extends ManagementEvents {
 
         // Enchantment helper functionality
         // Goes through all enchantments on an enchanted book and determines what items the enchanted book itself can be applied to
-        if (client().gui().enchantmentHelper && hoveredSlot.getItem().is(Items.ENCHANTED_BOOK)) {
+        if (gui().enchantmentHelper && hoveredSlot.getItem().is(Items.ENCHANTED_BOOK)) {
             ItemEnchantments enchantments = hoveredSlot.getItem().getOrDefault(DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY);
             Set<Component> enchantmentApplicables = new HashSet<>();
 

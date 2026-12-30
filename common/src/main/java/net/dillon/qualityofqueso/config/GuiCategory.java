@@ -20,8 +20,7 @@ import java.util.List;
 import static net.dillon.dillonlib.client.util.YaclUtil.*;
 import static net.dillon.dillonlib.task.ClientTasks.getMinecraft;
 import static net.dillon.qualityofqueso.config.ConfigurationScreen.configImagesPath;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.mixins;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 import static net.dillon.qualityofqueso.util.ModOptionUtil.fabricOption;
 import static net.dillon.qualityofqueso.util.ModOptionUtil.fullKumaKeyMappingAsString;
 
@@ -41,7 +40,7 @@ public class GuiCategory {
                                 .customImage(yaclImage(configImagesPath("durability_value"), 152))
                                 .build()
                 )
-                .binding(true, () -> client().enhancedDurabilityTooltips().showDamageValue, v -> client().enhancedDurabilityTooltips().showDamageValue = v)
+                .binding(true, () -> enhancedDurabilityTooltips().showDamageValue, v -> enhancedDurabilityTooltips().showDamageValue = v)
                 .controller(TickBoxControllerBuilderImpl::new)
                 .available(canUseEnhancedTooltips)
                 .build();
@@ -54,7 +53,7 @@ public class GuiCategory {
                                 .customImage(yaclImage(configImagesPath("durability_percentage"), 104))
                                 .build()
                 )
-                .binding(false, () -> client().enhancedDurabilityTooltips().showPercentage, v -> client().enhancedDurabilityTooltips().showPercentage = v)
+                .binding(false, () -> enhancedDurabilityTooltips().showPercentage, v -> enhancedDurabilityTooltips().showPercentage = v)
                 .controller(TickBoxControllerBuilderImpl::new)
                 .available(canUseEnhancedTooltips)
                 .build();
@@ -67,7 +66,7 @@ public class GuiCategory {
                                 .customImage(yaclImage(configImagesPath("durability_dot"), 102))
                                 .build()
                 )
-                .binding(false, () -> client().enhancedDurabilityTooltips().showDot, v -> client().enhancedDurabilityTooltips().showDot = v)
+                .binding(false, () -> enhancedDurabilityTooltips().showDot, v -> enhancedDurabilityTooltips().showDot = v)
                 .controller(TickBoxControllerBuilderImpl::new)
                 .available(canUseEnhancedTooltips)
                 .build();
@@ -77,8 +76,8 @@ public class GuiCategory {
                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.matching_items_color.description")))
                 .binding(
                         new Color(ModConstants.DEFAULT_MATCHING_ITEMS_COLOR, true),
-                        () -> new Color(client().gui().matchingItemsColor, true),
-                        v -> client().gui().matchingItemsColor = v.getRGB()
+                        () -> new Color(gui().matchingItemsColor, true),
+                        v -> gui().matchingItemsColor = v.getRGB()
                 )
                 .controller(o -> ColorControllerBuilder.create(o)
                         .allowAlpha(true))
@@ -87,7 +86,7 @@ public class GuiCategory {
         Option<Integer> antiRageCooldown = Option.<Integer>createBuilder()
                 .name(Component.translatable("qualityofqueso.options.anti_rage_cooldown"))
                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.anti_rage_cooldown.description")))
-                .binding(10, () -> client().gui().antiRageCooldown, v -> client().gui().antiRageCooldown = v)
+                .binding(10, () -> gui().antiRageCooldown, v -> gui().antiRageCooldown = v)
                 .controller(o -> IntegerSliderControllerBuilder.create(o)
                         .range(0, 10)
                         .step(1)
@@ -104,8 +103,8 @@ public class GuiCategory {
         Option<Boolean> forceAntiRageQuit = Option.<Boolean>createBuilder()
                 .name(Component.translatable("qualityofqueso.options.force_anti_rage_quit"))
                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.force_anti_rage_quit.description")))
-                .binding(false, () -> client().gui().forceAntiRageQuit, v -> {
-                    client().gui().forceAntiRageQuit = v;
+                .binding(false, () -> gui().forceAntiRageQuit, v -> {
+                    gui().forceAntiRageQuit = v;
                     getMinecraft().options.quitShortcuts().set(!v);
                     getMinecraft().options.save();
                 })
@@ -129,7 +128,7 @@ public class GuiCategory {
                                                                 .customImage(yaclImage(configImagesPath("enchantment_helper"), 116))
                                                                 .build()
                                                 )
-                                                .binding(true, () -> client().gui().enchantmentHelper, v -> client().gui().enchantmentHelper = v)
+                                                .binding(true, () -> gui().enchantmentHelper, v -> gui().enchantmentHelper = v)
                                                 .controller(BooleanControllerBuilder::create)
                                                 .build()
                                 )
@@ -137,7 +136,7 @@ public class GuiCategory {
                                         Option.<Boolean>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.enhanced_cursor"))
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.enhanced_cursor.description")))
-                                                .binding(true, () -> client().gui().enhancedCursor, v -> client().gui().enhancedCursor = v)
+                                                .binding(true, () -> gui().enhancedCursor, v -> gui().enhancedCursor = v)
                                                 .controller(BooleanControllerBuilder::create)
                                                 .build()
                                 )
@@ -145,7 +144,7 @@ public class GuiCategory {
                                         Option.<Boolean>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.quick_gui_exit"))
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.quick_gui_exit.description")))
-                                                .binding(true, () -> client().gui().quickGuiExit, v -> client().gui().quickGuiExit = v)
+                                                .binding(true, () -> gui().quickGuiExit, v -> gui().quickGuiExit = v)
                                                 .controller(BooleanControllerBuilder::create)
                                                 .build()
                                 )
@@ -164,7 +163,7 @@ public class GuiCategory {
                                                                 .customImage(yaclGif("https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/recipe_navigator.gif?raw=true", "recipe_navigator", 150))
                                                                 .build()
                                                 )
-                                                .binding(true, () -> client().gui().recipeNavigator, v -> client().gui().recipeNavigator = v)
+                                                .binding(true, () -> gui().recipeNavigator, v -> gui().recipeNavigator = v)
                                                 .controller(BooleanControllerBuilder::create)
                                                 .build()
                                 )
@@ -176,7 +175,7 @@ public class GuiCategory {
                                                         .customImage(yaclImage(configImagesPath("no_recipe_book_shift_" + (value ? "on" : "off")), 150))
                                                         .build()
                                                 )
-                                                .binding(false, () -> client().gui().noRecipeBookShift, v -> client().gui().noRecipeBookShift = v)
+                                                .binding(false, () -> gui().noRecipeBookShift, v -> gui().noRecipeBookShift = v)
                                                 .controller(TickBoxControllerBuilder::create)
                                                 .build()
                                 )
@@ -184,7 +183,7 @@ public class GuiCategory {
                                         Option.<Boolean>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.auto_close_recipe_book"))
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.auto_close_recipe_book.description")))
-                                                .binding(false, () -> client().gui().autoCloseRecipeBook, v -> client().gui().autoCloseRecipeBook = v)
+                                                .binding(false, () -> gui().autoCloseRecipeBook, v -> gui().autoCloseRecipeBook = v)
                                                 .controller(TickBoxControllerBuilder::create)
                                                 .build()
                                 )
@@ -207,7 +206,7 @@ public class GuiCategory {
                                                                 .customImage(yaclImage(configImagesPath("highlight_matching_items"), 117))
                                                                 .build()
                                                 )
-                                                .binding(true, () -> client().gui().highlightMatchingItems, v -> client().gui().highlightMatchingItems = v)
+                                                .binding(true, () -> gui().highlightMatchingItems, v -> gui().highlightMatchingItems = v)
                                                 .controller(TickBoxControllerBuilder::create)
                                                 .addListener((controller, event) ->
                                                         setOptionAvailable(
@@ -231,7 +230,7 @@ public class GuiCategory {
                                         Option.<Boolean>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.anti_rage_quit"))
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.anti_rage_quit.description")))
-                                                .binding(false, () -> client().gui().antiRageQuit, v -> client().gui().antiRageQuit = v)
+                                                .binding(false, () -> gui().antiRageQuit, v -> gui().antiRageQuit = v)
                                                 .controller(BooleanControllerBuilder::create)
                                                 .addListener((controller, event) ->
                                                         setOptionsAvailable(
@@ -262,7 +261,7 @@ public class GuiCategory {
                                         Option.<Boolean>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.enhanced_durability_tooltips"))
                                                 .description(OptionDescription.of(fabricOption(Component.translatable("qualityofqueso.options.enhanced_durability_tooltips.description"))))
-                                                .binding(true, () -> client().enhancedDurabilityTooltips().enableEnhancedDurabilityTooltips, v -> client().enhancedDurabilityTooltips().enableEnhancedDurabilityTooltips = v)
+                                                .binding(true, () -> enhancedDurabilityTooltips().enableEnhancedDurabilityTooltips, v -> enhancedDurabilityTooltips().enableEnhancedDurabilityTooltips = v)
                                                 .controller(BooleanControllerBuilder::create)
                                                 .addListener((controller, event) ->
                                                         setOptionsAvailable(

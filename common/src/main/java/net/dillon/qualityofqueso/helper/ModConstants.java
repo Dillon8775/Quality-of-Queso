@@ -153,6 +153,8 @@ public class ModConstants {
     public static final Identifier CHEESE_WHEEL_TEXTURE = qoqIdentifier("widget/logo");
     public static final Identifier ENABLED_TEXTURE = qoqIdentifier("widget/enabled");
     public static final Identifier DISABLED_TEXTURE = qoqIdentifier("widget/disabled");
+    public static final Identifier PAUSE_TEXTURE = qoqIdentifier("widget/pause");
+    public static final Identifier ADD_TEXTURE = qoqIdentifier("widget/add");
     public static final Identifier OPEN_SCREENSHOTS_DIRECTORY = qoqIdentifier("widget/screenshots");
     public static final Identifier OPEN_WORLD_DIRECTORY = qoqIdentifier("widget/world_folder");
     public static final Identifier OPEN_CONFIG_DIRECTORY = qoqIdentifier("widget/config_folder");
@@ -208,6 +210,7 @@ public class ModConstants {
     public static final int DEFAULT_MATCHING_ITEMS_COLOR = 1882627894;
     public static final int TAG_COLOR = 0x7FFFFF;
     public static final int ITEM_COLOR = 0x96FFB7;
+    public static final int COPPER_COLOR = 0xE77C56;
     public static final int MATCH_CASE_COLOR = 0xC4FFD7;
     public static final int EXCLUDE_COLOR = 0xFF4242;
 }

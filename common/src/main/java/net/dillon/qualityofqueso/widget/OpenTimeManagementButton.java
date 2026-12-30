@@ -1,6 +1,7 @@
 package net.dillon.qualityofqueso.widget;
 
 import net.dillon.dillonlib.widespread.DillonsTexts;
+import net.dillon.qualityofqueso.screen.TimeManagementScreen;
 import net.dillon.qualityofqueso.screen.VisualTimeScreen;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractButton;
@@ -14,19 +15,19 @@ import static net.dillon.dillonlib.task.ClientTasks.openScreen;
 import static net.dillon.qualityofqueso.helper.GuiHelper.drawVisualTimeClock;
 
 /**
- * A button to open the visual time gui.
+ * A button to open the time management screen.
  */
-public class OpenVisualTimeGuiButton extends AbstractButton {
+public class OpenTimeManagementButton extends AbstractButton {
 
-    public OpenVisualTimeGuiButton() {
+    public OpenTimeManagementButton() {
         super(0, 0, 20, 20, DillonsTexts.BLANK);
-        this.setTooltip(Tooltip.create(Component.translatable("qualityofqueso.visual_time")));
+        this.setTooltip(Tooltip.create(Component.translatable("qualityofqueso.time_management")));
         this.visible = true;
     }
 
     @Override
     public void onPress(InputWithModifiers input) {
-        openScreen(new VisualTimeScreen(getScreen()));
+        openScreen(new TimeManagementScreen(getScreen()));
     }
 
     @Override

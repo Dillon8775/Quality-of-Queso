@@ -9,7 +9,7 @@ import org.jspecify.annotations.Nullable;
 
 import static net.dillon.dillonlib.task.ClientTasks.getLevelKey;
 import static net.dillon.qualityofqueso.helper.ModHelper.modEnabled;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.mutable;
 
 public class PlayTimeDebugEntry extends ModDebugEntry {
 
@@ -25,7 +25,7 @@ public class PlayTimeDebugEntry extends ModDebugEntry {
         }
 
         // Add play time fact
-        long playtimeInSeconds = client().mutable().levelPlaytimes.getOrDefault(getLevelKey(true), 0L);
+        long playtimeInSeconds = mutable().levelPlaytimes.getOrDefault(getLevelKey(true), 0L);
         long playtimeInTicks = new TickValue(playtimeInSeconds).toTicksSeconds();
         displayer.addFactToGroup(
                 DebugGroups.MISC,

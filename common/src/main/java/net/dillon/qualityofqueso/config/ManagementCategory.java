@@ -32,7 +32,7 @@ import java.util.concurrent.CompletableFuture;
 
 import static net.dillon.dillonlib.client.util.YaclUtil.*;
 import static net.dillon.qualityofqueso.config.ConfigurationScreen.configImagesPath;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 import static net.dillon.qualityofqueso.option.CommonOptionInstances.common;
 import static net.dillon.qualityofqueso.util.ModOptionUtil.fullKumaKeyMappingAsString;
 
@@ -49,29 +49,29 @@ public class ManagementCategory {
         Option<DefaultSortingMode> defaultSortingModeOption = Option.<DefaultSortingMode>createBuilder()
                 .name(Component.translatable("qualityofqueso.options.default_sorting_mode"))
                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.default_sorting_mode.description")))
-                .binding(DefaultSortingMode.ALPHABETICALLY, () -> client().sorting().defaultSortingMode, v -> client().sorting().defaultSortingMode = v)
+                .binding(DefaultSortingMode.ALPHABETICALLY, () -> sorting().defaultSortingMode, v -> sorting().defaultSortingMode = v)
                 .controller(o -> EnumControllerBuilder.create(o)
                         .enumClass(DefaultSortingMode.class)
                         .formatValue(v -> Component.literal(v.getSerializedName())))
-                .available(!client().sorting().useGlobalSortingMode)
+                .available(!sorting().useGlobalSortingMode)
                 .build();
 
         Option<GlobalSortingMode> globalSortingModeOption = Option.<GlobalSortingMode>createBuilder()
                 .name(Component.translatable("qualityofqueso.options.global_sorting_mode"))
                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.global_sorting_mode.description")))
-                .binding(GlobalSortingMode.ALPHABETICALLY, () -> client().sorting().globalSortingMode, v -> {
+                .binding(GlobalSortingMode.ALPHABETICALLY, () -> sorting().globalSortingMode, v -> {
                     if (v.equals(GlobalSortingMode.ALPHABETICALLY)) {
-                        client().sorting().currentSortingMode = CurrentSortingMode.ALPHABETICAL;
+                        sorting().currentSortingMode = CurrentSortingMode.ALPHABETICAL;
                     } else if (v.equals(GlobalSortingMode.BY_TAG)) {
-                        client().sorting().currentSortingMode = CurrentSortingMode.TAG;
+                        sorting().currentSortingMode = CurrentSortingMode.TAG;
                     } else if (v.equals(GlobalSortingMode.DESCENDING)) {
-                        client().sorting().currentSortingMode = CurrentSortingMode.COUNT_DESCENDING;
+                        sorting().currentSortingMode = CurrentSortingMode.COUNT_DESCENDING;
                     } else if (v.equals(GlobalSortingMode.ASCENDING)) {
-                        client().sorting().currentSortingMode = CurrentSortingMode.COUNT_ASCENDING;
+                        sorting().currentSortingMode = CurrentSortingMode.COUNT_ASCENDING;
                     } else if (v.equals(GlobalSortingMode.CREATIVE_MENU)) {
-                        client().sorting().currentSortingMode = CurrentSortingMode.CREATIVE_MENU;
+                        sorting().currentSortingMode = CurrentSortingMode.CREATIVE_MENU;
                     }
-                    client().sorting().globalSortingMode = v;
+                    sorting().globalSortingMode = v;
                 })
                 .controller(o -> EnumControllerBuilder.create(o)
                         .enumClass(GlobalSortingMode.class)
@@ -81,7 +81,7 @@ public class ManagementCategory {
         Option<Boolean> useGlobalSortingModeOption = Option.<Boolean>createBuilder()
                 .name(Component.translatable("qualityofqueso.options.use_global_sorting_mode"))
                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.use_global_sorting_mode.description")))
-                .binding(false, () -> client().sorting().useGlobalSortingMode, v -> client().sorting().useGlobalSortingMode = v)
+                .binding(false, () -> sorting().useGlobalSortingMode, v -> sorting().useGlobalSortingMode = v)
                 .controller(TickBoxControllerBuilder::create)
                 .addListener((controller, event) ->
                         setOptionAvailable(
@@ -102,7 +102,7 @@ public class ManagementCategory {
         Option<ShowLock> showLockOption = Option.<ShowLock>createBuilder()
                 .name(Component.translatable("qualityofqueso.options.show_lock"))
                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.show_lock.description")))
-                .binding(ShowLock.SCREEN_ONLY, () -> client().lockedSlots().showLock, v -> client().lockedSlots().showLock = v)
+                .binding(ShowLock.SCREEN_ONLY, () -> lockedSlots().showLock, v -> lockedSlots().showLock = v)
                 .controller(o -> EnumControllerBuilder.create(o)
                         .enumClass(ShowLock.class)
                         .formatValue(v -> Component.literal(v.getSerializedName())))
@@ -111,7 +111,7 @@ public class ManagementCategory {
         Option<Boolean> lockSoundOption = Option.<Boolean>createBuilder()
                 .name(Component.translatable("qualityofqueso.options.lock_sound"))
                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.lock_sound.description")))
-                .binding(true, () -> client().lockedSlots().lockSound, v -> client().lockedSlots().lockSound = v)
+                .binding(true, () -> lockedSlots().lockSound, v -> lockedSlots().lockSound = v)
                 .controller(TickBoxControllerBuilder::create)
                 .build();
 
@@ -120,8 +120,8 @@ public class ManagementCategory {
                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.locked_slots_color.description")))
                 .binding(
                         new Color(ModConstants.DEFAULT_LOCKED_SLOT_COLOR, true),
-                        () -> new Color(client().lockedSlots().lockedSlotColor, true),
-                        v -> client().lockedSlots().lockedSlotColor = v.getRGB()
+                        () -> new Color(lockedSlots().lockedSlotColor, true),
+                        v -> lockedSlots().lockedSlotColor = v.getRGB()
                 )
                 .controller(o -> ColorControllerBuilder.create(o)
                         .allowAlpha(true))
@@ -130,14 +130,14 @@ public class ManagementCategory {
         Option<Boolean> preventDroppingOption = Option.<Boolean>createBuilder()
                 .name(Component.translatable("qualityofqueso.options.prevent_dropping"))
                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.prevent_dropping.description")))
-                .binding(true, () -> client().lockedSlots().preventDropping, v -> client().lockedSlots().preventDropping = v)
+                .binding(true, () -> lockedSlots().preventDropping, v -> lockedSlots().preventDropping = v)
                 .controller(TickBoxControllerBuilder::create)
                 .build();
 
         Option<Boolean> hardLockSlotsOption = Option.<Boolean>createBuilder()
                 .name(Component.translatable("qualityofqueso.options.hard_lock_slots"))
                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.hard_lock_slots.description")))
-                .binding(false, () -> client().lockedSlots().hardLockSlots, v -> client().lockedSlots().hardLockSlots = v)
+                .binding(false, () -> lockedSlots().hardLockSlots, v -> lockedSlots().hardLockSlots = v)
                 .controller(TickBoxControllerBuilder::create)
                 .build();
 
@@ -149,7 +149,7 @@ public class ManagementCategory {
                                 .customImage(yaclGif("https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/inventory_locking.gif?raw=true", "inventory_locking", 150))
                                 .build()
                 )
-                .binding(false, () -> client().display().hideLockInventory, v -> client().display().hideLockInventory = v)
+                .binding(false, () -> display().hideLockInventory, v -> display().hideLockInventory = v)
                 .controller(TickBoxControllerBuilder::create)
                 .build();
 
@@ -161,7 +161,7 @@ public class ManagementCategory {
                                 .customImage(constantQuickMoving())
                                 .build()
                 )
-                .binding(ConstantQuickMoveButton.WHEN_TOGGLED, () -> client().display().constantQuickMoveButton, v -> client().display().constantQuickMoveButton = v)
+                .binding(ConstantQuickMoveButton.WHEN_TOGGLED, () -> display().constantQuickMoveButton, v -> display().constantQuickMoveButton = v)
                 .controller(o -> EnumControllerBuilder.create(o)
                         .enumClass(ConstantQuickMoveButton.class)
                         .formatValue(v -> Component.literal(v.getSerializedName())))
@@ -174,15 +174,15 @@ public class ManagementCategory {
                 .controller(StringControllerBuilder::create)
                 .binding(
                         ModClientOptions.DEFAULT_HORIZONTAL_BUTTON_LAYOUT,
-                        () -> new ArrayList<>(client().management().horizontalButtonLayout),
+                        () -> new ArrayList<>(management().horizontalButtonLayout),
                         v -> {
-                            client().management().horizontalButtonLayout.clear();
-                            client().management().horizontalButtonLayout.addAll(v);
+                            management().horizontalButtonLayout.clear();
+                            management().horizontalButtonLayout.addAll(v);
                         }
                 )
-                .minimumNumberOfEntries(client().management().horizontalButtonLayout.size())
-                .maximumNumberOfEntries(client().management().horizontalButtonLayout.size())
-                .available(client().management().layout.horizontal())
+                .minimumNumberOfEntries(management().horizontalButtonLayout.size())
+                .maximumNumberOfEntries(management().horizontalButtonLayout.size())
+                .available(management().layout.horizontal())
                 .collapsed(true)
                 .build();
 
@@ -193,15 +193,15 @@ public class ManagementCategory {
                 .controller(StringControllerBuilder::create)
                 .binding(
                         ModClientOptions.DEFAULT_VERTICAL_BUTTON_LAYOUT,
-                        () -> new ArrayList<>(client().management().verticalButtonLayout),
+                        () -> new ArrayList<>(management().verticalButtonLayout),
                         v -> {
-                            client().management().verticalButtonLayout.clear();
-                            client().management().verticalButtonLayout.addAll(v);
+                            management().verticalButtonLayout.clear();
+                            management().verticalButtonLayout.addAll(v);
                         }
                 )
-                .minimumNumberOfEntries(client().management().verticalButtonLayout.size())
-                .maximumNumberOfEntries(client().management().verticalButtonLayout.size())
-                .available(!client().management().layout.horizontal())
+                .minimumNumberOfEntries(management().verticalButtonLayout.size())
+                .maximumNumberOfEntries(management().verticalButtonLayout.size())
+                .available(!management().layout.horizontal())
                 .collapsed(true)
                 .build();
 
@@ -226,7 +226,7 @@ public class ManagementCategory {
                                                                 builder.customImage(yaclImage(configImagesPath("layout_vertical"), 135)).build();
                                                     };
                                                 })
-                                                .binding(Layout.HORIZONTAL, () -> client().management().layout, v -> client().management().layout = v)
+                                                .binding(Layout.HORIZONTAL, () -> management().layout, v -> management().layout = v)
                                                 .controller(o -> EnumControllerBuilder.create(o)
                                                         .enumClass(Layout.class)
                                                         .formatValue(v -> Component.literal(v.getSerializedName())))
@@ -250,7 +250,7 @@ public class ManagementCategory {
                                         Option.<Boolean>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.play_sounds"))
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.play_sounds.description")))
-                                                .binding(true, () -> client().management().playSounds, v -> client().management().playSounds = v)
+                                                .binding(true, () -> management().playSounds, v -> management().playSounds = v)
                                                 .controller(TickBoxControllerBuilder::create)
                                                 .build()
                                 )
@@ -261,13 +261,13 @@ public class ManagementCategory {
                                                     var builder = OptionDescription.createBuilder()
                                                             .text(Component.translatable("qualityofqueso.options.touch_and_feel.description"));
 
-                                                    if (client().general().theme.vanilla()) {
+                                                    if (general().theme.vanilla()) {
                                                         return switch (value) {
                                                             case DEFAULT -> builder.customImage(yaclImage(configImagesPath("touch_and_feel_default_vanilla"), 36)).build();
                                                             case WHITE_OUTLINE -> builder.customImage(yaclImage(configImagesPath("touch_and_feel_white_outline_vanilla"), 36)).build();
                                                             case LEGACY -> builder.customImage(yaclImage(configImagesPath("touch_and_feel_legacy_vanilla"), 36)).build();
                                                         };
-                                                    } else if (client().general().theme.dark()) {
+                                                    } else if (general().theme.dark()) {
                                                         return switch (value) {
                                                             case DEFAULT ->
                                                                     builder.customImage(yaclImage(configImagesPath("touch_and_feel_default_dark"), 36)).build();
@@ -280,8 +280,8 @@ public class ManagementCategory {
                                                         return builder.customImage(yaclImage(configImagesPath("touch_and_feel_transparent"), 36)).build();
                                                     }
                                                 })
-                                                .binding(TouchAndFeel.DEFAULT, () -> client().management().touchAndFeel, v -> client().management().touchAndFeel = v)
-                                                .available(client().general().theme != Theme.TRANSPARENT)
+                                                .binding(TouchAndFeel.DEFAULT, () -> management().touchAndFeel, v -> management().touchAndFeel = v)
+                                                .available(general().theme != Theme.TRANSPARENT)
                                                 .controller(o -> EnumControllerBuilder.create(o)
                                                         .enumClass(TouchAndFeel.class)
                                                         .formatValue(v -> Component.literal(v.getSerializedName())))
@@ -304,7 +304,7 @@ public class ManagementCategory {
                                                                 )
                                                         )
                                                 )
-                                                .binding(Transferring.BUTTON_OR_SHORTCUT_KEY, () -> client().management().transferring, v -> client().management().transferring = v)
+                                                .binding(Transferring.BUTTON_OR_SHORTCUT_KEY, () -> management().transferring, v -> management().transferring = v)
                                                 .controller(o -> EnumControllerBuilder.create(o)
                                                         .enumClass(Transferring.class)
                                                         .formatValue(v -> Component.literal(v.getSerializedName())))
@@ -320,7 +320,7 @@ public class ManagementCategory {
                                                                 )
                                                         )
                                                 )
-                                                .binding(Sorting.BUTTON_OR_SHORTCUT_KEY, () -> client().sorting().sorting, v -> client().sorting().sorting = v)
+                                                .binding(Sorting.BUTTON_OR_SHORTCUT_KEY, () -> sorting().sorting, v -> sorting().sorting = v)
                                                 .controller(o -> EnumControllerBuilder.create(o)
                                                         .enumClass(Sorting.class)
                                                         .formatValue(v -> Component.literal(v.getSerializedName())))
@@ -336,7 +336,7 @@ public class ManagementCategory {
                                                                 )
                                                         )
                                                 )
-                                                .binding(QuickDrop.SHORTCUT_KEY_ONLY, () -> client().management().quickDrop, v -> client().management().quickDrop = v)
+                                                .binding(QuickDrop.SHORTCUT_KEY_ONLY, () -> management().quickDrop, v -> management().quickDrop = v)
                                                 .controller(o -> EnumControllerBuilder.create(o)
                                                         .enumClass(QuickDrop.class)
                                                         .formatValue(v -> Component.literal(v.getSerializedName())))
@@ -355,7 +355,7 @@ public class ManagementCategory {
                                                                 .customImage(yaclGif("https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/swapping.gif?raw=true", "swapping", 100))
                                                                 .build()
                                                 )
-                                                .binding(Swapping.OFF, () -> client().management().swapping, v -> client().management().swapping = v)
+                                                .binding(Swapping.OFF, () -> management().swapping, v -> management().swapping = v)
                                                 .controller(o -> EnumControllerBuilder.create(o)
                                                         .enumClass(Swapping.class)
                                                         .formatValue(v -> Component.literal(v.getSerializedName())))
@@ -376,7 +376,7 @@ public class ManagementCategory {
                                                                 .customImage(yaclGif("https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/container_filtering.gif?raw=true", "container_filtering", 150))
                                                                 .build()
                                                 )
-                                                .binding(true, () -> client().management().containerFiltering, v -> client().management().containerFiltering = v)
+                                                .binding(true, () -> management().containerFiltering, v -> management().containerFiltering = v)
                                                 .controller(TickBoxControllerBuilder::create)
                                                 .build()
                                 )
@@ -417,7 +417,7 @@ public class ManagementCategory {
                                                                 .customImage(yaclGif("https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/quick_equip.gif?raw=true", "quick_equip", 150))
                                                                 .build()
                                                 )
-                                                .binding(true, () -> client().management().quickEquip, v -> client().management().quickEquip = v)
+                                                .binding(true, () -> management().quickEquip, v -> management().quickEquip = v)
                                                 .controller(TickBoxControllerBuilder::create)
                                                 .build()
                                 )
@@ -436,7 +436,7 @@ public class ManagementCategory {
                                                                 .customImage(yaclGif("https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/singular_moving.gif?raw=true", "scroll_moving", 100))
                                                                 .build()
                                                 )
-                                                .binding(true, () -> client().management().scrollMoving, v -> client().management().scrollMoving = v)
+                                                .binding(true, () -> management().scrollMoving, v -> management().scrollMoving = v)
                                                 .controller(TickBoxControllerBuilder::create)
                                                 .build()
                                 )
@@ -449,7 +449,7 @@ public class ManagementCategory {
                                                                 .customImage(yaclGif("https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/ctrl_moving.gif?raw=true", "ctrl_moving", 101))
                                                                 .build()
                                                 )
-                                                .binding(true, () -> client().management().ctrlMoving, v -> client().management().ctrlMoving = v)
+                                                .binding(true, () -> management().ctrlMoving, v -> management().ctrlMoving = v)
                                                 .controller(TickBoxControllerBuilder::create)
                                                 .build()
                                 )
@@ -462,7 +462,7 @@ public class ManagementCategory {
                                                                 .customImage(yaclGif("https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/half-_moving.gif?raw=true", "half_moving", 100))
                                                                 .build()
                                                 )
-                                                .binding(true, () -> client().management().halfMoving, v -> client().management().halfMoving = v)
+                                                .binding(true, () -> management().halfMoving, v -> management().halfMoving = v)
                                                 .controller(TickBoxControllerBuilder::create)
                                                 .build()
                                 )
@@ -479,7 +479,7 @@ public class ManagementCategory {
                                                                 .customImage(constantQuickMoving())
                                                                 .build()
                                                 )
-                                                .binding(true, () -> client().management().constantQuickMoving, v -> client().management().constantQuickMoving = v)
+                                                .binding(true, () -> management().constantQuickMoving, v -> management().constantQuickMoving = v)
                                                 .controller(TickBoxControllerBuilder::create)
                                                 .addListener((event, controller) ->
                                                         setOptionAvailable(
@@ -494,7 +494,7 @@ public class ManagementCategory {
                                         Option.<Boolean>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.drag_moving"))
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.drag_moving.description")))
-                                                .binding(true, () -> client().management().dragMoving, v -> client().management().dragMoving = v)
+                                                .binding(true, () -> management().dragMoving, v -> management().dragMoving = v)
                                                 .controller(TickBoxControllerBuilder::create)
                                                 .build()
                                 )
@@ -517,7 +517,7 @@ public class ManagementCategory {
                                                                 .customImage(yaclGif("https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/locked_slots.gif?raw=true", "locked_slots", 100))
                                                                 .build()
                                                 )
-                                                .binding(true, () -> client().lockedSlots().lockedSlots, v -> client().lockedSlots().lockedSlots = v)
+                                                .binding(true, () -> lockedSlots().lockedSlots, v -> lockedSlots().lockedSlots = v)
                                                 .controller(TickBoxControllerBuilder::create)
                                                 .addListener((controller, event) ->
                                                         setOptionsAvailable(
@@ -564,7 +564,7 @@ public class ManagementCategory {
                                                                 .customImage(yaclGif("https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/searching/transportables.gif?raw=true", "transportables", 100))
                                                                 .build()
                                                 )
-                                                .binding(false, () -> client().display().hideSearchTransportables, v -> client().display().hideSearchTransportables = v)
+                                                .binding(false, () -> display().hideSearchTransportables, v -> display().hideSearchTransportables = v)
                                                 .controller(TickBoxControllerBuilder::create)
                                                 .build()
                                 )
@@ -577,7 +577,7 @@ public class ManagementCategory {
                                                                 .customImage(yaclGif("https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/bulk_craft.gif?raw=true", "bulk_craft", 150))
                                                                 .build()
                                                 )
-                                                .binding(false, () -> client().display().hideBulkCraft, v -> client().display().hideBulkCraft = v)
+                                                .binding(false, () -> display().hideBulkCraft, v -> display().hideBulkCraft = v)
                                                 .controller(TickBoxControllerBuilder::create)
                                                 .build()
                                 )
@@ -590,7 +590,7 @@ public class ManagementCategory {
                                                                 .customImage(yaclGif("https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/management/bulk_trade.gif?raw=true", "bulk_trade", 140))
                                                                 .build()
                                                 )
-                                                .binding(false, () -> client().display().hideBulkTrade, v -> client().display().hideBulkTrade = v)
+                                                .binding(false, () -> display().hideBulkTrade, v -> display().hideBulkTrade = v)
                                                 .controller(TickBoxControllerBuilder::create)
                                                 .build()
                                 )
@@ -598,7 +598,7 @@ public class ManagementCategory {
                                         Option.<Boolean>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.safe_bulk"))
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.safe_bulk.description")))
-                                                .binding(true, () -> client().display().safeBulk, v -> client().display().safeBulk = v)
+                                                .binding(true, () -> display().safeBulk, v -> display().safeBulk = v)
                                                 .controller(BooleanControllerBuilder::create)
                                                 .build()
                                 )
@@ -614,7 +614,7 @@ public class ManagementCategory {
                                                                 .customImage(yaclGif("https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/restore_inventory_arrangement.gif?raw=true", "restore_inventory_arrangement", 150))
                                                                 .build()
                                                 )
-                                                .binding(RestoreInventoryArrangementButton.ONE_TIME_USE, () -> client().display().restoreInventoryArrangement, v -> client().display().restoreInventoryArrangement = v)
+                                                .binding(RestoreInventoryArrangementButton.ONE_TIME_USE, () -> display().restoreInventoryArrangement, v -> display().restoreInventoryArrangement = v)
                                                 .controller(o -> EnumControllerBuilder.create(o)
                                                         .enumClass(RestoreInventoryArrangementButton.class)
                                                         .formatValue(v -> Component.literal(v.getSerializedName())))
@@ -627,7 +627,7 @@ public class ManagementCategory {
                                         Option.<IncludeHotbarButton>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.include_hotbar_button"))
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.include_hotbar_button.description")))
-                                                .binding(IncludeHotbarButton.ALWAYS, () -> client().display().displayIncludeHotbar, v -> client().display().displayIncludeHotbar = v)
+                                                .binding(IncludeHotbarButton.ALWAYS, () -> display().displayIncludeHotbar, v -> display().displayIncludeHotbar = v)
                                                 .controller(o -> EnumControllerBuilder.create(o)
                                                         .enumClass(IncludeHotbarButton.class)
                                                         .formatValue(v -> Component.literal(v.getSerializedName())))
@@ -637,7 +637,7 @@ public class ManagementCategory {
                                         Option.<FilteringButton>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.filtering_button"))
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.filtering_button.description")))
-                                                .binding(FilteringButton.ALWAYS, () -> client().display().displayFiltering, v -> client().display().displayFiltering = v)
+                                                .binding(FilteringButton.ALWAYS, () -> display().displayFiltering, v -> display().displayFiltering = v)
                                                 .controller(o -> EnumControllerBuilder.create(o)
                                                         .enumClass(FilteringButton.class)
                                                         .formatValue(v -> Component.literal(v.getSerializedName())))
@@ -653,7 +653,7 @@ public class ManagementCategory {
                                         Option.<Boolean>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.drag_sorting"))
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.drag_sorting.description")))
-                                                .binding(false, () -> client().management().dragSorting, v -> client().management().dragSorting = v)
+                                                .binding(false, () -> management().dragSorting, v -> management().dragSorting = v)
                                                 .controller(TickBoxControllerBuilder::create)
                                                 .build()
                                 )

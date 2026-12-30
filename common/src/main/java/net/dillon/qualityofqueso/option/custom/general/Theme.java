@@ -4,7 +4,7 @@ import com.mojang.serialization.Codec;
 import net.dillon.qualityofqueso.helper.ModConstants;
 import net.minecraft.util.StringRepresentable;
 
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.searching;
 
 public enum Theme implements StringRepresentable {
     VANILLA(ModConstants.VANILLA_SERIALIZED_NAME),
@@ -20,7 +20,7 @@ public enum Theme implements StringRepresentable {
     }
 
     public boolean searchBarTransparent() {
-        return client().searching().searchBarAppearance.transparent() || transparent();
+        return searching().searchBarAppearance.transparent() || transparent();
     }
 
     public boolean vanilla() {

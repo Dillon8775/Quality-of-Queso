@@ -1,6 +1,7 @@
 package net.dillon.qualityofqueso.mixin.client.util;
 
 import net.dillon.qualityofqueso.container.ContainerSyncer;
+import net.dillon.qualityofqueso.container.CopperFilter;
 import net.dillon.qualityofqueso.event.management.LockedSlotEvents;
 import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.hud.counter.ItemTracker;
@@ -48,7 +49,7 @@ import static net.dillon.qualityofqueso.helper.ModHelper.modEnabled;
 import static net.dillon.qualityofqueso.helper.SoundHelper.playBundleInsertSound;
 import static net.dillon.qualityofqueso.helper.SoundHelper.playButtonInactiveSound;
 import static net.dillon.qualityofqueso.hud.ModHudElement.isLockedHotbarSlot;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 
 @Mixin(MultiPlayerGameMode.class)
 public class MultiPlayerGameModeMixin {
@@ -56,6 +57,16 @@ public class MultiPlayerGameModeMixin {
     private ItemStack stackBeforeGuiThrow = ItemStack.EMPTY;
     @Unique
     private int slotBeforeGuiThrow = -1;
+
+    /**
+     * Leaves one item behind when taking stacks out of copper golem filtered containers.
+     */
+    @Inject(method = "handleContainerInput", at = @At("HEAD"), cancellable = true)
+    private void leaveOneInCopperFilteredContainer(int containerId, int slotIndex, int buttonNum, ContainerInput containerInput, Player player, CallbackInfo ci) {
+        if (CopperFilter.handleClick(containerId, slotIndex, buttonNum, containerInput)) {
+            ci.cancel();
+        }
+    }
 
     /**
      * Tracks the item that the player is going to drop {@code from a GUI screen.}
@@ -80,7 +91,7 @@ public class MultiPlayerGameModeMixin {
      */
     @Inject(method = "handleContainerInput", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/ClientPacketListener;send(Lnet/minecraft/network/protocol/Packet;)V"))
     private void onThrowFromGUI(int containerId, int slotIndex, int buttonNum, ContainerInput containerInput, Player player, CallbackInfo ci) {
-        if (!modEnabled() || !client().itemCounter().displayOnThrow || containerInput != ContainerInput.THROW) {
+        if (!modEnabled() || !itemCounter().displayOnThrow || containerInput != ContainerInput.THROW) {
             return;
         }
 
@@ -109,7 +120,7 @@ public class MultiPlayerGameModeMixin {
 
         // Update arrow counter tracker when using a crossbow
         ItemStack stack = localPlayer.getItemInHand(hand);
-        if (client().itemCounter().arrowCounter
+        if (itemCounter().arrowCounter
                 && stack.getItem() instanceof CrossbowItem
                 && CrossbowItem.isCharged(stack)
         ) {
@@ -143,7 +154,7 @@ public class MultiPlayerGameModeMixin {
      */
     @Inject(method = "dropItem", at = @At("HEAD"), cancellable = true)
     private void preventDropFromLockedSlot(LocalPlayer player, boolean all, CallbackInfo ci) {
-        if (!modEnabled() || !client().lockedSlots().lockedSlots || !client().lockedSlots().preventDropping) {
+        if (!modEnabled() || !lockedSlots().lockedSlots || !lockedSlots().preventDropping) {
             return;
         }
 
@@ -158,7 +169,7 @@ public class MultiPlayerGameModeMixin {
      */
     @Inject(method = "dropItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/ClientPacketListener;send(Lnet/minecraft/network/protocol/Packet;)V"), locals = LocalCapture.CAPTURE_FAILHARD)
     private void onThrowFromInGame(LocalPlayer player, boolean all, CallbackInfo ci, ServerboundPlayerActionPacket.Action action, ItemStack itemStack) {
-        if (!modEnabled() || !client().itemCounter().displayOnThrow || !itemStack.isStackable()) {
+        if (!modEnabled() || !itemCounter().displayOnThrow || !itemStack.isStackable()) {
             return;
         }
 
@@ -174,7 +185,7 @@ public class MultiPlayerGameModeMixin {
     }
 
     /**
-     * Filters a container when shift + left clicking on it.
+     * Filters a container when shift + left clicking on it, or copper golem filters a chest when holding a copper ingot.
      */
     @Inject(method = "startDestroyBlock", at = @At("HEAD"), cancellable = true)
     private void filterContainer(BlockPos pos, Direction direction, CallbackInfoReturnable<Boolean> cir) {
@@ -193,14 +204,23 @@ public class MultiPlayerGameModeMixin {
             return;
         }
 
-        boolean tracked = ContainerSyncer.toggleTracked(minecraft.level, pos);
+        // Containers that copper golems don't check are filtered normally instead
+        boolean copperFilter = ContainerSyncer.canCopperFilter(minecraft.level, pos)
+                && (minecraft.player.getMainHandItem().is(Items.COPPER_INGOT) || minecraft.player.getOffhandItem().is(Items.COPPER_INGOT));
+        boolean wasCopperFiltered = ContainerSyncer.isCopperFiltered(minecraft.level, pos);
+        boolean tracked = copperFilter
+                ? ContainerSyncer.toggleCopperFiltered(minecraft.level, pos)
+                : ContainerSyncer.toggleTracked(minecraft.level, pos);
+        boolean copperFiltered = tracked ? copperFilter : wasCopperFiltered;
         boolean isEnderChest = blockEntity instanceof EnderChestBlockEntity;
         boolean isShulkerBox = blockEntity instanceof ShulkerBoxBlockEntity;
         Component container = blockEntity instanceof ShulkerBoxBlockEntity ? Component.translatable("qualityofqueso.gui.shulker_box").withStyle(ChatFormatting.LIGHT_PURPLE)
                 : blockEntity instanceof BarrelBlockEntity ? Component.translatable("qualityofqueso.gui.barrel").withStyle(ChatFormatting.GOLD)
                 : isEnderChest ? Component.translatable("qualityofqueso.gui.ender_chest").withStyle(ChatFormatting.AQUA)
                   : Component.translatable("qualityofqueso.gui.chest").withStyle(ChatFormatting.GOLD);
-        Component filteredContainer = Component.translatable("qualityofqueso.gui.filtered_container").withColor(ModConstants.ITEM_COLOR);
+        Component filteredContainer = copperFiltered
+                ? Component.translatable("qualityofqueso.gui.copper_filtered_container").withColor(ModConstants.COPPER_COLOR)
+                : Component.translatable("qualityofqueso.gui.filtered_container").withColor(ModConstants.ITEM_COLOR);
         Component filtered = Component.translatable("qualityofqueso.gui.filtered").withColor(ModConstants.ITEM_COLOR);
         String message = tracked ? "qualityofqueso.gui.save_filtered_container" : "qualityofqueso.gui.remove_filtered_container";
         if (isEnderChest) {
@@ -277,7 +297,7 @@ public class MultiPlayerGameModeMixin {
      */
     @Unique
     private static boolean shouldCancelForContainerFilter(Minecraft minecraft, BlockPos pos) {
-        if (!modEnabled() || !client().management().containerFiltering || minecraft.player == null || isCurrentLevelNull()
+        if (!modEnabled() || !management().containerFiltering || minecraft.player == null || isCurrentLevelNull()
                 || !minecraft.player.isShiftKeyDown() || isHoldingItem(minecraft.player, DataComponents.TOOL)) {
             return false;
         }

@@ -18,8 +18,7 @@ import java.util.List;
 import static net.dillon.dillonlib.task.ClientTasks.*;
 import static net.dillon.qualityofqueso.helper.ModConstants.MOD_INFO;
 import static net.dillon.qualityofqueso.helper.ModHelper.*;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.updateClient;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 
 /**
  * The client entrypoint for the mod.
@@ -54,12 +53,12 @@ public class ClientMain {
             instances.add(handler);
         }
 
-        if (!(new HashSet<>(client().management().horizontalButtonLayout).containsAll(ModClientOptions.DEFAULT_HORIZONTAL_BUTTON_LAYOUT))) {
+        if (!(new HashSet<>(management().horizontalButtonLayout).containsAll(ModClientOptions.DEFAULT_HORIZONTAL_BUTTON_LAYOUT))) {
             updateClient(client -> client.management().horizontalButtonLayout = ModClientOptions.DEFAULT_HORIZONTAL_BUTTON_LAYOUT);
             ModConstants.LOGGER.warn("Horizontal button layout is missing entries, resetting");
         }
 
-        if (!(new HashSet<>(client().management().verticalButtonLayout).containsAll(ModClientOptions.DEFAULT_VERTICAL_BUTTON_LAYOUT))) {
+        if (!(new HashSet<>(management().verticalButtonLayout).containsAll(ModClientOptions.DEFAULT_VERTICAL_BUTTON_LAYOUT))) {
             updateClient(client -> client.management().verticalButtonLayout = ModClientOptions.DEFAULT_VERTICAL_BUTTON_LAYOUT);
             ModConstants.LOGGER.warn("Vertical button layout is missing entries, resetting");
         }
@@ -92,14 +91,14 @@ public class ClientMain {
      * Calls when a player joins a world.
      */
     public static void playerJoin(Minecraft minecraft) {
-        if (isOnServer() && client().gui().forceAntiRageQuit) {
-            client().gui().antiRageQuit = true;
+        if (isOnServer() && gui().forceAntiRageQuit) {
+            gui().antiRageQuit = true;
             saveAndApplyChanges();
         }
 
         executeIfClientPlayer(localPlayer -> {
-            if (client().misc().serverWarnings && isOnServer()) {
-                for (String server : client().mutable().bannedServers) {
+            if (misc().serverWarnings && isOnServer()) {
+                for (String server : mutable().bannedServers) {
                     String serverIp = getCurrentServerIp(false);
 
                     if (serverIp.contains(server)) {
@@ -138,7 +137,7 @@ public class ClientMain {
             return;
         }
 
-        if (client().misc().serverWarnings && minecraft.player != null) {
+        if (misc().serverWarnings && minecraft.player != null) {
             minecraft.player.sendSystemMessage(Component.translatable("qualityofqueso.gui.mod_not_installed"));
         }
     }

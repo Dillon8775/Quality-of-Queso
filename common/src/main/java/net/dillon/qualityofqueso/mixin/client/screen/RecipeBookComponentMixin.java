@@ -44,7 +44,7 @@ import java.util.stream.IntStream;
 
 import static net.dillon.dillonlib.task.ClientTasks.getScreen;
 import static net.dillon.qualityofqueso.helper.ModHelper.modEnabled;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.gui;
 
 @Mixin(RecipeBookComponent.class)
 public abstract class RecipeBookComponentMixin implements RecipeNavigator {
@@ -156,7 +156,7 @@ public abstract class RecipeBookComponentMixin implements RecipeNavigator {
      */
     @Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
     private void selectClickedRecipe(MouseButtonEvent event, boolean doubleClick, CallbackInfoReturnable<Boolean> cir) {
-        if (!modEnabled() || !client().gui().recipeNavigator || !event.isRightMouse()
+        if (!modEnabled() || !gui().recipeNavigator || !event.isRightMouse()
                 || !this.isNavigatorOpen() || this.minecraft.player.isSpectator()) {
             return;
         }
@@ -253,7 +253,7 @@ public abstract class RecipeBookComponentMixin implements RecipeNavigator {
 
     @Override
     public boolean arrowNavigator(boolean next) {
-        if (!client().gui().recipeNavigator || !this.isNavigatorOpen()) {
+        if (!gui().recipeNavigator || !this.isNavigatorOpen()) {
             return false;
         }
 
@@ -276,7 +276,7 @@ public abstract class RecipeBookComponentMixin implements RecipeNavigator {
 
     @Override
     public boolean isNavigatorHovered() {
-        return modEnabled() && client().gui().recipeNavigator && this.isNavigatorOpen() && this.isMouseOverNavigator(
+        return modEnabled() && gui().recipeNavigator && this.isNavigatorOpen() && this.isMouseOverNavigator(
                 this.minecraft.mouseHandler.getScaledXPos(this.minecraft.getWindow()),
                 this.minecraft.mouseHandler.getScaledYPos(this.minecraft.getWindow())
         );
@@ -284,7 +284,7 @@ public abstract class RecipeBookComponentMixin implements RecipeNavigator {
 
     @Override
     public boolean placeNavigatorRecipe(boolean useMaxItems) {
-        if (!client().gui().recipeNavigator || !this.isNavigatorOpen() || this.minecraft.player.isSpectator()) {
+        if (!gui().recipeNavigator || !this.isNavigatorOpen() || this.minecraft.player.isSpectator()) {
             return false;
         }
 
@@ -303,7 +303,7 @@ public abstract class RecipeBookComponentMixin implements RecipeNavigator {
 
     @Override
     public boolean craftNavigatorRecipe(boolean useMaxItems, boolean bulkCraft, boolean repeat) {
-        if (!client().gui().recipeNavigator || !this.isNavigatorOpen() || this.minecraft.player.isSpectator()) {
+        if (!gui().recipeNavigator || !this.isNavigatorOpen() || this.minecraft.player.isSpectator()) {
             return false;
         }
 
@@ -352,7 +352,7 @@ public abstract class RecipeBookComponentMixin implements RecipeNavigator {
      */
     @ModifyArg(method = "initVisuals", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/recipebook/RecipeBookComponent;setPosition(II)V"), index = 0)
     private int changeRecipeBookTabButtonPosition(int original) {
-        return client().gui().noRecipeBookShift ? original - 77 : original;
+        return gui().noRecipeBookShift ? original - 77 : original;
     }
 
     /**
@@ -375,7 +375,7 @@ public abstract class RecipeBookComponentMixin implements RecipeNavigator {
      */
     @Inject(method = "updateCollections", at = @At("TAIL"))
     private void updateNavigatorRecipes(boolean resetPage, boolean isFiltering, CallbackInfo ci) {
-        if (!client().gui().recipeNavigator) {
+        if (!gui().recipeNavigator) {
             return;
         }
 
@@ -442,7 +442,7 @@ public abstract class RecipeBookComponentMixin implements RecipeNavigator {
             this.navigatorUsingArrowKeys = false;
         }
 
-        if (!client().gui().recipeNavigator || this.navigatorPaused) {
+        if (!gui().recipeNavigator || this.navigatorPaused) {
             return;
         }
 
@@ -542,7 +542,7 @@ public abstract class RecipeBookComponentMixin implements RecipeNavigator {
      */
     @Inject(method = "fillGhostRecipe(Lnet/minecraft/world/item/crafting/display/RecipeDisplay;)V", at = @At("HEAD"), cancellable = true)
     private void ignoreServerGhostRecipe(RecipeDisplay recipe, CallbackInfo ci) {
-        if (modEnabled() && client().gui().recipeNavigator && !this.navigatorFillingGhost && !this.navigatorPaused && this.isNavigatorOpen()) {
+        if (modEnabled() && gui().recipeNavigator && !this.navigatorFillingGhost && !this.navigatorPaused && this.isNavigatorOpen()) {
             ci.cancel();
         }
     }

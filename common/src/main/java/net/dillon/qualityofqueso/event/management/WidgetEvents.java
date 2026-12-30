@@ -24,7 +24,7 @@ import static net.dillon.qualityofqueso.helper.MethodHelper.getTitleLabelY;
 import static net.dillon.qualityofqueso.helper.MethodHelper.getTopPos;
 import static net.dillon.qualityofqueso.helper.ModConstants.*;
 import static net.dillon.qualityofqueso.helper.ModKeyMappingHelper.hasAllQuickDropModifiersDown;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 import static net.dillon.qualityofqueso.option.CommonOptionInstances.common;
 
 /**
@@ -134,13 +134,13 @@ public class WidgetEvents extends ManagementEvents {
         }
 
         // Create the default, horizontal layout
-        AbstractList<AbstractWidget> horizontalLayout = buttonLayoutFromButtonName(client().management().horizontalButtonLayout);
+        AbstractList<AbstractWidget> horizontalLayout = buttonLayoutFromButtonName(management().horizontalButtonLayout);
 
         // Create the vertical layout (up-down, box beside GUI)
-        AbstractList<AbstractWidget> verticalLayout = buttonLayoutFromButtonName(client().management().verticalButtonLayout);
+        AbstractList<AbstractWidget> verticalLayout = buttonLayoutFromButtonName(management().verticalButtonLayout);
 
         // Construct the final layout
-        AbstractList<AbstractWidget> finalLayout = client().management().layout.horizontal() ? horizontalLayout : verticalLayout;
+        AbstractList<AbstractWidget> finalLayout = management().layout.horizontal() ? horizontalLayout : verticalLayout;
         if (isMerchantScreen()) {
             finalLayout = NonNullList.of(null, holder().managementButtons().getBulk());
         }
@@ -299,7 +299,7 @@ public class WidgetEvents extends ManagementEvents {
      * @return if the {@code Transfer Container button} can be {@code initialized}.
      */
     private boolean canInitTransferButton() {
-        return client().management().transferring.buttonOrShortcutKey()
+        return management().transferring.buttonOrShortcutKey()
                 && (isContainerScreen() || isDropperDispenserOrHopperScreen() || isBrewingOrFurnaceScreen());
     }
 
@@ -318,9 +318,9 @@ public class WidgetEvents extends ManagementEvents {
             return false;
         }
 
-        if (isContainerScreen() && client().management().transferring.enabled() || client().management().quickDrop.enabled()) {
-            return client().display().displayIncludeHotbar != net.dillon.qualityofqueso.option.custom.management.display.IncludeHotbarButton.OFF
-                    && (!isInventoryScreen() || !client().display().displayIncludeHotbar.containerScreensOnly());
+        if (isContainerScreen() && management().transferring.enabled() || management().quickDrop.enabled()) {
+            return display().displayIncludeHotbar != net.dillon.qualityofqueso.option.custom.management.display.IncludeHotbarButton.OFF
+                    && (!isInventoryScreen() || !display().displayIncludeHotbar.containerScreensOnly());
         }
 
         return false;
@@ -332,9 +332,9 @@ public class WidgetEvents extends ManagementEvents {
     private boolean canInitFilteringButton() {
         return !isInventoryScreen()
                 && (
-                ContainerSyncer.isTrackedFilteringActive() || !client().display().displayFiltering.filteredContainersOnly()
+                ContainerSyncer.isTrackedFilteringActive() || !display().displayFiltering.filteredContainersOnly()
                         && (
-                        (isContainerScreen() || isDropperDispenserOrHopperScreen()) && client().management().transferring.enabled()
+                        (isContainerScreen() || isDropperDispenserOrHopperScreen()) && management().transferring.enabled()
                 )
         );
     }
@@ -344,21 +344,21 @@ public class WidgetEvents extends ManagementEvents {
      */
     private boolean canInitQuickDropButton() {
         return isValidScreen()
-                && (client().management().quickDrop.buttonOrShortcutKey() || (client().management().quickDrop.enabled() && hasAllQuickDropModifiersDown()));
+                && (management().quickDrop.buttonOrShortcutKey() || (management().quickDrop.enabled() && hasAllQuickDropModifiersDown()));
     }
 
     /**
      * @return if the {@link SwapButton} can be {@code initialized}.
      */
     private boolean canInitSwapButton() {
-        return client().management().swapping.buttonOrShortcutKey() && isContainerScreen();
+        return management().swapping.buttonOrShortcutKey() && isContainerScreen();
     }
 
     /**
      * @return if the {@link SortButton} can be {@code initialized}.
      */
     private boolean canInitSortButton() {
-        return client().sorting().sorting.buttonOrShortcutKey()
+        return sorting().sorting.buttonOrShortcutKey()
                 && (isValidScreen() || isDropperDispenserOrHopperScreen());
     }
 
@@ -366,7 +366,7 @@ public class WidgetEvents extends ManagementEvents {
      * @return if the {@link AlwaysQuickMoveButton} can be {@code initialized}.
      */
     private boolean canInitAlwaysQuickMoveButton() {
-        return client().management().constantQuickMoving && (client().display().constantQuickMoveButton.always() || client().mutable().isConstantQuickMoving)
+        return management().constantQuickMoving && (display().constantQuickMoveButton.always() || mutable().isConstantQuickMoving)
                 && isValidScreenForSingularMoving(true);
     }
 
@@ -382,11 +382,11 @@ public class WidgetEvents extends ManagementEvents {
                 (
                         (holder().searchFields().inventory() != null && !holder().searchFields().inventory().getValue().isEmpty())
                                 || (holder().searchFields().container() != null && !holder().searchFields().container().getValue().isEmpty())
-                ) && !client().display().hideSearchTransportables
+                ) && !display().hideSearchTransportables
                         &&
                         (
-                                (client().searching().containerSearching && isContainerScreen())
-                                        || (client().searching().inventorySearching && isInventoryScreen())
+                                (searching().containerSearching && isContainerScreen())
+                                        || (searching().inventorySearching && isInventoryScreen())
                         )
         ) {
             for (int i = 0; i < searchEvents().getSearchSlotCount(); i++) {
@@ -404,7 +404,7 @@ public class WidgetEvents extends ManagementEvents {
      * @return if the {@link ClearExcludedSlotsButton} can be {@code initialized}.
      */
     private boolean canInitClearExcludedSlotsButton() {
-        return isValidScreen() && client().management().dragSorting && !holder().excludedSlots().isEmpty();
+        return isValidScreen() && management().dragSorting && !holder().excludedSlots().isEmpty();
     }
 
     /**
@@ -412,9 +412,9 @@ public class WidgetEvents extends ManagementEvents {
      */
     private boolean canInitBulkButton() {
         if (isMerchantScreen()) {
-            return !client().display().hideBulkTrade;
+            return !display().hideBulkTrade;
         } else {
-            return !client().display().hideBulkCraft && (isCraftingScreen() || isInventoryScreen());
+            return !display().hideBulkCraft && (isCraftingScreen() || isInventoryScreen());
         }
     }
 
@@ -422,14 +422,14 @@ public class WidgetEvents extends ManagementEvents {
      * @return if the {@link LockInventoryButton} can be {@code initialized}.
      */
     private boolean canInitLockInventoryButton() {
-        return common().inventoryLocking && !client().display().hideLockInventory && isInventoryScreen();
+        return common().inventoryLocking && !display().hideLockInventory && isInventoryScreen();
     }
 
     /**
      * @return if the {@link RestoreInventoryArrangementButton} can be {@code initialized}.
      */
     private boolean canInitRestoreInventoryLayout() {
-        return client().display().restoreInventoryArrangement.allowed();
+        return display().restoreInventoryArrangement.allowed();
     }
 
     /**

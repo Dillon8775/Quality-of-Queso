@@ -10,7 +10,7 @@ import net.minecraft.client.gui.components.debug.DebugScreenEntryStatus;
 import net.minecraft.network.chat.Component;
 
 import static net.dillon.dillonlib.client.util.YaclUtil.*;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.misc;
 
 /**
  * The debug text category for the {@link ConfigurationScreen}.
@@ -21,7 +21,7 @@ public class DebugTextCategory {
         Option<Boolean> msForLocalTime = Option.<Boolean>createBuilder()
                 .name(Component.translatable("qualityofqueso.options.ms_for_local_time"))
                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.ms_for_local_time.description")))
-                .binding(false, () -> client().misc().msForLocalTime, v -> client().misc().msForLocalTime = v)
+                .binding(false, () -> misc().msForLocalTime, v -> misc().msForLocalTime = v)
                 .controller(TickBoxControllerBuilder::create)
                 .build();
 

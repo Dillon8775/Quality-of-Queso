@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 import static net.dillon.dillonlib.task.ClientTasks.getScreen;
 import static net.dillon.qualityofqueso.helper.MethodHelper.getRecipeBookComponent;
 import static net.dillon.qualityofqueso.helper.ModHelper.modEnabled;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.gui;
 
 @Mixin(AbstractWidget.class)
 public abstract class AbstractWidgetMixin {
@@ -30,7 +30,7 @@ public abstract class AbstractWidgetMixin {
         if (!original
                 || !this.isHovered()
                 || !modEnabled()
-                || !client().gui().recipeNavigator
+                || !gui().recipeNavigator
                 || !(getScreen() instanceof RecipeBookToggleGetter screen)
                 || screen.getRecipeBookToggler() != (Object) this) {
             return original;
@@ -45,8 +45,8 @@ public abstract class AbstractWidgetMixin {
     @ModifyArg(method = "handleCursor", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;requestCursor(Lcom/mojang/blaze3d/platform/cursor/CursorType;)V"))
     private CursorType changeToggleButtonCursor(CursorType original) {
         if (!modEnabled()
-                || !client().gui().recipeNavigator
-                || !client().gui().enhancedCursor
+                || !gui().recipeNavigator
+                || !gui().enhancedCursor
                 || !(getScreen() instanceof AbstractRecipeBookScreen<?> recipeBookScreen)
                 || ((RecipeBookToggleGetter) recipeBookScreen).getRecipeBookToggler() != (Object) this
                 || !getRecipeBookComponent(recipeBookScreen).isVisible()) {

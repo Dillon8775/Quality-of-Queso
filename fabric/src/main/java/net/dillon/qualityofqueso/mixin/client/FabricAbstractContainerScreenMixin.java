@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.management;
 
 @Mixin(AbstractContainerScreen.class)
 public class FabricAbstractContainerScreenMixin {
@@ -19,6 +19,6 @@ public class FabricAbstractContainerScreenMixin {
     @Redirect(method = "keyPressed", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/KeyMapping;matches(Lnet/minecraft/client/input/KeyEvent;)Z", ordinal = 2))
     private boolean preventDroppingInFull(KeyMapping original, KeyEvent event) {
         boolean bl = original.matches(event);
-        return client().management().quickDrop.enabled() ? bl && !Minecraft.getInstance().hasShiftDown() : bl;
+        return management().quickDrop.enabled() ? bl && !Minecraft.getInstance().hasShiftDown() : bl;
     }
 }

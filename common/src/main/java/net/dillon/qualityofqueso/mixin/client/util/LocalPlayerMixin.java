@@ -24,7 +24,7 @@ import static net.dillon.qualityofqueso.helper.ModConstants.SHOULD_WARN_OF_ELYTR
 import static net.dillon.qualityofqueso.helper.ModHelper.equipmentSlots;
 import static net.dillon.qualityofqueso.helper.ModHelper.modEnabled;
 import static net.dillon.qualityofqueso.helper.SoundHelper.playDingSound;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 
 @Mixin(LocalPlayer.class)
 public class LocalPlayerMixin extends AbstractClientPlayer {
@@ -62,7 +62,7 @@ public class LocalPlayerMixin extends AbstractClientPlayer {
     @Inject(method = "stopUsingItem", at = @At("HEAD"))
     private void onBowUse(CallbackInfo ci) {
         LocalPlayer player = (LocalPlayer) (Object) this;
-        if (!modEnabled() || player.isCreative() || !player.level().isClientSide() || !client().itemCounter().arrowCounter) {
+        if (!modEnabled() || player.isCreative() || !player.level().isClientSide() || !itemCounter().arrowCounter) {
             return;
         }
 
@@ -93,7 +93,7 @@ public class LocalPlayerMixin extends AbstractClientPlayer {
 
         LocalPlayer player = (LocalPlayer) (Object) this;
 
-        if (client().dingsAndAlarms().armorDing) {
+        if (dingsAndAlarms().armorDing) {
             boolean triggeredNewLowArmor = false;
             for (int i = 0; i < this.playedDing.length; i++) {
                 EquipmentSlot slot = equipmentSlots()[i];
@@ -129,7 +129,7 @@ public class LocalPlayerMixin extends AbstractClientPlayer {
             }
         }
 
-        if (!client().elytraAlarm().elytraAlarm.enabled()) {
+        if (!elytraAlarm().elytraAlarm.enabled()) {
             this.elytraWarningCooldown = 0;
             return;
         }
@@ -152,23 +152,23 @@ public class LocalPlayerMixin extends AbstractClientPlayer {
                 && !player.getAbilities().mayfly
                 && !player.getAbilities().flying
                 && (player.gameMode() == GameType.SURVIVAL || player.gameMode() == GameType.ADVENTURE)
-                && PLAYER_FALL_DISTANCE >= client().elytraAlarm().minElytraAlarmFallDistance;
+                && PLAYER_FALL_DISTANCE >= elytraAlarm().minFallDistance;
 
-        for (String itemName : client().elytraAlarm().elytraAlarmBlacklistedItems) {
+        for (String itemName : elytraAlarm().blacklistedItems) {
             if (isHoldingItem(player, itemName)) {
                 SHOULD_WARN_OF_ELYTRA = false;
                 break;
             }
         }
 
-        if (!SHOULD_WARN_OF_ELYTRA || client().elytraAlarm().elytraAlarm.indicatorOnly()) {
+        if (!SHOULD_WARN_OF_ELYTRA || elytraAlarm().elytraAlarm.indicatorOnly()) {
             this.elytraWarningCooldown = 0;
             return;
         }
 
         if (this.elytraWarningCooldown <= 0) {
             playDingSound();
-            this.elytraWarningCooldown = client().elytraAlarm().elytraAlarmSoundDelayTicks;
+            this.elytraWarningCooldown = elytraAlarm().soundDelayTicks;
             return;
         }
 

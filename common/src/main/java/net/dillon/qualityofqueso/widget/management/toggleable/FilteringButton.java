@@ -15,7 +15,7 @@ import net.minecraft.network.chat.Component;
 
 import static net.dillon.dillonlib.task.ClientTasks.*;
 import static net.dillon.qualityofqueso.helper.ManagementHelper.isDropperDispenserOrHopperScreen;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.mutable;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.updateClient;
 import static net.dillon.qualityofqueso.widget.management.ManagementSprites.managementIdentifier;
 
@@ -35,7 +35,7 @@ public class FilteringButton extends ToggleableButton {
     @Override
     protected boolean toggle() {
         boolean trackedFilteringEnabled = ContainerSyncer.isTrackedFilteringActive();
-        return trackedFilteringEnabled || client().mutable().cachedFilteringMode.matchingOrCurrentStacks();
+        return trackedFilteringEnabled || mutable().cachedFilteringMode.matchingOrCurrentStacks();
     }
 
     @Override
@@ -44,7 +44,7 @@ public class FilteringButton extends ToggleableButton {
 
         boolean trackedFilteringEnabled = ContainerSyncer.isTrackedFilteringActive();
         if (!trackedFilteringEnabled) {
-            enabledSprite = switch (client().mutable().cachedFilteringMode) {
+            enabledSprite = switch (mutable().cachedFilteringMode) {
                 case NONE -> "move_anything";
                 case MATCHING -> "move_matching_items";
                 case CURRENT_STACKS -> "current_stacks";
@@ -67,7 +67,7 @@ public class FilteringButton extends ToggleableButton {
     @Override
     protected Component getDefaultTooltip() {
         Component original;
-        switch (client().mutable().cachedFilteringMode) {
+        switch (mutable().cachedFilteringMode) {
             case MATCHING -> original = Component.translatable("qualityofqueso.gui.move_matching");
             case CURRENT_STACKS -> original = Component.translatable("qualityofqueso.gui.move_current_stacks");
             default -> original = Component.translatable("qualityofqueso.gui.move_anything");
@@ -82,8 +82,14 @@ public class FilteringButton extends ToggleableButton {
             String filterMode = ContainerSyncer.CURRENT_FILTER_MODE == FilteringMode.CURRENT_STACKS
                     ? "qualityofqueso.gui.filter_mode.current_stacks"
                     : "qualityofqueso.gui.filter_mode.default";
+
             return Component.translatable(
                     "qualityofqueso.gui.filtered_mode",
+                    // basic or copper param
+                    ContainerSyncer.isCopperFilteringActive()
+                            ? Component.translatable("qualityofqueso.gui.filtered.copper").withColor(ModConstants.COPPER_COLOR)
+                            : Component.translatable("qualityofqueso.gui.filtered.basic"),
+
                     // filter mode param
                     Component.translatable(filterMode)
                             .copy()

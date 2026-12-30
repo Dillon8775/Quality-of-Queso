@@ -22,7 +22,7 @@ import static net.dillon.dillonlib.widespread.DillonsWidgets.createMultiLineText
 import static net.dillon.dillonlib.widespread.DillonsWidgets.createOption;
 import static net.dillon.qualityofqueso.helper.GuiHelper.drawVisualTimeClock;
 import static net.dillon.qualityofqueso.helper.ModHelper.qoqIdentifier;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.visualTime;
 
 /**
  * A utility screen to change the visual time client-side.
@@ -30,21 +30,14 @@ import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
 public class VisualTimeScreen extends DillonLibScreen {
     private static final int TEXTURE_SIZE = 24;
     private AbstractWidget visualTime, visualTimeSpeed, syncLocalTime;
-    private final Screen parent;
 
-    public VisualTimeScreen(Screen parent) {
-        super(DillonsTexts.BLANK);
-        this.parent = parent;
+    public VisualTimeScreen(Screen lastScreen) {
+        super(lastScreen, DillonsTexts.BLANK);
     }
 
     @Override
     public boolean isPauseScreen() {
         return false;
-    }
-
-    @Override
-    public void onClose() {
-        openScreen(this.parent);
     }
 
     @Override
@@ -65,14 +58,14 @@ public class VisualTimeScreen extends DillonLibScreen {
      * @return if the user can override the client time.
      */
     private boolean canOverrideClientTime() {
-        return client().visualTime().overrideClientTime;
+        return visualTime().overrideClientTime;
     }
 
     /**
      * @return if the user can match with irl time.
      */
     private boolean canMatchWithIrlTime() {
-        return client().visualTime().syncLocalTime;
+        return visualTime().syncLocalTime;
     }
 
     /**
@@ -81,10 +74,10 @@ public class VisualTimeScreen extends DillonLibScreen {
     private AbstractWidget visualTimeButton() {
         return createWidget(
                 createOption(
-                        ListOptions.visualTime(),
+                        ListOptions.vTime(),
                         120
                 ),
-                () -> canOverrideClientTime() && !canMatchWithIrlTime() && client().visualTime().visualTimeSpeed == 0
+                () -> canOverrideClientTime() && !canMatchWithIrlTime() && visualTime().visualTimeSpeed == 0
         );
     }
 
@@ -190,7 +183,7 @@ public class VisualTimeScreen extends DillonLibScreen {
 
         TextureBuilder.create(
                 graphics,
-                Identifier.withDefaultNamespace("textures/block/daylight_detector" + (client().visualTime().syncLocalTime ? "_inverted" : "") + "_top.png"),
+                Identifier.withDefaultNamespace("textures/block/daylight_detector" + (visualTime().syncLocalTime ? "_inverted" : "") + "_top.png"),
                 syncLocalTime.getX() - 48,
                 syncLocalTime.getY() - 2,
                 TEXTURE_SIZE,

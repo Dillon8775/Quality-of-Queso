@@ -13,8 +13,7 @@ import static net.dillon.qualityofqueso.helper.ManagementHelper.*;
 import static net.dillon.qualityofqueso.helper.MethodHelper.*;
 import static net.dillon.qualityofqueso.helper.ModConstants.CURRENT_CONTAINER;
 import static net.dillon.qualityofqueso.helper.ModConstants.SAVED_EXCLUDED_SLOTS;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.updateClient;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 
 /**
  * Handles screen creation, with creating and initializing the correct variables.
@@ -55,7 +54,7 @@ public class ScreenInitializedEvents extends ManagementEvents {
                 ContainerSyncer.IS_TRACKED_CONTAINER = true;
             } else if (ContainerSyncer.consumePendingOpenIsTracked()) { // Next, check if the container is tracked. Then temporarily set "fill what's present" to true, so that filtering works correctly. Once the screen closes, disable "fill what's present"
                 ContainerSyncer.IS_TRACKED_CONTAINER = true;
-                if (client().management().containerFiltering) {
+                if (management().containerFiltering) {
                     updateClient(client -> {
                         if (!client.isFiltering()) {
                             client.mutable().cachedFilteringMode = FilteringMode.MATCHING;
@@ -77,14 +76,14 @@ public class ScreenInitializedEvents extends ManagementEvents {
      * Initializes search fields for the screen.
      */
     private void initializeSearchFields() {
-        if (isContainerScreen() && client().searching().containerSearching) {
+        if (isContainerScreen() && searching().containerSearching) {
             // Initialize the container search field, if it should be initialized
             holder().setContainerSearchField(searchEvents().initializeSearchField(false));
             MethodHelper.addRenderableModWidget(holder().screen(), holder().searchFields().container());
         } else if (isInventoryScreen()) { // Initialize the inventory search field, if it should be initialized
             // Also initialize the "container" variable to the player's inventory, if the container was never initialized from any of the other screens
             holder().setCachedContainer(getLocalPlayer().getInventory());
-            if (client().searching().inventorySearching) {
+            if (searching().inventorySearching) {
                 holder().setInventorySearchField(searchEvents().initializeSearchField(true));
                 MethodHelper.addRenderableModWidget(holder().screen(), holder().searchFields().inventory());
             }

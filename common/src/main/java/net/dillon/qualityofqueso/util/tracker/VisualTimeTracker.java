@@ -5,7 +5,7 @@ import net.minecraft.client.Minecraft;
 import java.time.LocalTime;
 
 import static net.dillon.dillonlib.task.ClientTasks.isCurrentLevelNull;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.visualTime;
 import static net.dillon.qualityofqueso.util.ModOptionUtil.visualTimeStepToTicks;
 
 /**
@@ -21,12 +21,12 @@ public class VisualTimeTracker {
      * @return the visual time to display, {@code client-side.}
      */
     public static long getVisualTime(Minecraft minecraft) {
-        if (client().visualTime().syncLocalTime) {
+        if (visualTime().syncLocalTime) {
             return getIrlVisualTime();
         }
 
-        int configBaseTime = visualTimeStepToTicks(client().visualTime().visualTime);
-        int speed = client().visualTime().visualTimeSpeed;
+        int configBaseTime = visualTimeStepToTicks(visualTime().visualTime);
+        int speed = visualTime().visualTimeSpeed;
 
         if (isCurrentLevelNull()) {
             return configBaseTime;

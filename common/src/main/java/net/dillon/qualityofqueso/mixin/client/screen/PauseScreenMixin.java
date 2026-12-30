@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.gui;
 
 @Mixin(PauseScreen.class)
 public class PauseScreenMixin extends Screen {
@@ -32,11 +32,11 @@ public class PauseScreenMixin extends Screen {
      */
     @ModifyExpressionValue(method = "createPauseMenu", at = @At(value = "NEW", target = "(IILnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/components/Button$OnPress;Lnet/minecraft/client/gui/components/Tooltip;Ljava/util/function/Predicate;)Lnet/minecraft/client/gui/screens/reporting/DraftIconButton;"))
     private DraftIconButton grayoutButton(DraftIconButton button) {
-        if (!client().gui().antiRageQuit) {
+        if (!gui().antiRageQuit) {
             return button;
         }
 
-        int antiRageCooldown = client().gui().antiRageCooldown;
+        int antiRageCooldown = gui().antiRageCooldown;
         if (antiRageCooldown != 0) {
             disconnectButtonCooldown = new TickValue(antiRageCooldown).toTicksSeconds();
         }
@@ -52,7 +52,7 @@ public class PauseScreenMixin extends Screen {
      */
     @Inject(method = "tick", at = @At("TAIL"))
     private void tickDisconnectButtonCooldown(CallbackInfo ci) {
-        if (!client().gui().antiRageQuit || client().gui().antiRageCooldown == 0 || disconnectButtonCooldown == -1 || disconnectButton == null) {
+        if (!gui().antiRageQuit || gui().antiRageCooldown == 0 || disconnectButtonCooldown == -1 || disconnectButton == null) {
             return;
         }
 
@@ -62,7 +62,7 @@ public class PauseScreenMixin extends Screen {
 
         if (disconnectButtonCooldown == 0) {
             disconnectButton.active = true;
-            disconnectButtonCooldown = client().gui().antiRageCooldown;
+            disconnectButtonCooldown = gui().antiRageCooldown;
         }
     }
 }

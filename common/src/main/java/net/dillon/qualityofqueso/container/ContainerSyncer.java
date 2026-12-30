@@ -21,6 +21,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.entity.*;
 import net.minecraft.world.level.block.state.BlockState;
@@ -55,6 +56,7 @@ public class ContainerSyncer {
     }
 
     public static boolean IS_TRACKED_CONTAINER = false;
+    public static boolean IS_COPPER_FILTERED_CONTAINER = false;
     public static boolean OPENING_PLACEHOLDER_SCREEN = false;
     public static boolean RETURNING_FROM_PLACEHOLDER_SCREEN = false;
     public static boolean CAN_PLAY_INACTIVE_SOUND = true;
@@ -71,7 +73,14 @@ public class ContainerSyncer {
      * @return {@code true} when tracked-container filtering behavior should be enabled.
      */
     public static boolean isTrackedFilteringActive() {
-        return IS_TRACKED_CONTAINER && client().management().containerFiltering;
+        return IS_TRACKED_CONTAINER && management().containerFiltering;
+    }
+
+    /**
+     * @return {@code true} when every stack in the opened container should always leave one item behind.
+     */
+    public static boolean isCopperFilteringActive() {
+        return IS_COPPER_FILTERED_CONTAINER && isTrackedFilteringActive();
     }
 
     /**
@@ -82,6 +91,14 @@ public class ContainerSyncer {
                 || blockEntity instanceof EnderChestBlockEntity
                 || blockEntity instanceof ShulkerBoxBlockEntity
                 || blockEntity instanceof BarrelBlockEntity;
+    }
+
+    /**
+     * @return if copper golems place items into the block at the position. Vanilla only allows chests and trapped chests.
+     */
+    public static boolean canCopperFilter(Level level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        return state.is(Blocks.CHEST) || state.is(Blocks.TRAPPED_CHEST);
     }
 
     /**
@@ -97,6 +114,7 @@ public class ContainerSyncer {
     public static void clearActiveContainer() {
         activeContainerKeys = null;
         activeShulkerPos = null;
+        IS_COPPER_FILTERED_CONTAINER = false;
         CURRENT_FILTER_TYPE = FilteringType.ITEM;
         CURRENT_FILTER_MODE = FilteringMode.MATCHING;
         capturedGlobalSortingModeForActiveContainer = false;
@@ -246,6 +264,7 @@ public class ContainerSyncer {
     private static void removeEmptyContainerData(FilteredContainerData data) {
         if (data.filteringType.isEmpty()
                 && data.filteringMode.isEmpty()
+                && !data.copperFiltered
                 && data.filterItems.isEmpty()) {
             filteredContainersForWorld().remove(data);
         }
@@ -452,12 +471,12 @@ public class ContainerSyncer {
      * If no mode is stored, resolves from current default and persists it.
      */
     protected static void applyActiveTrackedSortMode() {
-        if (!hasActiveSortContext() || client().sorting().useGlobalSortingMode) {
+        if (!hasActiveSortContext() || sorting().useGlobalSortingMode) {
             return;
         }
 
         if (!capturedGlobalSortingModeForActiveContainer) {
-            ModConstants.GLOBAL_SORTING_MODE = client().sorting().currentSortingMode;
+            ModConstants.GLOBAL_SORTING_MODE = sorting().currentSortingMode;
             capturedGlobalSortingModeForActiveContainer = true;
         }
 
@@ -470,29 +489,29 @@ public class ContainerSyncer {
 
         if (stored.isBlank()) {
             CurrentSortingMode mode = getDefaultSortingModeForContainer();
-            client().sorting().currentSortingMode = mode;
+            sorting().currentSortingMode = mode;
 
             setContainerMode(activeContainerKeys, true, mode.name());
             return;
         }
 
-        client().sorting().currentSortingMode = CurrentSortingMode.fromName(stored);
+        sorting().currentSortingMode = CurrentSortingMode.fromName(stored);
     }
 
     /**
      * @return the default sorting mode to use for unsorted containers.
      */
     public static CurrentSortingMode getDefaultSortingModeForContainer() {
-        if (client().sorting().useGlobalSortingMode) {
+        if (sorting().useGlobalSortingMode) {
             return CurrentSortingMode.ALPHABETICAL;
         } else {
-            if (client().sorting().defaultSortingMode == DefaultSortingMode.BY_TAG) {
+            if (sorting().defaultSortingMode == DefaultSortingMode.BY_TAG) {
                 return CurrentSortingMode.TAG;
-            } else if (client().sorting().defaultSortingMode == DefaultSortingMode.ASCENDING) {
+            } else if (sorting().defaultSortingMode == DefaultSortingMode.ASCENDING) {
                 return CurrentSortingMode.COUNT_ASCENDING;
-            } else if (client().sorting().defaultSortingMode == DefaultSortingMode.DESCENDING) {
+            } else if (sorting().defaultSortingMode == DefaultSortingMode.DESCENDING) {
                 return CurrentSortingMode.COUNT_DESCENDING;
-            } else if (client().sorting().defaultSortingMode == DefaultSortingMode.CREATIVE_MENU) {
+            } else if (sorting().defaultSortingMode == DefaultSortingMode.CREATIVE_MENU) {
                 return CurrentSortingMode.CREATIVE_MENU;
             }
         }
@@ -694,6 +713,8 @@ public class ContainerSyncer {
                     merged.filteringMode = entry.filteringMode;
                 }
 
+                merged.copperFiltered |= entry.copperFiltered;
+
                 if (entry.filterItems != null) {
                     if (merged.filterItems == null) {
                         merged.filterItems = new ArrayList<>();
@@ -758,6 +779,8 @@ public class ContainerSyncer {
                 || containsAnyContainer(tagFilteredContainers(), containers);
 
         if (tracked) {
+            setCopperFiltered(containers, false);
+
             for (FilteredContainer container : containers) {
                 removeContainer(container, FilteringType.ITEM);
                 removeContainer(container, FilteringType.TAG);
@@ -772,6 +795,61 @@ public class ContainerSyncer {
 
         saveContainerData();
         return !tracked;
+    }
+
+    /**
+     * Toggles copper golem filtering for a container. An already filtered container is converted, keeping its filter.
+     * <p>Only use this if {@link #canCopperFilter(Level, BlockPos)} is {@code true}.</p>
+     *
+     * @return if copper golem filtered after toggling.
+     */
+    public static boolean toggleCopperFiltered(Level level, BlockPos pos) {
+        if (isCopperFiltered(level, pos)) {
+            return toggleTracked(level, pos);
+        }
+
+        Set<FilteredContainer> containers = keysForContainer(level, pos);
+
+        if (!containsAnyContainer(itemFilteredContainers(), containers)
+                && !containsAnyContainer(tagFilteredContainers(), containers)) {
+            toggleTracked(level, pos);
+        }
+
+        setCopperFiltered(containers, true);
+        saveContainerData();
+        return true;
+    }
+
+    /**
+     * @return if a container is copper golem filtered.
+     */
+    public static boolean isCopperFiltered(Level level, BlockPos pos) {
+        return canCopperFilter(level, pos) && isAnyCopperFiltered(keysForContainer(level, pos));
+    }
+
+    /**
+     * @return if any of the containers are copper golem filtered.
+     */
+    private static boolean isAnyCopperFiltered(Set<FilteredContainer> containers) {
+        return containers.stream()
+                .map(ContainerSyncer::findContainerData)
+                .anyMatch(data -> data != null
+                        && data.copperFiltered
+                        && !isBlank(data.filteringType)
+                        && "minecraft:chest".equals(data.container.type));
+    }
+
+    /**
+     * Marks stored containers as copper golem filtered, or removes the mark.
+     */
+    private static void setCopperFiltered(Set<FilteredContainer> containers, boolean copperFiltered) {
+        for (FilteredContainer container : containers) {
+            FilteredContainerData data = findContainerData(container);
+
+            if (data != null) {
+                data.copperFiltered = copperFiltered;
+            }
+        }
     }
 
     /**
@@ -811,6 +889,7 @@ public class ContainerSyncer {
         );
 
         IS_TRACKED_CONTAINER = itemTracked || tagTracked;
+        IS_COPPER_FILTERED_CONTAINER = IS_TRACKED_CONTAINER && isAnyCopperFiltered(activeContainerKeys);
 
         boolean allTagFiltered = IS_TRACKED_CONTAINER
                 && containsAllContainers(tagFilteredContainers(), activeContainerKeys);
@@ -912,7 +991,7 @@ public class ContainerSyncer {
      * @return if the enabled container is locked.
      */
     public static boolean isActiveContainerLocked() {
-        if (client().sorting().sorting != Sorting.BUTTON_OR_SHORTCUT_KEY) {
+        if (sorting().sorting != Sorting.BUTTON_OR_SHORTCUT_KEY) {
             return false;
         }
 

@@ -285,6 +285,42 @@ public class Timers {
     }
 
     /**
+     * Adds time to a ticker.
+     */
+    public static int addTimeToTicker(ClientCommandFeedback feedback, String name, int additionalDuration, String unit) {
+        throwUnitException(unit);
+
+        if (tickerDoesntExist(feedback, name, TIMERS, Timer.ID)) {
+            return 0;
+        }
+
+        Timer timer = Timers.getTickerByName(name, TIMERS);
+        int additionalTime = timeToTicks(additionalDuration, unit);
+        Objects.requireNonNull(timer).ticks += additionalTime;
+        feedback.sendSuccess(Component.translatable("qualityofqueso.timer_command.added_time", new TickValue(additionalTime).formattedFromTick(), name));
+        return 1;
+    }
+
+    /**
+     * @throws IllegalArgumentException when unit is invalid.
+     */
+    public static void throwUnitException(String unit) {
+        for (String validUnit : Timer.UNITS) {
+            if (unit.equalsIgnoreCase(validUnit.substring(0, validUnit.length() - 1))) {
+                return; // Don't throw exception
+            }
+        }
+
+        if (!Timer.UNIT_SECONDS.equalsIgnoreCase(unit)
+                && !Timer.UNIT_MINUTES.equalsIgnoreCase(unit)
+                && !Timer.UNIT_HOURS.equalsIgnoreCase(unit)
+                && !Timer.UNIT_DAYS.equalsIgnoreCase(unit)
+        ) {
+            throw new IllegalArgumentException("Invalid argument: use seconds, minutes, hours or days.");
+        }
+    }
+
+    /**
      * @return time to ticks.
      */
     public static int timeToTicks(int duration, String unit) {
@@ -329,7 +365,7 @@ public class Timers {
      */
     public static <T extends Timer> void tickGameTimer(List<T> list, boolean increment) {
         for (T timer : list) {
-            if (!timer.pausedManually && timer.ticks > 0 && timer.gameTime) {
+            if (!timer.pausedManually && (timer instanceof Stopwatch || timer.ticks > 0) && timer.gameTime) {
                 if (increment) {
                     timer.ticks++;
                 } else {

@@ -12,7 +12,8 @@ import static net.dillon.dillonlib.task.ClientTasks.getGuiHeight;
 import static net.dillon.qualityofqueso.helper.GuiHelper.*;
 import static net.dillon.qualityofqueso.helper.ModConstants.*;
 import static net.dillon.qualityofqueso.helper.ModHelper.equipmentSlots;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.elytraAlarm;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.hud;
 
 /**
  * Holds the {@code Armor Status} to extract.
@@ -79,8 +80,8 @@ public class ArmorStatusHudElement extends ModHudElement {
             i++;
         }
 
-        boolean armorStatusOnUpdate = client().hud().armorStatus.onUpdate();
-        boolean armorStatusAlways = !armorStatusOnUpdate && !client().hud().armorStatus.off();
+        boolean armorStatusOnUpdate = hud().armorStatus.onUpdate();
+        boolean armorStatusAlways = !armorStatusOnUpdate && !hud().armorStatus.off();
         boolean anyArmorTimerActive = false;
         int latestArmorTimer = 0;
         for (int armorTimer : ARMOR_TIMERS) {
@@ -92,7 +93,7 @@ public class ArmorStatusHudElement extends ModHudElement {
             }
         }
 
-        boolean syncArmorAnimating = client().hud().armorHotbar
+        boolean syncArmorAnimating = hud().armorHotbar
                 && armorStatusOnUpdate
                 && !anyArmorTimerActive
                 && latestArmorTimer > 0
@@ -103,16 +104,16 @@ public class ArmorStatusHudElement extends ModHudElement {
 
         CAN_ACTUALLY_RENDER_ARMOR_HOTBAR = anyArmorTimerActive;
 
-        boolean elytraWarning = client().elytraAlarm().elytraAlarm.enabled() && SHOULD_WARN_OF_ELYTRA;
-        boolean canRenderArmorHotbar = client().hud().armorHotbar && (!client().hud().armorStatus.off() || elytraWarning);
-        boolean canEverRenderArmorHotbar = isPositioningElements() && !client().hud().armorStatus.off();
+        boolean elytraWarning = elytraAlarm().elytraAlarm.enabled() && SHOULD_WARN_OF_ELYTRA;
+        boolean canRenderArmorHotbar = hud().armorHotbar && (!hud().armorStatus.off() || elytraWarning);
+        boolean canEverRenderArmorHotbar = isPositioningElements() && !hud().armorStatus.off();
         boolean renderingTheHotbar = armorStatusAlways || anyArmorTimerActive || syncArmorAnimating;
-        if ((canEverRenderArmorHotbar && client().hud().armorHotbar) || (canRenderArmorHotbar && renderingTheHotbar)) {
+        if ((canEverRenderArmorHotbar && hud().armorHotbar) || (canRenderArmorHotbar && renderingTheHotbar)) {
             TextureBuilder.create(
                     graphics,
                     getArmorHotbarTexture(),
                     getArmorBarX(graphics),
-                    (getGuiHeight(graphics) - 2 + syncArmorAnimationYOffset) + client().hud().armorStatusPosition[1],
+                    (getGuiHeight(graphics) - 2 + syncArmorAnimationYOffset) + hud().armorStatusPosition[1],
                     82,
                     22
             ).buildAndBlit(true);
@@ -120,7 +121,7 @@ public class ArmorStatusHudElement extends ModHudElement {
 
         i = 0;
         for (EquipmentSlot slot : equipmentSlots()) {
-            if (!client().hud().armorStatus.off()) {
+            if (!hud().armorStatus.off()) {
                 if (slot != EquipmentSlot.CHEST || !SHOULD_WARN_OF_ELYTRA) {
                     boolean timerActive = isBeforeTick(tick, ARMOR_TIMERS[i]);
                     boolean shouldRenderSlot = armorStatusAlways;
@@ -129,7 +130,7 @@ public class ArmorStatusHudElement extends ModHudElement {
                     boolean slotAnimating = ARMOR_TIMERS[i] > 0 && isWithinTickWindow(tick, ARMOR_TIMERS[i], animationTimeTicks);
 
                     if (armorStatusOnUpdate) {
-                        if (client().hud().armorHotbar) {
+                        if (hud().armorHotbar) {
                             shouldRenderSlot = anyArmorTimerActive || syncArmorAnimating;
                             if (syncArmorAnimating) {
                                 armorYOffset = syncArmorAnimationYOffset;
@@ -143,7 +144,7 @@ public class ArmorStatusHudElement extends ModHudElement {
                     }
 
                     if (canEverRenderArmorHotbar || shouldRenderSlot) {
-                        if (client().hud().emptySlots && getItemBySlot(minecraft, slot).isEmpty()) {
+                        if (hud().emptySlots && getItemBySlot(minecraft, slot).isEmpty()) {
                             String name = switch (slot) {
                                 case CHEST -> "chestplate";
                                 case LEGS -> "leggings";
@@ -154,35 +155,35 @@ public class ArmorStatusHudElement extends ModHudElement {
                                     graphics,
                                     Identifier.withDefaultNamespace("container/slot/" + name),
                                     getHighlightedSlotX(graphics, slot) + 4,
-                                    (getGuiHeight(graphics) + armorYOffset + 1) + client().hud().armorStatusPosition[1],
+                                    (getGuiHeight(graphics) + armorYOffset + 1) + hud().armorStatusPosition[1],
                                     16,
                                     16
                             ).buildAndBlit(true);
                         }
 
-                        drawItem(graphics, getItemBySlot(minecraft, slot), getEquipmentSlotX(slot), client().hud().armorStatusPosition[1], true, armorYOffset);
+                        drawItem(graphics, getItemBySlot(minecraft, slot), getEquipmentSlotX(slot), hud().armorStatusPosition[1], true, armorYOffset);
                     }
 
-                    boolean animating = !client().hud().armorStatus.always() && slotAnimating;
+                    boolean animating = !hud().armorStatus.always() && slotAnimating;
                     boolean fadeAnimating = !timerActive && slotAnimating;
                     float slotHighlightAlpha = 1.0F;
-                    if (fadeAnimating && animationTimeTicks > 0 && (client().hud().armorStatus.always() || client().hud().armorHotbar)) {
+                    if (fadeAnimating && animationTimeTicks > 0 && (hud().armorStatus.always() || hud().armorHotbar)) {
                         int elapsedTicks = tick - ARMOR_TIMERS[i];
                         slotHighlightAlpha = Mth.clampedLerp(1.0F - ((float) elapsedTicks / animationTimeTicks), 0.0F, 1.0F);
                     }
-                    if ((canEverRenderArmorHotbar && client().hud().highlightArmor) || timerActive || animating || fadeAnimating) {
+                    if ((canEverRenderArmorHotbar && hud().highlightArmor) || timerActive || animating || fadeAnimating) {
                         renderHighlightedSlot(graphics, equipmentSlots()[i], false, armorYOffset, slotHighlightAlpha);
                     }
                     if (shouldRenderSlot && getItemHealthPercentage(getItemBySlot(minecraft, slot)) < 0.11F) {
-                        renderWarningIndicator(graphics, 0, 0, slot, armorYOffset + client().hud().armorStatusPosition[1]);
+                        renderWarningIndicator(graphics, 0, 0, slot, armorYOffset + hud().armorStatusPosition[1]);
                     }
                 }
             }
 
             if (slot == EquipmentSlot.CHEST && elytraWarning) {
-                drawItem(graphics, new ItemStack(Items.ELYTRA), getEquipmentSlotX(EquipmentSlot.CHEST), client().hud().armorStatusPosition[1], true);
+                drawItem(graphics, new ItemStack(Items.ELYTRA), getEquipmentSlotX(EquipmentSlot.CHEST), hud().armorStatusPosition[1], true);
                 renderHighlightedSlot(graphics, slot, true, 0, 1.0F);
-                renderWarningIndicator(graphics, 0, 0, slot, client().hud().armorStatusPosition[1]);
+                renderWarningIndicator(graphics, 0, 0, slot, hud().armorStatusPosition[1]);
             }
             i++;
         }

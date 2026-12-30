@@ -28,7 +28,8 @@ import static net.dillon.dillonlib.task.ClientTasks.getGuiHeight;
 import static net.dillon.dillonlib.task.ClientTasks.getGuiWidth;
 import static net.dillon.qualityofqueso.helper.GuiHelper.*;
 import static net.dillon.qualityofqueso.helper.ModConstants.*;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.hud;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.itemCounter;
 
 /**
  * Holds the {@code item counter} to extract.
@@ -214,7 +215,7 @@ public class CounterHudElement extends ModHudElement implements CounterHelper {
                 graphics,
                 state.renderStack(),
                 itemX,
-                client().itemCounter().itemCounterPosition[1],
+                itemCounter().itemCounterPosition[1],
                 false,
                 animationYOffset
         );
@@ -258,7 +259,7 @@ public class CounterHudElement extends ModHudElement implements CounterHelper {
                     itemX,
                     null,
                     animationYOffset
-                            + client().itemCounter().itemCounterPosition[1]
+                            + itemCounter().itemCounterPosition[1]
             );
         }
 
@@ -277,20 +278,20 @@ public class CounterHudElement extends ModHudElement implements CounterHelper {
                 graphics.guiHeight()
                         - (state.infinity() ? 9 : 10)
                         + animationYOffset
-                        + client().itemCounter().itemCounterPosition[1],
+                        + itemCounter().itemCounterPosition[1],
                 state.textColor(),
                 true
         );
 
         // Draw total with stacks text if desired
-        if (client().itemCounter().displayTotalWithStacks
+        if (itemCounter().displayTotalWithStacks
                 && !renderMiniBow
                 && !renderMiniCrossbow
                 && !renderBundle
                 && state.count() > 64
                 &&
                 (
-                        state.evenStack() || client().itemCounter().itemCounter == ItemCounter.STACKS
+                        state.evenStack() || itemCounter().itemCounter == ItemCounter.STACKS
                 )
         ) {
             graphics.text(
@@ -308,17 +309,17 @@ public class CounterHudElement extends ModHudElement implements CounterHelper {
 
         // Draw infinity symbol if bow has infinity but next projectile isn't normal arrow
         int infinityXModifier = 107;
-        if (!getOffHandStack(minecraft.player).isEmpty() && client().itemCounter().moveItemCounterOver) {
+        if (!getOffHandStack(minecraft.player).isEmpty() && itemCounter().moveItemCounterOver) {
             infinityXModifier += 29;
         }
-        if (!client().itemCounter().displayTotalWithStacks && mainOrOffHandHasInfinity() && !getNextProjectile().is(Items.ARROW)) {
+        if (!itemCounter().displayTotalWithStacks && mainOrOffHandHasInfinity() && !getNextProjectile().is(Items.ARROW)) {
             graphics.text(
                     minecraft.font,
                     Component.literal(INFINITY_SYMBOL)
                             .withStyle(ChatFormatting.ITALIC),
                     (graphics.guiWidth() / 2)
                             - infinityXModifier
-                            + client().itemCounter().itemCounterPosition[0],
+                            + itemCounter().itemCounterPosition[0],
                     graphics.guiHeight()
                             - 23
                             + animationYOffset,
@@ -341,14 +342,14 @@ public class CounterHudElement extends ModHudElement implements CounterHelper {
                 x - 10,
                 getGuiHeight(graphics) - 3
                         + animationYOffset
-                        + client().itemCounter().itemCounterPosition[1],
+                        + itemCounter().itemCounterPosition[1],
                 29,
                 24
         ).buildAndBlit(true);
 
         // Get the highlighted color (if any)
         Identifier sprite = HOTBAR_SELECTION_SPRITE;
-        if (client().hud().coloredHighlighting && !mainOrOffHandHasInfinity()) {
+        if (hud().coloredHighlighting && !mainOrOffHandHasInfinity()) {
             sprite = count < 11
                     ? SLOT_CRITICAL
                     : count < 21
@@ -365,7 +366,7 @@ public class CounterHudElement extends ModHudElement implements CounterHelper {
                 x - 4,
                 getGuiHeight(graphics) - 3
                         + animationYOffset
-                        + client().itemCounter().itemCounterPosition[1],
+                        + itemCounter().itemCounterPosition[1],
                 24,
                 23
         ).buildAndBlit(true);
@@ -422,7 +423,7 @@ public class CounterHudElement extends ModHudElement implements CounterHelper {
         count += amount.count();
 
         // Count items in ender chest
-        if (client().itemCounter().countEnderChest) {
+        if (itemCounter().countEnderChest) {
             count += amountInEnderChest(
                     countStack,
                     items
@@ -431,7 +432,7 @@ public class CounterHudElement extends ModHudElement implements CounterHelper {
 
         // See if the enabled stack is an arrow
         boolean trackedArrow =
-                client().itemCounter().arrowCounter
+                itemCounter().arrowCounter
                         && isStackArrow(countStack)
                         &&
                         (
@@ -497,7 +498,7 @@ public class CounterHudElement extends ModHudElement implements CounterHelper {
 
         // Iterate through the inventory to count
         for (ItemStack invStack : inventory) {
-            if (client().itemCounter().countContainers &&
+            if (itemCounter().countContainers &&
                     (
                             invStack.is(ItemTags.SHULKER_BOXES) || invStack.is(ItemTags.BUNDLES)
                     )
@@ -651,7 +652,7 @@ public class CounterHudElement extends ModHudElement implements CounterHelper {
                 continue;
             }
 
-            if (client().itemCounter().countContainers &&
+            if (itemCounter().countContainers &&
                     (
                             invStack.is(ItemTags.SHULKER_BOXES) || invStack.is(ItemTags.BUNDLES)
                     )
@@ -738,7 +739,7 @@ public class CounterHudElement extends ModHudElement implements CounterHelper {
      * @return if the arrow count can be displayed at all.
      */
     protected boolean shouldBeCountingProjectiles(ItemStack stack) {
-        return client().itemCounter().arrowCounter
+        return itemCounter().arrowCounter
                 && !minecraft.player.isCreative()
                 &&
                 (
@@ -758,7 +759,7 @@ public class CounterHudElement extends ModHudElement implements CounterHelper {
         }
 
         // Must be valid arrow counter to render an outline for item counter
-        if (!client().itemCounter().arrowCounter
+        if (!itemCounter().arrowCounter
                 || infinity
                 || !count.arrowCounter()
                 || mainHandHasArrow()) {
@@ -766,7 +767,7 @@ public class CounterHudElement extends ModHudElement implements CounterHelper {
         }
 
         // Render outline if stack count is less than a 2-length number on display
-        return count.count() < (client().itemCounter().itemCounter == ItemCounter.STACKS
+        return count.count() < (itemCounter().itemCounter == ItemCounter.STACKS
                 ? 65
                 : 100
         );
@@ -782,7 +783,7 @@ public class CounterHudElement extends ModHudElement implements CounterHelper {
         }
 
         // Must be valid arrow counter to render
-        if (!client().hud().warningIndicators || infinity || mainOrOffHandHasInfinity() || mainHandHasArrow() || !count.arrowCounter()) {
+        if (!hud().warningIndicators || infinity || mainOrOffHandHasInfinity() || mainHandHasArrow() || !count.arrowCounter()) {
             return false;
         }
 
@@ -806,7 +807,7 @@ public class CounterHudElement extends ModHudElement implements CounterHelper {
      */
     private boolean shouldRenderCrossbowIndicator(ItemStack heldStack, ItemStack renderStack) {
         // Current render stack must be empty in order to render crossbow projectile
-        return client().itemCounter().indicators
+        return itemCounter().indicators
                 && heldStack.getItem() instanceof CrossbowItem
                 && CrossbowItem.isCharged(heldStack)
                 && !renderStack.isEmpty();
@@ -817,7 +818,7 @@ public class CounterHudElement extends ModHudElement implements CounterHelper {
      */
     private boolean shouldRenderBowIndicator(ItemStack heldStack) {
         // Current render stack must be empty in order to render bow projectile
-        return client().itemCounter().indicators
+        return itemCounter().indicators
                 && heldStack.getItem() instanceof BowItem
                 && BowItem.getPowerForTime(minecraft.player.getTicksUsingItem()) > 0.1F
                 && !counter().getNextProjectile().isEmpty();
@@ -830,7 +831,7 @@ public class CounterHudElement extends ModHudElement implements CounterHelper {
         boolean overrideArrowCount = count.arrowCounter() && count.count() == 0;
 
         // Current render stack must be empty in order to render bundle, and count contains transportables, not currently rendering bow or crossbow indicator
-        return client().itemCounter().indicators
+        return itemCounter().indicators
                 && count.renderBundle()
                 && (overrideArrowCount || !shouldRenderBowIndicator(heldStack))
                 && !shouldRenderCrossbowIndicator(heldStack, renderStack)

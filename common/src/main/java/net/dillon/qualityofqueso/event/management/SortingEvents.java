@@ -23,8 +23,7 @@ import static net.dillon.dillonlib.task.ClientTasks.*;
 import static net.dillon.qualityofqueso.helper.ManagementHelper.isInventoryScreen;
 import static net.dillon.qualityofqueso.helper.SoundHelper.playBundleInsertSound;
 import static net.dillon.qualityofqueso.helper.SoundHelper.playButtonInactiveSound;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.containerData;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 
 /**
  * Handles sorting features.
@@ -53,7 +52,7 @@ public class SortingEvents extends ManagementEvents {
         boolean inventory = isInventoryScreen();
         int sortStart = inventory ? 9 : 0;
         int sortEnd = inventory
-                ? (client().mutable().isIncludingHotbar ? 45 : 36)
+                ? (mutable().isIncludingHotbar ? 45 : 36)
                 : getSortableContainerSize();
 
         boolean hasSortableItem = false;
@@ -136,7 +135,7 @@ public class SortingEvents extends ManagementEvents {
 
         if (inventoryScreen) {
             Set<Integer> lockedPlayerSlots = lockedSlotEvents().getLockedPlayerSlots();
-            int end = client().mutable().isIncludingHotbar ? 45 : 36;
+            int end = mutable().isIncludingHotbar ? 45 : 36;
             for (int slotIndex = 9; slotIndex < end; slotIndex++) {
                 int playerSlotId = slotIndex >= 36 ? slotIndex - 36 : slotIndex;
                 if (!lockedPlayerSlots.contains(playerSlotId) && !(isExcludedSlot(slotIndex) && holder().menu().getSlot(slotIndex).hasItem())) {
@@ -236,7 +235,7 @@ public class SortingEvents extends ManagementEvents {
         for (ItemStack stack : stacks) {
             String tagKey = "";
 
-            if (client().sorting().currentSortingMode.tag()) {
+            if (sorting().currentSortingMode.tag()) {
                 tagKey = stack.tags()
                         .map(tag -> {
                             String location = tag.location().toString();
@@ -250,8 +249,8 @@ public class SortingEvents extends ManagementEvents {
             tagCache.put(stack, tagKey);
         }
 
-        boolean countSort = client().sorting().currentSortingMode.count();
-        boolean creativeTabSort = client().sorting().currentSortingMode == CurrentSortingMode.CREATIVE_MENU;
+        boolean countSort = sorting().currentSortingMode.count();
+        boolean creativeTabSort = sorting().currentSortingMode == CurrentSortingMode.CREATIVE_MENU;
         Map<Item, Integer> creativeOrder = creativeTabSort ? getCreativeSearchTabOrder() : Collections.emptyMap();
         Comparator<ItemStack> alphaComparator = Comparator.comparing((ItemStack stack) -> tagCache.get(stack).isEmpty())
                 .thenComparing(tagCache::get)
@@ -267,7 +266,7 @@ public class SortingEvents extends ManagementEvents {
                     .comparingInt((ItemStack stack) -> creativeOrder.getOrDefault(stack.getItem(), Integer.MAX_VALUE))
                     .thenComparing(alphaComparator));
         } else if (countSort) {
-            Comparator<ItemStack> comp = client().sorting().currentSortingMode == CurrentSortingMode.COUNT_DESCENDING
+            Comparator<ItemStack> comp = sorting().currentSortingMode == CurrentSortingMode.COUNT_DESCENDING
                     ? Comparator.comparingInt(ItemStack::getCount).reversed()
                     : Comparator.comparingInt(ItemStack::getCount);
             stacks.sort(comp.thenComparing(alphaComparator));

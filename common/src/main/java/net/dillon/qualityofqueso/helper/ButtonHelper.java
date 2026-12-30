@@ -19,7 +19,7 @@ import java.nio.file.Path;
 import static net.dillon.dillonlib.task.ClientTasks.*;
 import static net.dillon.qualityofqueso.helper.ModConstants.*;
 import static net.dillon.qualityofqueso.helper.ModHelper.saveAndApplyChanges;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 import static net.minecraft.client.gui.components.AbstractWidget.playButtonClickSound;
 
 /**
@@ -53,10 +53,10 @@ public class ButtonHelper {
                     if (isCurrentLevelNull()) {
                         ManageConfigAndLevelButton.openConfigDirectory();
                     } else if (isOnServer()) {
-                        if (client().mutable().blacklistedServers.contains(address)) {
-                            client().mutable().blacklistedServers.remove(address);
+                        if (mutable().blacklistedServers.contains(address)) {
+                            mutable().blacklistedServers.remove(address);
                         } else {
-                            client().mutable().blacklistedServers.add(address);
+                            mutable().blacklistedServers.add(address);
                         }
                         saveAndApplyChanges();
                     } else {
@@ -111,8 +111,8 @@ public class ButtonHelper {
      * @return the path for a widget.
      */
     public static String getWidgetPath(boolean forSearchBar) {
-        String appended = !forSearchBar && client().management().touchAndFeel.legacy() ? "legacy/" : "";
-        return switch (client().general().theme) {
+        String appended = !forSearchBar && management().touchAndFeel.legacy() ? "legacy/" : "";
+        return switch (general().theme) {
             case DARK, TRUE_DARK -> "dark/" + appended;
             case TRANSPARENT -> "transparent/";
             default -> "vanilla/" + appended;

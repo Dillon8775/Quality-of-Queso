@@ -16,8 +16,7 @@ import static net.dillon.qualityofqueso.helper.ModConstants.MOVE_AMOUNT;
 import static net.dillon.qualityofqueso.helper.ModKeyMappingHelper.canScrollMoveAndHasScrollModifierDown;
 import static net.dillon.qualityofqueso.helper.ModKeyMappingHelper.hasDropOnlyOneItemModifierDown;
 import static net.dillon.qualityofqueso.helper.SoundHelper.playSafeSortSound;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.updateClient;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 
 /**
  * Handles mouse scrolling events.
@@ -51,7 +50,7 @@ public class MouseScrolledEvents extends ManagementEvents {
      * Navigates recipes when scrolling over the recipe book search bar or toggle button, or over a recipe button.
      */
     private boolean navigateRecipes(double mouseX, double mouseY, double scrollY) {
-        return client().gui().recipeNavigator
+        return gui().recipeNavigator
                 && holder().screen() instanceof AbstractRecipeBookScreen<?> recipeBookScreen
                 && ((RecipeNavigator) getRecipeBookComponent(recipeBookScreen)).scrollNavigator(mouseX, mouseY, scrollY);
     }
@@ -61,10 +60,10 @@ public class MouseScrolledEvents extends ManagementEvents {
      */
     private boolean changeSortMode(double scrollY) {
         if (buttonHoveredAndActive(holder().managementButtons().getSort())) {
-            CurrentSortingMode nextMode = client().sorting().currentSortingMode.next(scrollY > 0);
+            CurrentSortingMode nextMode = sorting().currentSortingMode.next(scrollY > 0);
             updateClient(client -> {
                 client.sorting().currentSortingMode = nextMode;
-                if (client().sorting().currentSortingMode == CurrentSortingMode.ALPHABETICAL) {
+                if (sorting().currentSortingMode == CurrentSortingMode.ALPHABETICAL) {
                     client.sorting().globalSortingMode = GlobalSortingMode.ALPHABETICALLY;
                 } else if (client.sorting().currentSortingMode == CurrentSortingMode.TAG) {
                     client.sorting().globalSortingMode = GlobalSortingMode.BY_TAG;
@@ -109,7 +108,7 @@ public class MouseScrolledEvents extends ManagementEvents {
      * Sets the move amount when scrolling.
      */
     private boolean setMoveAmount(SlotWidget hoveredSlotWidget, double scrollY) {
-        if (!client().management().scrollMoving) {
+        if (!management().scrollMoving) {
             return false;
         }
 
@@ -171,7 +170,7 @@ public class MouseScrolledEvents extends ManagementEvents {
      */
     private boolean moveSingularHoveredItem(double scrollY) {
         if (!isCreativeInventoryScreen()
-                && client().management().scrollMoving
+                && management().scrollMoving
                 && canScrollMoveAndHasScrollModifierDown()
                 && !hasDropOnlyOneItemModifierDown()
                 && transferEvents().tryMoveSingleFromScroll(holder().getHoveredSlotWidget(), scrollY)) {

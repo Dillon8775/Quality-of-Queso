@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import static net.dillon.dillonlib.task.ClientTasks.getMinecraft;
 import static net.dillon.qualityofqueso.helper.ModHelper.modEnabled;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.visualTime;
 
 @Predicated
 @Mixin(ClientClockManager.ClientClockInstance.class)
@@ -23,7 +23,7 @@ public class ClientClockManagerMixin {
     @Inject(method = "totalTicks", at = @At("HEAD"), cancellable = true)
     private void overrideOverworldClockTime(CallbackInfoReturnable<Long> cir) {
         Minecraft minecraft = getMinecraft();
-        if (!modEnabled() || !client().visualTime().overrideClientTime) {
+        if (!modEnabled() || !visualTime().overrideClientTime) {
             return;
         }
 

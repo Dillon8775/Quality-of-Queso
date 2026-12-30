@@ -13,7 +13,7 @@ import java.util.List;
 
 import static net.dillon.dillonlib.client.util.YaclUtil.setOptionAvailable;
 import static net.dillon.dillonlib.client.util.YaclUtil.setOptionsAvailable;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.fog;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.mixins;
 
 /**
@@ -34,7 +34,7 @@ public class FogCategory {
                 Option.<Integer>createBuilder()
                         .name(Component.translatable("qualityofqueso.options.overworld_fog_intensity"))
                         .description(OptionDescription.of(Component.translatable("qualityofqueso.options.overworld_fog_intensity.description")))
-                        .binding(100, () -> client().fog().overworldFogIntensity, v -> client().fog().overworldFogIntensity = v)
+                        .binding(100, () -> fog().overworldFogIntensity, v -> fog().overworldFogIntensity = v)
                         .controller(o -> IntegerSliderControllerBuilder.create(o)
                                 .range(25, 150)
                                 .step(1)
@@ -46,7 +46,7 @@ public class FogCategory {
                 Option.<Integer>createBuilder()
                         .name(Component.translatable("qualityofqueso.options.nether_fog_intensity"))
                         .description(OptionDescription.of(Component.translatable("qualityofqueso.options.nether_fog_intensity.description")))
-                        .binding(100, () -> client().fog().netherFogIntensity, v -> client().fog().netherFogIntensity = v)
+                        .binding(100, () -> fog().netherFogIntensity, v -> fog().netherFogIntensity = v)
                         .controller(o -> IntegerSliderControllerBuilder.create(o)
                                 .range(5, 100)
                                 .step(1)
@@ -58,7 +58,7 @@ public class FogCategory {
                 Option.<Boolean>createBuilder()
                         .name(Component.translatable("qualityofqueso.options.overworld_fog"))
                         .description(OptionDescription.of(Component.translatable("qualityofqueso.options.overworld_fog.description")))
-                        .binding(true, () -> client().fog().overworldFog, v -> client().fog().overworldFog = v)
+                        .binding(true, () -> fog().overworldFog, v -> fog().overworldFog = v)
                         .controller(TickBoxControllerBuilder::create)
                         .addListener((controller, event) ->
                                 setOptionAvailable(
@@ -73,7 +73,7 @@ public class FogCategory {
                 Option.<Boolean>createBuilder()
                         .name(Component.translatable("qualityofqueso.options.nether_fog"))
                         .description(OptionDescription.of(Component.translatable("qualityofqueso.options.nether_fog.description")))
-                        .binding(true, () -> client().fog().netherFog, v -> client().fog().netherFog = v)
+                        .binding(true, () -> fog().netherFog, v -> fog().netherFog = v)
                         .controller(TickBoxControllerBuilder::create)
                         .addListener((controller, event) ->
                                 setOptionAvailable(
@@ -99,7 +99,7 @@ public class FogCategory {
                                                 Option.<Boolean>createBuilder()
                                                         .name(Component.translatable("qualityofqueso.options.all_fog"))
                                                         .description(OptionDescription.of(Component.translatable("qualityofqueso.options.all_fog.description")))
-                                                        .binding(true, () -> client().fog().allFog, v -> client().fog().allFog = v)
+                                                        .binding(true, () -> fog().allFog, v -> fog().allFog = v)
                                                         .controller(BooleanControllerBuilder::create)
                                                         .addListener((controller, event) ->
                                                                 setOptionsAvailable(

@@ -25,7 +25,7 @@ import static net.dillon.qualityofqueso.helper.ModConstants.MOVE_AMOUNT;
 import static net.dillon.qualityofqueso.helper.ModKeyMappingHelper.*;
 import static net.dillon.qualityofqueso.helper.SoundHelper.playButtonInactiveSound;
 import static net.dillon.qualityofqueso.helper.SoundHelper.playSafeSortSound;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.management;
 
 /**
  * Handles mouse-clicking events.
@@ -114,7 +114,7 @@ public class MouseClickedEvents extends ManagementEvents {
      * Moves half of a stack out.
      */
     private void moveHalf(MouseButtonEvent event, CallbackInfoReturnable<Boolean> cir) {
-        if (!client().management().halfMoving || !hasShiftDown() || event.button() != InputConstants.MOUSE_BUTTON_RIGHT || MOVE_AMOUNT != 1) {
+        if (!management().halfMoving || !hasShiftDown() || event.button() != InputConstants.MOUSE_BUTTON_RIGHT || MOVE_AMOUNT != 1) {
             return;
         }
 
@@ -137,7 +137,7 @@ public class MouseClickedEvents extends ManagementEvents {
      * Resets the move count to 1.
      */
     private void resetMoveAmount(MouseButtonEvent event, CallbackInfoReturnable<Boolean> cir) {
-        if (!client().management().scrollMoving || event.button() != InputConstants.MOUSE_BUTTON_RIGHT) {
+        if (!management().scrollMoving || event.button() != InputConstants.MOUSE_BUTTON_RIGHT) {
             return;
         }
 

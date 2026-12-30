@@ -5,7 +5,7 @@ import net.dillon.qualityofqueso.widget.management.ManagementParams;
 import net.dillon.qualityofqueso.widget.management.ManagementSprites;
 import net.minecraft.network.chat.Component;
 
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.mutable;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.updateClient;
 import static net.dillon.qualityofqueso.widget.management.ManagementSprites.managementIdentifier;
 
@@ -20,7 +20,7 @@ public class AlwaysQuickMoveButton extends ToggleableButton {
 
     @Override
     protected boolean toggle() {
-        return client().mutable().isConstantQuickMoving;
+        return mutable().isConstantQuickMoving;
     }
 
     @Override

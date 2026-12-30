@@ -33,7 +33,7 @@ import java.util.List;
 import static net.dillon.dillonlib.task.ClientTasks.*;
 import static net.dillon.qualityofqueso.helper.ModConstants.*;
 import static net.dillon.qualityofqueso.helper.SoundHelper.playDingSound;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 import static net.dillon.qualityofqueso.option.CommonOptionInstances.common;
 
 /**
@@ -77,7 +77,7 @@ public class ModHelper {
         }
 
         // Search through the blacklisted servers lists, and see if current IP address is in the list. Return true if present
-        return client().mutable().blacklistedServers.contains(minecraft.getCurrentServer().ip);
+        return mutable().blacklistedServers.contains(minecraft.getCurrentServer().ip);
     }
 
     /**
@@ -85,9 +85,9 @@ public class ModHelper {
      */
     public static void sendClientPreferencesToServer() {
         Balm.networking().sendToServer(new ClientPreferencesC2SPacket(
-                client().mutable().isIncludingHotbar,
-                !client().mutable().isIncludingHotbar || client().misc().perpendicularQuickMoving,
-                client().display().hideLockInventory ? "UNLOCKED" : client().management().lockInventory.name()
+                mutable().isIncludingHotbar,
+                !mutable().isIncludingHotbar || misc().perpendicularQuickMoving,
+                display().hideLockInventory ? "UNLOCKED" : management().lockInventory.name()
         ));
     }
 
@@ -104,7 +104,7 @@ public class ModHelper {
      * Cancels out fluid FOV change.
      */
     public static void cancelFluidFov(FogType state, float fov, CallbackInfoReturnable<Float> cir) {
-        if (!client().fovEffects().fluids && (state == FogType.LAVA || state == FogType.WATER)) {
+        if (!fovEffects().fluids && (state == FogType.LAVA || state == FogType.WATER)) {
             cir.setReturnValue(fov);
         }
     }
@@ -120,34 +120,34 @@ public class ModHelper {
      * @return if the passed in effect instance is a beacon effect (or ambient).
      */
     public static boolean canApplyEffect(MobEffectInstance effect) {
-        if (!client().fovEffects().potions.enabled()) {
+        if (!fovEffects().potions.enabled()) {
             return false;
         }
 
-        if (client().fovEffects().potions.nonBeacon() && effect.isAmbient()) {
+        if (fovEffects().potions.nonBeacon() && effect.isAmbient()) {
             return false;
         }
 
-        return client().fovEffects().potions.enabled();
+        return fovEffects().potions.enabled();
     }
 
     /**
      * Ticks all runtime events.
      */
     public static void tickRuntime(Minecraft minecraft) {
-        if (client().management().containerFiltering && TRACKED_CONTAINER_COOLDOWN > 0) {
+        if (management().containerFiltering && TRACKED_CONTAINER_COOLDOWN > 0) {
             TRACKED_CONTAINER_COOLDOWN--;
         }
 
-        if (client().lockedSlots().lockedSlots && LOCKED_SLOT_SOUND_COOLDOWN > 0) {
+        if (lockedSlots().lockedSlots && LOCKED_SLOT_SOUND_COOLDOWN > 0) {
             LOCKED_SLOT_SOUND_COOLDOWN--;
         }
 
-        if (client().sorting().sorting.enabled() && SORT_SOUND_COOLDOWN > 0) {
+        if (sorting().sorting.enabled() && SORT_SOUND_COOLDOWN > 0) {
             SORT_SOUND_COOLDOWN--;
         }
 
-        if (client().management().swapping.enabled() && SwapButton.SWAP_COOLDOWN > 0) {
+        if (management().swapping.enabled() && SwapButton.SWAP_COOLDOWN > 0) {
             SwapButton.SWAP_COOLDOWN--;
         }
 
@@ -169,7 +169,7 @@ public class ModHelper {
         if (ONE_SECOND_PASSED > 0) {
             ONE_SECOND_PASSED--;
         } else if (!isCurrentLevelNull()) {
-            client().mutable().levelPlaytimes.merge(getLevelKey(true), 1L, Long::sum);
+            mutable().levelPlaytimes.merge(getLevelKey(true), 1L, Long::sum);
             ONE_SECOND_PASSED = DEFAULT_ONE_SECOND_PASSED_COOLDOWN;
         }
 
@@ -178,7 +178,7 @@ public class ModHelper {
         Timers.tickGameTimer(STOPWATCHES, true);
 
         // Play alarm triggered sound
-        if (client().dingsAndAlarms().alarmSounds && ALARM_TRIGGERED && ALARM_TRIGGERED_COOLDOWN == 0) {
+        if (dingsAndAlarms().alarmSounds && ALARM_TRIGGERED && ALARM_TRIGGERED_COOLDOWN == 0) {
             playDingSound();
             ALARM_TRIGGERED_COOLDOWN = DEFAULT_ALARM_TRIGGERED_COOLDOWN;
         }
@@ -193,7 +193,7 @@ public class ModHelper {
             KEY_ATTACK_WASDOWN = false;
         } else if (!KEY_ATTACK_WASDOWN
                 && minecraft.player != null
-                && client().management().lockInventory.inventoryLocked()
+                && management().lockInventory.inventoryLocked()
                 && minecraft.player.isShiftKeyDown()) {
             ItemEntity target = ModHelper.raycastItemEntity(minecraft);
             if (target != null) {
@@ -250,8 +250,8 @@ public class ModHelper {
                 fogtype != FogType.LAVA &&
                 fogtype != FogType.POWDER_SNOW) {
             // Check overworld fog first
-            if (client().fog().overworldFog && entity.level().dimension() == Level.OVERWORLD) {
-                float percent = client().fog().overworldFogIntensity;
+            if (fog().overworldFog && entity.level().dimension() == Level.OVERWORLD) {
+                float percent = fog().overworldFogIntensity;
                 float safePercent = Math.max(percent, 25F);
                 float distanceScale = 100F / safePercent;
                 distanceScale = Math.min(distanceScale, 4F);
@@ -260,13 +260,13 @@ public class ModHelper {
             }
 
             // Then check all fog types
-            if (!client().fog().allFog
-                    || (!client().fog().overworldFog && entity.level().dimension() == Level.OVERWORLD)
-                    || (!client().fog().netherFog && entity.level().dimension() == Level.NETHER)) {
+            if (!fog().allFog
+                    || (!fog().overworldFog && entity.level().dimension() == Level.OVERWORLD)
+                    || (!fog().netherFog && entity.level().dimension() == Level.NETHER)) {
                 fogData.renderDistanceEnd = Integer.MAX_VALUE;
                 fogData.environmentalEnd = Integer.MAX_VALUE;
-            } else if (client().fog().netherFog && entity.level().dimension() == Level.NETHER) { // Check nether fog
-                float percent = client().fog().netherFogIntensity;
+            } else if (fog().netherFog && entity.level().dimension() == Level.NETHER) { // Check nether fog
+                float percent = fog().netherFogIntensity;
                 float t = (percent - 10F) / 90F;
                 float fogEnd = 250F + t * (96F - 250F);
 

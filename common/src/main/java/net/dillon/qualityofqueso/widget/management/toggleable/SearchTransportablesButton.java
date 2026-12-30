@@ -9,7 +9,7 @@ import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.management;
 import static net.dillon.qualityofqueso.widget.management.ManagementSprites.managementIdentifier;
 
 /**
@@ -36,7 +36,7 @@ public class SearchTransportablesButton extends ToggleableButton {
 
     @Override
     public void playDownSound(SoundManager manager) {
-        if (!client().management().playSounds) {
+        if (!management().playSounds) {
             return;
         }
 

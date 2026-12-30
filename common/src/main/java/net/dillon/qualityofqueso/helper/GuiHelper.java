@@ -44,7 +44,7 @@ import static net.dillon.qualityofqueso.helper.ManagementHelper.*;
 import static net.dillon.qualityofqueso.helper.MethodHelper.*;
 import static net.dillon.qualityofqueso.helper.ModConstants.*;
 import static net.dillon.qualityofqueso.helper.ModHelper.qoqIdentifier;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 
 /**
  * Utility class for GUI-related things.
@@ -79,11 +79,11 @@ public class GuiHelper {
      * @return the {@code X-position} for tooltips. Only counts for {@link AbstractContainerScreen}s and {@link InventoryScreen}s.
      */
     public static int getTooltipX(GuiGraphicsExtractor graphics, Screen screen) {
-        if (!client().general().tooltips.ddefault()) {
+        if (!general().tooltips.ddefault()) {
             return graphics.mouseX();
         }
 
-        int x = !client().gui().noRecipeBookShift
+        int x = !gui().noRecipeBookShift
                 && screen instanceof AbstractRecipeBookScreen<?> recipeBookScreen
                 && getRecipeBookComponent(recipeBookScreen).isVisible() ? 161 : 84;
         return graphics.guiWidth() / 2 + x;
@@ -93,7 +93,7 @@ public class GuiHelper {
      * @return the {@code Y-position} for tooltips. Only counts for {@link AbstractContainerScreen}s, {@link InventoryScreen}s, and secondary screens.
      */
     public static int getTooltipY(GuiGraphicsExtractor graphics, Container container, Screen screen, boolean searchBar) {
-        if (!client().general().tooltips.ddefault() || (!(screen instanceof AbstractContainerScreen<?>))) {
+        if (!general().tooltips.ddefault() || (!(screen instanceof AbstractContainerScreen<?>))) {
             return graphics.mouseY();
         }
 
@@ -101,17 +101,17 @@ public class GuiHelper {
         int y = 0;
         int l;
         if (screen instanceof InventoryScreen inventoryScreen) {
-            l = client().management().layout.horizontal() ? -12 : 8;
-            if (!client().management().layout.horizontal()) {
+            l = management().layout.horizontal() ? -12 : 8;
+            if (!management().layout.horizontal()) {
                 l += (RENDERED_BUTTONS > 4 ? l * 2 : l);
             }
             y = getTopPos(inventoryScreen) + getTitleLabelY(inventoryScreen) + containerY + l;
         } else if (screen instanceof AbstractContainerScreen<?> abstractContainerScreen) {
-            l = client().management().layout.horizontal()
+            l = management().layout.horizontal()
                     && abstractContainerScreen instanceof ContainerScreen
                     ? 14
                     : 36;
-            if (!client().management().layout.horizontal()) {
+            if (!management().layout.horizontal()) {
                 if (RENDERED_BUTTONS > 8) {
                     l += 34 + (RENDERED_BUTTONS > 10 ? 12 : 0);
                 } else if (RENDERED_BUTTONS > 4) {
@@ -124,7 +124,7 @@ public class GuiHelper {
             y = getTopPos(abstractContainerScreen) + getTitleLabelY(abstractContainerScreen) + containerY + l;
         }
 
-        if (searchBar && client().management().layout.horizontal()) {
+        if (searchBar && management().layout.horizontal()) {
             y -= 64;
         }
 
@@ -171,8 +171,8 @@ public class GuiHelper {
                 .withColor(color);
 
         Component finalTooltip = Component.empty();
-        boolean showPercentage = client().enhancedDurabilityTooltips().showPercentage;
-        boolean showDamageValue = client().enhancedDurabilityTooltips().showDamageValue;
+        boolean showPercentage = enhancedDurabilityTooltips().showPercentage;
+        boolean showDamageValue = enhancedDurabilityTooltips().showDamageValue;
 
         if (showDamageValue) {
             finalTooltip = finalTooltip.copy()
@@ -193,7 +193,7 @@ public class GuiHelper {
      */
     public static void acceptDotTooltip(List<Component> lines, ItemStack stack) {
         Component styledHoverName = stack.getStyledHoverName();
-        if (!client().enhancedDurabilityTooltips().enableEnhancedDurabilityTooltips || !client().enhancedDurabilityTooltips().showDot) {
+        if (!enhancedDurabilityTooltips().enableEnhancedDurabilityTooltips || !enhancedDurabilityTooltips().showDot) {
             lines.add(styledHoverName);
             return;
         }
@@ -216,7 +216,7 @@ public class GuiHelper {
      * Accepts better durability tooltips.
      */
     public static void acceptEnhancedDurabilityTooltips(Consumer<Component> builder, ItemStack stack) {
-        if (!client().enhancedDurabilityTooltips().enableEnhancedDurabilityTooltips || !(client().enhancedDurabilityTooltips().showPercentage || client().enhancedDurabilityTooltips().showDamageValue)) {
+        if (!enhancedDurabilityTooltips().enableEnhancedDurabilityTooltips || !(enhancedDurabilityTooltips().showPercentage || enhancedDurabilityTooltips().showDamageValue)) {
             return;
         }
 
@@ -326,7 +326,7 @@ public class GuiHelper {
      * @return the armor hotbar texture.
      */
     public static Identifier getArmorHotbarTexture() {
-        return client().general().theme == Theme.TRUE_DARK
+        return general().theme == Theme.TRUE_DARK
                 ? ARMOR_HOTBAR_TRUE_DARK
                 : ARMOR_HOTBAR;
     }

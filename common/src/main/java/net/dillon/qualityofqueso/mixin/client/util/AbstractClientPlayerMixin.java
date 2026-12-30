@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import static net.dillon.qualityofqueso.helper.ModHelper.canApplyEffect;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.fovEffects;
 
 @Predicated
 @Mixin(AbstractClientPlayer.class)
@@ -44,7 +44,7 @@ public abstract class AbstractClientPlayerMixin extends Player {
         }
 
         // Return locked Fov, no matter what
-        if (client().fovEffects().lockFov) {
+        if (fovEffects().lockFov) {
             cir.setReturnValue(Mth.lerp(effectScale, 1.0F, 1.0F));
         } else {
             // Preserve changes from other mods by scaling the existing return value
@@ -59,7 +59,7 @@ public abstract class AbstractClientPlayerMixin extends Player {
     private float computeModifier(boolean firstPerson, boolean useOptions) {
         float modifier = 1.0F;
 
-        if (this.getAbilities().flying && (!useOptions || client().fovEffects().flying)) {
+        if (this.getAbilities().flying && (!useOptions || fovEffects().flying)) {
             modifier *= 1.1F;
         }
 
@@ -69,15 +69,15 @@ public abstract class AbstractClientPlayerMixin extends Player {
 
             if (this.isSprinting()) {
                 if (useOptions) {
-                    if (client().fovEffects().toggleSprinting) {
-                        effectiveSpeed *= (1.3F * ((float) client().fovEffects().sprintingEffect / 100));
+                    if (fovEffects().toggleSprinting) {
+                        effectiveSpeed *= (1.3F * ((float) fovEffects().sprintingEffect / 100));
                     }
                 } else {
                     effectiveSpeed *= 1.3F;
                 }
             }
 
-            if (!useOptions || client().fovEffects().potions.enabled()) {
+            if (!useOptions || fovEffects().potions.enabled()) {
                 if (this.hasEffect(MobEffects.SPEED)) {
                     MobEffectInstance effect = this.getEffect(MobEffects.SPEED);
                     if (effect != null && (!useOptions || canApplyEffect(effect))) {
@@ -99,8 +99,8 @@ public abstract class AbstractClientPlayerMixin extends Player {
 
         if (this.isUsingItem()) {
             if (this.getUseItem().getItem() instanceof BowItem) {
-                if (!useOptions || client().fovEffects().bows.enabled()) {
-                    float scale = useOptions && client().fovEffects().bows.quickPull()
+                if (!useOptions || fovEffects().bows.enabled()) {
+                    float scale = useOptions && fovEffects().bows.quickPull()
                             ? 1.0F
                             : Math.min(this.getTicksUsingItem() / 20.0F, 1.0F);
                     modifier *= 1.0F - Mth.square(scale) * 0.15F;

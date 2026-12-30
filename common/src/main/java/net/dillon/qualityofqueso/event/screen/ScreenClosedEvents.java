@@ -14,8 +14,7 @@ import static net.dillon.qualityofqueso.helper.ManagementHelper.isContainerScree
 import static net.dillon.qualityofqueso.helper.ManagementHelper.isInventoryScreen;
 import static net.dillon.qualityofqueso.helper.MethodHelper.getRecipeBookComponent;
 import static net.dillon.qualityofqueso.helper.ModConstants.*;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.updateClient;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 
 /**
  * Handles closing of screens.
@@ -50,7 +49,7 @@ public class ScreenClosedEvents extends ManagementEvents {
      * Pins queries for search fields.
      */
     private void pinQuery() {
-        if (!client().mutable().pinnedQuery) {
+        if (!mutable().pinnedQuery) {
             return;
         }
 
@@ -72,7 +71,7 @@ public class ScreenClosedEvents extends ManagementEvents {
 
         INTERACTED_WITH_MINECART_CONTAINER = false;
 
-        if (!client().display().safeBulk) {
+        if (!display().safeBulk) {
             return;
         }
 
@@ -86,7 +85,7 @@ public class ScreenClosedEvents extends ManagementEvents {
      * Automatically closes the recipe book when closing a screen.
      */
     private void autoCloseRecipeBook() {
-        if (client().gui().autoCloseRecipeBook
+        if (gui().autoCloseRecipeBook
                 && holder().screen() instanceof AbstractRecipeBookScreen<?> recipeBookScreen
                 && getRecipeBookComponent(recipeBookScreen).isVisible()) {
             getRecipeBookComponent(recipeBookScreen).toggleVisibility();
@@ -111,8 +110,8 @@ public class ScreenClosedEvents extends ManagementEvents {
             }
             ContainerSyncer.clearActiveContainer();
             ContainerSyncer.IS_TRACKED_CONTAINER = false;
-            if (!client().sorting().useGlobalSortingMode) {
-                client().sorting().currentSortingMode = GLOBAL_SORTING_MODE;
+            if (!sorting().useGlobalSortingMode) {
+                sorting().currentSortingMode = GLOBAL_SORTING_MODE;
             }
         }
     }

@@ -21,7 +21,8 @@ import static net.dillon.qualityofqueso.helper.ManagementHelper.*;
 import static net.dillon.qualityofqueso.helper.MethodHelper.kumaMousePressed;
 import static net.dillon.qualityofqueso.helper.ModKeyMappingHelper.*;
 import static net.dillon.qualityofqueso.keybind.ModKeyMappings.LOCK_SLOT;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.lockedSlots;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.management;
 
 /**
  * Handles locked slot colors, overlays, and functions.
@@ -36,14 +37,14 @@ public class LockedSlotEvents extends ManagementEvents {
      * @return the set of locked container slots.
      */
     public Set<Integer> getLockedContainerSlots() {
-        return client().lockedSlots().lockedSlots ? ContainerSyncer.getLockedSlots(true) : Collections.emptySet();
+        return lockedSlots().lockedSlots ? ContainerSyncer.getLockedSlots(true) : Collections.emptySet();
     }
 
     /**
      * @return the set of locked player slots.
      */
     public Set<Integer> getLockedPlayerSlots() {
-        return client().lockedSlots().lockedSlots ? ContainerSyncer.getLockedSlots(false) : Collections.emptySet();
+        return lockedSlots().lockedSlots ? ContainerSyncer.getLockedSlots(false) : Collections.emptySet();
     }
 
     /**
@@ -65,7 +66,7 @@ public class LockedSlotEvents extends ManagementEvents {
      * @return if the armor or offhand slot is locked and has an item in it. Empty locked slots can still be equipped to.
      */
     public static boolean isLockedAndEquipped(Player player, EquipmentSlot equipmentSlot) {
-        if (!client().lockedSlots().lockedSlots || player.isSpectator()) {
+        if (!lockedSlots().lockedSlots || player.isSpectator()) {
             return false;
         }
 
@@ -133,7 +134,7 @@ public class LockedSlotEvents extends ManagementEvents {
                     GuiHelper.blitLockOverlay(graphics, slot.x - 3, slot.y + 9);
                 }
             } else {
-                graphics.fill(slot.x - 1, slot.y - 1, slot.x + 17, slot.y + 17, client().lockedSlots().lockedSlotColor);
+                graphics.fill(slot.x - 1, slot.y - 1, slot.x + 17, slot.y + 17, lockedSlots().lockedSlotColor);
             }
         }
     }
@@ -153,7 +154,7 @@ public class LockedSlotEvents extends ManagementEvents {
         boolean notExcluding = hasAltDown() && !hasShiftDown();
         boolean lockingSlot = kumaMousePressed(LOCK_SLOT, event);
 
-        if (isValidScreen() && client().lockedSlots().lockedSlots && notExcluding && hasLockSlotModifierDown() && lockingSlot) {
+        if (isValidScreen() && lockedSlots().lockedSlots && notExcluding && hasLockSlotModifierDown() && lockingSlot) {
             if (holder().getLastLockedSlotIndex() != slot.index) {
                 if (holder().getLockDragAction() == 0) {
                     holder().setLockDragAction(isLockedSlot(slot.index) ? -1 : 1);
@@ -179,7 +180,7 @@ public class LockedSlotEvents extends ManagementEvents {
             }
         }
 
-        if (!client().management().dragSorting) {
+        if (!management().dragSorting) {
             return;
         } else if (!lockingSlot) {
             if (notExcluding && !holder().getExcludedAll()) {

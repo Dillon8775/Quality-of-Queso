@@ -36,7 +36,6 @@ import java.util.List;
 import java.util.Map;
 
 import static net.dillon.qualityofqueso.helper.ModConstants.*;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
 
 /**
  * Client-side options, only loaded on client side.
@@ -185,9 +184,9 @@ public class ModClientOptions {
      * @return the glow duration.
      */
     public static TickValue getGlowDuration() {
-        return client().searching().itemFrameSearchGlowDuration == 0
+        return ClientOptionInstances.searching().itemFrameSearchGlowDuration == 0
                 ? new TickValue(0)
-                : new TickValue(client().searching().itemFrameSearchGlowDuration);
+                : new TickValue(ClientOptionInstances.searching().itemFrameSearchGlowDuration);
     }
 
     /**
@@ -364,9 +363,9 @@ public class ModClientOptions {
 
     public static class ElytraAlarmOptions {
         public ElytraAlarm elytraAlarm = ElytraAlarm.ENABLED;
-        public int minElytraAlarmFallDistance = 20;
-        public int elytraAlarmSoundDelayTicks = 1;
-        public List<String> elytraAlarmBlacklistedItems = new ArrayList<>(List.of(
+        public int minFallDistance = 20;
+        public int soundDelayTicks = 1;
+        public List<String> blacklistedItems = new ArrayList<>(List.of(
                 "minecraft:mace",
                 "minecraft:wind_charge",
                 "minecraft:ender_pearl",

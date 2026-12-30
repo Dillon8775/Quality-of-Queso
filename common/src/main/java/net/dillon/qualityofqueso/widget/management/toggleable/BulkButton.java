@@ -5,7 +5,7 @@ import net.dillon.qualityofqueso.widget.management.ManagementSprites;
 import net.minecraft.network.chat.Component;
 
 import static net.dillon.qualityofqueso.helper.ManagementHelper.isMerchantScreen;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.mutable;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.updateClient;
 import static net.dillon.qualityofqueso.widget.management.ManagementSprites.managementIdentifier;
 
@@ -26,7 +26,7 @@ public class BulkButton extends ToggleableButton {
 
     @Override
     protected boolean toggle() {
-        return isMerchantScreen() ? client().mutable().isBulkTrading : client().mutable().isBulkCrafting;
+        return isMerchantScreen() ? mutable().isBulkTrading : mutable().isBulkCrafting;
     }
 
     @Override

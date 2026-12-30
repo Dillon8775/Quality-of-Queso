@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import static net.dillon.qualityofqueso.helper.MethodHelper.kumaMousePressed;
 import static net.dillon.qualityofqueso.helper.ModKeyMappingHelper.hasAttemptedToLockSelectOrDeselect;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.lockedSlots;
 
 /**
  * Handles mouse-releasing functions.
@@ -41,7 +41,7 @@ public class MouseReleasedEvents extends ManagementEvents {
             lockedSlotEvents().selectOrLockSlot(event, cir);
         }
 
-        if (client().lockedSlots().lockedSlots && kumaMousePressed(ModKeyMappings.LOCK_SLOT, event)) {
+        if (lockedSlots().lockedSlots && kumaMousePressed(ModKeyMappings.LOCK_SLOT, event)) {
             holder().setLastLockedSlotIndex(-1);
             holder().setLockDragAction(0);
         }

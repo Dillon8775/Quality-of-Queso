@@ -10,7 +10,7 @@ import static net.dillon.dillonlib.task.ClientTasks.getScreen;
 import static net.dillon.qualityofqueso.helper.GuiHelper.blitLockOverlay;
 import static net.dillon.qualityofqueso.helper.ManagementHelper.buttonHovered;
 import static net.dillon.qualityofqueso.helper.ManagementHelper.isContainerScreen;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.sorting;
 
 /**
  * A management button that sorts all items in a container/player's inventory.
@@ -59,7 +59,7 @@ public class SortButton extends ManagementButton {
             return Component.translatable(name + ".locked");
         }
 
-        Component sortingTooltip = Component.translatable(name, client().sorting().currentSortingMode.getTooltip());
+        Component sortingTooltip = Component.translatable(name, sorting().currentSortingMode.getTooltip());
 
         if (isContainerScreen()) {
             sortingTooltip = sortingTooltip.copy().append(Component.translatable("qualityofqueso.gui.sort_button.lock"));
@@ -70,7 +70,7 @@ public class SortButton extends ManagementButton {
 
     @Override
     protected String getDefaultAppendedTexture() {
-        return client().sorting().currentSortingMode.getAppended();
+        return sorting().currentSortingMode.getAppended();
     }
 
     @Override

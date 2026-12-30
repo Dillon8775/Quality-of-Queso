@@ -20,7 +20,7 @@ import static net.dillon.qualityofqueso.helper.MethodHelper.getRecipeBookCompone
 import static net.dillon.qualityofqueso.helper.ModConstants.*;
 import static net.dillon.qualityofqueso.helper.ModKeyMappingHelper.canScrollMoveAndHasScrollModifierDown;
 import static net.dillon.qualityofqueso.helper.ModKeyMappingHelper.hasDropOnlyOneItemModifierDown;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 
 /**
  * Utility and handler class for management features.
@@ -241,7 +241,7 @@ public class ManagementHelper {
      * @return the modifier to use for recipe books.
      */
     public static int getRecipeBookModifier() {
-        return !client().gui().noRecipeBookShift
+        return !gui().noRecipeBookShift
                 && getScreen() instanceof AbstractRecipeBookScreen<?> recipeBookScreen && getRecipeBookComponent(recipeBookScreen).isVisible() ? 77 : 0;
     }
 
@@ -284,7 +284,7 @@ public class ManagementHelper {
      * @return if the user is dropping or moving one of an item.
      */
     public static boolean movingOrDroppingOne(String buttonNameOrTranslation) {
-        return client().management().scrollMoving && (
+        return management().scrollMoving && (
                 (buttonNameOrTranslation.equals(QUICK_DROP_BUTTON_NAME) || buttonNameOrTranslation.contains("qualityofqueso.gui.quick_drop_button"))
                         ? hasDropOnlyOneItemModifierDown()
                         : getScreen() instanceof AbstractContainerScreen<?> && canScrollMoveAndHasScrollModifierDown()
@@ -315,7 +315,7 @@ public class ManagementHelper {
                 getActualMoveAmount())
                 .withStyle(ChatFormatting.LIGHT_PURPLE);
 
-        if (client().general().tooltips.enabled()) {
+        if (general().tooltips.enabled()) {
             tooltip = tooltip
                     .copy().append("\n")
                     .copy().append(helperTooltips());

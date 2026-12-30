@@ -18,7 +18,7 @@ import java.util.List;
 import static net.dillon.dillonlib.client.util.YaclUtil.setOptionAvailable;
 import static net.dillon.dillonlib.client.util.YaclUtil.setOptionsAvailable;
 import static net.dillon.dillonlib.task.ClientTasks.getMinecraft;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.fovEffects;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.mixins;
 
 /**
@@ -60,7 +60,7 @@ public class FovEffectsCategory {
                 Option.<Integer>createBuilder()
                         .name(Component.translatable("qualityofqueso.options.fov_effects.sprinting_effect"))
                         .description(OptionDescription.of(Component.translatable("qualityofqueso.options.fov_effects.sprinting_effect.description")))
-                        .binding(100, () -> client().fovEffects().sprintingEffect, v -> client().fovEffects().sprintingEffect = v)
+                        .binding(100, () -> fovEffects().sprintingEffect, v -> fovEffects().sprintingEffect = v)
                         .controller(o -> IntegerSliderControllerBuilder.create(o)
                                 .range(100, 200)
                                 .step(1)
@@ -72,7 +72,7 @@ public class FovEffectsCategory {
                 Option.<Boolean>createBuilder()
                         .name(Component.translatable("qualityofqueso.options.fov_effects.toggle_sprinting"))
                         .description(OptionDescription.of(Component.translatable("qualityofqueso.options.fov_effects.toggle_sprinting.description")))
-                        .binding(true, () -> client().fovEffects().toggleSprinting, v -> client().fovEffects().toggleSprinting = v)
+                        .binding(true, () -> fovEffects().toggleSprinting, v -> fovEffects().toggleSprinting = v)
                         .controller(TickBoxControllerBuilder::create)
                         .addListener((controller, event) ->
                                 setOptionAvailable(
@@ -87,7 +87,7 @@ public class FovEffectsCategory {
                 Option.<Potions>createBuilder()
                         .name(Component.translatable("qualityofqueso.options.fov_effects.potions"))
                         .description(OptionDescription.of(Component.translatable("qualityofqueso.options.fov_effects.potions.description")))
-                        .binding(Potions.ENABLED, () -> client().fovEffects().potions, v -> client().fovEffects().potions = v)
+                        .binding(Potions.ENABLED, () -> fovEffects().potions, v -> fovEffects().potions = v)
                         .controller(o -> EnumControllerBuilder.create(o)
                                 .enumClass(Potions.class)
                                 .formatValue(v -> Component.literal(v.getSerializedName())))
@@ -97,7 +97,7 @@ public class FovEffectsCategory {
                 Option.<Bows>createBuilder()
                         .name(Component.translatable("qualityofqueso.options.fov_effects.bows"))
                         .description(OptionDescription.of(Component.translatable("qualityofqueso.options.fov_effects.bows.description")))
-                        .binding(Bows.ENABLED, () -> client().fovEffects().bows, v -> client().fovEffects().bows = v)
+                        .binding(Bows.ENABLED, () -> fovEffects().bows, v -> fovEffects().bows = v)
                         .controller(o -> EnumControllerBuilder.create(o)
                                 .enumClass(Bows.class)
                                 .formatValue(v -> Component.literal(v.getSerializedName())))
@@ -107,7 +107,7 @@ public class FovEffectsCategory {
                 Option.<Boolean>createBuilder()
                         .name(Component.translatable("qualityofqueso.options.fov_effects.flying"))
                         .description(OptionDescription.of(Component.translatable("qualityofqueso.options.fov_effects.flying.description")))
-                        .binding(true, () -> client().fovEffects().flying, v -> client().fovEffects().flying = v)
+                        .binding(true, () -> fovEffects().flying, v -> fovEffects().flying = v)
                         .controller(TickBoxControllerBuilder::create)
         );
 
@@ -115,7 +115,7 @@ public class FovEffectsCategory {
                 Option.<Boolean>createBuilder()
                         .name(Component.translatable("qualityofqueso.options.fov_effects.fluids"))
                         .description(OptionDescription.of(Component.translatable("qualityofqueso.options.fov_effects.fluids.description")))
-                        .binding(true, () -> client().fovEffects().fluids, v -> client().fovEffects().fluids = v)
+                        .binding(true, () -> fovEffects().fluids, v -> fovEffects().fluids = v)
                         .controller(TickBoxControllerBuilder::create)
         );
 
@@ -137,7 +137,7 @@ public class FovEffectsCategory {
                                                 Option.<Boolean>createBuilder()
                                                         .name(Component.translatable("qualityofqueso.options.fov_effects.lock_fov"))
                                                         .description(OptionDescription.of(Component.translatable("qualityofqueso.options.fov_effects.lock_fov.description")))
-                                                        .binding(false, () -> client().fovEffects().lockFov, v -> client().fovEffects().lockFov = v)
+                                                        .binding(false, () -> fovEffects().lockFov, v -> fovEffects().lockFov = v)
                                                         .controller(TickBoxControllerBuilder::create)
                                                         .addListener((controller, event) ->
                                                                 setOptionsAvailable(

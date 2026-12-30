@@ -54,22 +54,10 @@ public class QuesoTimerCommand {
     }
 
     /**
-     * @throws IllegalArgumentException when unit is invalid.
+     * Adds time to a timer.
      */
-    private static void throwUnitException(String unit) {
-        for (String validUnit : Timer.UNITS) {
-            if (unit.equalsIgnoreCase(validUnit.substring(0, validUnit.length() - 1))) {
-                return; // Don't throw exception
-            }
-        }
-
-        if (!Timer.UNIT_SECONDS.equalsIgnoreCase(unit)
-                && !Timer.UNIT_MINUTES.equalsIgnoreCase(unit)
-                && !Timer.UNIT_HOURS.equalsIgnoreCase(unit)
-                && !Timer.UNIT_DAYS.equalsIgnoreCase(unit)
-        ) {
-            throw new IllegalArgumentException("Invalid argument: use seconds, minutes, hours or days.");
-        }
+    private static <S> int addTime(S source, Function<S, ClientCommandFeedback> feedback, String name, int additionalDuration, String unit) {
+        return Timers.addTimeToTicker(feedback.apply(source), name, additionalDuration, unit);
     }
 
     /**
@@ -86,23 +74,6 @@ public class QuesoTimerCommand {
                         name
                 )
         );
-    }
-
-    /**
-     * Adds time to a timer.
-     */
-    private static <S> int addTime(S source, Function<S, ClientCommandFeedback> feedback, String name, int additionalDuration, String unit) {
-        throwUnitException(unit);
-
-        if (tickerDoesntExist(feedback.apply(source), name, TIMERS, Timer.ID)) {
-            return 0;
-        }
-
-        Timer timer = Timers.getTickerByName(name, TIMERS);
-        int additionalTime = timeToTicks(additionalDuration, unit);
-        Objects.requireNonNull(timer).ticks += additionalTime;
-        feedback.apply(source).sendSuccess(Component.translatable("qualityofqueso.timer_command.added_time", new TickValue(additionalTime).formattedFromTick(), name));
-        return 1;
     }
 
     /**

@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import static net.dillon.qualityofqueso.helper.ModHelper.modEnabled;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.searching;
 
 @Mixin(InventoryScreen.class)
 public class InventoryScreenMixin {
@@ -23,7 +23,7 @@ public class InventoryScreenMixin {
             return;
         }
 
-        if (!client().searching().searchBarPosition.top() && client().searching().inventorySearching && (
+        if (!searching().searchBarPosition.top() && searching().inventorySearching && (
                 ((QuesoScreenHolder)this).searchFields().inventory() != null && (((QuesoScreenHolder)this).searchFields().inventory().isFocused() || !(((QuesoScreenHolder)this).searchFields().searchText().isEmpty()))
         )) {
             ci.cancel();

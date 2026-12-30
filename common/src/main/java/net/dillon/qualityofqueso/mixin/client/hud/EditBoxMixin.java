@@ -23,7 +23,7 @@ import static net.dillon.qualityofqueso.helper.MethodHelper.getRecipeBookCompone
 import static net.dillon.qualityofqueso.helper.MethodHelper.getSearchBoxInsideRecipeBook;
 import static net.dillon.qualityofqueso.helper.ModHelper.modEnabled;
 import static net.dillon.qualityofqueso.helper.ModHelper.qoqIdentifier;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 
 @Mixin(EditBox.class)
 public abstract class EditBoxMixin extends AbstractWidget {
@@ -62,8 +62,8 @@ public abstract class EditBoxMixin extends AbstractWidget {
     @ModifyArg(method = "extractWidgetRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;requestCursor(Lcom/mojang/blaze3d/platform/cursor/CursorType;)V"))
     private CursorType changeCursorForRecipeNavigator(CursorType cursorType) {
         if (!modEnabled()
-                || !client().gui().recipeNavigator
-                || !client().gui().enhancedCursor
+                || !gui().recipeNavigator
+                || !gui().enhancedCursor
                 || !(getScreen() instanceof AbstractRecipeBookScreen<?> abstractRecipeBookScreen)
                 || !self().equals(getSearchBoxInsideRecipeBook(abstractRecipeBookScreen)
         )) {
@@ -83,10 +83,10 @@ public abstract class EditBoxMixin extends AbstractWidget {
             return original;
         }
 
-        Identifier newId = SearchBar.getSprites().get(this.isActive(), this.isFocused() || (client().searching().saveSearchText && !this.getValue().isEmpty()));
-        if (client().searching().searchBarAppearance.black()) {
+        Identifier newId = SearchBar.getSprites().get(this.isActive(), this.isFocused() || (searching().saveSearchText && !this.getValue().isEmpty()));
+        if (searching().searchBarAppearance.black()) {
             return original;
-        } else if (client().general().theme.searchBarTransparent()) {
+        } else if (general().theme.searchBarTransparent()) {
             return qoqIdentifier("widget/search/transparent/search_bar_transparent");
         } else {
             return newId;
@@ -99,7 +99,7 @@ public abstract class EditBoxMixin extends AbstractWidget {
     @Inject(method = "updateTextPosition", at = @At("TAIL"))
     private void rightAlignText(CallbackInfo ci) {
         if (!(self() instanceof SearchBar) || this.font == null
-                || client().searching().searchBarAppearance.black() || !client().general().theme.searchBarTransparent()) {
+                || searching().searchBarAppearance.black() || !general().theme.searchBarTransparent()) {
             return;
         }
 

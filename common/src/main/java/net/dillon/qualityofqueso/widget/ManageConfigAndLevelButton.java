@@ -25,7 +25,7 @@ import java.util.List;
 
 import static net.dillon.dillonlib.task.ClientTasks.*;
 import static net.dillon.qualityofqueso.helper.ModConstants.*;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.mutable;
 
 /**
  * A button to manage the level you are playing on.
@@ -183,6 +183,6 @@ public class ManageConfigAndLevelButton extends SpriteIconButtonWithSound {
      * Checks if a server is blacklisted or not.
      */
     private static boolean isServerBlacklisted(String serverAddress) {
-        return client().mutable().blacklistedServers.contains(serverAddress);
+        return mutable().blacklistedServers.contains(serverAddress);
     }
 }

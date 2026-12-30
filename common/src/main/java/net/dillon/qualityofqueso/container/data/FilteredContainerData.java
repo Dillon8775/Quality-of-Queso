@@ -9,6 +9,7 @@ import java.util.List;
 public class FilteredContainerData {
     public String filteringType = "";
     public String filteringMode = "";
+    public boolean copperFiltered = false;
     public List<String> filterItems = new ArrayList<>();
     public FilteredContainer container = new FilteredContainer();
 }

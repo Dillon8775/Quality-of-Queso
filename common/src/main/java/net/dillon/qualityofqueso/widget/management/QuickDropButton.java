@@ -12,7 +12,7 @@ import static net.dillon.qualityofqueso.helper.ModConstants.MOVE_ONE_PATH;
 import static net.dillon.qualityofqueso.helper.ModConstants.QUICK_DROP_BUTTON_NAME;
 import static net.dillon.qualityofqueso.helper.ModKeyMappingHelper.hasAllQuickDropModifiersDown;
 import static net.dillon.qualityofqueso.helper.ModKeyMappingHelper.hasDropOnlyOneItemModifierDown;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.management;
 import static net.dillon.qualityofqueso.widget.management.ManagementSprites.managementIdentifier;
 
 /**
@@ -82,7 +82,7 @@ public class QuickDropButton extends ManagementButton {
         if (hasDropOnlyOneItemModifierDown()
                 && (
                         (
-                                client().management().scrollMoving && (
+                                management().scrollMoving && (
                                         (this.isHovered()) || getScreen() instanceof AbstractContainerScreen<?> screen && getHoveredSlot(screen) != null && getHoveredSlot(screen).slot().hasItem()
                                 )
                         ) || shortcutKeyPressed

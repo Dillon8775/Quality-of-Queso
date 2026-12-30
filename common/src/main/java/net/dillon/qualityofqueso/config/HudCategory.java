@@ -14,7 +14,7 @@ import static net.dillon.dillonlib.client.util.YaclUtil.*;
 import static net.dillon.dillonlib.util.Arithmetics.roundToHundredths;
 import static net.dillon.dillonlib.util.Arithmetics.roundToTenths;
 import static net.dillon.qualityofqueso.config.ConfigurationScreen.configImagesPath;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.hud;
 
 /**
  * The Hud options category for the {@link ConfigurationScreen}.
@@ -31,7 +31,7 @@ public class HudCategory {
                     String location = value ? "armor_hotbar" : "no_armor_hotbar";
                     return builder.customImage(yaclImage(configImagesPath(location), 82)).build();
                 })
-                .binding(true, () -> client().hud().armorHotbar, v -> client().hud().armorHotbar = v)
+                .binding(true, () -> hud().armorHotbar, v -> hud().armorHotbar = v)
                 .controller(TickBoxControllerBuilder::create)
                 .build();
 
@@ -44,7 +44,7 @@ public class HudCategory {
                     String location = value ? "highlight_armor" : "armor_hotbar";
                     return builder.customImage(yaclImage(configImagesPath(location), 82)).build();
                 })
-                .binding(true, () -> client().hud().highlightArmor, v -> client().hud().highlightArmor = v)
+                .binding(true, () -> hud().highlightArmor, v -> hud().highlightArmor = v)
                 .controller(TickBoxControllerBuilder::create)
                 .build();
 
@@ -57,14 +57,14 @@ public class HudCategory {
                     String location = value ? "empty_slots" : "no_empty_slots";
                     return builder.customImage(yaclImage(configImagesPath(location), 82)).build();
                 })
-                .binding(true, () -> client().hud().emptySlots, v -> client().hud().emptySlots = v)
+                .binding(true, () -> hud().emptySlots, v -> hud().emptySlots = v)
                 .controller(TickBoxControllerBuilder::create)
                 .build();
 
         Option<Double> animationTime = Option.<Double>createBuilder()
                 .name(Component.translatable("qualityofqueso.options.animation_time"))
                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.animation_time.description")))
-                .binding(1.5D, () -> client().hud().animationTime, v -> client().hud().animationTime = v)
+                .binding(1.5D, () -> hud().animationTime, v -> hud().animationTime = v)
                 .controller(o -> DoubleSliderControllerBuilder.create(o)
                         .range(0.25D, 3.0D)
                         .step(0.01D)
@@ -88,7 +88,7 @@ public class HudCategory {
                                                                 .customImage(yaclGif("https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/armor_status.gif?raw=true", "armor_status", 142))
                                                                 .build()
                                                 )
-                                                .binding(ArmorStatus.ALWAYS, () -> client().hud().armorStatus, v -> client().hud().armorStatus = v)
+                                                .binding(ArmorStatus.ALWAYS, () -> hud().armorStatus, v -> hud().armorStatus = v)
                                                 .controller(o -> EnumControllerBuilder.create(o)
                                                         .enumClass(ArmorStatus.class)
                                                         .formatValue(v -> Component.literal(v.getSerializedName())))
@@ -124,7 +124,7 @@ public class HudCategory {
                                         Option.<Boolean>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.animations"))
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.animations.description")))
-                                                .binding(true, () -> client().hud().animations, v -> client().hud().animations = v)
+                                                .binding(true, () -> hud().animations, v -> hud().animations = v)
                                                 .controller(BooleanControllerBuilder::create)
                                                 .addListener((opt, event) -> {
                                                     if (event == OptionEventListener.Event.STATE_CHANGE || event == OptionEventListener.Event.INITIAL) {
@@ -150,7 +150,7 @@ public class HudCategory {
                                                                 .text(Component.translatable("qualityofqueso.options.colored_highlighting.description"))
                                                                 .customImage(yaclImage(configImagesPath("colored_highlighting"), 29))
                                                                 .build())
-                                                .binding(true, () -> client().hud().coloredHighlighting, v -> client().hud().coloredHighlighting = v)
+                                                .binding(true, () -> hud().coloredHighlighting, v -> hud().coloredHighlighting = v)
                                                 .controller(BooleanControllerBuilder::create)
                                                 .build()
                                 )
@@ -161,7 +161,7 @@ public class HudCategory {
                                                         .text(Component.translatable("qualityofqueso.options.warning_indicators.description"))
                                                         .customImage(yaclImage(configImagesPath("warning_indicators"), 29))
                                                         .build())
-                                                .binding(true, () -> client().hud().warningIndicators, v -> client().hud().warningIndicators = v)
+                                                .binding(true, () -> hud().warningIndicators, v -> hud().warningIndicators = v)
                                                 .controller(BooleanControllerBuilder::create)
                                                 .build()
                                 )
@@ -169,7 +169,7 @@ public class HudCategory {
                                         Option.<Double>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.display_time"))
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.display_time.description")))
-                                                .binding(4.0D, () -> client().hud().displayTime, v -> client().hud().displayTime = v)
+                                                .binding(4.0D, () -> hud().displayTime, v -> hud().displayTime = v)
                                                 .controller(o -> DoubleSliderControllerBuilder.create(o)
                                                         .range(2.0, 8.0D)
                                                         .step(0.1D)

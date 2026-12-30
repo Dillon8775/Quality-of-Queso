@@ -14,7 +14,7 @@ import static net.dillon.qualityofqueso.helper.ManagementHelper.*;
 import static net.dillon.qualityofqueso.helper.ModKeyMappingHelper.hasSelectSlotsModifierDown;
 import static net.dillon.qualityofqueso.helper.SoundHelper.playButtonInactiveSound;
 import static net.dillon.qualityofqueso.helper.SoundHelper.playQuickEquipSound;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.management;
 
 /**
  * Handles quick equip feature and methods.
@@ -112,7 +112,7 @@ public class QuickEquipEvents extends ManagementEvents {
      */
     public void quickEquipItem() {
         AbstractContainerMenu menu = holder().menu();
-        if (!client().management().quickEquip || !getCursorStack().isEmpty() || holder().getHoveredSlotWidget() == null || !isValidMenuForQuickEquipping(menu) || (client().management().dragSorting && hasSelectSlotsModifierDown())) {
+        if (!management().quickEquip || !getCursorStack().isEmpty() || holder().getHoveredSlotWidget() == null || !isValidMenuForQuickEquipping(menu) || (management().dragSorting && hasSelectSlotsModifierDown())) {
             return;
         }
 

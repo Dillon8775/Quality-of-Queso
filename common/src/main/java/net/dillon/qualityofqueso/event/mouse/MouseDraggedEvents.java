@@ -12,6 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import static net.dillon.qualityofqueso.helper.ManagementHelper.hoveredSlotHasItem;
 import static net.dillon.qualityofqueso.helper.ModKeyMappingHelper.hasAttemptedToLockSelectOrDeselect;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.management;
 
 /**
  * Handles mouse dragging events.
@@ -50,7 +51,7 @@ public class MouseDraggedEvents extends ManagementEvents {
                 && !isExcludingOrLockingSlots()
                 && !lockedSlotEvents().isLockedSlot(hoveredSlot.index)
                 && !isExcludedSlot(hoveredSlot.index)
-                && (client().isConstantQuickMoving() || (client().management().dragMoving && event.hasShiftDown()))) {
+                && (client().isConstantQuickMoving() || (management().dragMoving && event.hasShiftDown()))) {
             sendClickSlotPacket(hoveredSlot.index, ContainerInput.QUICK_MOVE);
         }
     }

@@ -19,7 +19,7 @@ import java.util.stream.Collectors;
 
 import static net.dillon.qualityofqueso.container.ContainerSyncer.*;
 import static net.dillon.qualityofqueso.helper.SoundHelper.playLockSlotSound;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.sorting;
 import static net.dillon.qualityofqueso.option.custom.management.stored.FilteringMode.unfiltered;
 
 /**
@@ -30,6 +30,11 @@ public class ShulkerSyncer {
     protected static boolean activeShulkerStateSynced = false;
     protected static BlockPos pendingOpenedShulkerPos = null;
     protected static BlockPos activeShulkerPos = null;
+
+    /**
+     * Shulkers toggled in-world, waiting on the server's saved state before the change is sent.
+     */
+    private static final Set<BlockPos> pendingShulkerToggles = new HashSet<>();
 
     protected static final Map<BlockPos, ShulkerState> shulkerStateCache = new HashMap<>();
 
@@ -59,15 +64,14 @@ public class ShulkerSyncer {
 
         if (stored == null || stored.isBlank()) {
             CurrentSortingMode mode = getDefaultSortingModeForContainer();
-            client().sorting().currentSortingMode = mode;
+            sorting().currentSortingMode = mode;
 
             if (state != null) {
                 state.sortingMode = mode.name();
                 pushActiveShulkerStateToServer();
             }
         } else {
-            client().sorting().currentSortingMode =
-                    CurrentSortingMode.fromName(stored);
+            sorting().currentSortingMode = CurrentSortingMode.fromName(stored);
         }
     }
 
@@ -131,9 +135,11 @@ public class ShulkerSyncer {
             CURRENT_FILTER_TYPE = state.tagFiltered
                     ? FilteringType.TAG
                     : FilteringType.ITEM;
-
-            pushActiveShulkerStateToServer();
         }
+
+        // Fetch the saved state first, so that filter items and locked slots unknown to this client aren't overwritten
+        pendingShulkerToggles.add(immutablePos);
+        Balm.networking().sendToServer(new RequestShulkerStateC2SPacket(immutablePos));
 
         return !isUnfiltered(state.filteringMode);
     }
@@ -145,6 +151,7 @@ public class ShulkerSyncer {
         activeShulkerPos = pendingOpenedShulkerPos;
         pendingOpenedShulkerPos = null;
         activeContainerKeys = null;
+        IS_COPPER_FILTERED_CONTAINER = false; // Copper golems never check shulker boxes
 
         ShulkerState state = shulkerStateCache.get(activeShulkerPos);
 
@@ -273,10 +280,17 @@ public class ShulkerSyncer {
             return;
         }
 
-        ShulkerState state = shulkerState(activeShulkerPos);
+        pushShulkerStateToServer(activeShulkerPos);
+    }
+
+    /**
+     * Pushes the cached state of a shulker to the server.
+     */
+    private static void pushShulkerStateToServer(BlockPos pos) {
+        ShulkerState state = shulkerState(pos);
 
         Balm.networking().sendToServer(new UpdateShulkerStateC2SPacket(
-                activeShulkerPos,
+                pos,
                 state.sortingMode,
                 state.filteringMode,
                 state.tagFiltered,
@@ -325,6 +339,8 @@ public class ShulkerSyncer {
     public static void applySyncedShulkerState(SyncShulkerStateS2CPacket packet) {
         BlockPos pos = packet.pos().immutable();
         ShulkerState state = shulkerState(pos);
+        boolean pendingToggle = pendingShulkerToggles.remove(pos);
+        String toggledFilteringMode = state.filteringMode;
 
         ShulkerBlockEntityHolder.writeShulkerState(
                 state,
@@ -335,6 +351,14 @@ public class ShulkerSyncer {
                 parseItemsCsv(packet.filterItemsCsv()),
                 parseIntsCsv(packet.lockedSlotsCsv())
         );
+
+        // Apply the in-world toggle on top of the saved state
+        if (pendingToggle) {
+            if (isUnfiltered(toggledFilteringMode) || isUnfiltered(state.filteringMode)) {
+                state.filteringMode = toggledFilteringMode;
+            }
+            pushShulkerStateToServer(pos);
+        }
 
         if (activeShulkerPos != null && activeShulkerPos.equals(pos)) {
             activeShulkerStateSynced = true;

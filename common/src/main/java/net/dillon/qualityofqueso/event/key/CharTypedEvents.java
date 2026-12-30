@@ -11,7 +11,7 @@ import java.util.function.BooleanSupplier;
 import static net.dillon.qualityofqueso.helper.ManagementHelper.isInventoryScreen;
 import static net.dillon.qualityofqueso.helper.MethodHelper.getRecipeBookComponent;
 import static net.dillon.qualityofqueso.helper.ModHelper.modEnabled;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.searching;
 
 /**
  * Handles char typing events.
@@ -30,7 +30,7 @@ public class CharTypedEvents extends ManagementEvents {
             return superCharTyped.getAsBoolean();
         }
 
-        if (client().searching().containerSearching && holder().searchFields().container() != null && holder().searchFields().container().isFocused()) {
+        if (searching().containerSearching && holder().searchFields().container() != null && holder().searchFields().container().isFocused()) {
             return holder().searchFields().container().charTyped(event);
         }
 

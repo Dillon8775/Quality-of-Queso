@@ -21,7 +21,7 @@ import java.util.function.Consumer;
 
 import static net.dillon.qualityofqueso.helper.GuiHelper.acceptDotTooltip;
 import static net.dillon.qualityofqueso.helper.GuiHelper.acceptEnhancedDurabilityTooltips;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.enhancedDurabilityTooltips;
 
 @Mixin(ItemStack.class)
 public abstract class FabricItemStackMixin {
@@ -33,7 +33,7 @@ public abstract class FabricItemStackMixin {
      */
     @Inject(method = "addDetailsToTooltip", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;get(Lnet/minecraft/core/component/DataComponentType;)Ljava/lang/Object;", ordinal = 2))
     private void addDurabilityTooltips(Item.TooltipContext context, TooltipDisplay display, @Nullable Player player, TooltipFlag tooltipFlag, Consumer<Component> builder, CallbackInfo ci) {
-        if (!client().enhancedDurabilityTooltips().enableEnhancedDurabilityTooltips) {
+        if (!enhancedDurabilityTooltips().enableEnhancedDurabilityTooltips) {
             return;
         }
 
@@ -60,7 +60,7 @@ public abstract class FabricItemStackMixin {
      */
     @WrapOperation(method = "addDetailsToTooltip", at = @At(value = "INVOKE", target = "Ljava/util/function/Consumer;accept(Ljava/lang/Object;)V", ordinal = 4))
     private <T> void advancedDurabilityTooltips(Consumer<Component> builder, T t, Operation<Void> original) {
-        if (!client().enhancedDurabilityTooltips().enableEnhancedDurabilityTooltips) {
+        if (!enhancedDurabilityTooltips().enableEnhancedDurabilityTooltips) {
             // Call original if disabled
             original.call(builder, t);
         }

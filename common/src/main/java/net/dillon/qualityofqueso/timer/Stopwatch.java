@@ -2,7 +2,7 @@ package net.dillon.qualityofqueso.timer;
 
 import net.dillon.dillonlib.util.TickValue;
 
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.dingsAndAlarms;
 
 /**
  * Stores a stopwatch.
@@ -17,7 +17,7 @@ public class Stopwatch extends Timer {
     @Override
     public String formattedDisplay() {
         return new TickValue.TimeFormatter(new TickValue(ticks))
-                .includeMilliseconds(client().dingsAndAlarms().msForStopwatches)
+                .includeMilliseconds(dingsAndAlarms().msForStopwatches)
                 .build()
                 + pausedLabel();
     }

@@ -14,7 +14,8 @@ import static net.dillon.dillonlib.task.ClientTasks.getGuiWidth;
 import static net.dillon.qualityofqueso.helper.GuiHelper.*;
 import static net.dillon.qualityofqueso.helper.ModConstants.*;
 import static net.dillon.qualityofqueso.hud.ModHudElement.*;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.hud;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.itemCounter;
 
 /**
  * Helper class for the item counter.
@@ -48,7 +49,7 @@ public interface CounterHelper {
      * @return if an item and item components equal an item.
      */
     default boolean itemMatchesInventoryItem(ItemStack mainStack, ItemStack otherStack) {
-        return client().itemCounter().onlyCountMatchingItems ? ItemStack.isSameItemSameComponents(mainStack, otherStack) : otherStack.is(mainStack.getItem());
+        return itemCounter().onlyCountMatchingItems ? ItemStack.isSameItemSameComponents(mainStack, otherStack) : otherStack.is(mainStack.getItem());
     }
 
     /**
@@ -57,7 +58,7 @@ public interface CounterHelper {
     default boolean shouldCountAllArrows(boolean holdingProjectileWeapon, ItemStack countStack) {
         // Count all arrows if desired when holding a projectile weapon, or always show arrow counter enabled
         return (holdingProjectileWeapon || isOnlyShowArrowCounterEnabled() || isAlwaysShowArrowCounterEnabled() || shotArrow())
-                && client().itemCounter().countAllArrows
+                && itemCounter().countAllArrows
                 && isStackArrow(countStack)
                 && !mainHandHasArrow();
     }
@@ -123,7 +124,7 @@ public interface CounterHelper {
      * @return if the specified item can be counted.
      */
     default boolean canCountItem(ItemStack playerHeldItem) {
-        if (!client().itemCounter().itemCounter.enabled()) {
+        if (!itemCounter().itemCounter.enabled()) {
             return playerHeldItem.is(ItemTags.SHULKER_BOXES) || playerHeldItem.is(ItemTags.BUNDLES);
         }
 
@@ -241,12 +242,12 @@ public interface CounterHelper {
         }
 
         if (amount > maxCount) {
-            if (client().itemCounter().itemCounter != ItemCounter.TOTAL
+            if (itemCounter().itemCounter != ItemCounter.TOTAL
                     && count.evenStack()) {
                 return amount / maxCount + "x " + maxCount;
             }
 
-            if (client().itemCounter().itemCounter == ItemCounter.STACKS) {
+            if (itemCounter().itemCounter == ItemCounter.STACKS) {
                 int fullStacks = amount / maxCount;
                 int remainder = amount % maxCount;
 
@@ -279,9 +280,9 @@ public interface CounterHelper {
         int amount = count.count();
 
         // If colored highlighting is off, or stack count is greater than a 2-length number, return white
-        if (!client().hud().coloredHighlighting
+        if (!hud().coloredHighlighting
                 || amount > (
-                client().itemCounter().itemCounter == ItemCounter.STACKS
+                itemCounter().itemCounter == ItemCounter.STACKS
                         ? 64
                         : 99
         )) {
@@ -325,7 +326,7 @@ public interface CounterHelper {
         int itemX = !counter().isLeftHanded() ? -117 : 101;
 
         // Increase if offhand is filled
-        if (client().itemCounter().moveItemCounterOver
+        if (itemCounter().moveItemCounterOver
                 && !minecraft.player.getOffhandItem().isEmpty()) {
             itemX += counter().increasedBasedOnHand(-29, false);
         }
@@ -339,7 +340,7 @@ public interface CounterHelper {
         }
 
         // Return item x with desired position
-        return itemX + client().itemCounter().itemCounterPosition[0];
+        return itemX + itemCounter().itemCounterPosition[0];
     }
 
     /**
@@ -416,7 +417,7 @@ public interface CounterHelper {
                 (getGuiWidth(graphics) + itemX) - x,
                 getGuiHeight(graphics) - up
                         + animationYOffset
-                        + client().itemCounter().itemCounterPosition[1],
+                        + itemCounter().itemCounterPosition[1],
                 size,
                 size
         ).buildAndBlit(true);

@@ -4,7 +4,7 @@ import net.minecraft.client.OptionInstance;
 import net.minecraft.client.Options;
 import net.minecraft.network.chat.Component;
 
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 import static net.dillon.qualityofqueso.util.ModOptionUtil.*;
 
 /**
@@ -13,22 +13,22 @@ import static net.dillon.qualityofqueso.util.ModOptionUtil.*;
 public class ListOptions {
 
     public static OptionInstance<Boolean> overrideClientTime() {
-        return createClientBooleanOption("qualityofqueso.options.override_client_time", true, client().visualTime().overrideClientTime,
+        return createClientBooleanOption("qualityofqueso.options.override_client_time", true, visualTime().overrideClientTime,
                 (options, value) -> options.visualTime().overrideClientTime = value
         );
     }
 
     public static OptionInstance<Boolean> displayVisualClock() {
-        return createClientBooleanOption("qualityofqueso.options.display_visual_clock", true, client().visualTime().displayVisualClock,
+        return createClientBooleanOption("qualityofqueso.options.display_visual_clock", true, visualTime().displayVisualClock,
                 (options, value) -> options.visualTime().displayVisualClock = value
         );
     }
 
-    public static OptionInstance<Integer> visualTime() {
+    public static OptionInstance<Integer> vTime() {
         return new OptionInstance<>("qualityofqueso.options.visual_time",
                 OptionInstance.cachedConstantTooltip(Component.translatable("qualityofqueso.options.visual_time.tooltip")),
                 (optionText, value) -> Options.genericValueLabel(optionText, Component.literal(formatMinecraftTime(value * 5))),
-                new OptionInstance.IntRange(0, 287), client().visualTime().visualTime, value -> client().visualTime().visualTime = value);
+                new OptionInstance.IntRange(0, 287), visualTime().visualTime, value -> visualTime().visualTime = value);
     }
 
     public static OptionInstance<Integer> visualTimeSpeed() {
@@ -43,13 +43,13 @@ public class ListOptions {
                 },
                 0,
                 100,
-                client().visualTime().visualTimeSpeed,
+                visualTime().visualTimeSpeed,
                 (options, value) -> options.visualTime().visualTimeSpeed = value
         );
     }
 
     public static OptionInstance<Boolean> syncLocalTime() {
-        return createClientBooleanOption("qualityofqueso.options.sync_local_time", true, client().visualTime().syncLocalTime,
+        return createClientBooleanOption("qualityofqueso.options.sync_local_time", true, visualTime().syncLocalTime,
                 (options, value) -> options.visualTime().syncLocalTime = value
         );
     }
@@ -60,7 +60,7 @@ public class ListOptions {
                 ModOptionUtil::posFormatted,
                 -1200,
                 1200,
-                client().hud().armorStatusPosition[0],
+                hud().armorStatusPosition[0],
                 (options, value) -> options.hud().armorStatusPosition[0] = value
         );
     }
@@ -71,7 +71,7 @@ public class ListOptions {
                 ModOptionUtil::invertedPosFormat,
                 -1200,
                 25,
-                client().hud().armorStatusPosition[1],
+                hud().armorStatusPosition[1],
                 (options, value) -> options.hud().armorStatusPosition[1] = value
         );
     }
@@ -82,7 +82,7 @@ public class ListOptions {
                 ModOptionUtil::posFormatted,
                 -1200,
                 1200,
-                client().itemCounter().itemCounterPosition[0],
+                itemCounter().itemCounterPosition[0],
                 (options, value) -> options.itemCounter().itemCounterPosition[0] = value
         );
     }
@@ -93,7 +93,7 @@ public class ListOptions {
                 ModOptionUtil::invertedPosFormat,
                 -1200,
                 25,
-                client().itemCounter().itemCounterPosition[1],
+                itemCounter().itemCounterPosition[1],
                 (options, value) -> options.itemCounter().itemCounterPosition[1] = value
         );
     }
@@ -104,7 +104,7 @@ public class ListOptions {
                 ModOptionUtil::invertedPosFormat,
                 -1200,
                 25,
-                client().hud().otherElementsY,
+                hud().otherElementsY,
                 (options, value) -> options.hud().otherElementsY = value
         );
     }
@@ -115,7 +115,7 @@ public class ListOptions {
                 ModOptionUtil::posFormatted,
                 -1200,
                 25,
-                client().visualTime().visualClockPosition[0],
+                visualTime().visualClockPosition[0],
                 (options, value) -> options.visualTime().visualClockPosition[0] = value
         );
     }
@@ -126,7 +126,7 @@ public class ListOptions {
                 ModOptionUtil::invertedPosFormat,
                 -1200,
                 25,
-                client().visualTime().visualClockPosition[1],
+                visualTime().visualClockPosition[1],
                 (options, value) -> options.visualTime().visualClockPosition[1] = value
         );
     }
@@ -137,7 +137,7 @@ public class ListOptions {
                 (optionText, value) -> Options.genericValueLabel(optionText, formattedItemFrameGlowDuration(value)),
                 0,
                 ITEM_FRAME_GLOW_DURATION_MAX_VALUE,
-                client().searching().itemFrameSearchGlowDuration,
+                searching().itemFrameSearchGlowDuration,
                 (options, value) -> options.searching().itemFrameSearchGlowDuration = value
         );
     }
@@ -146,6 +146,6 @@ public class ListOptions {
         return new OptionInstance<>("qualityofqueso.options.item_frame_search_radius",
                 OptionInstance.cachedConstantTooltip(Component.translatable("qualityofqueso.options.item_frame_search_radius.tooltip")),
                 (optionText, value) -> Options.genericValueLabel(optionText, Component.literal(value + " blocks")),
-                new OptionInstance.IntRange(10, 256).xmap(value -> value * 2, value -> value / 2, true), client().searching().itemFrameSearchRadius, value -> client().searching().itemFrameSearchRadius = value);
+                new OptionInstance.IntRange(10, 256).xmap(value -> value * 2, value -> value / 2, true), searching().itemFrameSearchRadius, value -> searching().itemFrameSearchRadius = value);
     }
 }

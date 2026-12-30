@@ -10,7 +10,7 @@ import net.minecraft.network.chat.Component;
 
 import static net.dillon.dillonlib.task.ClientTasks.getLocalPlayer;
 import static net.dillon.qualityofqueso.helper.ModHelper.sendClientPreferencesToServer;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.management;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.updateClient;
 import static net.dillon.qualityofqueso.widget.management.ManagementSprites.managementIdentifier;
 
@@ -28,14 +28,14 @@ public class LockInventoryButton extends ToggleableButton {
 
     @Override
     protected boolean toggle() {
-        return client().management().lockInventory.inventoryLocked();
+        return management().lockInventory.inventoryLocked();
     }
 
     @Override
     protected ManagementSprites getManagementSprites() {
         return new ManagementSprites(
                 managementIdentifier(
-                        client().management().lockInventory == LockInventory.LOCKED
+                        management().lockInventory == LockInventory.LOCKED
                                 ? "lock_inventory/inventory_locked"
                                 : "lock_inventory/inventory_soft_locked"
                 ),
@@ -45,7 +45,7 @@ public class LockInventoryButton extends ToggleableButton {
 
     @Override
     protected Component getDefaultTooltip() {
-        return switch (client().management().lockInventory) {
+        return switch (management().lockInventory) {
             case UNLOCKED -> Component.translatable("qualityofqueso.gui.inventory_unlocked",
                     this.canBeActive()
                             ? ""

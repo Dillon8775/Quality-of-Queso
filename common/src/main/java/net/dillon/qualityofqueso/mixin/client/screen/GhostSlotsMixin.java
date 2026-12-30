@@ -26,7 +26,7 @@ import java.util.*;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.gui;
 
 @Mixin(GhostSlots.class)
 public class GhostSlotsMixin implements GhostIngredientFilter {
@@ -83,7 +83,7 @@ public class GhostSlotsMixin implements GhostIngredientFilter {
      */
     @Inject(method = "clear", at = @At("TAIL"))
     private void clearIngredients(CallbackInfo ci) {
-        if (!client().gui().recipeNavigator) {
+        if (!gui().recipeNavigator) {
             return;
         }
 
@@ -99,7 +99,7 @@ public class GhostSlotsMixin implements GhostIngredientFilter {
      */
     @Override
     public void updateAvailableSlots(List<ItemStack> inventory, boolean craftable, boolean usesFuel) {
-        if (!client().gui().recipeNavigator) {
+        if (!gui().recipeNavigator) {
             return;
         }
 
@@ -133,7 +133,7 @@ public class GhostSlotsMixin implements GhostIngredientFilter {
      */
     @ModifyExpressionValue(method = "setSlot", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/crafting/display/SlotDisplay;resolveForStacks(Lnet/minecraft/util/context/ContextMap;)Ljava/util/List;"))
     private List<ItemStack> filterIngredients(List<ItemStack> original, Slot slot, ContextMap context, SlotDisplay contents, boolean isResult) {
-        if (!client().gui().recipeNavigator) {
+        if (!gui().recipeNavigator) {
             return original;
         }
 

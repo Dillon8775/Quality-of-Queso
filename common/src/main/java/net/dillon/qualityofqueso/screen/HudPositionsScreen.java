@@ -26,25 +26,22 @@ import static net.dillon.qualityofqueso.helper.GuiHelper.drawVisualTimeClock;
 import static net.dillon.qualityofqueso.helper.GuiHelper.getArmorHotbarTexture;
 import static net.dillon.qualityofqueso.helper.ModHelper.qoqIdentifier;
 import static net.dillon.qualityofqueso.helper.ModHelper.saveAndApplyChanges;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.updateClient;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 
 /**
  * A screen used to configure the position of elements.
  */
 public class HudPositionsScreen extends DillonLibScreen {
     private AbstractWidget xPosArmorStatus, yPosArmorStatus, xPosItemCounter, yPosItemCounter, moveItemCounterOver, yPosOther, xPosVisualClock, yPosVisualClock;
-    private final Screen parent;
 
-    public HudPositionsScreen(Screen parent) {
-        super(Component.translatable("qualityofqueso.gui.title.hud_positions"));
-        this.parent = parent;
+    public HudPositionsScreen(Screen lastScreen) {
+        super(lastScreen, Component.translatable("qualityofqueso.gui.title.hud_positions"));
     }
 
     @Override
     public void onClose() {
         saveAndApplyChanges();
-        openScreen(parent);
+        super.onClose();
     }
 
     @Override
@@ -61,25 +58,25 @@ public class HudPositionsScreen extends DillonLibScreen {
      */
     private boolean resetSpecifiedValue() {
         if (this.xPosArmorStatus.isHovered()) {
-            client().hud().armorStatusPosition[0] = 0;
+            hud().armorStatusPosition[0] = 0;
             return true;
         } else if (this.yPosArmorStatus.isHovered()) {
-            client().hud().armorStatusPosition[1] = 0;
+            hud().armorStatusPosition[1] = 0;
             return true;
         } else if (this.xPosItemCounter.isHovered()) {
-            client().itemCounter().itemCounterPosition[0] = 0;
+            itemCounter().itemCounterPosition[0] = 0;
             return true;
         } else if (this.yPosItemCounter.isHovered()) {
-            client().itemCounter().itemCounterPosition[1] = 0;
+            itemCounter().itemCounterPosition[1] = 0;
             return true;
         } else if (this.yPosOther.isHovered()) {
-            client().hud().otherElementsY = 0;
+            hud().otherElementsY = 0;
             return true;
         } else if (this.xPosVisualClock.isHovered()) {
-            client().visualTime().visualClockPosition[0] = 0;
+            visualTime().visualClockPosition[0] = 0;
             return true;
         } else if (this.yPosVisualClock.isHovered()) {
-            client().visualTime().visualClockPosition[1] = 0;
+            visualTime().visualClockPosition[1] = 0;
             return true;
         }
 
@@ -90,21 +87,21 @@ public class HudPositionsScreen extends DillonLibScreen {
      * @return if the user is able to change the position of the armor status.
      */
     private boolean isArmorStatusEnabled() {
-        return !client().hud().armorStatus.off();
+        return !hud().armorStatus.off();
     }
 
     /**
      * @return if the user is able to change the position of the item counter.
      */
     private boolean isItemCounterEnabled() {
-        return client().itemCounter().itemCounter.enabled();
+        return itemCounter().itemCounter.enabled();
     }
 
     /**
      * @return if the user is able to change the position of the visual clock.
      */
     private boolean isVisualClockEnabled() {
-        return client().visualTime().overrideClientTime && client().visualTime().displayVisualClock;
+        return visualTime().overrideClientTime && visualTime().displayVisualClock;
     }
 
     /**
@@ -169,7 +166,7 @@ public class HudPositionsScreen extends DillonLibScreen {
                             client.itemCounter().moveItemCounterOver = value;
                         }))
                         .maxWidth(20)
-                        .selected(client().itemCounter().moveItemCounterOver)
+                        .selected(itemCounter().moveItemCounterOver)
                         .build(),
                 this::isItemCounterEnabled,
                 isActive -> Component.translatable("qualityofqueso.options.move_item_counter_over.tooltip")

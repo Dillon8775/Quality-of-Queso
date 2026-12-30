@@ -18,13 +18,11 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 import org.jspecify.annotations.Nullable;
 
-
 import static net.dillon.dillonlib.client.component.builder.GridBuilder.createRow;
 import static net.dillon.dillonlib.task.ClientTasks.*;
 import static net.dillon.dillonlib.widespread.DillonsWidgets.createMultiLineText;
 import static net.dillon.dillonlib.widespread.DillonsWidgets.createOption;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.updateClient;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 import static net.dillon.qualityofqueso.option.ModClientOptions.getGlowDuration;
 
 /**
@@ -32,11 +30,11 @@ import static net.dillon.qualityofqueso.option.ModClientOptions.getGlowDuration;
  */
 public class ItemFrameSearchScreen extends DillonLibScreen {
     private EditBox searchField;
-    private final Screen parent;
+    private final Screen lastScreen;
 
-    public ItemFrameSearchScreen(@Nullable Screen parent) {
+    public ItemFrameSearchScreen(@Nullable Screen lastScreen) {
         super(DillonsTexts.BLANK);
-        this.parent = parent;
+        this.lastScreen = lastScreen;
     }
 
     @Override
@@ -54,8 +52,8 @@ public class ItemFrameSearchScreen extends DillonLibScreen {
      */
     private void close(boolean backToParent) {
         updateClient(client -> client.mutable().savedItemFrameSearchText = this.searchField.getValue());
-        if (backToParent && this.parent != null) {
-            openScreen(this.parent);
+        if (backToParent && this.lastScreen != null) {
+            openScreen(this.lastScreen);
         } else {
             super.onClose();
         }
@@ -66,7 +64,7 @@ public class ItemFrameSearchScreen extends DillonLibScreen {
      */
     private void clear() {
         this.searchField.setValue("");
-        this.sendPacket(true, 0, client().searching().itemFrameSearchRadius);
+        this.sendPacket(true, 0, searching().itemFrameSearchRadius);
     }
 
     /**
@@ -98,7 +96,7 @@ public class ItemFrameSearchScreen extends DillonLibScreen {
     @Override
     public boolean keyPressed(KeyEvent input) {
         if (input.key() == InputConstants.KEY_RETURN && !isSearchFieldTextEmpty()) {
-            this.sendPacket(false, getGlowDuration().valueInt(), client().searching().itemFrameSearchRadius);
+            this.sendPacket(false, getGlowDuration().valueInt(), searching().itemFrameSearchRadius);
         }
 
         if (hasCtrlDown() && input.key() == InputConstants.KEY_C) {
@@ -113,8 +111,8 @@ public class ItemFrameSearchScreen extends DillonLibScreen {
      */
     private EditBox searchField() {
         EditBox searchField = new EditBox(this.font, 200, 20, Component.empty());
-        if (client().searching().saveSearchText) {
-            searchField.setValue(client().mutable().savedItemFrameSearchText);
+        if (searching().saveSearchText) {
+            searchField.setValue(mutable().savedItemFrameSearchText);
         }
 
         searchField.setMaxLength(50);
@@ -127,7 +125,7 @@ public class ItemFrameSearchScreen extends DillonLibScreen {
     private AbstractWidget searchButton() {
         return createWidget(
                 Button.builder(Component.translatable("qualityofqueso.gui.search"), button -> {
-                            this.sendPacket(false, getGlowDuration().valueInt(), client().searching().itemFrameSearchRadius);
+                            this.sendPacket(false, getGlowDuration().valueInt(), searching().itemFrameSearchRadius);
                         })
                         .size(100, 20)
                         .build(),
@@ -183,7 +181,7 @@ public class ItemFrameSearchScreen extends DillonLibScreen {
                 createWidget(
                         this.searchField,
                         isActive -> {
-                            if (client().general().tooltips.enabled()) {
+                            if (general().tooltips.enabled()) {
                                 return Component.translatable("qualityofqueso.gui.search_item_frames.search_filtering");
                             } else {
                                 return Component.empty();

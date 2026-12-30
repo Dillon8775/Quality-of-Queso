@@ -22,8 +22,7 @@ import static net.dillon.qualityofqueso.helper.GuiHelper.drawTooltip;
 import static net.dillon.qualityofqueso.helper.ModConstants.DEFAULT_TRANSPARENT_SEARCH_BAR_TEXT_COLOR;
 import static net.dillon.qualityofqueso.helper.ModConstants.SEARCH_TEXTURE;
 import static net.dillon.qualityofqueso.helper.ModHelper.qoqIdentifier;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.updateClient;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 
 /**
  * The search bar, offering many ways to search items and manage inventories.
@@ -37,25 +36,25 @@ public class SearchBar extends EditBox {
     public SearchBar(int x, int y) {
         super(getFont(), x, y, 90, 12, Component.empty());
 
-        if (client().mutable().pinnedQuery) {
-            this.setValue(client().mutable().pinnedText);
+        if (mutable().pinnedQuery) {
+            this.setValue(mutable().pinnedText);
             this.addFormatter((text, offset) -> FormattedCharSequence.forward(text, Style.EMPTY.withItalic(italic)));
         }
 
         this.setMaxLength(50);
 
-        if (client().general().theme.searchBarTransparent() && !client().searching().searchBarAppearance.black()) {
+        if (general().theme.searchBarTransparent() && !searching().searchBarAppearance.black()) {
             this.setTextShadow(false);
-            int textColor = client().searching().searchBarTextColor;
-            if (client().searching().searchBarTextColor == DEFAULT_TRANSPARENT_SEARCH_BAR_TEXT_COLOR
-                    && (!client().general().theme.vanilla() || client().searching().searchBarAppearance.transparent())) {
+            int textColor = searching().searchBarTextColor;
+            if (searching().searchBarTextColor == DEFAULT_TRANSPARENT_SEARCH_BAR_TEXT_COLOR
+                    && (!general().theme.vanilla() || searching().searchBarAppearance.transparent())) {
                 textColor = CommonColors.WHITE;
             }
-            if (client().general().theme.vanilla() && client().searching().searchBarAppearance.transparent()) {
-                textColor = client().searching().searchBarTextColor;
+            if (general().theme.vanilla() && searching().searchBarAppearance.transparent()) {
+                textColor = searching().searchBarTextColor;
             }
             this.setTextColor(textColor);
-            this.addFormatter((text, offset) -> FormattedCharSequence.forward(text, Style.EMPTY.withUnderlined(client().searching().underlineText)));
+            this.addFormatter((text, offset) -> FormattedCharSequence.forward(text, Style.EMPTY.withUnderlined(searching().underlineText)));
             this.setCentered(true);
         } else {
             this.setHint(Component.translatable("qualityofqueso.gui.search.placeholder").withStyle(ChatFormatting.ITALIC));
@@ -106,7 +105,7 @@ public class SearchBar extends EditBox {
                     });
 
                     if (this.getValue().isBlank()) {
-                        this.setValue(client().mutable().pinnedText);
+                        this.setValue(mutable().pinnedText);
                     }
 
                     changedSaveSearchText = true;
@@ -135,7 +134,7 @@ public class SearchBar extends EditBox {
             return false;
         }
 
-        if (!client().searching().searchBarPosition.top() || client().searching().searchBarAppearance.black()) {
+        if (!searching().searchBarPosition.top() || searching().searchBarAppearance.black()) {
             return super.isMouseOver(mouseX, mouseY);
         }
 
@@ -144,8 +143,8 @@ public class SearchBar extends EditBox {
 
     @Override
     public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
-        if (!client().searching().searchBarAppearance.black()) {
-            if ((this.isFocused() || !client().searching().searchBarAppearance.transparent()) && client().searching().searchBarPosition.top()) {
+        if (!searching().searchBarAppearance.black()) {
+            if ((this.isFocused() || !searching().searchBarAppearance.transparent()) && searching().searchBarPosition.top()) {
                 TextureBuilder.create(
                         graphics,
                         qoqIdentifier("widget/search/" + getWidgetPath(true) + "search_bar_overlay"),
@@ -156,7 +155,7 @@ public class SearchBar extends EditBox {
                 ).buildAndBlit(true);
             }
 
-            if (!this.isFocused() && this.getValue().isEmpty() && client().general().theme.searchBarTransparent()) {
+            if (!this.isFocused() && this.getValue().isEmpty() && general().theme.searchBarTransparent()) {
                 TextureBuilder.create(
                         graphics,
                         SEARCH_TEXTURE,
@@ -172,14 +171,14 @@ public class SearchBar extends EditBox {
 
         if (this.isHovered()) {
             if (changedSaveSearchText) {
-                Component pinned = client().mutable().pinnedQuery
+                Component pinned = mutable().pinnedQuery
                         ? Component.literal("Pinned").withColor(ModConstants.MATCH_CASE_COLOR)
                         : Component.literal("Unpinned").withStyle(ChatFormatting.RED);
 
                 drawTooltip(Component.translatable("qualityofqueso.gui.search_filtering.pin",
                         pinned
                 ), graphics, true);
-            } else if (client().general().tooltips.enabled() && this.getValue().isEmpty()) {
+            } else if (general().tooltips.enabled() && this.getValue().isEmpty()) {
                 Component matchCase = Component.literal(":").withStyle(ChatFormatting.BOLD).withColor(ModConstants.MATCH_CASE_COLOR);
                 Component multiple = Component.literal(",").withStyle(ChatFormatting.ITALIC);
                 Component tag = Component.literal("#").withStyle(ChatFormatting.ITALIC).withColor(ModConstants.TAG_COLOR);

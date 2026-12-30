@@ -1,6 +1,7 @@
 package net.dillon.qualityofqueso.event.management;
 
 import net.dillon.qualityofqueso.container.ContainerSyncer;
+import net.dillon.qualityofqueso.container.CopperFilter;
 import net.dillon.qualityofqueso.event.QuesoScreenHolder;
 import net.dillon.qualityofqueso.option.custom.management.stored.FilteringMode;
 import net.dillon.qualityofqueso.server.DedicatedServerStorage;
@@ -29,7 +30,7 @@ import static net.dillon.qualityofqueso.helper.MethodHelper.performClickSlot;
 import static net.dillon.qualityofqueso.helper.ModConstants.MOVE_AMOUNT;
 import static net.dillon.qualityofqueso.helper.ModKeyMappingHelper.*;
 import static net.dillon.qualityofqueso.helper.SoundHelper.*;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 
 /**
  * Handles transferring/basic management related things.
@@ -60,14 +61,14 @@ public class TransferEvents extends ManagementEvents {
      * @return if the user can single move an item.
      */
     public boolean canSingularMove() {
-        return client().management().scrollMoving && canScrollMoveAndHasScrollModifierDown();
+        return management().scrollMoving && canScrollMoveAndHasScrollModifierDown();
     }
 
     /**
      * @return if the user can singular quick drop an item.
      */
     public boolean canSingularQuickDrop(KeyEvent event) {
-        return client().management().scrollMoving
+        return management().scrollMoving
                 && event.key() == inputKey(getDropKey()).getValue()
                 && hasDropOnlyOneItemModifierDown()
                 && hoveredSlotHasItem(holder().getHoveredSlotWidget());
@@ -147,7 +148,7 @@ public class TransferEvents extends ManagementEvents {
 
             if (searchEvents().isFilteredBySearch(fromSlot, false)) {
                 continue; // Then skip container slot if query not found via search
-            } else if (!client().mutable().isIncludingHotbar) {
+            } else if (!mutable().isIncludingHotbar) {
                 if (drop) {
                     if (isExcludedInventorySlot(fromSlot.index) || isInventoryHotbarSlot(isInventoryScreen(), fromSlot.index)) {
                         continue; // If dropping from InventoryScreen, and it's an excluded slot AND fromInventory hotbar slot, skip slot and continue
@@ -157,7 +158,7 @@ public class TransferEvents extends ManagementEvents {
                 }
             }
 
-            if (client().lockedSlots().lockedSlots && lockedSlotEvents().isLockedSlot(fromSlot.index)) { // Skip locked slots (always)
+            if (lockedSlots().lockedSlots && lockedSlotEvents().isLockedSlot(fromSlot.index)) { // Skip locked slots (always)
                 continue;
             } else if (!drop && shouldApplyMatchingFilter() && !isPresent(toInventory, fromStack)) { // Skip items that aren't already present/filteredMode
                 continue;
@@ -165,7 +166,7 @@ public class TransferEvents extends ManagementEvents {
                 continue;
             }
 
-            if (!fromStack.isEmpty()) {
+            if (CopperFilter.getMovableCount(fromSlot) > 0) {
                 ItemStack cursorStack = getCursorStack();
                 // Only transfer items if the query matches whatever the cursor is holding
                 ContainerInput slotActionType = drop ? ContainerInput.THROW : ContainerInput.QUICK_MOVE;
@@ -289,7 +290,7 @@ public class TransferEvents extends ManagementEvents {
      * @return {@code true} if the scroll was handled.
      */
     public boolean tryMoveSingleFromScroll(SlotWidget hoveredSlotWidget, double scrollY) {
-        if (!client().management().scrollMoving
+        if (!management().scrollMoving
                 || !hoveredSlotHasItem(hoveredSlotWidget)
                 || scrollY == 0) {
             return false;
@@ -672,7 +673,7 @@ public class TransferEvents extends ManagementEvents {
      * @return if the user can use singular moving.
      */
     private boolean canUseScrollSourceSlot(Slot sourceSlot, ItemStack targetItem, boolean toContainer, int totalSlots) {
-        if (!sourceSlot.hasItem()) {
+        if (CopperFilter.getMovableCount(sourceSlot) <= 0) {
             return false;
         }
         if (!ItemStack.isSameItemSameComponents(sourceSlot.getItem(), targetItem)) {
@@ -685,7 +686,7 @@ public class TransferEvents extends ManagementEvents {
         if (isExcludedSlot(sourceSlot.index)) {
             return false;
         }
-        if (client().lockedSlots().lockedSlots && client().lockedSlots().hardLockSlots && lockedSlotEvents().isLockedSlot(sourceSlot.index)) {
+        if (lockedSlots().lockedSlots && lockedSlots().hardLockSlots && lockedSlotEvents().isLockedSlot(sourceSlot.index)) {
             return false;
         }
         return !searchEvents().isFilteredBySearch(sourceSlot, false);
@@ -713,6 +714,12 @@ public class TransferEvents extends ManagementEvents {
      */
     public boolean moveSingleFromSourceSlot(Slot sourceSlot, int toStart, int toEnd, int amount, boolean toInventory, ItemStack filterStack, boolean preserveCarriedStack, boolean allowEmptyTargets, boolean ignoreContainerFiltering, Slot preferredTarget) {
         if (sourceSlot == null || !sourceSlot.hasItem()) {
+            return false;
+        }
+
+        // Always leave one item behind in copper golem filtered containers
+        amount = Math.min(amount, CopperFilter.getMovableCount(sourceSlot));
+        if (amount <= 0) {
             return false;
         }
 
@@ -849,7 +856,7 @@ public class TransferEvents extends ManagementEvents {
 
             if (!ignoreContainerFiltering
                     && ContainerSyncer.IS_TRACKED_CONTAINER
-                    && client().management().containerFiltering
+                    && management().containerFiltering
                     && ContainerSyncer.CURRENT_FILTER_MODE == FilteringMode.CURRENT_STACKS
                     && !itemMatchesPlaceholder(target.getItem())) {
                 continue;
@@ -992,7 +999,7 @@ public class TransferEvents extends ManagementEvents {
                 continue;
             }
 
-            if (!client().mutable().isIncludingHotbar && isHotbarSlot(menu.slots.size(), playerSlot.index)) {
+            if (!mutable().isIncludingHotbar && isHotbarSlot(menu.slots.size(), playerSlot.index)) {
                 continue;
             }
 
@@ -1001,6 +1008,14 @@ public class TransferEvents extends ManagementEvents {
 
             // Ignore if both slots are empty
             if (chestStack.isEmpty() && playerStack.isEmpty()) {
+                continue;
+            }
+
+            // A swap would remove the entire stack from copper golem filtered containers, so only move what can be taken
+            if (!chestStack.isEmpty() && CopperFilter.isProtectedSlot(chestSlot)) {
+                if (playerStack.isEmpty() && CopperFilter.moveAllButOne(menu, chestSlot, List.of(playerSlot))) {
+                    swappedItem = true;
+                }
                 continue;
             }
 
@@ -1066,7 +1081,7 @@ public class TransferEvents extends ManagementEvents {
             if (isExcludedSlot(slot.index)) {
                 continue;
             }
-            if (client().lockedSlots().lockedSlots && lockedSlotEvents().isLockedSlot(slot.index)) {
+            if (lockedSlots().lockedSlots && lockedSlotEvents().isLockedSlot(slot.index)) {
                 continue;
             }
             return slot.index;

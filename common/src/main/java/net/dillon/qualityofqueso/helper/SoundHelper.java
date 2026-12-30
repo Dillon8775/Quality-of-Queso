@@ -7,7 +7,8 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 
 import static net.dillon.qualityofqueso.helper.ModConstants.*;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.lockedSlots;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.management;
 
 /**
  * Helper class for playing sounds.
@@ -28,7 +29,7 @@ public class SoundHelper {
      * Plays the default button press sound.
      */
     public static void playDefaultSound() {
-        if (!client().management().playSounds) {
+        if (!management().playSounds) {
             return;
         }
 
@@ -40,7 +41,7 @@ public class SoundHelper {
      * Plays a bundle sound.
      */
     private static void playBundleSound(SoundEvent sound) {
-        if (!client().management().playSounds) {
+        if (!management().playSounds) {
             return;
         }
 
@@ -77,7 +78,7 @@ public class SoundHelper {
      * Plays the disabled bundle sound.
      */
     public static void playButtonInactiveSound() {
-        if (!client().management().playSounds || !ContainerSyncer.CAN_PLAY_INACTIVE_SOUND) {
+        if (!management().playSounds || !ContainerSyncer.CAN_PLAY_INACTIVE_SOUND) {
             ContainerSyncer.CAN_PLAY_INACTIVE_SOUND = true;
             return;
         }
@@ -91,7 +92,7 @@ public class SoundHelper {
      * Plays the lock slot sound.
      */
     public static void playLockSlotSound(boolean lock) {
-        if (!client().lockedSlots().lockedSlots || !client().lockedSlots().lockSound || LOCKED_SLOT_SOUND_COOLDOWN > 0) {
+        if (!lockedSlots().lockedSlots || !lockedSlots().lockSound || LOCKED_SLOT_SOUND_COOLDOWN > 0) {
             return;
         }
 

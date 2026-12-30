@@ -18,7 +18,7 @@ import static net.dillon.dillonlib.task.ClientTasks.*;
 import static net.dillon.qualityofqueso.helper.GuiHelper.getItemHealthPercentage;
 import static net.dillon.qualityofqueso.helper.GuiHelper.getMainHandStack;
 import static net.dillon.qualityofqueso.helper.ModConstants.*;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 
 /**
  * Holds common methods for hud elements.
@@ -44,21 +44,21 @@ public abstract class ModHudElement {
      * @return if the arrow counter feature is enabled.
      */
     private static boolean isArrowCounterEnabled() {
-        return client().itemCounter().arrowCounter;
+        return itemCounter().arrowCounter;
     }
 
     /**
      * @return if the only show arrow counter is enabled.
      */
     public static boolean isOnlyShowArrowCounterEnabled() {
-        return canShowArrowCounter() && client().itemCounter().onlyShowArrowCounter;
+        return canShowArrowCounter() && itemCounter().onlyShowArrowCounter;
     }
 
     /**
      * @return if the always show arrow counter is enabled.
      */
     public static boolean isAlwaysShowArrowCounterEnabled() {
-        return canShowArrowCounter() && client().itemCounter().alwaysShowArrowCounter;
+        return canShowArrowCounter() && itemCounter().alwaysShowArrowCounter;
     }
 
     /**
@@ -72,10 +72,10 @@ public abstract class ModHudElement {
      * @return the actual animation time for the armor status.
      */
     public static int getAnimationTimeInTicks(boolean factorItemCounter) {
-        if (!client().hud().animations || (factorItemCounter && isAlwaysShowArrowCounterEnabled())) {
+        if (!hud().animations || (factorItemCounter && isAlwaysShowArrowCounterEnabled())) {
             return 0;
         }
-        return (int) (client().hud().animationTime * 20);
+        return (int) (hud().animationTime * 20);
     }
 
     /**
@@ -95,7 +95,7 @@ public abstract class ModHudElement {
      * @return the display time for armor status.
      */
     public static int getDisplayTimeInTicks() {
-        return (int) (client().hud().displayTime * 20);
+        return (int) (hud().displayTime * 20);
     }
 
     /**
@@ -140,7 +140,7 @@ public abstract class ModHudElement {
         }
 
         if (slot != EquipmentSlot.OFFHAND) {
-            base += client().hud().armorStatusPosition[0];
+            base += hud().armorStatusPosition[0];
         }
 
         return switch (slot) {
@@ -159,7 +159,7 @@ public abstract class ModHudElement {
     public static Identifier getHighlightedSlotTexture(Identifier defaultSprite, ItemStack stack, EquipmentSlot equipmentSlot) {
         float healthPercentage = getItemHealthPercentage(stack);
 
-        if (!client().hud().coloredHighlighting) {
+        if (!hud().coloredHighlighting) {
             return defaultSprite;
         } else if (healthPercentage < 0.21F) {
             return SLOT_CRITICAL;
@@ -171,7 +171,7 @@ public abstract class ModHudElement {
             return SLOT_DECENT;
         } else if (healthPercentage < 1.0F) {
             return SLOT_GOOD;
-        } else if ((client().lockedSlots().preventDropping || client().lockedSlots().showLock.inHud()) && isLockedHotbarSlot(false) && equipmentSlot == null) {
+        } else if ((lockedSlots().preventDropping || lockedSlots().showLock.inHud()) && isLockedHotbarSlot(false) && equipmentSlot == null) {
             return SLOT_LOCKED;
         }
 
@@ -182,7 +182,7 @@ public abstract class ModHudElement {
      * @return if a hotbar slot is locked.
      */
     public static boolean isLockedHotbarSlot(boolean checkForEmpty) {
-        if (!client().lockedSlots().lockedSlots) {
+        if (!lockedSlots().lockedSlots) {
             return false;
         }
 
@@ -204,11 +204,11 @@ public abstract class ModHudElement {
      * Renders the highlighted texture around a slot.
      */
     protected void renderHighlightedSlot(GuiGraphicsExtractor graphics, EquipmentSlot slot, boolean warning, int yOffset, float alpha) {
-        if (alpha <= 0.0F || !(client().hud().highlightArmor)) {
+        if (alpha <= 0.0F || !(hud().highlightArmor)) {
             return;
         }
 
-        int yModifier = slot != EquipmentSlot.OFFHAND ? client().hud().armorStatusPosition[1] : client().hud().otherElementsY;
+        int yModifier = slot != EquipmentSlot.OFFHAND ? hud().armorStatusPosition[1] : hud().otherElementsY;
         TextureBuilder.create(
                 graphics,
                 warning ? SLOT_CRITICAL : getHighlightedSlotTexture(ModHudElement.HOTBAR_SELECTION_SPRITE, getItemBySlot(minecraft, slot), slot),
@@ -225,7 +225,7 @@ public abstract class ModHudElement {
      * Renders the {@code warning texture} around armor items.
      */
     protected void renderWarningIndicator(GuiGraphicsExtractor graphics, int slot, int itemX, EquipmentSlot equipmentSlot, int yOffset) {
-        if (!client().hud().warningIndicators) {
+        if (!hud().warningIndicators) {
             return;
         }
 

@@ -3,6 +3,7 @@ package net.dillon.qualityofqueso.event.management;
 import com.mojang.blaze3d.platform.InputConstants;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import net.dillon.qualityofqueso.container.ContainerSyncer;
+import net.dillon.qualityofqueso.container.CopperFilter;
 import net.dillon.qualityofqueso.event.ModEvent;
 import net.dillon.qualityofqueso.event.QuesoScreenHolder;
 import net.dillon.qualityofqueso.option.custom.management.stored.FilteringMode;
@@ -33,7 +34,7 @@ import static net.dillon.qualityofqueso.helper.ManagementHelper.*;
 import static net.dillon.qualityofqueso.helper.MethodHelper.*;
 import static net.dillon.qualityofqueso.helper.ModHelper.modEnabled;
 import static net.dillon.qualityofqueso.helper.ModKeyMappingHelper.*;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 
 /**
  * Holds all management, searching and other feature event classes.
@@ -152,7 +153,7 @@ public class ManagementEvents implements ModEvent {
      * <p>Automatically returns {@code true} if "ignore fabric tags" is disabled.</p>
      */
     public boolean isFabricTag(String tagLocation) {
-        return client().misc().ignoreFabricTags && tagLocation.startsWith("c:");
+        return misc().ignoreFabricTags && tagLocation.startsWith("c:");
     }
 
     /**
@@ -248,7 +249,7 @@ public class ManagementEvents implements ModEvent {
      */
     public boolean isAnySlotFilled(boolean checkHotbar, int start, int end) {
         for (int i = start; i <
-                (client().mutable().isIncludingHotbar && checkHotbar
+                (mutable().isIncludingHotbar && checkHotbar
                         ? end + 9
                         : end
                 ); i++) {
@@ -300,7 +301,7 @@ public class ManagementEvents implements ModEvent {
      */
     public boolean canMoveCursorItem(Slot fromSlot, boolean ignoreComponents, boolean isPlayerInventory) {
         // Cannot move excluded hotbar slot
-        if (!client().mutable().isIncludingHotbar
+        if (!mutable().isIncludingHotbar
                 && isPlayerInventory
                 && isHotbarSlot(getTotalSlots(), fromSlot.index)
         ) {
@@ -331,7 +332,7 @@ public class ManagementEvents implements ModEvent {
      */
     private boolean matchesFillFilter(ItemStack fromStack, ItemStack toStack) {
         boolean areMatching = fromStack.getItem() == toStack.getItem();
-        if (ContainerSyncer.IS_TRACKED_CONTAINER && client().management().containerFiltering && ContainerSyncer.CURRENT_FILTER_TYPE.tag()) {
+        if (ContainerSyncer.IS_TRACKED_CONTAINER && management().containerFiltering && ContainerSyncer.CURRENT_FILTER_TYPE.tag()) {
             return areStacksInSameTag(fromStack, toStack) || areMatching;
         }
         return areMatching;
@@ -347,7 +348,7 @@ public class ManagementEvents implements ModEvent {
             return true;
         }
 
-        if (ContainerSyncer.IS_TRACKED_CONTAINER && client().management().containerFiltering) {
+        if (ContainerSyncer.IS_TRACKED_CONTAINER && management().containerFiltering) {
             if (ContainerSyncer.CURRENT_FILTER_MODE == FilteringMode.CURRENT_STACKS) {
                 return true;
             }
@@ -369,7 +370,7 @@ public class ManagementEvents implements ModEvent {
      * @return true if the stack matches any placeholder in the current tracked container.
      */
     public boolean itemMatchesPlaceholder(ItemStack sourceStack) {
-        if (!ContainerSyncer.IS_TRACKED_CONTAINER || !client().management().containerFiltering) {
+        if (!ContainerSyncer.IS_TRACKED_CONTAINER || !management().containerFiltering) {
             return false;
         }
 
@@ -385,7 +386,7 @@ public class ManagementEvents implements ModEvent {
      * @return true when matching-only filtering should be applied.
      */
     public boolean shouldApplyMatchingFilter() {
-        if (ContainerSyncer.IS_TRACKED_CONTAINER && client().management().containerFiltering) {
+        if (ContainerSyncer.IS_TRACKED_CONTAINER && management().containerFiltering) {
             return ContainerSyncer.CURRENT_FILTER_MODE == FilteringMode.MATCHING;
         }
         return client().isFiltering();
@@ -395,7 +396,7 @@ public class ManagementEvents implements ModEvent {
      * @return true when fill-stacks-only behavior should be applied.
      */
     public boolean shouldFillStacksOnly() {
-        if (ContainerSyncer.IS_TRACKED_CONTAINER && client().management().containerFiltering) {
+        if (ContainerSyncer.IS_TRACKED_CONTAINER && management().containerFiltering) {
             return ContainerSyncer.CURRENT_FILTER_MODE == FilteringMode.CURRENT_STACKS;
         }
         return client().isFillingCurrentStacks();
@@ -413,7 +414,7 @@ public class ManagementEvents implements ModEvent {
                 continue;
             }
             if (ContainerSyncer.IS_TRACKED_CONTAINER
-                    && client().management().containerFiltering
+                    && management().containerFiltering
                     && ContainerSyncer.CURRENT_FILTER_MODE == FilteringMode.CURRENT_STACKS
                     && !itemMatchesPlaceholder(toStack)) {
                 continue;
@@ -472,6 +473,11 @@ public class ManagementEvents implements ModEvent {
             if (!clickedStack.isEmpty()) {
                 minecraft.gameMode.handleContainerInput(syncId, slotIndex, hasDropOnlyOneItemModifierDown() ? 0 : 1, containerInput, minecraft.player);
             }
+            return;
+        }
+
+        // This packet bypasses the game mode, so copper golem filtered containers must be handled here
+        if (CopperFilter.handleClick(syncId, slotIndex, 0, containerInput)) {
             return;
         }
 
@@ -600,6 +606,11 @@ public class ManagementEvents implements ModEvent {
                 continue;
             }
 
+            // Skip stacks that only have their last item left in copper golem filtered containers
+            if (!isPlayerInventory && slot.hasItem() && CopperFilter.getMovableCount(slot) <= 0) {
+                continue;
+            }
+
             // Test if cursor stacks are present
             if (!cursorStack.isEmpty()) {
                 boolean canMoveCursorStack = false;
@@ -654,7 +665,7 @@ public class ManagementEvents implements ModEvent {
             if (!isPlayerInventory && sourceSlot.index >= containerSize) {
                 continue;
             }
-            if (sourceSlot.getItem().isEmpty()) {
+            if (CopperFilter.getMovableCount(sourceSlot) <= 0) {
                 continue;
             }
             if (isExcludedSlot(sourceSlot.index)) {

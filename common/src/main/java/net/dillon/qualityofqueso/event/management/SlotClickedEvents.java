@@ -24,7 +24,7 @@ import static net.dillon.qualityofqueso.helper.ManagementHelper.isInventoryScree
 import static net.dillon.qualityofqueso.helper.MethodHelper.getRecipeBookComponent;
 import static net.dillon.qualityofqueso.helper.MethodHelper.performClickSlot;
 import static net.dillon.qualityofqueso.helper.SoundHelper.playButtonInactiveSound;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 
 /**
  * Handles clicking slots.
@@ -57,7 +57,7 @@ public class SlotClickedEvents extends ManagementEvents {
      * Handles clicking out of bounds in a screen.
      */
     private void outOfBoundsClick(Slot slot, int buttonNum) {
-        if (client().gui().quickGuiExit && getCursorStack().isEmpty() && buttonNum == 0 && slot == null) {
+        if (gui().quickGuiExit && getCursorStack().isEmpty() && buttonNum == 0 && slot == null) {
             holder().screen().onClose();
         }
     }
@@ -67,7 +67,7 @@ public class SlotClickedEvents extends ManagementEvents {
      */
     private void handleHardLockedSlots(Slot slot, CallbackInfo ci) {
         // Skip further injection if hard lock slots are disabled, but continue if always quick move is enabled (they are by default)
-        if (slot == null || !client().lockedSlots().lockedSlots || (!client().lockedSlots().hardLockSlots && !client().isConstantQuickMoving())) {
+        if (slot == null || !lockedSlots().lockedSlots || (!lockedSlots().hardLockSlots && !client().isConstantQuickMoving())) {
             return;
         }
 
@@ -100,7 +100,7 @@ public class SlotClickedEvents extends ManagementEvents {
             return;
         }
 
-        if ((!client().mutable().isBulkTrading || client().display().hideBulkTrade) || !(holder().screen() instanceof MerchantScreen merchantScreen)) {
+        if ((!mutable().isBulkTrading || display().hideBulkTrade) || !(holder().screen() instanceof MerchantScreen merchantScreen)) {
             return;
         }
 
@@ -177,7 +177,7 @@ public class SlotClickedEvents extends ManagementEvents {
      * @return if bulk crafting is enabled.
      */
     public static boolean isBulkCraftingEnabled() {
-        return client().mutable().isBulkCrafting && !client().display().hideBulkCraft;
+        return mutable().isBulkCrafting && !display().hideBulkCraft;
     }
 
     /**

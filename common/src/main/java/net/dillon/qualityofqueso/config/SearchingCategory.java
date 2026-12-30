@@ -22,7 +22,8 @@ import java.util.List;
 
 import static net.dillon.dillonlib.client.util.YaclUtil.*;
 import static net.dillon.qualityofqueso.config.ConfigurationScreen.configImagesPath;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.general;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.searching;
 import static net.dillon.qualityofqueso.option.CommonOptionInstances.common;
 
 /**
@@ -36,24 +37,24 @@ public class SearchingCategory {
                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.search_bar_text_color.description")))
                 .binding(
                         new Color(ModConstants.DEFAULT_TRANSPARENT_SEARCH_BAR_TEXT_COLOR, true),
-                        () -> new Color(client().searching().searchBarTextColor, true),
-                        v -> client().searching().searchBarTextColor = v.getRGB()
+                        () -> new Color(searching().searchBarTextColor, true),
+                        v -> searching().searchBarTextColor = v.getRGB()
                 )
                 .controller(ColorControllerBuilder::create)
-                .available(client().searching().searchBarAppearance.transparent())
+                .available(searching().searchBarAppearance.transparent())
                 .build();
 
         Option<Boolean> underlineTextOption = Option.<Boolean>createBuilder()
                 .name(Component.translatable("qualityofqueso.options.underline_text"))
                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.underline_text.description")))
-                .binding(false, () -> client().searching().underlineText, v -> client().searching().underlineText = v)
+                .binding(false, () -> searching().underlineText, v -> searching().underlineText = v)
                 .controller(TickBoxControllerBuilder::create)
                 .build();
 
         Option<Integer> itemFrameSearchRadius = Option.<Integer>createBuilder()
                 .name(Component.translatable("qualityofqueso.options.item_frame_search_radius"))
                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.item_frame_search_radius.tooltip")))
-                .binding(150, () -> client().searching().itemFrameSearchRadius, v -> client().searching().itemFrameSearchRadius = v)
+                .binding(150, () -> searching().itemFrameSearchRadius, v -> searching().itemFrameSearchRadius = v)
                 .controller(o -> IntegerSliderControllerBuilder.create(o)
                         .range(20, 512)
                         .step(10)
@@ -64,7 +65,7 @@ public class SearchingCategory {
         Option<Integer> itemFrameSearchGlowDuration = Option.<Integer>createBuilder()
                 .name(Component.translatable("qualityofqueso.options.item_frame_search_glow_duration"))
                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.item_frame_search_glow_duration.tooltip")))
-                .binding(0, () -> client().searching().itemFrameSearchGlowDuration, v -> client().searching().itemFrameSearchGlowDuration = v)
+                .binding(0, () -> searching().itemFrameSearchGlowDuration, v -> searching().itemFrameSearchGlowDuration = v)
                 .controller(o -> IntegerSliderControllerBuilder.create(o)
                         .range(0, ModOptionUtil.ITEM_FRAME_GLOW_DURATION_MAX_VALUE)
                         .step(1)
@@ -88,7 +89,7 @@ public class SearchingCategory {
                                                                 .customImage(yaclGif("https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/searching/basic.gif?raw=true", "container_searching", 125))
                                                                 .build()
                                                 )
-                                                .binding(true, () -> client().searching().containerSearching, v -> client().searching().containerSearching = v)
+                                                .binding(true, () -> searching().containerSearching, v -> searching().containerSearching = v)
                                                 .controller(TickBoxControllerBuilder::create)
                                                 .build()
                                 )
@@ -101,7 +102,7 @@ public class SearchingCategory {
                                                                 .customImage(yaclGif("https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/searching/inventory.gif?raw=true", "inventory_searching", 125))
                                                                 .build()
                                                 )
-                                                .binding(true, () -> client().searching().inventorySearching, v -> client().searching().inventorySearching = v)
+                                                .binding(true, () -> searching().inventorySearching, v -> searching().inventorySearching = v)
                                                 .controller(TickBoxControllerBuilder::create)
                                                 .build()
                                 )
@@ -109,7 +110,7 @@ public class SearchingCategory {
                                         Option.<QuickSearch>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.quick_search"))
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.quick_search.description")))
-                                                .binding(QuickSearch.EVERYWHERE, () -> client().searching().quickSearch, v -> client().searching().quickSearch = v)
+                                                .binding(QuickSearch.EVERYWHERE, () -> searching().quickSearch, v -> searching().quickSearch = v)
                                                 .controller(o -> EnumControllerBuilder.create(o)
                                                         .enumClass(QuickSearch.class)
                                                         .formatValue(v -> Component.literal(v.getSerializedName())))
@@ -119,7 +120,7 @@ public class SearchingCategory {
                                         Option.<Boolean>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.save_search_text"))
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.save_search_text.description")))
-                                                .binding(false, () -> client().searching().saveSearchText, v -> client().searching().saveSearchText = v)
+                                                .binding(false, () -> searching().saveSearchText, v -> searching().saveSearchText = v)
                                                 .controller(TickBoxControllerBuilder::create)
                                                 .build()
                                 )
@@ -143,7 +144,7 @@ public class SearchingCategory {
                                                                 builder.customImage(yaclImage(configImagesPath("search_bar_top"), 135)).build();
                                                     };
                                                 })
-                                                .binding(SearchBarPosition.OVERLAY, () -> client().searching().searchBarPosition, v -> client().searching().searchBarPosition = v)
+                                                .binding(SearchBarPosition.OVERLAY, () -> searching().searchBarPosition, v -> searching().searchBarPosition = v)
                                                 .controller(o -> EnumControllerBuilder.create(o)
                                                         .enumClass(SearchBarPosition.class)
                                                         .formatValue(v -> Component.literal(v.getSerializedName())))
@@ -165,7 +166,7 @@ public class SearchingCategory {
                                                                 builder.customImage(yaclImage(configImagesPath("search_bar_black"), 135)).build();
                                                     };
                                                 })
-                                                .binding(SearchBarAppearance.DEFAULT, () -> client().searching().searchBarAppearance, v -> client().searching().searchBarAppearance = v)
+                                                .binding(SearchBarAppearance.DEFAULT, () -> searching().searchBarAppearance, v -> searching().searchBarAppearance = v)
                                                 .controller(o -> EnumControllerBuilder.create(o)
                                                         .enumClass(SearchBarAppearance.class)
                                                         .formatValue(v -> Component.literal(v.getSerializedName())))
@@ -173,7 +174,7 @@ public class SearchingCategory {
                                                         setOptionsAvailable(
                                                                 event,
                                                                 () -> !controller.pendingValue().black()
-                                                                        && (controller.pendingValue().transparent() || client().general().theme == Theme.TRANSPARENT),
+                                                                        && (controller.pendingValue().transparent() || general().theme == Theme.TRANSPARENT),
                                                                 List.of(
                                                                         searchBarTextColorOption,
                                                                         underlineTextOption

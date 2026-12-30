@@ -12,7 +12,7 @@ import java.util.List;
 import static net.dillon.dillonlib.client.component.builder.DebugBuilder.basicDebugCategory;
 import static net.dillon.dillonlib.factory.ClientFactories.createLibDebugEntryKey;
 import static net.dillon.qualityofqueso.helper.ModHelper.qoqIdentifier;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.misc;
 
 /**
  * All debug hud entries.
@@ -29,9 +29,9 @@ public class ModDebugScreenEntries {
     public static final LibDebugScreenEntry DATE = create("date");
     public static final LibDebugScreenEntry IN_GAME_TIME = create("in_game_time");
 
-    protected static final DebugGroup DATE_AND_TIME_GROUP = DebugBuilder.leftAlignedDebugGroup(Component.translatable("qualityofqueso.debug.date_and_time"), () -> client().misc().debugTextAlignment);
-    protected static final DebugGroup ALARMS_AND_TIMERS_GROUP = DebugBuilder.alignedDebugGroup(Component.translatable("qualityofqueso.debug.alarms_and_timers"), () -> client().misc().debugTextAlignment);
-    protected static final DebugGroup POTION_EFFECTS_GROUP = DebugBuilder.alignedDebugGroup(Component.translatable("qualityofqueso.debug.potion_effects"), () -> client().misc().debugTextAlignment);
+    protected static final DebugGroup DATE_AND_TIME_GROUP = DebugBuilder.leftAlignedDebugGroup(Component.translatable("qualityofqueso.debug.date_and_time"), () -> misc().debugTextAlignment);
+    protected static final DebugGroup ALARMS_AND_TIMERS_GROUP = DebugBuilder.alignedDebugGroup(Component.translatable("qualityofqueso.debug.alarms_and_timers"), () -> misc().debugTextAlignment);
+    protected static final DebugGroup POTION_EFFECTS_GROUP = DebugBuilder.alignedDebugGroup(Component.translatable("qualityofqueso.debug.potion_effects"), () -> misc().debugTextAlignment);
 
     protected static final DebugEntryCategory MOD_CATEGORY = basicDebugCategory(Component.translatable("qualityofqueso"));
 

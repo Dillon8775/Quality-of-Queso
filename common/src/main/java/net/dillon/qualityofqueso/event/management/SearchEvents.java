@@ -21,7 +21,7 @@ import net.minecraft.world.item.enchantment.ItemEnchantments;
 import static net.dillon.qualityofqueso.helper.ManagementHelper.getBarWidth;
 import static net.dillon.qualityofqueso.helper.ManagementHelper.isInventoryScreen;
 import static net.dillon.qualityofqueso.helper.MethodHelper.*;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 
 /**
  * Handles searching-related functions.
@@ -38,7 +38,7 @@ public class SearchEvents extends ManagementEvents {
     public SearchBar initializeSearchField(boolean inventory) {
         return new SearchBar(
                 holder().screen().width / 2 +  getBarWidth(getImageWidth(holder().screen())) / 2 - (inventory ? 60 : 64),
-                getTopPos(holder().screen()) + getTitleLabelY(holder().screen()) - 2 + (client().searching().searchBarPosition.top() ? (client().searching().searchBarAppearance.black() ? -19 : -21) : 0));
+                getTopPos(holder().screen()) + getTitleLabelY(holder().screen()) - 2 + (searching().searchBarPosition.top() ? (searching().searchBarAppearance.black() ? -19 : -21) : 0));
     }
 
     /**
@@ -92,7 +92,7 @@ public class SearchEvents extends ManagementEvents {
      * @return the fromInventory (size) that should be searched.
      */
     private int getInventorySearchSize() {
-        return client().misc().searchInventory
+        return misc().searchInventory
                 ? holder().menu().slots.size() : holder().container() == null ? 0
                 : holder().container().getContainerSize();
     }
@@ -110,10 +110,10 @@ public class SearchEvents extends ManagementEvents {
 
         // The "search inventory" option only gates container-screen player inventory scanning.
         // InventoryScreen should always keep its own hotbar/include behavior.
-        if (!client().mutable().isIncludingHotbar
+        if (!mutable().isIncludingHotbar
                 && isHotbarSlot(holder().menu().slots.size(), dropping ? slot.index + 1 : slot.index)
                 && (!dropping || !isInventoryScreen() || slot.index != INVENTORY_OFFHAND_SLOT_INDEX)) {
-            boolean applyHotbarFilter = client().misc().searchInventory || isInventoryScreen();
+            boolean applyHotbarFilter = misc().searchInventory || isInventoryScreen();
             if (applyHotbarFilter) {
                 return false;
             }
@@ -123,7 +123,7 @@ public class SearchEvents extends ManagementEvents {
             return true;
         }
 
-        if (!ModConstants.SEARCHING_TRANSPORTABLES || client().display().hideSearchTransportables) {
+        if (!ModConstants.SEARCHING_TRANSPORTABLES || display().hideSearchTransportables) {
             return false;
         }
 

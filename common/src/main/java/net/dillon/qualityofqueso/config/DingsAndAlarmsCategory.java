@@ -15,7 +15,8 @@ import java.util.List;
 
 import static net.dillon.dillonlib.client.util.YaclUtil.setOptionAvailable;
 import static net.dillon.dillonlib.client.util.YaclUtil.setOptionsAvailable;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.dingsAndAlarms;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.elytraAlarm;
 
 /**
  * The dings and alarms options category for the {@link ConfigurationScreen}.
@@ -26,7 +27,7 @@ public class DingsAndAlarmsCategory {
         Option<Integer> elytraAlarmMinFallDistance = Option.<Integer>createBuilder()
                 .name(Component.translatable("qualityofqueso.options.min_elytra_fall_distance"))
                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.min_elytra_fall_distance.description")))
-                .binding(20, () -> client().elytraAlarm().minElytraAlarmFallDistance, v -> client().elytraAlarm().minElytraAlarmFallDistance = v)
+                .binding(20, () -> elytraAlarm().minFallDistance, v -> elytraAlarm().minFallDistance = v)
                 .controller(o -> IntegerSliderControllerBuilder.create(o)
                         .range(10, 100)
                         .step(1)
@@ -37,7 +38,7 @@ public class DingsAndAlarmsCategory {
         Option<Integer> elytraAlarmSoundDelayTicks = Option.<Integer>createBuilder()
                 .name(Component.translatable("qualityofqueso.options.elytra_alarm_sound_delay"))
                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.elytra_alarm_sound_delay.tooltip")))
-                .binding(1, () -> client().elytraAlarm().elytraAlarmSoundDelayTicks, v -> client().elytraAlarm().elytraAlarmSoundDelayTicks = v)
+                .binding(1, () -> elytraAlarm().soundDelayTicks, v -> elytraAlarm().soundDelayTicks = v)
                 .controller(o -> IntegerSliderControllerBuilder.create(o)
                         .range(1, 120)
                         .step(1)
@@ -48,7 +49,7 @@ public class DingsAndAlarmsCategory {
         Option<Integer> mobHitDingMinDistance = Option.<Integer>createBuilder()
                 .name(Component.translatable("qualityofqueso.options.min_mob_hit_ding_distance"))
                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.min_mob_hit_ding_distance.description")))
-                .binding(15, () -> client().dingsAndAlarms().minMobHitDingDistance, v -> client().dingsAndAlarms().minMobHitDingDistance = v)
+                .binding(15, () -> dingsAndAlarms().minMobHitDingDistance, v -> dingsAndAlarms().minMobHitDingDistance = v)
                 .controller(o -> IntegerSliderControllerBuilder.create(o)
                         .range(10, 50)
                         .step(1)
@@ -67,7 +68,7 @@ public class DingsAndAlarmsCategory {
                                         Option.<ElytraAlarm>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.elytra_alarm"))
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.elytra_alarm.description")))
-                                                .binding(ElytraAlarm.ENABLED, () -> client().elytraAlarm().elytraAlarm, v -> client().elytraAlarm().elytraAlarm = v)
+                                                .binding(ElytraAlarm.ENABLED, () -> elytraAlarm().elytraAlarm, v -> elytraAlarm().elytraAlarm = v)
                                                 .controller(o -> EnumControllerBuilder.create(o)
                                                         .enumClass(ElytraAlarm.class)
                                                         .formatValue(v -> Component.literal(v.getSerializedName())))
@@ -99,7 +100,7 @@ public class DingsAndAlarmsCategory {
                                         Option.<Boolean>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.armor_ding"))
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.armor_ding.description")))
-                                                .binding(true, () -> client().dingsAndAlarms().armorDing, v -> client().dingsAndAlarms().armorDing = v)
+                                                .binding(true, () -> dingsAndAlarms().armorDing, v -> dingsAndAlarms().armorDing = v)
                                                 .controller(BooleanControllerBuilder::create)
                                                 .build()
                                 )
@@ -107,7 +108,7 @@ public class DingsAndAlarmsCategory {
                                         Option.<Boolean>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.mob_hit_ding"))
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.mob_hit_ding.description")))
-                                                .binding(true, () -> client().dingsAndAlarms().mobHitDing, v -> client().dingsAndAlarms().mobHitDing = v)
+                                                .binding(true, () -> dingsAndAlarms().mobHitDing, v -> dingsAndAlarms().mobHitDing = v)
                                                 .controller(BooleanControllerBuilder::create)
                                                 .addListener((controller, event) ->
                                                         setOptionAvailable(
@@ -131,7 +132,7 @@ public class DingsAndAlarmsCategory {
                                         Option.<Boolean>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.alarm_sounds"))
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.alarm_sounds.description")))
-                                                .binding(true, () -> client().dingsAndAlarms().alarmSounds, v -> client().dingsAndAlarms().alarmSounds = v)
+                                                .binding(true, () -> dingsAndAlarms().alarmSounds, v -> dingsAndAlarms().alarmSounds = v)
                                                 .controller(BooleanControllerBuilder::create)
                                                 .build()
                                 )
@@ -139,7 +140,7 @@ public class DingsAndAlarmsCategory {
                                         Option.<Boolean>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.show_time_until_alarm_sounds"))
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.show_time_until_alarm_sounds.description")))
-                                                .binding(false, () -> client().dingsAndAlarms().showTimeUntilAlarmSounds, v -> client().dingsAndAlarms().showTimeUntilAlarmSounds = v)
+                                                .binding(false, () -> dingsAndAlarms().showTimeUntilAlarmSounds, v -> dingsAndAlarms().showTimeUntilAlarmSounds = v)
                                                 .controller(TickBoxControllerBuilderImpl::new)
                                                 .build()
                                 )
@@ -147,7 +148,7 @@ public class DingsAndAlarmsCategory {
                                         Option.<Boolean>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.ms_for_stopwatches"))
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.ms_for_stopwatches.description")))
-                                                .binding(true, () -> client().dingsAndAlarms().msForStopwatches, v -> client().dingsAndAlarms().msForStopwatches = v)
+                                                .binding(true, () -> dingsAndAlarms().msForStopwatches, v -> dingsAndAlarms().msForStopwatches = v)
                                                 .controller(TickBoxControllerBuilderImpl::new)
                                                 .build()
                                 )

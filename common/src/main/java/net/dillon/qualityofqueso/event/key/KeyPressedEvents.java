@@ -30,8 +30,7 @@ import static net.dillon.qualityofqueso.helper.ModHelper.popularKeys;
 import static net.dillon.qualityofqueso.helper.ModKeyMappingHelper.*;
 import static net.dillon.qualityofqueso.helper.SoundHelper.playDefaultSound;
 import static net.dillon.qualityofqueso.keybind.ModKeyMappings.QUICK_DROP;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.updateClient;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 
 /**
  * Handles all key pressing events.
@@ -70,7 +69,7 @@ public class KeyPressedEvents extends ManagementEvents {
      */
     private void handleShiftDoubleTap() {
         // Holding down shift sends repeated key presses, which aren't taps
-        if (!client().management().constantQuickMoving || event.repeat()) {
+        if (!management().constantQuickMoving || event.repeat()) {
             return;
         }
 
@@ -147,7 +146,7 @@ public class KeyPressedEvents extends ManagementEvents {
         }
 
         // Then handle prevent e from typing
-        if (client().misc().preventEFromTyping) {
+        if (misc().preventEFromTyping) {
             return handlePreventEFromTyping();
         }
 
@@ -160,7 +159,7 @@ public class KeyPressedEvents extends ManagementEvents {
      */
     private boolean handlePreventEFromTyping() {
         if (event.key() == inputKey(getMinecraft().options.keyInventory).getValue()
-                && client().misc().preventEFromTyping
+                && misc().preventEFromTyping
                 && canCloseFromE()
                 && isValidScreenForPreventEFromTyping()) {
             holder().screen().onClose();
@@ -207,7 +206,7 @@ public class KeyPressedEvents extends ManagementEvents {
             transferEvents().performSingularDrop(hoveredSlotWidget);
         }
 
-        if (client().lockedSlots().lockedSlots && client().lockedSlots().preventDropping && event.key() == inputKey(getDropKey()).getValue() && hoveredSlotWidget != null && lockedSlotEvents().isLockedSlot(hoveredSlotWidget.slot().index)) {
+        if (lockedSlots().lockedSlots && lockedSlots().preventDropping && event.key() == inputKey(getDropKey()).getValue() && hoveredSlotWidget != null && lockedSlotEvents().isLockedSlot(hoveredSlotWidget.slot().index)) {
             if (canScrollMoveAndHasScrollModifierDown() && hasDropOnlyOneItemModifierDown()) {
                 if (!hasAltDown()) {
                     performClickSlot(holder().screen(), hoveredSlotWidget.slot().index, 1, ContainerInput.THROW);
@@ -225,7 +224,7 @@ public class KeyPressedEvents extends ManagementEvents {
             return;
         }
 
-        if (client().management().transferring.enabled()) {
+        if (management().transferring.enabled()) {
             if (kumaKeyPressed(ModKeyMappings.MOVE_TO_INVENTORY, event)) {
                 transferEvents().transferItems(true, false);
             }
@@ -235,18 +234,18 @@ public class KeyPressedEvents extends ManagementEvents {
             }
         }
 
-        if (client().sorting().sorting.enabled()
+        if (sorting().sorting.enabled()
                 && kumaKeyPressed(ModKeyMappings.SORT, event)) {
             sortingEvents().trySort();
         }
 
-        if (client().management().quickDrop.enabled() && quickDropShortcutPressed) {
+        if (management().quickDrop.enabled() && quickDropShortcutPressed) {
             transferEvents().dropItems();
             cir.setReturnValue(true);
         }
 
         if (isContainerScreen()
-                && client().management().swapping.enabled()
+                && management().swapping.enabled()
                 && kumaKeyPressed(ModKeyMappings.SWAP_ITEMS, event)) {
             transferEvents().trySwap();
         }
@@ -444,10 +443,10 @@ public class KeyPressedEvents extends ManagementEvents {
         ) {
             boolean swapKeyValid = swapKeyPressed
                     && (hoveredSlotHasItem(holder().getHoveredSlotWidget()) || holder().screen().getMenu().getSlot(45).hasItem());
-            if (!client().misc().preventEFromTyping
+            if (!misc().preventEFromTyping
                     || event.key() != inputKey(getMinecraft().options.keyInventory).getValue()
             ) {
-                if (client().searching().quickSearch.enabledForAny()
+                if (searching().quickSearch.enabledForAny()
                         && !blockRecipeBookTyping
                         && !swapKeyValid
                         && !dropKeyPressed
@@ -457,7 +456,7 @@ public class KeyPressedEvents extends ManagementEvents {
                                 holder().searchFields().inventory() == null
                                         ||
                                         (
-                                                !holder().searchFields().inventory().isFocused() && !client().searching().quickSearch.searchBar()
+                                                !holder().searchFields().inventory().isFocused() && !searching().quickSearch.searchBar()
                                         )
                         )
                 ) {
@@ -481,7 +480,7 @@ public class KeyPressedEvents extends ManagementEvents {
 
                     if (!cannotType && holder().searchFields().inventory() == null) {
                         GuiHelper.autoFocusElement(getSearchBoxInsideRecipeBook(recipeScreen), event, true);
-                    } else if (client().searching().quickSearch.onForAny() || client().searching().quickSearch.recipeBook()) {
+                    } else if (searching().quickSearch.onForAny() || searching().quickSearch.recipeBook()) {
                         getRecipeBookComponent(recipeScreen).setFocused(!cannotType);
                     }
 
@@ -495,7 +494,7 @@ public class KeyPressedEvents extends ManagementEvents {
         }
 
         // Inventory search field logic
-        if (client().searching().inventorySearching && holder().searchFields().inventory() != null) {
+        if (searching().inventorySearching && holder().searchFields().inventory() != null) {
             if (canTypeRecipeBook
                     && holder().screen() instanceof AbstractRecipeBookScreen<?> recipeScreen
                     && getRecipeBookComponent(recipeScreen).isVisible()
@@ -503,7 +502,7 @@ public class KeyPressedEvents extends ManagementEvents {
             ) {
                 GuiHelper.autoFocusElement(getSearchBoxInsideRecipeBook(recipeScreen), event, !cannotType);
             } else if (
-                    (client().searching().quickSearch.enabledForAny() || client().searching().quickSearch.searchBar())
+                    (searching().quickSearch.enabledForAny() || searching().quickSearch.searchBar())
                             && !isSearchBoxInsideRecipeBookBordered()
                             && !blockContainerTyping
                             && hasCtrlAllOrNoCtrl()
@@ -543,12 +542,12 @@ public class KeyPressedEvents extends ManagementEvents {
         }
 
         // Container search field logic
-        if (client().searching().containerSearching
+        if (searching().containerSearching
                 && isContainerScreen()
                 && holder().searchFields().container() != null
         ) {
             if (
-                    (client().searching().quickSearch.onForAny() || client().searching().quickSearch.searchBar())
+                    (searching().quickSearch.onForAny() || searching().quickSearch.searchBar())
                             && !blockContainerTyping
                             && hasCtrlAllOrNoCtrl()
             ) {

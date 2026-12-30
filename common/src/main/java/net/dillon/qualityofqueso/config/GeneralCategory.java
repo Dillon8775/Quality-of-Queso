@@ -13,7 +13,7 @@ import net.minecraft.network.chat.Component;
 
 import static net.dillon.dillonlib.client.util.YaclUtil.yaclImage;
 import static net.dillon.qualityofqueso.config.ConfigurationScreen.configImagesPath;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.general;
 import static net.dillon.qualityofqueso.option.CommonOptionInstances.common;
 
 /**
@@ -55,7 +55,7 @@ public class GeneralCategory {
                                                                 builder.customImage(yaclImage(configImagesPath("theme_transparent"), 36)).build();
                                                     };
                                                 })
-                                                .binding(Theme.VANILLA, () -> client().general().theme, v -> client().general().theme = v)
+                                                .binding(Theme.VANILLA, () -> general().theme, v -> general().theme = v)
                                                 .controller(o -> EnumControllerBuilder.create(o)
                                                         .enumClass(Theme.class)
                                                         .formatValue(v -> Component.literal(v.getSerializedName())))
@@ -65,7 +65,7 @@ public class GeneralCategory {
                                         Option.<Tooltips>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.tooltips"))
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.tooltips.description")))
-                                                .binding(Tooltips.DEFAULT, () -> client().general().tooltips, v -> client().general().tooltips = v)
+                                                .binding(Tooltips.DEFAULT, () -> general().tooltips, v -> general().tooltips = v)
                                                 .controller(o -> EnumControllerBuilder.create(o)
                                                         .enumClass(Tooltips.class)
                                                         .formatValue(v -> Component.literal(v.getSerializedName())))
@@ -75,7 +75,7 @@ public class GeneralCategory {
                                         Option.<Boolean>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.pro_tips"))
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.pro_tips.description")))
-                                                .binding(true, () -> client().general().proTips, v -> client().general().proTips = v)
+                                                .binding(true, () -> general().proTips, v -> general().proTips = v)
                                                 .controller(BooleanControllerBuilder::create)
                                                 .build()
                                 )

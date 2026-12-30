@@ -13,7 +13,7 @@ import net.dillon.qualityofqueso.helper.ButtonHelper;
 import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.helper.ModHelper;
 import net.dillon.qualityofqueso.keybind.ModKeyMappings;
-import net.dillon.qualityofqueso.widget.OpenVisualTimeGuiButton;
+import net.dillon.qualityofqueso.widget.OpenTimeManagementButton;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.layouts.LinearLayout;
@@ -35,8 +35,7 @@ import static net.dillon.qualityofqueso.helper.ModConstants.ITEM_FRAME_SEARCH;
 import static net.dillon.qualityofqueso.helper.ModConstants.MOD_INFO;
 import static net.dillon.qualityofqueso.helper.ModHelper.modEnabled;
 import static net.dillon.qualityofqueso.helper.ModHelper.qoqIdentifier;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.mixins;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 import static net.dillon.qualityofqueso.option.CommonOptionInstances.common;
 
 public class MainMenuScreen extends DillonLibScreen {
@@ -121,7 +120,7 @@ public class MainMenuScreen extends DillonLibScreen {
 
     @Override
     public void widgets() {
-        boolean proTips = client().general().proTips;
+        boolean proTips = general().proTips;
         if (proTips && !initializedProTipBox) {
             initializeProTipBox();
             initializedProTipBox = true;
@@ -164,9 +163,8 @@ public class MainMenuScreen extends DillonLibScreen {
                 }
         );
 
-        OpenVisualTimeGuiButton visualTime = createWidget(
-                new OpenVisualTimeGuiButton(),
-                () -> modEnabled() && mixins().clockManagerMixin && !isCurrentLevelNull()
+        OpenTimeManagementButton visualTime = createWidget(
+                new OpenTimeManagementButton()
         );
 
         AbstractWidget hudPositions = createWidget(
@@ -175,7 +173,7 @@ public class MainMenuScreen extends DillonLibScreen {
                 }).tooltip(
                         Tooltip.create(Component.translatable("qualityofqueso.menu.hud_positions.tooltip"))
                 ).width(defaultButtonWidth()).build(),
-                () -> modEnabled() && !isCurrentLevelNull() && (!client().hud().armorStatus.off() || client().itemCounter().itemCounter.enabled())
+                () -> modEnabled() && !isCurrentLevelNull() && (!hud().armorStatus.off() || itemCounter().itemCounter.enabled())
         );
 
         AbstractWidget debugHuds = createWidget(

@@ -25,7 +25,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import static net.dillon.dillonlib.task.ClientTasks.getLocalPlayer;
 import static net.dillon.qualityofqueso.helper.ModHelper.modEnabled;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.dingsAndAlarms;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.itemCounter;
 
 @Mixin(ClientPacketListener.class)
 public class ClientPacketListenerMixin {
@@ -49,7 +50,7 @@ public class ClientPacketListenerMixin {
      */
     @Inject(method = "handleTakeItemEntity", at = @At("HEAD"))
     private void trackPickedUpItem(ClientboundTakeItemEntityPacket packet, CallbackInfo ci) {
-        if (!modEnabled() || !client().itemCounter().displayOnPickup) {
+        if (!modEnabled() || !itemCounter().displayOnPickup) {
             return;
         }
 
@@ -101,7 +102,7 @@ public class ClientPacketListenerMixin {
     @Inject(method = "handleDamageEvent", at = @At("HEAD"))
     private void playMobHitDing(ClientboundDamageEventPacket packet, CallbackInfo ci) {
         Minecraft minecraft = Minecraft.getInstance();
-        if (!modEnabled() || !client().dingsAndAlarms().mobHitDing || minecraft.player == null) {
+        if (!modEnabled() || !dingsAndAlarms().mobHitDing || minecraft.player == null) {
             return;
         }
 
@@ -117,7 +118,7 @@ public class ClientPacketListenerMixin {
             return;
         }
 
-        double minDistance = client().dingsAndAlarms().minMobHitDingDistance;
+        double minDistance = dingsAndAlarms().minMobHitDingDistance;
         if (minecraft.player.distanceToSqr(hitEntity) >= minDistance * minDistance) {
             // Evaluate kill state one screenTick later, after the client receives health/death updates.
             MobHitDingTracker.queueHit(hitEntity.getId(), this.level.getGameTime() + 1L, hitEntity instanceof Player);

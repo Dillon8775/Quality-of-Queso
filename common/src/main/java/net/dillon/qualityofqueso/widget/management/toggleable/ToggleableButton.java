@@ -9,7 +9,8 @@ import net.minecraft.network.chat.Component;
 
 import static net.dillon.qualityofqueso.helper.GuiHelper.drawTooltip;
 import static net.dillon.qualityofqueso.helper.SoundHelper.playDefaultSound;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.general;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.management;
 
 /**
  * A {@code toggleable} button, which toggles certain management features.
@@ -45,7 +46,7 @@ public abstract class ToggleableButton extends ManagementButton {
 
     @Override
     public void playDownSound(SoundManager manager) {
-        if (!client().management().playSounds) {
+        if (!management().playSounds) {
             return;
         }
 
@@ -62,7 +63,7 @@ public abstract class ToggleableButton extends ManagementButton {
         this.activateButton();
         this.renderButton(context);
 
-        if (this.isHovered() && client().general().tooltips.enabled()) {
+        if (this.isHovered() && general().tooltips.enabled()) {
             drawTooltip(this.getDefaultTooltip(), context);
         }
     }

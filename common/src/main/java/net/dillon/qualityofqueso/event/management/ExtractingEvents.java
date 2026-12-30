@@ -32,7 +32,7 @@ import static net.dillon.qualityofqueso.helper.ModHelper.qoqIdentifier;
 import static net.dillon.qualityofqueso.helper.ModKeyMappingHelper.*;
 import static net.dillon.qualityofqueso.keybind.ModKeyMappings.MOVE_TO_CONTAINER;
 import static net.dillon.qualityofqueso.keybind.ModKeyMappings.MOVE_TO_INVENTORY;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 
 /**
  * Handles extracting and rendering events.
@@ -153,7 +153,7 @@ public class ExtractingEvents extends ManagementEvents {
      */
     private void extractEnhancedCursor(GuiGraphicsExtractor graphics) {
         // Return out if enhanced cursor is disabled
-        if (!client().gui().enhancedCursor) {
+        if (!gui().enhancedCursor) {
             return;
         }
 
@@ -181,7 +181,7 @@ public class ExtractingEvents extends ManagementEvents {
         Slot hoveredSlot = hoveredSlotWidget.slot();
         if (!isArmorSlot(hoveredSlot.index)
                 && isInventoryScreen()
-                && client().management().quickEquip && player != null) {
+                && management().quickEquip && player != null) {
             ItemStack hoveredStack = hoveredSlot.getItem();
             boolean equippable = quickEquipEvents().isEquippable(hoveredStack);
 
@@ -239,9 +239,9 @@ public class ExtractingEvents extends ManagementEvents {
                     alreadyExcluded = true;
                 }
                 // Otherwise, gray out slots that don't match the search
-                else if (!client().mutable().isIncludingHotbar
+                else if (!mutable().isIncludingHotbar
                         && (isInventoryScreen() ? isInventoryHotbarSlot(true, slot.index) : isHotbarSlot(holder().menu().slots.size(), slot.index))
-                        && (client().management().transferring.enabled() || client().management().scrollMoving)) {
+                        && (management().transferring.enabled() || management().scrollMoving)) {
                     if (shouldGrayout(slot)) {
                         renderGrayedSlot(graphics, slot, slot.hasItem());
                         alreadyExcluded = true;
@@ -249,7 +249,7 @@ public class ExtractingEvents extends ManagementEvents {
                 }
             }
             // Renders the lock texture on locked slots (yes, the lock icon itself, not the color)
-            if (isValidScreenForRenderingSlotOverlays() && client().lockedSlots().showLock.inScreens() && client().lockedSlots().lockedSlots && holder().searchFields().searchText().isEmpty() && holder().excludedSlots().isEmpty()) {
+            if (isValidScreenForRenderingSlotOverlays() && lockedSlots().showLock.inScreens() && lockedSlots().lockedSlots && holder().searchFields().searchText().isEmpty() && holder().excludedSlots().isEmpty()) {
                 lockedSlotEvents().renderLockedSlot(graphics, slot, true);
             }
 
@@ -259,14 +259,14 @@ public class ExtractingEvents extends ManagementEvents {
             }
 
             // Gray out player-chosen excluded slots
-            if (!alreadyExcluded && client().management().dragSorting) {
+            if (!alreadyExcluded && management().dragSorting) {
                 for (int id : holder().excludedSlots()) {
                     if (slot.index == id) {
                         boolean renderUnavailable = true;
 
                         if (isContainerScreen()) {
                             // Don't grayout if CTRL is pressed and transfer keys are bounded
-                            if (client().management().transferring.enabled()
+                            if (management().transferring.enabled()
                                     && (kumaAnyModifierDown(MOVE_TO_INVENTORY) || kumaAnyModifierDown(MOVE_TO_CONTAINER))
                                     && MOVE_TO_INVENTORY.getBinding().key().getValue() != InputConstants.UNKNOWN.getValue()
                                     && MOVE_TO_CONTAINER.getBinding().key().getValue() != InputConstants.UNKNOWN.getValue()) {
@@ -322,7 +322,7 @@ public class ExtractingEvents extends ManagementEvents {
 
         Slot hoveredSlot = hoveredSlotWidget.slot();
         return hasShiftDown()
-                && (!client().management().dragSorting || !hasSelectSlotsModifierDown())
+                && (!management().dragSorting || !hasSelectSlotsModifierDown())
                 && hoveredSlot.hasItem()
                 && (inventory ? hoveredSlot.index >= totalSlots - 36 : hoveredSlot.index <= totalSlots - 37);
     }
@@ -340,7 +340,7 @@ public class ExtractingEvents extends ManagementEvents {
         if (holder().searchFields().inventory() != null) {
             // Re-position the inventory search field if the recipe book screen is open
             holder().searchFields().inventory().setX(holder().screen().width / 2 + getBarWidth(getImageWidth(holder().screen())) / 2 - (
-                    !client().gui().noRecipeBookShift && holder().screen() instanceof AbstractRecipeBookScreen<?> recipeBookScreen && getRecipeBookComponent(recipeBookScreen).isVisible() ? -16 : 60
+                    !gui().noRecipeBookShift && holder().screen() instanceof AbstractRecipeBookScreen<?> recipeBookScreen && getRecipeBookComponent(recipeBookScreen).isVisible() ? -16 : 60
             ));
             holder().searchFields().inventory().extractWidgetRenderState(graphics);
         }
@@ -353,7 +353,7 @@ public class ExtractingEvents extends ManagementEvents {
         String id = "grayed";
         if (hotbarOverlay) {
             id = "grayed_hotbar";
-        } else if (client().misc().darkerOverlay || client().general().theme != Theme.VANILLA) {
+        } else if (misc().darkerOverlay || general().theme != Theme.VANILLA) {
             id = "grayed_dark";
         }
         TextureBuilder.create(
@@ -370,14 +370,14 @@ public class ExtractingEvents extends ManagementEvents {
      * Renders a highlighted slot, based on the hovered or held item.
      */
     private void renderHighlightedSlot(GuiGraphicsExtractor graphics, Slot slot) {
-        graphics.fill(slot.x - 2, slot.y - 2, slot.x + 17, slot.y + 17, client().gui().matchingItemsColor);
+        graphics.fill(slot.x - 2, slot.y - 2, slot.x + 17, slot.y + 17, gui().matchingItemsColor);
     }
 
     /**
      * Renders the blue "locked" overlay for locked slots (not the lock icon, the color itself)
      */
     private void extractLockedSlotColor(GuiGraphicsExtractor graphics) {
-        if (!client().lockedSlots().lockedSlots || !isValidScreenForRenderingSlotOverlays()) {
+        if (!lockedSlots().lockedSlots || !isValidScreenForRenderingSlotOverlays()) {
             return;
         }
 
@@ -392,7 +392,7 @@ public class ExtractingEvents extends ManagementEvents {
      */
     private void extractHighlightedSlots(GuiGraphicsExtractor graphics) {
         if (!isValidScreenForRenderingSlotOverlays()
-                || !client().gui().highlightMatchingItems
+                || !gui().highlightMatchingItems
                 || !(kumaAnyModifierDown(ModKeyMappings.HIGHLIGHT_MATCHING_ITEMS) && InputConstants.isKeyDown(kumaKey(ModKeyMappings.HIGHLIGHT_MATCHING_ITEMS).getValue()))
         ) {
             return;
@@ -418,7 +418,7 @@ public class ExtractingEvents extends ManagementEvents {
         }
 
         // Determine total slots based on if the player is in inventory or container screen
-        boolean isDroppingFromContainer = client().management().quickDrop.enabled() && isContainerScreen() && hasCtrlDown() && hasAltDown();
+        boolean isDroppingFromContainer = management().quickDrop.enabled() && isContainerScreen() && hasCtrlDown() && hasAltDown();
         int totalSlots = isDroppingFromContainer
                 ? getContainerSize()
                 : getTotalSlots();
@@ -461,7 +461,7 @@ public class ExtractingEvents extends ManagementEvents {
         // Only render other locked slot textures on valid screens
         if (isValidScreen()) {
             // Renders the key, or unlocked slot texture beside the mouse, indicating that the user is attempting to lock/unlock slots
-            if (client().lockedSlots().lockedSlots && client().lockedSlots().showLock.inScreens() && holder().getHoveredSlotWidget() != null && holder().excludedSlots().isEmpty()
+            if (lockedSlots().lockedSlots && lockedSlots().showLock.inScreens() && holder().getHoveredSlotWidget() != null && holder().excludedSlots().isEmpty()
                     && hasLockSlotModifierDown() && !hasAnyManagementModifierDown() && !hasCtrlDown() && !hasShiftDown()) {
                 lockedSlotEvents().renderLockOverlayNearCursor(
                         graphics,
@@ -480,7 +480,7 @@ public class ExtractingEvents extends ManagementEvents {
             }
 
             // For drag sorting and/or locking slots, set the cursor to "pointing hand", like the user is grabbing onto slots to lock/select them
-            if (client().gui().enhancedCursor && (client().management().dragSorting || client().lockedSlots().lockedSlots)
+            if (gui().enhancedCursor && (management().dragSorting || lockedSlots().lockedSlots)
                     && holder().getHoveredSlotWidget() != null
                     && !hasCtrlDown()
                     && hasAltDown()) {

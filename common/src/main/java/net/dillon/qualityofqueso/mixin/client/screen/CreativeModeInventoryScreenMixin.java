@@ -29,8 +29,7 @@ import static net.dillon.dillonlib.task.ClientTasks.hasShiftDown;
 import static net.dillon.qualityofqueso.helper.ManagementHelper.hoveredSlotHasItem;
 import static net.dillon.qualityofqueso.helper.MethodHelper.inputKey;
 import static net.dillon.qualityofqueso.helper.ModHelper.*;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.updateClient;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 
 @Mixin(CreativeModeInventoryScreen.class)
 public abstract class CreativeModeInventoryScreenMixin extends AbstractContainerScreen<CreativeModeInventoryScreen.ItemPickerMenu> {
@@ -67,7 +66,7 @@ public abstract class CreativeModeInventoryScreenMixin extends AbstractContainer
      */
     @Redirect(method = "<init>", at = @At(value = "FIELD", target = "Lnet/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen;displayOperatorCreativeTab:Z"))
     private void enableOperatorTabByDefault(CreativeModeInventoryScreen instance, boolean value) {
-        this.displayOperatorCreativeTab = client().misc().operatorItemsTab || minecraft.options.operatorItemsTab().get();
+        this.displayOperatorCreativeTab = misc().operatorItemsTab || minecraft.options.operatorItemsTab().get();
     }
 
     /**
@@ -75,11 +74,11 @@ public abstract class CreativeModeInventoryScreenMixin extends AbstractContainer
      */
     @Inject(method = "init", at = @At("TAIL"))
     private void setText(CallbackInfo ci) {
-        if (!modEnabled() || !client().searching().saveSearchText || this.searchBox == null || selectedTab != CreativeModeTabs.searchTab()) {
+        if (!modEnabled() || !searching().saveSearchText || this.searchBox == null || selectedTab != CreativeModeTabs.searchTab()) {
             return;
         }
 
-        this.searchBox.setValue(client().mutable().savedCreativeMenuText);
+        this.searchBox.setValue(mutable().savedCreativeMenuText);
         this.refreshSearchResults();
     }
 
@@ -113,7 +112,7 @@ public abstract class CreativeModeInventoryScreenMixin extends AbstractContainer
             return;
         }
 
-        if (client().gui().quickGuiExit && this.menu.getCarried().isEmpty() && mouseButton == 0 && slotWidget == null) {
+        if (gui().quickGuiExit && this.menu.getCarried().isEmpty() && mouseButton == 0 && slotWidget == null) {
             this.onClose();
         }
     }
@@ -141,14 +140,14 @@ public abstract class CreativeModeInventoryScreenMixin extends AbstractContainer
             }
         }
 
-        if (client().searching().quickSearch.canSearchCreativeMenu()) {
+        if (searching().quickSearch.canSearchCreativeMenu()) {
             if (hoveredSlotHasItem(hoveredSlotWidget) && !this.searchBox.isFocused()) {
                 this.ignoreTextInput = true;
                 cir.setReturnValue(super.keyPressed(event));
                 return;
             }
 
-            if (client().misc().preventEFromTyping && event.key() == inputKey(minecraft.options.keyInventory).getValue() && !this.searchBox.isFocused()) {
+            if (misc().preventEFromTyping && event.key() == inputKey(minecraft.options.keyInventory).getValue() && !this.searchBox.isFocused()) {
                 this.ignoreTextInput = true;
                 this.onClose();
                 cir.setReturnValue(true);
@@ -176,7 +175,7 @@ public abstract class CreativeModeInventoryScreenMixin extends AbstractContainer
                 }
             }
 
-            if (this.ignoreTextInput || (!(client().searching().quickSearch.canSearchCreativeMenu()) && selectedTab.getType() != CreativeModeTab.Type.SEARCH)) {
+            if (this.ignoreTextInput || (!(searching().quickSearch.canSearchCreativeMenu()) && selectedTab.getType() != CreativeModeTab.Type.SEARCH)) {
                 cir.setReturnValue(false);
                 return;
             }

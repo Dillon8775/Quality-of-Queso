@@ -26,20 +26,13 @@ import static net.dillon.qualityofqueso.screen.ManageContainerDataScreen.KbAndMb
  * A simple way to manage container data.
  */
 public class ManageContainerDataScreen extends DillonLibScreen {
-    private final Screen parent;
     protected final KbAndMb containerDataMemory = KbAndMb.init();
     protected final KbAndMb lockedSlotContainerMemory = KbAndMb.init();
     protected final KbAndMb lockedSlotPlayerMemory = KbAndMb.init();
     protected final KbAndMb totalMemory = KbAndMb.init();
 
-    public ManageContainerDataScreen(Screen parent) {
-        super(Component.translatable("qualityofqueso.menu.manage_container_data"));
-        this.parent = parent;
-    }
-
-    @Override
-    public void onClose() {
-        openScreen(parent);
+    public ManageContainerDataScreen(Screen lastScreen) {
+        super(lastScreen, Component.translatable("qualityofqueso.title.manage_container_data"));
     }
 
     /**

@@ -21,7 +21,8 @@ import static net.dillon.qualityofqueso.helper.ManagementHelper.*;
 import static net.dillon.qualityofqueso.helper.MethodHelper.getImageWidth;
 import static net.dillon.qualityofqueso.helper.ModConstants.RENDERED_BUTTONS;
 import static net.dillon.qualityofqueso.helper.ModHelper.qoqIdentifier;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.management;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.misc;
 
 /**
  * A layout, either horizontally or vertically, that holds all {@link ManagementButton}s on the current screen.
@@ -176,7 +177,7 @@ public class WidgetLayout extends AbstractWidget {
      */
     @Override
     public boolean isMouseOver(double mouseX, double mouseY) {
-        if (!this.visible || client().management().layout.horizontal() || RENDERED_BUTTONS <= 0) {
+        if (!this.visible || management().layout.horizontal() || RENDERED_BUTTONS <= 0) {
             return false;
         }
 
@@ -201,7 +202,7 @@ public class WidgetLayout extends AbstractWidget {
         boolean hopperDropperOrDispenser = isDropperDispenserOrHopperScreen();
         boolean dropperOrDispenser = isDropperOrDispenserScreen();
 
-        if (RENDERED_BUTTONS > 0 && !client().management().layout.horizontal()) {
+        if (RENDERED_BUTTONS > 0 && !management().layout.horizontal()) {
             this.extractPanel(graphics, player);
         }
 
@@ -231,9 +232,9 @@ public class WidgetLayout extends AbstractWidget {
                 continue;
             }
 
-            boolean repositionBulkCraft = inventoryScreen && widget instanceof BulkButton && client().misc().repositionBulkCraftButton;
+            boolean repositionBulkCraft = inventoryScreen && widget instanceof BulkButton && misc().repositionBulkCraftButton;
 
-            if (client().management().layout.horizontal()) {
+            if (management().layout.horizontal()) {
                 widget.setX(getManagementButtonX(getImageWidth(this.screen), this.screen.width, buttons));
                 widget.setY(getManagementButtonY(this.container, this.topPos, this.titleLabelY));
 

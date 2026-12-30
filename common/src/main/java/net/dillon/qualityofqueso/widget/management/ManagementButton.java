@@ -24,7 +24,8 @@ import static net.dillon.qualityofqueso.helper.ModConstants.MOVE_ONE_PATH;
 import static net.dillon.qualityofqueso.helper.ModHelper.qoqIdentifier;
 import static net.dillon.qualityofqueso.helper.ModKeyMappingHelper.canScrollMoveAndHasScrollModifierDown;
 import static net.dillon.qualityofqueso.helper.ModKeyMappingHelper.hasAnyManagementModifierDown;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.general;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.management;
 import static net.dillon.qualityofqueso.widget.management.ManagementSprites.managementIdentifier;
 
 /**
@@ -165,7 +166,7 @@ public abstract class ManagementButton extends Button {
                 : "qualityofqueso.gui." + buttonName + "_button";
 
         // If tooltips are not enabled, only extract move amount tooltip if hovered
-        if (!client().general().tooltips.enabled()) {
+        if (!general().tooltips.enabled()) {
             extractMoveAmountTooltip(singleQuickMoving, buttonName, graphics);
             return;
         }
@@ -210,7 +211,7 @@ public abstract class ManagementButton extends Button {
             return;
         }
 
-        if (canScrollMoveAndHasScrollModifierDown() && client().management().scrollMoving && (isValidScreenForSingularMoving(true))) {
+        if (canScrollMoveAndHasScrollModifierDown() && management().scrollMoving && (isValidScreenForSingularMoving(true))) {
             if (isHovered()) {
                 this.drawButtonTexture(graphics, managementIdentifier(MOVE_ONE_PATH));
             }
@@ -252,7 +253,7 @@ public abstract class ManagementButton extends Button {
         return new WidgetSprites(
                 base,
                 managementIdentifier(path + "button_inactive"),
-                client().management().touchAndFeel.whiteOutline() || client().general().theme == Theme.TRANSPARENT
+                management().touchAndFeel.whiteOutline() || general().theme == Theme.TRANSPARENT
                         ? base
                         : managementIdentifier(path + "button_focused")
         );
@@ -264,7 +265,7 @@ public abstract class ManagementButton extends Button {
     protected final void drawButtonTexture(GuiGraphicsExtractor graphics, Identifier sprite) {
         extractButtonTexture(graphics, sprite);
 
-        if (buttonHoveredAndActive(this) && (client().management().touchAndFeel.whiteOutline() || client().general().theme == Theme.TRANSPARENT)) {
+        if (buttonHoveredAndActive(this) && (management().touchAndFeel.whiteOutline() || general().theme == Theme.TRANSPARENT)) {
             extractButtonTexture(graphics, qoqIdentifier("textures/gui/sprites/button/base/button_focused_outline.png"));
         }
     }

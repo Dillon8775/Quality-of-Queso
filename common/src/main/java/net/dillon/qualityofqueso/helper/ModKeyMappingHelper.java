@@ -9,7 +9,7 @@ import static net.dillon.dillonlib.task.ClientTasks.*;
 import static net.dillon.qualityofqueso.helper.MethodHelper.kumaAnyModifierDown;
 import static net.dillon.qualityofqueso.helper.MethodHelper.kumaMousePressed;
 import static net.dillon.qualityofqueso.keybind.ModKeyMappings.*;
-import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 
 /**
  * A helper class for Quality of Queso's keybinds.
@@ -30,7 +30,7 @@ public class ModKeyMappingHelper {
      */
     public static boolean hasAllQuickDropModifiersDown() {
         // Return false if quick drop is disabled
-        if (!client().management().quickDrop.enabled()) {
+        if (!management().quickDrop.enabled()) {
             return false;
         }
 
@@ -59,17 +59,17 @@ public class ModKeyMappingHelper {
      * @return if the management modifier key is held down.
      */
     public static boolean hasAnyManagementModifierDown() {
-        return (client().management().transferring.enabled() && (kumaAnyModifierDown(MOVE_TO_CONTAINER) || kumaAnyModifierDown(MOVE_TO_INVENTORY)))
-                || (client().sorting().sorting.enabled() && kumaAnyModifierDown(SORT))
-                || (client().management().quickDrop.enabled() && hasAllQuickDropModifiersDown())
-                || (client().management().swapping.enabled() && kumaAnyModifierDown(SWAP_ITEMS));
+        return (management().transferring.enabled() && (kumaAnyModifierDown(MOVE_TO_CONTAINER) || kumaAnyModifierDown(MOVE_TO_INVENTORY)))
+                || (sorting().sorting.enabled() && kumaAnyModifierDown(SORT))
+                || (management().quickDrop.enabled() && hasAllQuickDropModifiersDown())
+                || (management().swapping.enabled() && kumaAnyModifierDown(SWAP_ITEMS));
     }
 
     /**
      * @return if the user has the {@code scroll move modifier} key down.
      */
     public static boolean canScrollMoveAndHasScrollModifierDown() {
-        return client().management().scrollMoving && hasCtrlDown();
+        return management().scrollMoving && hasCtrlDown();
     }
 
     /**
@@ -77,7 +77,7 @@ public class ModKeyMappingHelper {
      */
     public static boolean hasAttemptedToLockSelectOrDeselect(MouseButtonEvent event) {
         return event.button() == InputConstants.MOUSE_BUTTON_LEFT || event.button() == InputConstants.MOUSE_BUTTON_RIGHT
-                || (client().lockedSlots().lockedSlots && kumaMousePressed(LOCK_SLOT, event));
+                || (lockedSlots().lockedSlots && kumaMousePressed(LOCK_SLOT, event));
     }
 
     /**
@@ -86,7 +86,7 @@ public class ModKeyMappingHelper {
      * Automatically returns {@code true} if the lock slot key has {@code no modifiers}.
      */
     public static boolean hasLockSlotModifierDown() {
-        return client().lockedSlots().lockedSlots && kumaAnyModifierDown(LOCK_SLOT);
+        return lockedSlots().lockedSlots && kumaAnyModifierDown(LOCK_SLOT);
     }
 
     /**
