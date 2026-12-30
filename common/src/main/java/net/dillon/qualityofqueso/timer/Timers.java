@@ -329,7 +329,7 @@ public class Timers {
      */
     public static <T extends Timer> void tickGameTimer(List<T> list, boolean increment) {
         for (T timer : list) {
-            if (!timer.pausedManually && timer.ticks > 0 && timer.gameTime) {
+            if (!timer.pausedManually && (timer instanceof Stopwatch || timer.ticks > 0) && timer.gameTime) {
                 if (increment) {
                     timer.ticks++;
                 } else {
