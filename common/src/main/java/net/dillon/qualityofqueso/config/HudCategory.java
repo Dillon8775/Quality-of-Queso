@@ -2,15 +2,15 @@ package net.dillon.qualityofqueso.config;
 
 import dev.isxander.yacl3.api.*;
 import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
-import dev.isxander.yacl3.api.controller.DoubleSliderControllerBuilder;
-import dev.isxander.yacl3.api.controller.EnumControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
+import net.dillon.dillonlib.client.component.builder.EnumDropdownBoxControllerBuilder;
+import net.dillon.dillonlib.client.component.builder.TypeableSliderControllerBuilder;
 import net.dillon.qualityofqueso.option.custom.hud.ArmorStatus;
 import net.minecraft.network.chat.Component;
 
 import java.util.List;
 
-import static net.dillon.dillonlib.client.util.YaclUtil.*;
+import static net.dillon.dillonlib.client.yacl.YaclHelper.*;
 import static net.dillon.dillonlib.util.Arithmetics.roundToHundredths;
 import static net.dillon.dillonlib.util.Arithmetics.roundToTenths;
 import static net.dillon.qualityofqueso.config.ConfigurationScreen.configImagesPath;
@@ -65,7 +65,7 @@ public class HudCategory {
                 .name(Component.translatable("qualityofqueso.options.animation_time"))
                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.animation_time.description")))
                 .binding(1.5D, () -> hud().animationTime, v -> hud().animationTime = v)
-                .controller(o -> DoubleSliderControllerBuilder.create(o)
+                .controller(o -> TypeableSliderControllerBuilder.create(o)
                         .range(0.25D, 3.0D)
                         .step(0.01D)
                         .formatValue(v -> Component.literal(roundToHundredths(v) + " second(s)"))
@@ -89,9 +89,7 @@ public class HudCategory {
                                                                 .build()
                                                 )
                                                 .binding(ArmorStatus.ALWAYS, () -> hud().armorStatus, v -> hud().armorStatus = v)
-                                                .controller(o -> EnumControllerBuilder.create(o)
-                                                        .enumClass(ArmorStatus.class)
-                                                        .formatValue(v -> Component.literal(v.getSerializedName())))
+                                                .controller(EnumDropdownBoxControllerBuilder::create)
                                                 .addListener((controller, event) ->
                                                         setOptionsAvailable(
                                                                 event,
@@ -170,7 +168,7 @@ public class HudCategory {
                                                 .name(Component.translatable("qualityofqueso.options.display_time"))
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.display_time.description")))
                                                 .binding(4.0D, () -> hud().displayTime, v -> hud().displayTime = v)
-                                                .controller(o -> DoubleSliderControllerBuilder.create(o)
+                                                .controller(o -> TypeableSliderControllerBuilder.create(o)
                                                         .range(2.0, 8.0D)
                                                         .step(0.1D)
                                                         .formatValue(v -> Component.literal(roundToTenths(v) + " second(s)"))

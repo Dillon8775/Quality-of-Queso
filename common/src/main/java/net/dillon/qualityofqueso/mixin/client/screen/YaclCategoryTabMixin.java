@@ -20,7 +20,7 @@ public class YaclCategoryTabMixin {
      * Ensures that the Fov effects category is disabled if fov modification is not allowed.
      */
     @Inject(method = "getTabTitle", at = @At("RETURN"), cancellable = true)
-    private void qoq$hideDebugCategory(CallbackInfoReturnable<Component> cir) {
+    private void hideDebugCategory(CallbackInfoReturnable<Component> cir) {
         YaclCategoryTabAccessor accessor = (YaclCategoryTabAccessor) this;
 
         if (!FovEffectsCategory.allowed && this.categoryEquals(accessor, FovEffectsCategory.create())) {

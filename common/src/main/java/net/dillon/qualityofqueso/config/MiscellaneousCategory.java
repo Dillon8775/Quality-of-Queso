@@ -2,9 +2,9 @@ package net.dillon.qualityofqueso.config;
 
 import dev.isxander.yacl3.api.*;
 import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
-import dev.isxander.yacl3.api.controller.EnumControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
 import net.blay09.mods.balm.Balm;
+import net.dillon.dillonlib.client.component.builder.EnumDropdownBoxControllerBuilder;
 import net.dillon.dillonlib.client.util.DebugTextAlignment;
 import net.dillon.dillonlib.platform.info.Release;
 import net.dillon.qualityofqueso.option.CommonOptionInstances;
@@ -140,9 +140,7 @@ public class MiscellaneousCategory {
                                                 .name(Component.translatable("dillonlib.option.debug_text_alignment"))
                                                 .description(OptionDescription.of(Component.translatable("dillonlib.option.debug_text_alignment.description")))
                                                 .binding(DebugTextAlignment.AUTO, () -> misc().debugTextAlignment, v -> misc().debugTextAlignment = v)
-                                                .controller(o -> EnumControllerBuilder.create(o)
-                                                        .enumClass(DebugTextAlignment.class)
-                                                        .formatValue(v -> Component.translatable(v.getSerializedName())))
+                                                .controller(EnumDropdownBoxControllerBuilder::create)
                                                 .flag(OptionFlag.GAME_RESTART)
                                                 .build()
                                 )

@@ -29,7 +29,7 @@ public class AlarmsAndTimersDebugEntry extends ModDebugEntry {
                     ModDebugScreenEntries.ALARMS_AND_TIMERS_GROUP,
                     dingsAndAlarms().showTimeUntilAlarmSounds ? name + " (" + alarm.formattedFromTick() + ")" : name,
                     fact -> fact.value(
-                            alarm.formattedDisplay()
+                            alarm.formattedDisplay(true)
                     )
             );
         }
@@ -39,7 +39,7 @@ public class AlarmsAndTimersDebugEntry extends ModDebugEntry {
                     ModDebugScreenEntries.ALARMS_AND_TIMERS_GROUP,
                     timer.name,
                     fact -> fact.value(
-                            timer.formattedDisplay()
+                            timer.formattedDisplay(true)
                     )
             );
         }
@@ -49,7 +49,7 @@ public class AlarmsAndTimersDebugEntry extends ModDebugEntry {
                     ModDebugScreenEntries.ALARMS_AND_TIMERS_GROUP,
                     stopwatch.name,
                     fact -> fact.value(
-                            stopwatch.formattedDisplay()
+                            stopwatch.formattedDisplay(true)
                     )
             );
         }

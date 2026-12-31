@@ -9,7 +9,7 @@ import net.dillon.qualityofqueso.debug.ModDebugScreenEntries;
 import net.minecraft.client.gui.components.debug.DebugScreenEntryStatus;
 import net.minecraft.network.chat.Component;
 
-import static net.dillon.dillonlib.client.util.YaclUtil.*;
+import static net.dillon.dillonlib.client.yacl.YaclHelper.*;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.misc;
 
 /**

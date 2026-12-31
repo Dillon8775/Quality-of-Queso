@@ -64,6 +64,13 @@
 
 <hr>
 
+<h1>Alarms, Timers and Stopwatches GUI</h1>
+
+- In addition to the newly introduced feature in a previous version (1.7.22), easy-to-use screens have been added to create and manage all your alarms, timers and stopwatches.
+- In addition to this, you can no longer specify a number lower than 1 or greater than 999 when specifying timer duration.
+
+<hr>
+
 <h3>Sounds Simplified</h3>
 
 - All Quality of Queso sounds have been simplified to not use subtitles and only play their respective sounds. Players who do not have the mod installed on their end will simply not hear the sounds.
@@ -78,6 +85,12 @@
 - Moved the Indicators option to the top of the Item Counter category.
 - GUI category now comes after Management, and Hud and Item Counter come after the GUI category.
 - Auto-Close Recipe Book is now disabled by default.
+
+<hr>
+
+<h3>Other Changes</h3>
+
+- Using the /queso_item_frame_searcher_command now uses the user's Glow Duration and Radius config option when leaving these parameters blank.
 
 <hr>
 Created by Dillon8775. All rights reserved unless explicitly stated.

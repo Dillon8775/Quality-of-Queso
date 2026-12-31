@@ -12,6 +12,7 @@ import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.network.chat.Component;
 
+import static net.dillon.qualityofqueso.option.ClientOptionInstances.client;
 import static net.dillon.qualityofqueso.option.CommonOptionInstances.common;
 import static net.dillon.qualityofqueso.option.ModClientOptions.getFormattedGlowDuration;
 import static net.dillon.qualityofqueso.packet.ServerPacketHandlers.handleGlowPacket;
@@ -72,8 +73,8 @@ public class QuesoItemFrameSearcherCommand {
                                                         context.getSource(),
                                                         "",
                                                         true,
-                                                        0,
-                                                        150
+                                                        client().searching().itemFrameSearchGlowDuration,
+                                                        client().searching().itemFrameSearchRadius
                                                 )
                                         )
                                         .then( // Radius for the clear argument
@@ -83,7 +84,7 @@ public class QuesoItemFrameSearcherCommand {
                                                                         context.getSource(),
                                                                         "",
                                                                         true,
-                                                                        0,
+                                                                        client().searching().itemFrameSearchGlowDuration,
                                                                         getRadius(context)
                                                                 )
                                                         )
@@ -98,8 +99,8 @@ public class QuesoItemFrameSearcherCommand {
                                                                         context.getSource(),
                                                                         getItem(context),
                                                                         false,
-                                                                        0,
-                                                                        150
+                                                                        client().searching().itemFrameSearchGlowDuration,
+                                                                        client().searching().itemFrameSearchRadius
                                                                 )
                                                         )
                                                         .then( // Radius argument for searching item frames
@@ -109,7 +110,7 @@ public class QuesoItemFrameSearcherCommand {
                                                                                         context.getSource(),
                                                                                         getItem(context),
                                                                                         false,
-                                                                                        0,
+                                                                                        client().searching().itemFrameSearchGlowDuration,
                                                                                         getRadius(context)
                                                                                 )
                                                                         )

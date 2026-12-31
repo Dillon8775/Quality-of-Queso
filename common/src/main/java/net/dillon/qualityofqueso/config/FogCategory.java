@@ -5,14 +5,14 @@ import dev.isxander.yacl3.api.Option;
 import dev.isxander.yacl3.api.OptionDescription;
 import dev.isxander.yacl3.api.OptionGroup;
 import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
-import dev.isxander.yacl3.api.controller.IntegerSliderControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
+import net.dillon.dillonlib.client.component.builder.TypeableSliderControllerBuilder;
 import net.minecraft.network.chat.Component;
 
 import java.util.List;
 
-import static net.dillon.dillonlib.client.util.YaclUtil.setOptionAvailable;
-import static net.dillon.dillonlib.client.util.YaclUtil.setOptionsAvailable;
+import static net.dillon.dillonlib.client.yacl.YaclHelper.setOptionAvailable;
+import static net.dillon.dillonlib.client.yacl.YaclHelper.setOptionsAvailable;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.fog;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.mixins;
 
@@ -35,7 +35,7 @@ public class FogCategory {
                         .name(Component.translatable("qualityofqueso.options.overworld_fog_intensity"))
                         .description(OptionDescription.of(Component.translatable("qualityofqueso.options.overworld_fog_intensity.description")))
                         .binding(100, () -> fog().overworldFogIntensity, v -> fog().overworldFogIntensity = v)
-                        .controller(o -> IntegerSliderControllerBuilder.create(o)
+                        .controller(o -> TypeableSliderControllerBuilder.create(o)
                                 .range(25, 150)
                                 .step(1)
                                 .formatValue(v -> Component.literal(v + "%"))
@@ -47,7 +47,7 @@ public class FogCategory {
                         .name(Component.translatable("qualityofqueso.options.nether_fog_intensity"))
                         .description(OptionDescription.of(Component.translatable("qualityofqueso.options.nether_fog_intensity.description")))
                         .binding(100, () -> fog().netherFogIntensity, v -> fog().netherFogIntensity = v)
-                        .controller(o -> IntegerSliderControllerBuilder.create(o)
+                        .controller(o -> TypeableSliderControllerBuilder.create(o)
                                 .range(5, 100)
                                 .step(1)
                                 .formatValue(v -> Component.literal(v + "%"))

@@ -5,15 +5,15 @@ import dev.isxander.yacl3.api.Option;
 import dev.isxander.yacl3.api.OptionDescription;
 import dev.isxander.yacl3.api.OptionGroup;
 import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
-import dev.isxander.yacl3.api.controller.EnumControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
+import net.dillon.dillonlib.client.component.builder.EnumDropdownBoxControllerBuilder;
 import net.dillon.qualityofqueso.option.custom.hud.ItemCounter;
 import net.minecraft.network.chat.Component;
 
 import java.util.List;
 
-import static net.dillon.dillonlib.client.util.YaclUtil.setOptionsAvailable;
-import static net.dillon.dillonlib.client.util.YaclUtil.yaclImage;
+import static net.dillon.dillonlib.client.yacl.YaclHelper.setOptionsAvailable;
+import static net.dillon.dillonlib.client.yacl.YaclHelper.yaclImage;
 import static net.dillon.qualityofqueso.config.ConfigurationScreen.configImagesPath;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.itemCounter;
 
@@ -143,9 +143,7 @@ public class ItemCounterCategory {
                                                     };
                                                 })
                                                 .binding(ItemCounter.STACKS, () -> itemCounter().itemCounter, v -> itemCounter().itemCounter = v)
-                                                .controller(o -> EnumControllerBuilder.create(o)
-                                                        .enumClass(ItemCounter.class)
-                                                        .formatValue(v -> Component.literal(v.getSerializedName())))
+                                                .controller(EnumDropdownBoxControllerBuilder::create)
                                                 .addListener((controller, event) ->
                                                         setOptionsAvailable(
                                                                event,

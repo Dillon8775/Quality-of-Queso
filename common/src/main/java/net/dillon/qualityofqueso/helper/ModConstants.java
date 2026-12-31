@@ -154,7 +154,11 @@ public class ModConstants {
     public static final Identifier ENABLED_TEXTURE = qoqIdentifier("widget/enabled");
     public static final Identifier DISABLED_TEXTURE = qoqIdentifier("widget/disabled");
     public static final Identifier PAUSE_TEXTURE = qoqIdentifier("widget/pause");
+    public static final Identifier PLAY_TEXTURE = qoqIdentifier("widget/play");
     public static final Identifier ADD_TEXTURE = qoqIdentifier("widget/add");
+    public static final Identifier ALARM = qoqIdentifier("widget/alarm");
+    public static final Identifier TIMER = qoqIdentifier("widget/timer");
+    public static final Identifier STOPWATCH = qoqIdentifier("widget/stopwatch");
     public static final Identifier OPEN_SCREENSHOTS_DIRECTORY = qoqIdentifier("widget/screenshots");
     public static final Identifier OPEN_WORLD_DIRECTORY = qoqIdentifier("widget/world_folder");
     public static final Identifier OPEN_CONFIG_DIRECTORY = qoqIdentifier("widget/config_folder");

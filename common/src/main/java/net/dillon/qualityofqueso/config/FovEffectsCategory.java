@@ -5,9 +5,9 @@ import dev.isxander.yacl3.api.Option;
 import dev.isxander.yacl3.api.OptionDescription;
 import dev.isxander.yacl3.api.OptionGroup;
 import dev.isxander.yacl3.api.controller.DoubleSliderControllerBuilder;
-import dev.isxander.yacl3.api.controller.EnumControllerBuilder;
-import dev.isxander.yacl3.api.controller.IntegerSliderControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
+import net.dillon.dillonlib.client.component.builder.EnumDropdownBoxControllerBuilder;
+import net.dillon.dillonlib.client.component.builder.TypeableSliderControllerBuilder;
 import net.dillon.qualityofqueso.option.custom.fov.Bows;
 import net.dillon.qualityofqueso.option.custom.fov.Potions;
 import net.dillon.qualityofqueso.platform.ModReferences;
@@ -15,8 +15,8 @@ import net.minecraft.network.chat.Component;
 
 import java.util.List;
 
-import static net.dillon.dillonlib.client.util.YaclUtil.setOptionAvailable;
-import static net.dillon.dillonlib.client.util.YaclUtil.setOptionsAvailable;
+import static net.dillon.dillonlib.client.yacl.YaclHelper.setOptionAvailable;
+import static net.dillon.dillonlib.client.yacl.YaclHelper.setOptionsAvailable;
 import static net.dillon.dillonlib.task.ClientTasks.getMinecraft;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.fovEffects;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.mixins;
@@ -61,7 +61,7 @@ public class FovEffectsCategory {
                         .name(Component.translatable("qualityofqueso.options.fov_effects.sprinting_effect"))
                         .description(OptionDescription.of(Component.translatable("qualityofqueso.options.fov_effects.sprinting_effect.description")))
                         .binding(100, () -> fovEffects().sprintingEffect, v -> fovEffects().sprintingEffect = v)
-                        .controller(o -> IntegerSliderControllerBuilder.create(o)
+                        .controller(o -> TypeableSliderControllerBuilder.create(o)
                                 .range(100, 200)
                                 .step(1)
                                 .formatValue(v -> Component.literal(v + "%"))
@@ -88,9 +88,7 @@ public class FovEffectsCategory {
                         .name(Component.translatable("qualityofqueso.options.fov_effects.potions"))
                         .description(OptionDescription.of(Component.translatable("qualityofqueso.options.fov_effects.potions.description")))
                         .binding(Potions.ENABLED, () -> fovEffects().potions, v -> fovEffects().potions = v)
-                        .controller(o -> EnumControllerBuilder.create(o)
-                                .enumClass(Potions.class)
-                                .formatValue(v -> Component.literal(v.getSerializedName())))
+                        .controller(EnumDropdownBoxControllerBuilder::create)
         );
 
         Option<Bows> bows = fovEffectOption(
@@ -98,9 +96,7 @@ public class FovEffectsCategory {
                         .name(Component.translatable("qualityofqueso.options.fov_effects.bows"))
                         .description(OptionDescription.of(Component.translatable("qualityofqueso.options.fov_effects.bows.description")))
                         .binding(Bows.ENABLED, () -> fovEffects().bows, v -> fovEffects().bows = v)
-                        .controller(o -> EnumControllerBuilder.create(o)
-                                .enumClass(Bows.class)
-                                .formatValue(v -> Component.literal(v.getSerializedName())))
+                        .controller(EnumDropdownBoxControllerBuilder::create)
         );
 
         Option<Boolean> flying = fovEffectOption(

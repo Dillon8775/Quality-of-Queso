@@ -18,7 +18,7 @@ public class Timer {
     public static final String REAL_TIME = "real_time";
 
     public String name;
-    public final boolean gameTime;
+    public boolean gameTime;
     public final int initialTicks;
     public int ticks;
     public boolean pausedManually, pausedFromGame, finished;
@@ -38,14 +38,14 @@ public class Timer {
     }
 
     /**
-     * @return the formatted value to display for the timer.
+     * @return the formatted value to display for the timer with the option to include the pause label for game time.
      */
-    public String formattedDisplay() {
+    public String formattedDisplay(boolean includeGameTime) {
         if (ticks == 0) {
             return "Finished!";
         }
 
-        return formattedFromTick() + pausedLabel();
+        return formattedFromTick() + pausedLabel(includeGameTime);
     }
 
     /**
@@ -58,8 +58,8 @@ public class Timer {
     /**
      * @return the pause label.
      */
-    protected final String pausedLabel() {
-        return isPaused() ? " (paused)" : "";
+    protected final String pausedLabel(boolean includeGameTime) {
+        return (includeGameTime ? isPaused() : pausedManually) ? " (paused)" : "";
     }
 
     /**

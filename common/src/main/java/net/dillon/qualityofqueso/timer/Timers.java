@@ -2,8 +2,8 @@ package net.dillon.qualityofqueso.timer;
 
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
-import net.dillon.dillonlib.command.ClientCommandFeedback;
 import net.dillon.dillonlib.command.ClientSuggestions;
+import net.dillon.dillonlib.command.feedback.ClientCommandFeedback;
 import net.dillon.dillonlib.util.TickValue;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.player.LocalPlayer;
@@ -52,6 +52,14 @@ public class Timers {
     }
 
     /**
+     * @return a new timer from scratch.
+     */
+    public static Timer createTimerFromScratch(String name, int duration, String unit, String gameTime) {
+        int time = timeToTicks(duration, unit);
+        return Timers.createTimer(name, time, gameTime);
+    }
+
+    /**
      * @return a new {@code timer}.
      */
     public static Timer createTimer(String name, int duration, String gameTime) {
@@ -71,6 +79,13 @@ public class Timers {
      * @return a new {@code alarm}.
      */
     public static Alarm createAlarm(String name, int hour, int minute, String period) {
+        return new Alarm(name, hour, minute, period, ticksUntil(hour, minute, period));
+    }
+
+    /**
+     * @return the ticks from now until the next occurrence of the specified time.
+     */
+    public static int ticksUntil(int hour, int minute, String period) {
         if (!Alarm.AM.equalsIgnoreCase(period) && !Alarm.PM.equalsIgnoreCase(period)) {
             throw new IllegalArgumentException("Invalid argument: use am or pm.");
         }
@@ -90,9 +105,28 @@ public class Timers {
         }
 
         Duration duration = Duration.between(start, end);
-        int time = timeToTicks((int) duration.toSeconds(), Timer.UNIT_SECONDS);
+        return timeToTicks((int) duration.toSeconds(), Timer.UNIT_SECONDS);
+    }
 
-        return new Alarm(name, hour, minute, period, time);
+    /**
+     * @return if the timer is a timer.
+     */
+    public static boolean isTimer(Timer timer) {
+        return Timer.class.equals(timer.getClass());
+    }
+
+    /**
+     * @return if the timer is an alarm.
+     */
+    public static boolean isAlarm(Timer timer) {
+        return timer instanceof Alarm;
+    }
+
+    /**
+     * @return if the timer is a stopwatch.
+     */
+    public static boolean isStopwatch(Timer timer) {
+        return timer instanceof Stopwatch;
     }
 
     /**
@@ -297,6 +331,7 @@ public class Timers {
         Timer timer = Timers.getTickerByName(name, TIMERS);
         int additionalTime = timeToTicks(additionalDuration, unit);
         Objects.requireNonNull(timer).ticks += additionalTime;
+        timer.finished = false;
         feedback.sendSuccess(Component.translatable("qualityofqueso.timer_command.added_time", new TickValue(additionalTime).formattedFromTick(), name));
         return 1;
     }
@@ -390,9 +425,8 @@ public class Timers {
                 // Tick all real-time timers
                 if (timer.ticks > 0 && !timer.gameTime) {
                     timer.ticks--;
-                } else {
-                    timer.pausedFromGame = getMinecraft().isPaused() || player == null;
                 }
+                timer.pausedFromGame = timer.gameTime && (getMinecraft().isPaused() || player == null);
 
                 if (player != null) {
                     int ticksRemaining = timer.ticks;
@@ -509,7 +543,7 @@ public class Timers {
      * @return a created duration argument.
      */
     public static <S> RequiredArgumentBuilder<S, Integer> durationArgument() {
-        return RequiredArgumentBuilder.argument(DURATION_ARGUMENT, IntegerArgument.integer());
+        return RequiredArgumentBuilder.argument(DURATION_ARGUMENT, IntegerArgument.integer(1, 999));
     }
 
     /**

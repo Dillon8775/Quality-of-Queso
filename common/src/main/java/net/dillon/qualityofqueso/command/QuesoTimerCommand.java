@@ -1,7 +1,7 @@
 package net.dillon.qualityofqueso.command;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import net.dillon.dillonlib.command.ClientCommandFeedback;
+import net.dillon.dillonlib.command.feedback.ClientCommandFeedback;
 import net.dillon.dillonlib.util.TickValue;
 import net.dillon.qualityofqueso.timer.Timer;
 import net.dillon.qualityofqueso.timer.Timers;
@@ -65,11 +65,9 @@ public class QuesoTimerCommand {
     private static <S> int create(S source, Function<S, ClientCommandFeedback> feedback, String name, int duration, String unit, String gameTime) {
         throwUnitException(unit);
 
-        int time = timeToTicks(duration, unit);
-        Timer timer = Timers.createTimer(name, time, gameTime);
-
+        Timer timer = Timers.createTimerFromScratch(name, duration, unit, gameTime);
         return Timers.createTicker(feedback.apply(source), name, TIMERS, timer, () -> Component.translatable("qualityofqueso.timer_command.created",
-                        new TickValue(time).formattedFromTick(),
+                        new TickValue(timeToTicks(duration, unit)).formattedFromTick(),
                         name
                 )
         );

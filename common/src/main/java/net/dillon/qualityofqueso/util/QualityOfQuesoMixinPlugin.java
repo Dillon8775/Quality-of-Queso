@@ -34,7 +34,6 @@ public class QualityOfQuesoMixinPlugin extends MixinPluginUtil {
                 PredicateEntry.ofWarn(
                         PredicateEntry.multiple(
                                 "client.accessor.YaclCategoryTabAccessor",
-                                "client.accessor.YaclScrollableNavigationBarInvoker",
                                 "client.screen.YaclCategoryTabMixin"
                         ),
                         !DillonLibModConfigLibs.isYaclLoaded(),

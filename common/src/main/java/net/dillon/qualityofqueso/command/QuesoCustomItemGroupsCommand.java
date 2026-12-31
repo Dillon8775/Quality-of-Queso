@@ -2,7 +2,7 @@ package net.dillon.qualityofqueso.command;
 
 import com.mojang.blaze3d.Blaze3D;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import net.dillon.dillonlib.command.ClientCommandFeedback;
+import net.dillon.dillonlib.command.feedback.ClientCommandFeedback;
 import net.dillon.dillonlib.task.ClientTasks;
 import net.dillon.qualityofqueso.sound.ModSoundEvents;
 import net.minecraft.ChatFormatting;
@@ -27,16 +27,16 @@ public class QuesoCustomItemGroupsCommand {
     /**
      * Executes the command.
      */
-    public static void execute() {
+    public static int execute() {
         if (!modEnabled()) {
-            return;
+            return 0;
         }
 
         Blaze3D.openPath(filePath());
 
         LocalPlayer player = getLocalPlayer();
         if (player == null) {
-            return;
+            return 0;
         }
 
         player.sendSystemMessage(Component.translatable("qualityofqueso.custom_item_groups_command")
@@ -72,6 +72,7 @@ public class QuesoCustomItemGroupsCommand {
         );
 
         ClientTasks.playLocalSoundToLocalPlayer(ModSoundEvents.DING, 0.2F, 1.0F);
+        return 1;
     }
 
     /**
@@ -79,9 +80,6 @@ public class QuesoCustomItemGroupsCommand {
      */
     public static <S> LiteralArgumentBuilder<S> create(Function<S, ClientCommandFeedback> feedback) {
         return LiteralArgumentBuilder.<S>literal("queso_custom_item_groups")
-                .executes(context -> {
-                    execute();
-                    return 1;
-                });
+                .executes(context -> execute());
     }
 }

@@ -15,11 +15,11 @@ public class Stopwatch extends Timer {
     }
 
     @Override
-    public String formattedDisplay() {
+    public String formattedDisplay(boolean includeGameTime) {
         return new TickValue.TimeFormatter(new TickValue(ticks))
                 .includeMilliseconds(dingsAndAlarms().msForStopwatches)
                 .build()
-                + pausedLabel();
+                + pausedLabel(includeGameTime);
     }
 
     @Override

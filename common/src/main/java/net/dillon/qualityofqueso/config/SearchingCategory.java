@@ -5,9 +5,11 @@ import dev.isxander.yacl3.api.Option;
 import dev.isxander.yacl3.api.OptionDescription;
 import dev.isxander.yacl3.api.OptionGroup;
 import dev.isxander.yacl3.api.controller.ColorControllerBuilder;
-import dev.isxander.yacl3.api.controller.EnumControllerBuilder;
 import dev.isxander.yacl3.api.controller.IntegerSliderControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
+import net.dillon.dillonlib.client.component.builder.EnumDropdownBoxControllerBuilder;
+import net.dillon.dillonlib.client.component.builder.SegmentedControllerBuilder;
+import net.dillon.dillonlib.client.component.builder.TypeableSliderControllerBuilder;
 import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.keybind.ModKeyMappings;
 import net.dillon.qualityofqueso.option.custom.general.Theme;
@@ -20,7 +22,7 @@ import net.minecraft.network.chat.Component;
 import java.awt.*;
 import java.util.List;
 
-import static net.dillon.dillonlib.client.util.YaclUtil.*;
+import static net.dillon.dillonlib.client.yacl.YaclHelper.*;
 import static net.dillon.qualityofqueso.config.ConfigurationScreen.configImagesPath;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.general;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.searching;
@@ -55,7 +57,7 @@ public class SearchingCategory {
                 .name(Component.translatable("qualityofqueso.options.item_frame_search_radius"))
                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.item_frame_search_radius.tooltip")))
                 .binding(150, () -> searching().itemFrameSearchRadius, v -> searching().itemFrameSearchRadius = v)
-                .controller(o -> IntegerSliderControllerBuilder.create(o)
+                .controller(o -> TypeableSliderControllerBuilder.create(o)
                         .range(20, 512)
                         .step(10)
                         .formatValue(v -> Component.literal(v + " blocks"))
@@ -111,9 +113,7 @@ public class SearchingCategory {
                                                 .name(Component.translatable("qualityofqueso.options.quick_search"))
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.quick_search.description")))
                                                 .binding(QuickSearch.EVERYWHERE, () -> searching().quickSearch, v -> searching().quickSearch = v)
-                                                .controller(o -> EnumControllerBuilder.create(o)
-                                                        .enumClass(QuickSearch.class)
-                                                        .formatValue(v -> Component.literal(v.getSerializedName())))
+                                                .controller(EnumDropdownBoxControllerBuilder::create)
                                                 .build()
                                 )
                                 .option(
@@ -145,9 +145,7 @@ public class SearchingCategory {
                                                     };
                                                 })
                                                 .binding(SearchBarPosition.OVERLAY, () -> searching().searchBarPosition, v -> searching().searchBarPosition = v)
-                                                .controller(o -> EnumControllerBuilder.create(o)
-                                                        .enumClass(SearchBarPosition.class)
-                                                        .formatValue(v -> Component.literal(v.getSerializedName())))
+                                                .controller(SegmentedControllerBuilder::create)
                                                 .build()
                                 )
                                 .option(
@@ -167,9 +165,7 @@ public class SearchingCategory {
                                                     };
                                                 })
                                                 .binding(SearchBarAppearance.DEFAULT, () -> searching().searchBarAppearance, v -> searching().searchBarAppearance = v)
-                                                .controller(o -> EnumControllerBuilder.create(o)
-                                                        .enumClass(SearchBarAppearance.class)
-                                                        .formatValue(v -> Component.literal(v.getSerializedName())))
+                                                .controller(EnumDropdownBoxControllerBuilder::create)
                                                 .addListener((controller, event) ->
                                                         setOptionsAvailable(
                                                                 event,

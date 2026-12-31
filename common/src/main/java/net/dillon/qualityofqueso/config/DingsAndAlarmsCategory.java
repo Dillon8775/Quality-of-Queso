@@ -5,16 +5,16 @@ import dev.isxander.yacl3.api.Option;
 import dev.isxander.yacl3.api.OptionDescription;
 import dev.isxander.yacl3.api.OptionGroup;
 import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
-import dev.isxander.yacl3.api.controller.EnumControllerBuilder;
-import dev.isxander.yacl3.api.controller.IntegerSliderControllerBuilder;
 import dev.isxander.yacl3.impl.controller.TickBoxControllerBuilderImpl;
+import net.dillon.dillonlib.client.component.builder.EnumDropdownBoxControllerBuilder;
+import net.dillon.dillonlib.client.component.builder.TypeableSliderControllerBuilder;
 import net.dillon.qualityofqueso.option.custom.misc.ElytraAlarm;
 import net.minecraft.network.chat.Component;
 
 import java.util.List;
 
-import static net.dillon.dillonlib.client.util.YaclUtil.setOptionAvailable;
-import static net.dillon.dillonlib.client.util.YaclUtil.setOptionsAvailable;
+import static net.dillon.dillonlib.client.yacl.YaclHelper.setOptionAvailable;
+import static net.dillon.dillonlib.client.yacl.YaclHelper.setOptionsAvailable;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.dingsAndAlarms;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.elytraAlarm;
 
@@ -28,7 +28,7 @@ public class DingsAndAlarmsCategory {
                 .name(Component.translatable("qualityofqueso.options.min_elytra_fall_distance"))
                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.min_elytra_fall_distance.description")))
                 .binding(20, () -> elytraAlarm().minFallDistance, v -> elytraAlarm().minFallDistance = v)
-                .controller(o -> IntegerSliderControllerBuilder.create(o)
+                .controller(o -> TypeableSliderControllerBuilder.create(o)
                         .range(10, 100)
                         .step(1)
                         .formatValue(v -> Component.literal(v + " blocks"))
@@ -39,7 +39,7 @@ public class DingsAndAlarmsCategory {
                 .name(Component.translatable("qualityofqueso.options.elytra_alarm_sound_delay"))
                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.elytra_alarm_sound_delay.tooltip")))
                 .binding(1, () -> elytraAlarm().soundDelayTicks, v -> elytraAlarm().soundDelayTicks = v)
-                .controller(o -> IntegerSliderControllerBuilder.create(o)
+                .controller(o -> TypeableSliderControllerBuilder.create(o)
                         .range(1, 120)
                         .step(1)
                         .formatValue(v -> Component.literal(v + " ticks(s)"))
@@ -50,7 +50,7 @@ public class DingsAndAlarmsCategory {
                 .name(Component.translatable("qualityofqueso.options.min_mob_hit_ding_distance"))
                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.min_mob_hit_ding_distance.description")))
                 .binding(15, () -> dingsAndAlarms().minMobHitDingDistance, v -> dingsAndAlarms().minMobHitDingDistance = v)
-                .controller(o -> IntegerSliderControllerBuilder.create(o)
+                .controller(o -> TypeableSliderControllerBuilder.create(o)
                         .range(10, 50)
                         .step(1)
                         .formatValue(v -> Component.literal(v + " blocks"))
@@ -69,9 +69,7 @@ public class DingsAndAlarmsCategory {
                                                 .name(Component.translatable("qualityofqueso.options.elytra_alarm"))
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.elytra_alarm.description")))
                                                 .binding(ElytraAlarm.ENABLED, () -> elytraAlarm().elytraAlarm, v -> elytraAlarm().elytraAlarm = v)
-                                                .controller(o -> EnumControllerBuilder.create(o)
-                                                        .enumClass(ElytraAlarm.class)
-                                                        .formatValue(v -> Component.literal(v.getSerializedName())))
+                                                .controller(EnumDropdownBoxControllerBuilder::create)
                                                 .addListener((controller, event) ->
                                                         setOptionsAvailable(
                                                                 event,

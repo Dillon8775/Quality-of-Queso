@@ -5,13 +5,13 @@ import dev.isxander.yacl3.api.Option;
 import dev.isxander.yacl3.api.OptionDescription;
 import dev.isxander.yacl3.api.OptionGroup;
 import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
-import dev.isxander.yacl3.api.controller.EnumControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
+import net.dillon.dillonlib.client.component.builder.EnumDropdownBoxControllerBuilder;
 import net.dillon.qualityofqueso.option.custom.general.Theme;
 import net.dillon.qualityofqueso.option.custom.general.Tooltips;
 import net.minecraft.network.chat.Component;
 
-import static net.dillon.dillonlib.client.util.YaclUtil.yaclImage;
+import static net.dillon.dillonlib.client.yacl.YaclHelper.yaclImage;
 import static net.dillon.qualityofqueso.config.ConfigurationScreen.configImagesPath;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.general;
 import static net.dillon.qualityofqueso.option.CommonOptionInstances.common;
@@ -56,9 +56,7 @@ public class GeneralCategory {
                                                     };
                                                 })
                                                 .binding(Theme.VANILLA, () -> general().theme, v -> general().theme = v)
-                                                .controller(o -> EnumControllerBuilder.create(o)
-                                                        .enumClass(Theme.class)
-                                                        .formatValue(v -> Component.literal(v.getSerializedName())))
+                                                .controller(EnumDropdownBoxControllerBuilder::create)
                                                 .build()
                                 )
                                 .option(
@@ -66,9 +64,7 @@ public class GeneralCategory {
                                                 .name(Component.translatable("qualityofqueso.options.tooltips"))
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.tooltips.description")))
                                                 .binding(Tooltips.DEFAULT, () -> general().tooltips, v -> general().tooltips = v)
-                                                .controller(o -> EnumControllerBuilder.create(o)
-                                                        .enumClass(Tooltips.class)
-                                                        .formatValue(v -> Component.literal(v.getSerializedName())))
+                                                .controller(EnumDropdownBoxControllerBuilder::create)
                                                 .build()
                                 )
                                 .option(

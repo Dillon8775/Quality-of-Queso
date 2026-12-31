@@ -1,10 +1,8 @@
 package net.dillon.qualityofqueso.config;
 
 import dev.isxander.yacl3.api.YetAnotherConfigLib;
-import dev.isxander.yacl3.gui.YACLScreen;
-import dev.isxander.yacl3.mixin.TabNavigationBarAccessor;
+import net.dillon.dillonlib.client.yacl.YaclHelper;
 import net.dillon.qualityofqueso.helper.ModHelper;
-import net.dillon.qualityofqueso.mixin.client.accessor.YaclScrollableNavigationBarInvoker;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -46,22 +44,7 @@ public class ConfigurationScreen {
                         return;
                     }
 
-                    yaclScreen.tabNavigationBar.getTabs().stream()
-                            .filter(tab -> tab instanceof YACLScreen.CategoryTab categoryTab
-                                    && categoryTab.getTabTitle().equals(DebugTextCategory.create().name()))
-                            .findFirst()
-                            .ifPresent(tab -> {
-                                yaclScreen.tabManager.setCurrentTab(tab, false);
-
-                                ((YaclScrollableNavigationBarInvoker)yaclScreen.tabNavigationBar)
-                                        .invokeEnsureVisible(
-                                                ((TabNavigationBarAccessor)yaclScreen.tabNavigationBar)
-                                                        .yacl$getTabButtons().stream()
-                                                        .filter(button -> button.tab() == tab)
-                                                        .findFirst()
-                                                        .orElseThrow()
-                                        );
-                            });
+                    YaclHelper.openCategory(yaclScreen, DebugTextCategory.create());
                 })
                 .save(ModHelper::saveAndApplyChanges)
                 .build();

@@ -8,7 +8,7 @@ import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
 import dev.isxander.yacl3.api.controller.ColorControllerBuilder;
 import dev.isxander.yacl3.api.controller.IntegerSliderControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
-import dev.isxander.yacl3.impl.controller.TickBoxControllerBuilderImpl;
+import net.dillon.dillonlib.client.component.builder.BooleanDropdownBuilder;
 import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.keybind.ModKeyMappings;
 import net.dillon.qualityofqueso.platform.QualityOfQuesoPlatforms;
@@ -17,7 +17,7 @@ import net.minecraft.network.chat.Component;
 import java.awt.*;
 import java.util.List;
 
-import static net.dillon.dillonlib.client.util.YaclUtil.*;
+import static net.dillon.dillonlib.client.yacl.YaclHelper.*;
 import static net.dillon.dillonlib.task.ClientTasks.getMinecraft;
 import static net.dillon.qualityofqueso.config.ConfigurationScreen.configImagesPath;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
@@ -32,42 +32,29 @@ public class GuiCategory {
     protected static ConfigCategory create() {
         boolean canUseEnhancedTooltips = QualityOfQuesoPlatforms.getPlatform().platform().fabric() && mixins().itemStackMixin;
 
-        Option<Boolean> showDamageValue = Option.<Boolean>createBuilder()
-                .name(Component.translatable("qualityofqueso.options.show_damage_value"))
-                .description(
+        Option<?> show = BooleanDropdownBuilder.create(Component.translatable("qualityofqueso.options.enhanced_durability_tooltips.show"))
+                .description(OptionDescription.of(Component.translatable("qualityofqueso.options.enhanced_durability_tooltips.show.description")))
+                .value(
+                        Component.translatable("qualityofqueso.options.show_damage_value"),
                         OptionDescription.createBuilder()
-                                .text(fabricOption(Component.translatable("qualityofqueso.options.show_damage_value.description")))
+                                .text(Component.translatable("qualityofqueso.options.show_damage_value.description"))
                                 .customImage(yaclImage(configImagesPath("durability_value"), 152))
-                                .build()
-                )
-                .binding(true, () -> enhancedDurabilityTooltips().showDamageValue, v -> enhancedDurabilityTooltips().showDamageValue = v)
-                .controller(TickBoxControllerBuilderImpl::new)
-                .available(canUseEnhancedTooltips)
-                .build();
-
-        Option<Boolean> showPercentage = Option.<Boolean>createBuilder()
-                .name(Component.translatable("qualityofqueso.options.show_percentage"))
-                .description(
+                                .build(),
+                        true, () -> enhancedDurabilityTooltips().showDamageValue, v -> enhancedDurabilityTooltips().showDamageValue = v)
+                .value(
+                        Component.translatable("qualityofqueso.options.show_percentage"),
                         OptionDescription.createBuilder()
-                                .text(fabricOption(Component.translatable("qualityofqueso.options.show_percentage.description")))
+                                .text(Component.translatable("qualityofqueso.options.show_percentage.description"))
                                 .customImage(yaclImage(configImagesPath("durability_percentage"), 104))
-                                .build()
-                )
-                .binding(false, () -> enhancedDurabilityTooltips().showPercentage, v -> enhancedDurabilityTooltips().showPercentage = v)
-                .controller(TickBoxControllerBuilderImpl::new)
-                .available(canUseEnhancedTooltips)
-                .build();
-
-        Option<Boolean> showDot = Option.<Boolean>createBuilder()
-                .name(Component.translatable("qualityofqueso.options.show_dot"))
-                .description(
+                                .build(),
+                        false, () -> enhancedDurabilityTooltips().showPercentage, v -> enhancedDurabilityTooltips().showPercentage = v)
+                .value(
+                        Component.translatable("qualityofqueso.options.show_dot"),
                         OptionDescription.createBuilder()
-                                .text(fabricOption(Component.translatable("qualityofqueso.options.show_dot.description")))
+                                .text(Component.translatable("qualityofqueso.options.show_dot.description"))
                                 .customImage(yaclImage(configImagesPath("durability_dot"), 102))
-                                .build()
-                )
-                .binding(false, () -> enhancedDurabilityTooltips().showDot, v -> enhancedDurabilityTooltips().showDot = v)
-                .controller(TickBoxControllerBuilderImpl::new)
+                                .build(),
+                        false, () -> enhancedDurabilityTooltips().showDot, v -> enhancedDurabilityTooltips().showDot = v)
                 .available(canUseEnhancedTooltips)
                 .build();
 
@@ -264,27 +251,17 @@ public class GuiCategory {
                                                 .binding(true, () -> enhancedDurabilityTooltips().enableEnhancedDurabilityTooltips, v -> enhancedDurabilityTooltips().enableEnhancedDurabilityTooltips = v)
                                                 .controller(BooleanControllerBuilder::create)
                                                 .addListener((controller, event) ->
-                                                        setOptionsAvailable(
-                                                            event,
+                                                        setOptionAvailable(
+                                                                event,
                                                                 () -> mixins().itemStackMixin && controller.pendingValue(),
-                                                                List.of(
-                                                                        showDamageValue,
-                                                                        showPercentage,
-                                                                        showDot
-                                                                )
+                                                                show
                                                         )
                                                 )
                                                 .available(canUseEnhancedTooltips)
                                                 .build()
                                 )
                                 .option(
-                                        showDamageValue
-                                )
-                                .option(
-                                        showPercentage
-                                )
-                                .option(
-                                        showDot
+                                        show
                                 )
                                 .build()
                 )

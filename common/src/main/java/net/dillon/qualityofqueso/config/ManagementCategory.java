@@ -1,8 +1,13 @@
 package net.dillon.qualityofqueso.config;
 
 import dev.isxander.yacl3.api.*;
-import dev.isxander.yacl3.api.controller.*;
+import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
+import dev.isxander.yacl3.api.controller.ColorControllerBuilder;
+import dev.isxander.yacl3.api.controller.StringControllerBuilder;
+import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
 import dev.isxander.yacl3.gui.image.ImageRenderer;
+import net.dillon.dillonlib.client.component.builder.EnumDropdownBoxControllerBuilder;
+import net.dillon.dillonlib.client.component.builder.SegmentedControllerBuilder;
 import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.keybind.ModKeyMappings;
 import net.dillon.qualityofqueso.option.ModClientOptions;
@@ -30,7 +35,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
-import static net.dillon.dillonlib.client.util.YaclUtil.*;
+import static net.dillon.dillonlib.client.yacl.YaclHelper.*;
 import static net.dillon.qualityofqueso.config.ConfigurationScreen.configImagesPath;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 import static net.dillon.qualityofqueso.option.CommonOptionInstances.common;
@@ -50,9 +55,7 @@ public class ManagementCategory {
                 .name(Component.translatable("qualityofqueso.options.default_sorting_mode"))
                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.default_sorting_mode.description")))
                 .binding(DefaultSortingMode.ALPHABETICALLY, () -> sorting().defaultSortingMode, v -> sorting().defaultSortingMode = v)
-                .controller(o -> EnumControllerBuilder.create(o)
-                        .enumClass(DefaultSortingMode.class)
-                        .formatValue(v -> Component.literal(v.getSerializedName())))
+                .controller(EnumDropdownBoxControllerBuilder::create)
                 .available(!sorting().useGlobalSortingMode)
                 .build();
 
@@ -73,9 +76,7 @@ public class ManagementCategory {
                     }
                     sorting().globalSortingMode = v;
                 })
-                .controller(o -> EnumControllerBuilder.create(o)
-                        .enumClass(GlobalSortingMode.class)
-                        .formatValue(v -> Component.literal(v.getSerializedName())))
+                .controller(EnumDropdownBoxControllerBuilder::create)
                 .build();
 
         Option<Boolean> useGlobalSortingModeOption = Option.<Boolean>createBuilder()
@@ -103,9 +104,7 @@ public class ManagementCategory {
                 .name(Component.translatable("qualityofqueso.options.show_lock"))
                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.show_lock.description")))
                 .binding(ShowLock.SCREEN_ONLY, () -> lockedSlots().showLock, v -> lockedSlots().showLock = v)
-                .controller(o -> EnumControllerBuilder.create(o)
-                        .enumClass(ShowLock.class)
-                        .formatValue(v -> Component.literal(v.getSerializedName())))
+                .controller(EnumDropdownBoxControllerBuilder::create)
                 .build();
 
         Option<Boolean> lockSoundOption = Option.<Boolean>createBuilder()
@@ -162,9 +161,7 @@ public class ManagementCategory {
                                 .build()
                 )
                 .binding(ConstantQuickMoveButton.WHEN_TOGGLED, () -> display().constantQuickMoveButton, v -> display().constantQuickMoveButton = v)
-                .controller(o -> EnumControllerBuilder.create(o)
-                        .enumClass(ConstantQuickMoveButton.class)
-                        .formatValue(v -> Component.literal(v.getSerializedName())))
+                .controller(EnumDropdownBoxControllerBuilder::create)
                 .build();
 
         ListOption<String> horizontalButtonLayout = ListOption.<String>createBuilder()
@@ -227,9 +224,7 @@ public class ManagementCategory {
                                                     };
                                                 })
                                                 .binding(Layout.HORIZONTAL, () -> management().layout, v -> management().layout = v)
-                                                .controller(o -> EnumControllerBuilder.create(o)
-                                                        .enumClass(Layout.class)
-                                                        .formatValue(v -> Component.literal(v.getSerializedName())))
+                                                .controller(SegmentedControllerBuilder::create)
                                                 .addListener((controller, event) ->
                                                         setOptionAvailable(
                                                                 event,
@@ -282,9 +277,7 @@ public class ManagementCategory {
                                                 })
                                                 .binding(TouchAndFeel.DEFAULT, () -> management().touchAndFeel, v -> management().touchAndFeel = v)
                                                 .available(general().theme != Theme.TRANSPARENT)
-                                                .controller(o -> EnumControllerBuilder.create(o)
-                                                        .enumClass(TouchAndFeel.class)
-                                                        .formatValue(v -> Component.literal(v.getSerializedName())))
+                                                .controller(EnumDropdownBoxControllerBuilder::create)
                                                 .build()
                                 )
                                 .build()
@@ -305,9 +298,7 @@ public class ManagementCategory {
                                                         )
                                                 )
                                                 .binding(Transferring.BUTTON_OR_SHORTCUT_KEY, () -> management().transferring, v -> management().transferring = v)
-                                                .controller(o -> EnumControllerBuilder.create(o)
-                                                        .enumClass(Transferring.class)
-                                                        .formatValue(v -> Component.literal(v.getSerializedName())))
+                                                .controller(EnumDropdownBoxControllerBuilder::create)
                                                 .build()
                                 )
                                 .option(
@@ -321,9 +312,7 @@ public class ManagementCategory {
                                                         )
                                                 )
                                                 .binding(Sorting.BUTTON_OR_SHORTCUT_KEY, () -> sorting().sorting, v -> sorting().sorting = v)
-                                                .controller(o -> EnumControllerBuilder.create(o)
-                                                        .enumClass(Sorting.class)
-                                                        .formatValue(v -> Component.literal(v.getSerializedName())))
+                                                .controller(EnumDropdownBoxControllerBuilder::create)
                                                 .build()
                                 )
                                 .option(
@@ -337,9 +326,7 @@ public class ManagementCategory {
                                                         )
                                                 )
                                                 .binding(QuickDrop.SHORTCUT_KEY_ONLY, () -> management().quickDrop, v -> management().quickDrop = v)
-                                                .controller(o -> EnumControllerBuilder.create(o)
-                                                        .enumClass(QuickDrop.class)
-                                                        .formatValue(v -> Component.literal(v.getSerializedName())))
+                                                .controller(EnumDropdownBoxControllerBuilder::create)
                                                 .build()
                                 )
                                 .option(
@@ -356,9 +343,7 @@ public class ManagementCategory {
                                                                 .build()
                                                 )
                                                 .binding(Swapping.OFF, () -> management().swapping, v -> management().swapping = v)
-                                                .controller(o -> EnumControllerBuilder.create(o)
-                                                        .enumClass(Swapping.class)
-                                                        .formatValue(v -> Component.literal(v.getSerializedName())))
+                                                .controller(EnumDropdownBoxControllerBuilder::create)
                                                 .build()
                                 )
                                 .build()
@@ -615,9 +600,7 @@ public class ManagementCategory {
                                                                 .build()
                                                 )
                                                 .binding(RestoreInventoryArrangementButton.ONE_TIME_USE, () -> display().restoreInventoryArrangement, v -> display().restoreInventoryArrangement = v)
-                                                .controller(o -> EnumControllerBuilder.create(o)
-                                                        .enumClass(RestoreInventoryArrangementButton.class)
-                                                        .formatValue(v -> Component.literal(v.getSerializedName())))
+                                                .controller(EnumDropdownBoxControllerBuilder::create)
                                                 .build()
                                 )
                                 .option(
@@ -628,9 +611,7 @@ public class ManagementCategory {
                                                 .name(Component.translatable("qualityofqueso.options.include_hotbar_button"))
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.include_hotbar_button.description")))
                                                 .binding(IncludeHotbarButton.ALWAYS, () -> display().displayIncludeHotbar, v -> display().displayIncludeHotbar = v)
-                                                .controller(o -> EnumControllerBuilder.create(o)
-                                                        .enumClass(IncludeHotbarButton.class)
-                                                        .formatValue(v -> Component.literal(v.getSerializedName())))
+                                                .controller(EnumDropdownBoxControllerBuilder::create)
                                                 .build()
                                 )
                                 .option(
@@ -638,9 +619,7 @@ public class ManagementCategory {
                                                 .name(Component.translatable("qualityofqueso.options.filtering_button"))
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.filtering_button.description")))
                                                 .binding(FilteringButton.ALWAYS, () -> display().displayFiltering, v -> display().displayFiltering = v)
-                                                .controller(o -> EnumControllerBuilder.create(o)
-                                                        .enumClass(FilteringButton.class)
-                                                        .formatValue(v -> Component.literal(v.getSerializedName())))
+                                                .controller(EnumDropdownBoxControllerBuilder::create)
                                                 .build()
                                 )
                                 .build()
