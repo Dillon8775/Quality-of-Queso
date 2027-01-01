@@ -103,7 +103,7 @@ public class ManagementCategory {
         Option<ShowLock> showLockOption = Option.<ShowLock>createBuilder()
                 .name(Component.translatable("qualityofqueso.options.show_lock"))
                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.show_lock.description")))
-                .binding(ShowLock.SCREEN_ONLY, () -> lockedSlots().showLock, v -> lockedSlots().showLock = v)
+                .binding(ShowLock.SCREENS_ONLY, () -> lockedSlots().showLock, v -> lockedSlots().showLock = v)
                 .controller(EnumDropdownBoxControllerBuilder::create)
                 .build();
 

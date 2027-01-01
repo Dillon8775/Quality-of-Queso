@@ -5,8 +5,8 @@ import net.dillon.qualityofqueso.helper.ModConstants;
 import net.minecraft.util.StringRepresentable;
 
 public enum ConstantQuickMoveButton implements StringRepresentable {
-    ALWAYS(ModConstants.ALWAYS_SERIALIZED_NAME),
-    WHEN_TOGGLED("§6When Toggled");
+    WHEN_TOGGLED("§6When Toggled"),
+    ALWAYS(ModConstants.ALWAYS_SERIALIZED_NAME);
 
     public static final Codec<ConstantQuickMoveButton> CODEC = StringRepresentable.fromEnum(ConstantQuickMoveButton::values);
     private final String name;

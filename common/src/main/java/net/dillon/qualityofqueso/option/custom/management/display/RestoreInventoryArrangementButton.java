@@ -9,8 +9,8 @@ import static net.dillon.dillonlib.task.ClientTasks.getLocalPlayer;
 import static net.dillon.qualityofqueso.helper.ManagementHelper.isInventoryScreen;
 
 public enum RestoreInventoryArrangementButton implements StringRepresentable {
-    ALWAYS(ModConstants.ALWAYS_SERIALIZED_NAME),
     ONE_TIME_USE("§6One-Time Use"),
+    ALWAYS(ModConstants.ALWAYS_SERIALIZED_NAME),
     OFF(ModConstants.OFF_SERIALIZED_NAME);
 
     public static final Codec<RestoreInventoryArrangementButton> CODEC = StringRepresentable.fromEnum(RestoreInventoryArrangementButton::values);

@@ -288,7 +288,7 @@ public class ModClientOptions {
 
     public static class LockedSlotOptions {
         public boolean lockedSlots = true;
-        public ShowLock showLock = ShowLock.SCREEN_ONLY;
+        public ShowLock showLock = ShowLock.SCREENS_ONLY;
         public boolean lockSound = true;
         public int lockedSlotColor = DEFAULT_LOCKED_SLOT_COLOR;
         public boolean preventDropping = true;

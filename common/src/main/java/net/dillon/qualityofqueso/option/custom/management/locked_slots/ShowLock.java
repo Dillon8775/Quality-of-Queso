@@ -5,9 +5,9 @@ import net.dillon.qualityofqueso.helper.ModConstants;
 import net.minecraft.util.StringRepresentable;
 
 public enum ShowLock implements StringRepresentable {
-    EVERYWHERE("§aEverywhere"),
+    SCREENS_ONLY("§6Screens Only"),
     HUD_ONLY("§bHUD Only"),
-    SCREEN_ONLY("§6Screens Only"),
+    EVERYWHERE("§aEverywhere"),
     OFF(ModConstants.OFF_SERIALIZED_NAME);
 
     public static final Codec<ShowLock> CODEC = StringRepresentable.fromEnum(ShowLock::values);
@@ -18,7 +18,7 @@ public enum ShowLock implements StringRepresentable {
     }
 
     public boolean inScreens() {
-        return this == EVERYWHERE || this == SCREEN_ONLY;
+        return this == EVERYWHERE || this == SCREENS_ONLY;
     }
 
     public boolean inHud() {

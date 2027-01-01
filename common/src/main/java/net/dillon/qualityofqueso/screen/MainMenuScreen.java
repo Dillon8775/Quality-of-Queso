@@ -163,8 +163,9 @@ public class MainMenuScreen extends DillonLibScreen {
                 }
         );
 
-        OpenTimeManagementButton visualTime = createWidget(
-                new OpenTimeManagementButton()
+        OpenTimeManagementButton timeManagement = createWidget(
+                new OpenTimeManagementButton(),
+                ModHelper::modEnabled
         );
 
         AbstractWidget hudPositions = createWidget(
@@ -237,7 +238,7 @@ public class MainMenuScreen extends DillonLibScreen {
         LinearLayout utilities = createRow(4);
         utilities.addChild(ButtonHelper.createManageLevelButton());
         utilities.addChild(ButtonHelper.createScreenshotsButton());
-        utilities.addChild(visualTime);
+        utilities.addChild(timeManagement);
         utilities.addChild(openItemFrameSearchGUI);
         utilities.addChild(viewLastKnownEnderChestButton);
         builder.fillRowAndCenter(utilities);

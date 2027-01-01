@@ -7,7 +7,7 @@ import net.minecraft.util.StringRepresentable;
 public enum SearchBarAppearance implements StringRepresentable {
     DEFAULT(ModConstants.DEFAULT_SERIALIZED_NAME),
     VANILLA(ModConstants.VANILLA_SERIALIZED_NAME),
-    BLACK("§8Black");
+    BLACK("Black");
 
     public static final Codec<SearchBarAppearance> CODEC = StringRepresentable.fromEnum(SearchBarAppearance::values);
     private final String name;
