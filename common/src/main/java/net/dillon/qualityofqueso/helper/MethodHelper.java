@@ -1,14 +1,8 @@
 package net.dillon.qualityofqueso.helper;
 
-import com.mojang.blaze3d.platform.InputConstants;
-import net.blay09.mods.kuma.api.KeyModifier;
-import net.blay09.mods.kuma.api.KeyModifiers;
-import net.blay09.mods.kuma.api.Kuma;
-import net.blay09.mods.kuma.api.ManagedKeyMapping;
 import net.dillon.dillonlib.mixin.accessor.ScreenInvoker;
 import net.dillon.qualityofqueso.mixin.client.accessor.*;
 import net.dillon.qualityofqueso.mixin.main.AbstractContainerMenuInvoker;
-import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -17,8 +11,6 @@ import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.*;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
-import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.world.Container;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerInput;
@@ -28,71 +20,6 @@ import net.minecraft.world.item.ItemStack;
  * A class which allows for easier access of private fields and methods.
  */
 public class MethodHelper {
-
-    /**
-     * @return a bounded key.
-     */
-    public static InputConstants.Key inputKey(KeyMapping key) {
-        return ((KeyMappingAccessor)key).getBoundKey();
-    }
-
-    /**
-     * @return a {@link Kuma} key.
-     */
-    public static InputConstants.Key kumaKey(ManagedKeyMapping key) {
-        return key.getBinding().key();
-    }
-
-    /**
-     * @return if a {@link Kuma} key was pressed.
-     */
-    public static boolean kumaKeyPressed(ManagedKeyMapping kumaKey, KeyEvent event) {
-        return kumaKey.isActiveAndMatchesKey(event);
-    }
-
-    /**
-     * @return if at least one modifier on a {@link Kuma} keybinding is currently down.
-     * <p>
-     * Automatically returns {@code true} if the keybind has {@code no modifiers}.
-     */
-    public static boolean kumaAnyModifierDown(ManagedKeyMapping kumaKey) {
-        if (kumaKey.getBinding().key() == InputConstants.UNKNOWN) {
-            return false;
-        }
-
-        KeyModifiers modifiers = kumaKey.getBinding().modifiers();
-
-        if (modifiers.isEmpty()) {
-            return true;
-        }
-
-        for (KeyModifier modifier : modifiers.asList()) {
-            if (modifier == KeyModifier.SHIFT && Kuma.hasShiftDown()) {
-                return true;
-            }
-            if (modifier == KeyModifier.CONTROL && Kuma.hasControlDown()) {
-                return true;
-            }
-            if (modifier == KeyModifier.ALT && Kuma.hasAltDown()) {
-                return true;
-            }
-        }
-
-        for (InputConstants.Key customModifier : modifiers.getCustomModifiers()) {
-            if (Kuma.isDown(customModifier)) {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    /**
-     * @return if a {@link Kuma} {@code mouse key} was pressed.
-     */
-    public static boolean kumaMousePressed(ManagedKeyMapping kumaKey, MouseButtonEvent event) {
-        return kumaKey.isActiveAndMatchesMouse(event.button());
-    }
 
     /**
      * @return a recipe book component on a screen.

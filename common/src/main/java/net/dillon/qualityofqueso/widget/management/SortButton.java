@@ -1,8 +1,10 @@
 package net.dillon.qualityofqueso.widget.management;
 
+import net.dillon.dillonlib.client.component.builder.TextBuilder;
 import net.dillon.qualityofqueso.container.ContainerSyncer;
 import net.dillon.qualityofqueso.event.QuesoScreenHolder;
 import net.dillon.qualityofqueso.event.management.ManagementEvents;
+import net.dillon.qualityofqueso.helper.ManagementHelper;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 
@@ -59,13 +61,9 @@ public class SortButton extends ManagementButton {
             return Component.translatable(name + ".locked");
         }
 
-        Component sortingTooltip = Component.translatable(name, sorting().currentSortingMode.getTooltip());
-
-        if (isContainerScreen()) {
-            sortingTooltip = sortingTooltip.copy().append(Component.translatable("qualityofqueso.gui.sort_button.lock"));
-        }
-
-        return sortingTooltip;
+        return TextBuilder.create(Component.translatable(name, sorting().currentSortingMode.getTooltip()))
+                .textIf(ManagementHelper::isContainerScreen, Component.translatable("qualityofqueso.gui.sort_button.lock"))
+                .build();
     }
 
     @Override

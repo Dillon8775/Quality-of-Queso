@@ -1,9 +1,6 @@
 package net.dillon.qualityofqueso.util;
 
-import com.mojang.blaze3d.platform.InputConstants;
-import net.blay09.mods.kuma.api.KeyModifier;
-import net.blay09.mods.kuma.api.Kuma;
-import net.blay09.mods.kuma.api.ManagedKeyMapping;
+import net.dillon.dillonlib.client.component.builder.TextBuilder;
 import net.dillon.dillonlib.command.feedback.ClientCommandFeedback;
 import net.dillon.dillonlib.util.TickValue;
 import net.dillon.qualityofqueso.option.ModClientOptions;
@@ -11,13 +8,11 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.OptionInstance;
 import net.minecraft.network.chat.Component;
 
-import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 
 import static net.dillon.dillonlib.client.util.ModernWidgetOptions.createSimpleBooleanOption;
 import static net.dillon.dillonlib.client.util.ModernWidgetOptions.createSimpleIntegerOption;
-import static net.dillon.qualityofqueso.helper.MethodHelper.kumaKey;
 import static net.dillon.qualityofqueso.helper.ModHelper.modEnabled;
 
 /**
@@ -42,16 +37,20 @@ public class ModOptionUtil {
      * @return a server-side option.
      */
     public static Component serverSideOption(Component translation) {
-        Component serverSideTranslation = Component.translatable("qualityofqueso.option.server_side").withStyle(ChatFormatting.RED);
-        return translation.copy().append("\n\n").copy().append(serverSideTranslation);
+        return TextBuilder.create(translation)
+                .lineBreak()
+                .text(Component.translatable("qualityofqueso.option.server_side").withStyle(ChatFormatting.RED))
+                .build();
     }
 
     /**
      * @return a fabric-only option.
      */
     public static Component fabricOption(Component translation) {
-        Component serverSideTranslation = Component.translatable("qualityofqueso.option.fabric").withStyle(ChatFormatting.RED);
-        return translation.copy().append("\n\n").copy().append(serverSideTranslation);
+        return TextBuilder.create(translation)
+                .lineBreak()
+                .text(Component.translatable("qualityofqueso.option.fabric").withStyle(ChatFormatting.RED))
+                .build();
     }
 
     /**
@@ -62,7 +61,7 @@ public class ModOptionUtil {
         if (value > 0) {
             v = "+" + v;
         }
-        return optionText.copy().append(" (" + v + ")");
+        return formattedValue(optionText, v);
     }
 
     /**
@@ -74,7 +73,16 @@ public class ModOptionUtil {
         if (value != 0) {
             v = (value > 0 ? "-" : "+") + absV;
         }
-        return optionText.copy().append(" (" + v + ")");
+        return formattedValue(optionText, v);
+    }
+
+    /**
+     * @return formatted value for positions.
+     */
+    private static Component formattedValue(Component optionText, String v) {
+        return TextBuilder.create(optionText)
+                .text(" (" + v + ")")
+                .build();
     }
 
     /**
@@ -147,56 +155,5 @@ public class ModOptionUtil {
                 ModClientOptions.INSTANCE,
                 consumer
         );
-    }
-
-    /**
-     * @return the {@link Kuma} bound key as a string, with the mouse key boolean.
-     */
-    public static String kumaKeyMappingAsString(ManagedKeyMapping keyMapping, boolean mouseKey) {
-        return parseKeyAsString(kumaKey(keyMapping).toString().toUpperCase(), mouseKey);
-    }
-
-    /**
-     * @return the {@link Kuma} key modifiers (ex. CTRL + ALT), without the base key.
-     */
-    public static String kumaKeyMappingModifiersAsString(ManagedKeyMapping keyMapping) {
-        List<String> modifiers = keyMapping.getBinding().modifiers().asList().stream()
-                .map(ModOptionUtil::modifierName)
-                .toList();
-        return String.join(" + ", modifiers);
-    }
-
-    /**
-     * @return the full {@link Kuma} keybind (ex. {@code CTRL + C}).
-     */
-    public static String fullKumaKeyMappingAsString(ManagedKeyMapping keyMapping) {
-        String modifiers = kumaKeyMappingModifiersAsString(keyMapping);
-        String keyName = kumaKey(keyMapping).getDisplayName().getString().toUpperCase();
-
-        for (InputConstants.Key customModifier : keyMapping.getBinding().modifiers().getCustomModifiers()) {
-            String customModifierName = customModifier.getDisplayName().getString().toUpperCase();
-            modifiers = modifiers.isEmpty() ? customModifierName : modifiers + " + " + customModifierName;
-        }
-
-        return modifiers.isEmpty() ? keyName : modifiers + " + " + keyName;
-    }
-
-    /**
-     * @return the modifier name for a {@link KeyModifier}.
-     */
-    private static String modifierName(KeyModifier modifier) {
-        return switch (modifier) {
-            case SHIFT -> "SHIFT";
-            case CONTROL -> "CTRL";
-            case ALT -> "ALT";
-            default -> modifier.name();
-        };
-    }
-
-    /**
-     * @return the key name (ex. B or F), with mouseKey boolean.
-     */
-    protected static String parseKeyAsString(String translationKey, boolean mouseKey) {
-        return translationKey.substring(mouseKey ? 4 : 13).toUpperCase();
     }
 }

@@ -3,6 +3,7 @@ package net.dillon.qualityofqueso.widget;
 import com.mojang.blaze3d.Blaze3D;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.dillon.dillonlib.client.component.builder.SoundBuilder;
+import net.dillon.dillonlib.client.component.builder.TextBuilder;
 import net.dillon.dillonlib.client.component.builder.TextureBuilder;
 import net.dillon.dillonlib.client.component.button.SpriteIconButtonWithSound;
 import net.minecraft.ChatFormatting;
@@ -144,29 +145,27 @@ public class ManageConfigAndLevelButton extends SpriteIconButtonWithSound {
         Component rightClickOpenConfigDirectory = Component.translatable("qualityofqueso.right_click_open_config_directory").withStyle(ChatFormatting.GRAY);
 
         if (isOnServer()) {
-            Component finalTooltip = Component.translatable("qualityofqueso.gui.blacklisted_server_button_prefix")
-                    .copy().append(
-                            isServerBlacklisted(getCurrentServerAddress()) ?
-                                    Component.translatable("qualityofqueso.gui.remove_blacklisted_server") :
-                                    Component.translatable("qualityofqueso.gui.add_blacklisted_server")
+            TextBuilder finalTooltip = TextBuilder.create(Component.translatable("qualityofqueso.gui.blacklisted_server_button_prefix"))
+                    .text(() -> isServerBlacklisted(getCurrentServerAddress())
+                            ? Component.translatable("qualityofqueso.gui.remove_blacklisted_server")
+                            : Component.translatable("qualityofqueso.gui.add_blacklisted_server")
                     );
 
             return finalTooltip
-                    .copy().append(rightClickOpenConfigDirectory)
-                    .copy().append(Component.literal("\n"))
-                    .copy().append(backupConfig);
+                    .text(rightClickOpenConfigDirectory).newLine()
+                    .text(backupConfig)
+                    .build();
         }
 
         if (isCurrentLevelNull()) {
-            return Component.translatable("qualityofqueso.open_config_directory")
-                    .copy().append(Component.literal("\n"))
-                    .copy().append(backupConfig);
+            return TextBuilder.create(Component.translatable("qualityofqueso.open_config_directory")).newLine()
+                    .text(backupConfig)
+                    .build();
         } else {
-            return Component.translatable("qualityofqueso.open_world_folder")
-                    .copy().append(Component.literal("\n"))
-                    .copy().append(rightClickOpenConfigDirectory)
-                    .copy().append(Component.literal("\n"))
-                    .copy().append(backupConfig);
+            return TextBuilder.create(Component.translatable("qualityofqueso.open_world_folder")).newLine()
+                    .text(rightClickOpenConfigDirectory).newLine()
+                    .text(backupConfig)
+                    .build();
         }
     }
 

@@ -2,6 +2,7 @@ package net.dillon.qualityofqueso.screen;
 
 import net.dillon.dillonlib.client.component.builder.DoneButtonBuilder;
 import net.dillon.dillonlib.client.component.builder.GridBuilder;
+import net.dillon.dillonlib.client.component.builder.TextBuilder;
 import net.dillon.dillonlib.client.screen.LevelSelectorScreen;
 import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.option.ContainerData;
@@ -235,9 +236,9 @@ public class ConfirmClearContainerDataScreen extends ManageContainerDataScreen {
 
         Component freesUp = Component.translatable("qualityofqueso.gui.frees_up", coloredSize(totalKb), coloredSize(totalMb, true));
         MultiLineTextWidget warningLabel = createMultiLineText(
-                Component.translatable(
-                        "qualityofqueso.gui.clear_cached_data", selectedLevel.isEmpty()
-                                ? Component.literal("\n").copy().append(freesUp)
+                Component.translatable("qualityofqueso.gui.clear_cached_data",
+                        selectedLevel.isEmpty()
+                                ? TextBuilder.createWithLineBreak().text(freesUp).build()
                                 : ""
                 )
         );

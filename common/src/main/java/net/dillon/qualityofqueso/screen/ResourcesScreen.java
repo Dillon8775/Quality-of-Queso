@@ -25,11 +25,6 @@ public class ResourcesScreen extends DillonLibScreen {
     }
 
     @Override
-    protected int defaultButtonWidth() {
-        return 200;
-    }
-
-    @Override
     public void widgets() {
         AbstractWidget packTemplate = createWidget(
                 Button.builder(Component.translatable("qualityofqueso.menu.resource_pack_template"),
@@ -78,11 +73,7 @@ public class ResourcesScreen extends DillonLibScreen {
         GridBuilder builder = GridBuilder.create(this)
                 .setRowSpacing(12);
 
-        builder.fillRow(
-                createMultiLineText(Component.translatable("qualityofqueso.title.more")),
-                builder.alignHorizontallyCenter().paddingBottom(8)
-        );
-
+        builder.fillBottomRow(createMultiLineText(Component.translatable("qualityofqueso.title.more")));
         builder.fillRowAndCenter(packTemplate);
         builder.fillRowAndCenter(createCustomItemGroups);
         builder.fillRowAndCenter(manageContainerData);

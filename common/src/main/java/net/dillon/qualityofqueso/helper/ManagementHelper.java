@@ -1,5 +1,6 @@
 package net.dillon.qualityofqueso.helper;
 
+import net.dillon.dillonlib.client.component.builder.TextBuilder;
 import net.dillon.qualityofqueso.event.management.ExtractingEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -309,20 +310,20 @@ public class ManagementHelper {
             return;
         }
 
-        Component tooltip = Component.translatable(buttonName.equals(QUICK_DROP_BUTTON_NAME)
-                        ? "qualityofqueso.gui.quick_drop_button.move_amount"
-                        : "qualityofqueso.gui.move_amount_each",
-                getActualMoveAmount())
-                .withStyle(ChatFormatting.LIGHT_PURPLE);
+        TextBuilder tooltip = TextBuilder.create(
+                Component.translatable(buttonName.equals(QUICK_DROP_BUTTON_NAME)
+                                ? "qualityofqueso.gui.quick_drop_button.move_amount"
+                                : "qualityofqueso.gui.move_amount_each",
+                        getActualMoveAmount()
+                ).withStyle(ChatFormatting.LIGHT_PURPLE)
+        );
 
         if (general().tooltips.enabled()) {
-            tooltip = tooltip
-                    .copy().append("\n")
-                    .copy().append(helperTooltips());
+            tooltip.newLine().text(helperTooltips());
         }
 
         drawTooltip(
-                tooltip,
+                tooltip.build(),
                 graphics
         );
     }
@@ -331,7 +332,7 @@ public class ManagementHelper {
      * @return the single-move amount for stacks.
      */
     public static Component getActualMoveAmount() {
-        return Component.literal(String.valueOf(MOVE_AMOUNT)).copy().withStyle(ChatFormatting.BOLD);
+        return TextBuilder.createAndBuild(Component.literal(String.valueOf(MOVE_AMOUNT)), ChatFormatting.BOLD);
     }
 
     /**
@@ -347,16 +348,18 @@ public class ManagementHelper {
      * @return the passed stack's name underlined.
      */
     public static Component underlinedItemName(ItemStack stack) {
-        return stack.getItemName().copy().withStyle(ChatFormatting.UNDERLINE);
+        return TextBuilder.createAndBuild(stack.getItemName(), ChatFormatting.UNDERLINE);
     }
 
     /**
      * @return the correct component for a query.
      */
-    public static Component queryComponent(String translation, Component query) {
-        return movingOrDroppingOne(translation)
-                ? Component.translatable(translation, getActualMoveAmount(), query)
-                : Component.translatable(translation, query);
+    public static TextBuilder queryComponent(String translation, Component query) {
+        return TextBuilder.create(
+                movingOrDroppingOne(translation)
+                        ? Component.translatable(translation, getActualMoveAmount(), query)
+                        : Component.translatable(translation, query)
+        );
     }
 
     /**
@@ -369,29 +372,29 @@ public class ManagementHelper {
 
         if (isTagFiltering(searchFieldText)) {
             return queryComponent(query + (querySubbed.isEmpty() ? ".any_tag" : ".tag") + appendedTooltip, querySubbedComponent)
-                    .copy().withStyle(ChatFormatting.AQUA);
+                    .build(ChatFormatting.AQUA);
         } else if (isExcluding(searchFieldText)) {
             return queryComponent(query + ".excluding" + appendedTooltip, querySubbedComponent)
-                    .copy().withStyle(ChatFormatting.RED);
+                    .build(ChatFormatting.RED);
         } else if (isMatchCase(searchFieldText)) {
             return queryComponent(query + ".matching" + appendedTooltip, querySubbedComponent)
-                    .copy().withColor(ITEM_COLOR);
+                    .build(ITEM_COLOR);
         }
 
         return queryComponent(
                 query + appendedTooltip,
                 Component.literal(searchFieldText)
                         .withStyle(ChatFormatting.UNDERLINE)
-        );
+        ).build();
     }
 
     /**
      * @return an appended tooltips for moving single stack items.
      */
     public static Component helperTooltips() {
-        return Component.translatable("qualityofqueso.gui.scroll_to_change_amount")
-                .copy().append("\n")
-                .append(Component.translatable("qualityofqueso.gui.move_amount.reset"));
+        return TextBuilder.create(Component.translatable("qualityofqueso.gui.scroll_to_change_amount")).newLine()
+                .text(Component.translatable("qualityofqueso.gui.move_amount.reset"))
+                .build();
     }
 
     /**

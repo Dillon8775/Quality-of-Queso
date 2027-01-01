@@ -2,6 +2,7 @@ package net.dillon.qualityofqueso.timer;
 
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
+import net.dillon.dillonlib.client.component.builder.TextBuilder;
 import net.dillon.dillonlib.command.ClientSuggestions;
 import net.dillon.dillonlib.command.feedback.ClientCommandFeedback;
 import net.dillon.dillonlib.util.TickValue;
@@ -12,7 +13,6 @@ import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
-import net.minecraft.network.chat.Style;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
@@ -452,41 +452,32 @@ public class Timers {
                         .withStyle(ChatFormatting.GREEN)
                 );
 
-                Component triggeredAndDismissedMessage = Component.translatable("qualityofqueso.timer.triggered_and_dismiss_timer", id, name)
-                        .withStyle(ChatFormatting.GREEN);
-
-                sendSystemMessage(player, triggeredAndDismissedMessage.copy()
-                        .setStyle(
-                                Style.EMPTY
-                                        .withHoverEvent(
-                                                new HoverEvent.ShowText(
-                                                        Component.translatable("qualityofqueso.timer.dismiss_timer", id, name)
-                                                )
-                                        )
-                                        .withClickEvent(
-                                                new ClickEvent.RunCommand(dismissCommand)
-                                        )
-                        )
-                        .withStyle(ChatFormatting.GREEN)
+                sendSystemMessage(
+                        player,
+                        TextBuilder.create(
+                                        Component.translatable("qualityofqueso.timer.triggered_and_dismiss_timer", id, name))
+                                .hoverAndClickEvent(
+                                        new HoverEvent.ShowText(
+                                                Component.translatable("qualityofqueso.timer.dismiss_timer", id, name)
+                                        ),
+                                        new ClickEvent.RunCommand(dismissCommand)
+                                )
+                                .build(ChatFormatting.GREEN)
                 );
 
-                Component restartMessage = Component.translatable("qualityofqueso.timer.restart_timer", id, name)
-                        .withStyle(ChatFormatting.AQUA);
+                TextBuilder restartMessage = TextBuilder.create(
+                        Component.translatable("qualityofqueso.timer.restart_timer", id, name)
+                                .withStyle(ChatFormatting.AQUA)
+                );
 
-                sendSystemMessage(player, restartMessage.copy()
-                        .setStyle(
-                                Style.EMPTY
-                                        .withHoverEvent(
-                                                new HoverEvent.ShowText(
-                                                        restartMessage
-                                                                .copy().withStyle(ChatFormatting.WHITE)
-                                                )
-                                        )
-                                        .withClickEvent(
-                                                new ClickEvent.RunCommand(restartCommand)
-                                        )
+                sendSystemMessage(player, restartMessage
+                        .hoverAndClickEvent(
+                                new HoverEvent.ShowText(
+                                        restartMessage.build(ChatFormatting.WHITE)
+                                ),
+                                new ClickEvent.RunCommand(restartCommand)
                         )
-                        .withStyle(ChatFormatting.AQUA)
+                        .build(ChatFormatting.AQUA)
                 );
 
                 ALARM_TRIGGERED = true;

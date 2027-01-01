@@ -7,7 +7,7 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.world.inventory.Slot;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import static net.dillon.qualityofqueso.helper.MethodHelper.kumaMousePressed;
+import static net.dillon.dillonlib.client.balm.BalmHelper.kumaMousePressed;
 import static net.dillon.qualityofqueso.helper.ModKeyMappingHelper.hasAttemptedToLockSelectOrDeselect;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.lockedSlots;
 

@@ -26,11 +26,6 @@ public class TimeManagementScreen extends DillonLibScreen {
     }
 
     @Override
-    protected int defaultButtonWidth() {
-        return 200;
-    }
-
-    @Override
     public void widgets() {
         AbstractWidget visualTime = createWidget(
                 Button.builder(Component.translatable("qualityofqueso.menu.visual_time"),
@@ -53,11 +48,7 @@ public class TimeManagementScreen extends DillonLibScreen {
         GridBuilder builder = GridBuilder.create(this)
                 .setRowSpacing(16);
 
-        builder.fillRow(
-                createMultiLineText(Component.translatable("qualityofqueso.title.time_management")),
-                builder.alignHorizontallyCenter().paddingBottom(8)
-        );
-
+        builder.fillBottomRow(createMultiLineText(Component.translatable("qualityofqueso.title.time_management")));
         builder.fillRowAndCenter(visualTime);
         builder.fillRowAndCenter(manageCountdowns);
 

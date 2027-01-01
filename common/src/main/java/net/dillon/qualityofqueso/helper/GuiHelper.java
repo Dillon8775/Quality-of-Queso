@@ -1,6 +1,7 @@
 package net.dillon.qualityofqueso.helper;
 
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import net.dillon.dillonlib.client.component.builder.TextBuilder;
 import net.dillon.dillonlib.client.component.builder.TextureBuilder;
 import net.dillon.qualityofqueso.event.management.LockType;
 import net.dillon.qualityofqueso.option.custom.general.Theme;
@@ -140,8 +141,7 @@ public class GuiHelper {
      * @return the dot tooltips for enhanced durability tooltips.
      */
     private static Component dotTooltip(ItemStack stack) {
-        return Component.literal("•")
-                .withColor(getDurabilityTooltipColor(stack));
+        return TextBuilder.create("•", getDurabilityTooltipColor(stack)).build();
     }
 
     /**
@@ -152,42 +152,33 @@ public class GuiHelper {
         int percentage = (int) ((roundToHundredths(getItemHealthPercentage(stack))) * 100);
         int damage = stack.getMaxDamage() - stack.getDamageValue();
 
-        Component maxItemDurability = Component.literal(String.valueOf(stack.getMaxDamage()))
-                .withColor(DEFAULT_LOCKED_SLOT_COLOR);
+        Component maxItemDurability = TextBuilder.create(
+                String.valueOf(stack.getMaxDamage()), DEFAULT_LOCKED_SLOT_COLOR
+        ).build();
 
-        Component damageTooltip = Component.literal(String.valueOf(damage))
-                .withColor(
+        Component damageTooltip = TextBuilder.create(
+                        String.valueOf(damage),
                         damage == stack.getMaxDamage()
                                 ? DEFAULT_LOCKED_SLOT_COLOR
                                 : color
                 )
-                .copy()
-                .append(Component.literal("/")
-                        .withColor(CommonColors.WHITE)
+                .text(Component.literal("/").withColor(CommonColors.WHITE))
+                .text(maxItemDurability)
+                .build();
+
+        Component percentageTooltip = TextBuilder.create(
+                        String.valueOf(percentage)
                 )
-                .copy()
-                .append(maxItemDurability);
+                .text("%")
+                .build(color);
 
-        Component percentageTooltip = Component.literal(String.valueOf(percentage))
-                .append("%")
-                .withColor(color);
-
-        Component finalTooltip = Component.empty();
         boolean showPercentage = enhancedDurabilityTooltips().showPercentage;
         boolean showDamageValue = enhancedDurabilityTooltips().showDamageValue;
-
-        if (showDamageValue) {
-            finalTooltip = finalTooltip.copy()
-                    .append(bracketTooltip(damageTooltip))
-                    .append(showPercentage ? " " : "");
-        }
-
-        if (showPercentage) {
-            finalTooltip = finalTooltip.copy()
-                    .append(bracketTooltip(percentageTooltip));
-        }
-
-        return finalTooltip;
+        return TextBuilder.create()
+                .textIf(() -> showDamageValue, bracketTooltip(damageTooltip))
+                .textIf(() -> showDamageValue, showPercentage ? " " : "")
+                .textIf(() -> showPercentage, bracketTooltip(percentageTooltip))
+                .build();
     }
 
     /**
@@ -195,7 +186,7 @@ public class GuiHelper {
      */
     public static void acceptDotTooltip(List<Component> lines, ItemStack stack) {
         Component styledHoverName = stack.getStyledHoverName();
-        if (!modEnabled() || !enhancedDurabilityTooltips().enableEnhancedDurabilityTooltips || !enhancedDurabilityTooltips().showDot) {
+        if (!modEnabled() || !enhancedDurabilityTooltips().enhancedDurabilityTooltips || !enhancedDurabilityTooltips().showDot) {
             lines.add(styledHoverName);
             return;
         }
@@ -206,11 +197,10 @@ public class GuiHelper {
         }
 
         lines.add(
-                stack.getStyledHoverName()
-                        .copy()
-                        .append(Component.literal(" "))
-                        .copy()
-                        .append(dotTooltip(stack))
+                TextBuilder.create(stack.getStyledHoverName())
+                        .space()
+                        .text(dotTooltip(stack))
+                        .build()
         );
     }
 
@@ -218,7 +208,7 @@ public class GuiHelper {
      * Accepts better durability tooltips.
      */
     public static void acceptEnhancedDurabilityTooltips(Consumer<Component> builder, ItemStack stack) {
-        if (!enhancedDurabilityTooltips().enableEnhancedDurabilityTooltips || !(enhancedDurabilityTooltips().showPercentage || enhancedDurabilityTooltips().showDamageValue)) {
+        if (!enhancedDurabilityTooltips().enhancedDurabilityTooltips || !(enhancedDurabilityTooltips().showPercentage || enhancedDurabilityTooltips().showDamageValue)) {
             return;
         }
 
@@ -234,13 +224,10 @@ public class GuiHelper {
      */
     private static Component bracketTooltip(Component entry) {
         int gray = CommonColors.LIGHT_GRAY;
-        return Component.literal("[")
-                .withColor(gray)
-                .copy()
-                .append(entry)
-                .copy()
-                .append("]")
-                .withColor(gray);
+        return TextBuilder.create("[", gray)
+                .text(entry)
+                .text("]", gray)
+                .build();
     }
 
     /**
@@ -433,6 +420,7 @@ public class GuiHelper {
 
     /**
      * Allows for overriding of focus to always input character typed.
+     *
      * @since mc26.3
      */
     public static void autoFocusElement(EditBox editBox, KeyEvent event, boolean focus, boolean overrideFocus) {

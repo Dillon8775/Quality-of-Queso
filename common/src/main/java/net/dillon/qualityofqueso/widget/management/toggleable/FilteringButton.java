@@ -1,6 +1,7 @@
 package net.dillon.qualityofqueso.widget.management.toggleable;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import net.dillon.dillonlib.client.component.builder.TextBuilder;
 import net.dillon.qualityofqueso.container.ContainerSyncer;
 import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.option.ModClientOptions;
@@ -66,22 +67,22 @@ public class FilteringButton extends ToggleableButton {
 
     @Override
     protected Component getDefaultTooltip() {
-        Component original;
+        TextBuilder original = TextBuilder.create();
         switch (mutable().cachedFilteringMode) {
-            case MATCHING -> original = Component.translatable("qualityofqueso.gui.move_matching");
-            case CURRENT_STACKS -> original = Component.translatable("qualityofqueso.gui.move_current_stacks");
-            default -> original = Component.translatable("qualityofqueso.gui.move_anything");
+            case MATCHING -> original.text(Component.translatable("qualityofqueso.gui.move_matching"));
+            case CURRENT_STACKS -> original.text(Component.translatable("qualityofqueso.gui.move_current_stacks"));
+            default -> original.text(Component.translatable("qualityofqueso.gui.move_anything"));
         }
         boolean trackedFilteringEnabled = ContainerSyncer.isTrackedFilteringActive();
         if (isDropperDispenserOrHopperScreen() || ModConstants.INTERACTED_WITH_MINECART_CONTAINER) {
-            return original;
+            return original.build();
         } else if (trackedFilteringEnabled) { // For filteredMode containers
-            String filterType = ContainerSyncer.CURRENT_FILTER_TYPE.tag()
-                    ? "qualityofqueso.gui.tag_filtered"
-                    : "qualityofqueso.gui.item_filtered";
-            String filterMode = ContainerSyncer.CURRENT_FILTER_MODE == FilteringMode.CURRENT_STACKS
-                    ? "qualityofqueso.gui.filter_mode.current_stacks"
-                    : "qualityofqueso.gui.filter_mode.default";
+            Component filterType = ContainerSyncer.CURRENT_FILTER_TYPE.tag()
+                    ? Component.translatable("qualityofqueso.gui.tag_filtered")
+                    : Component.translatable("qualityofqueso.gui.item_filtered");
+            Component filterMode = ContainerSyncer.CURRENT_FILTER_MODE == FilteringMode.CURRENT_STACKS
+                    ? Component.translatable("qualityofqueso.gui.filter_mode.current_stacks")
+                    : Component.translatable("qualityofqueso.gui.filter_mode.default");
 
             return Component.translatable(
                     "qualityofqueso.gui.filtered_mode",
@@ -91,21 +92,18 @@ public class FilteringButton extends ToggleableButton {
                             : Component.translatable("qualityofqueso.gui.filtered.basic"),
 
                     // filter mode param
-                    Component.translatable(filterMode)
-                            .copy()
-                            .withStyle(ChatFormatting.GOLD),
+                    TextBuilder.createAndBuild(filterMode, ChatFormatting.GOLD),
 
                     // filter type param
-                    Component.translatable(filterType)
-                            .copy()
-                            .withColor(ContainerSyncer.CURRENT_FILTER_TYPE.tag() ? ModConstants.TAG_COLOR : ModConstants.ITEM_COLOR),
+                    TextBuilder.createAndBuild(filterType, ContainerSyncer.CURRENT_FILTER_TYPE.tag() ? ModConstants.TAG_COLOR : ModConstants.ITEM_COLOR),
 
                     // appended param
                     Component.translatable("qualityofqueso.gui.right_click_switch")
             );
         } else {
-            Component markContainerText = Component.translatable("qualityofqueso.gui.mark_container");
-            return original.copy().append(markContainerText);
+            return original
+                    .text(Component.translatable("qualityofqueso.gui.mark_container"))
+                    .build();
         }
     }
 

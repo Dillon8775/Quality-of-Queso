@@ -158,7 +158,7 @@ public class VisualTimeScreen extends DillonLibScreen {
                 builder.getGrid().newCellSettings().alignHorizontally(0.619F)
         );
 
-        builder.setVerticalAlignment(0.45F).buildAndAlign();
+        builder.buildAndAlignSlight();
     }
 
     @Override

@@ -25,9 +25,9 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import static net.dillon.dillonlib.task.ClientTasks.boundedKey;
 import static net.dillon.dillonlib.task.ClientTasks.hasShiftDown;
 import static net.dillon.qualityofqueso.helper.ManagementHelper.hoveredSlotHasItem;
-import static net.dillon.qualityofqueso.helper.MethodHelper.inputKey;
 import static net.dillon.qualityofqueso.helper.ModHelper.*;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 
@@ -147,7 +147,7 @@ public abstract class CreativeModeInventoryScreenMixin extends AbstractContainer
                 return;
             }
 
-            if (misc().preventEFromTyping && event.key() == inputKey(minecraft.options.keyInventory).getValue() && !this.searchBox.isFocused()) {
+            if (misc().preventEFromTyping && event.key() == boundedKey(minecraft.options.keyInventory).getValue() && !this.searchBox.isFocused()) {
                 this.ignoreTextInput = true;
                 this.onClose();
                 cir.setReturnValue(true);

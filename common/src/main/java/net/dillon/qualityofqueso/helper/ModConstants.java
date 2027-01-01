@@ -153,6 +153,13 @@ public class ModConstants {
     public static final Identifier CHEESE_WHEEL_TEXTURE = qoqIdentifier("widget/logo");
     public static final Identifier ENABLED_TEXTURE = qoqIdentifier("widget/enabled");
     public static final Identifier DISABLED_TEXTURE = qoqIdentifier("widget/disabled");
+    public static final Identifier MOVEMENT_AND_INTERACTIONS = qoqIdentifier("widget/movement_and_interactions");
+    public static final Identifier PROFILE_BASE = qoqIdentifier("widget/profile/profile_base");
+    public static final Identifier PROFILE_BASIC = qoqIdentifier("widget/profile/basic");
+    public static final Identifier PROFILE_INVENTORY_MACHINIST = qoqIdentifier("widget/profile/inventory_machinist");
+    public static final Identifier PROFILE_PVP = qoqIdentifier("widget/profile/pvp");
+    public static final Identifier PROFILE_EXPLORER = qoqIdentifier("widget/profile/explorer");
+    public static final Identifier PROFILE_TECHNICALIST = qoqIdentifier("widget/profile/technicalist");
     public static final Identifier PAUSE_TEXTURE = qoqIdentifier("widget/pause");
     public static final Identifier PLAY_TEXTURE = qoqIdentifier("widget/play");
     public static final Identifier ADD_TEXTURE = qoqIdentifier("widget/add");

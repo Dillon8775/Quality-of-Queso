@@ -34,7 +34,7 @@ public abstract class FabricItemStackMixin {
      */
     @Inject(method = "addDetailsToTooltip", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;get(Lnet/minecraft/core/component/DataComponentType;)Ljava/lang/Object;", ordinal = 2))
     private void addDurabilityTooltips(Item.TooltipContext context, TooltipDisplay display, @Nullable Player player, TooltipFlag tooltipFlag, Consumer<Component> builder, CallbackInfo ci) {
-        if (!modEnabled() || !enhancedDurabilityTooltips().enableEnhancedDurabilityTooltips) {
+        if (!modEnabled() || !enhancedDurabilityTooltips().enhancedDurabilityTooltips) {
             return;
         }
 
@@ -61,7 +61,7 @@ public abstract class FabricItemStackMixin {
      */
     @WrapOperation(method = "addDetailsToTooltip", at = @At(value = "INVOKE", target = "Ljava/util/function/Consumer;accept(Ljava/lang/Object;)V", ordinal = 4))
     private <T> void advancedDurabilityTooltips(Consumer<Component> builder, T t, Operation<Void> original) {
-        if (!modEnabled() || !enhancedDurabilityTooltips().enableEnhancedDurabilityTooltips) {
+        if (!modEnabled() || !enhancedDurabilityTooltips().enhancedDurabilityTooltips) {
             // Call original if disabled
             original.call(builder, t);
         }

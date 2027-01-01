@@ -2,6 +2,7 @@ package net.dillon.qualityofqueso.util.data;
 
 import com.mojang.brigadier.StringReader;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import net.dillon.dillonlib.client.component.builder.TextBuilder;
 import net.dillon.dillonlib.factory.Factories;
 import net.dillon.dillonlib.platform.Platforms;
 import net.dillon.qualityofqueso.helper.ModConstants;
@@ -14,7 +15,6 @@ import net.minecraft.commands.arguments.item.ItemInput;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
-import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.permissions.PermissionSet;
 import net.minecraft.world.flag.FeatureFlagSet;
@@ -227,14 +227,11 @@ public class CustomItemGroup {
                 }
             } catch (CommandSyntaxException e) {
                 executeIfClientPlayer(localPlayer -> localPlayer.sendSystemMessage(
-                                Component.translatable("qualityofqueso.custom_item_group_parse_failed", groupName, item)
-                                        .withStyle(ChatFormatting.RED)
-                                        .withStyle(
-                                                Style.EMPTY
-                                                        .withHoverEvent(
-                                                                new HoverEvent.ShowText(Component.literal(e.getMessage()))
-                                                        )
+                                TextBuilder.create(Component.translatable("qualityofqueso.custom_item_group_parse_failed", groupName, item))
+                                        .hoverEvent(
+                                                new HoverEvent.ShowText(Component.literal(e.getMessage()))
                                         )
+                                        .build(ChatFormatting.RED)
                         )
                 );
                 ModConstants.LOGGER.error("Failed to parse custom item: {}", item, e);

@@ -22,6 +22,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.List;
 
+import static net.dillon.dillonlib.client.balm.BalmHelper.kumaKeyPressed;
 import static net.dillon.dillonlib.task.ClientTasks.*;
 import static net.dillon.qualityofqueso.helper.ManagementHelper.*;
 import static net.dillon.qualityofqueso.helper.MethodHelper.*;
@@ -134,7 +135,7 @@ public class KeyPressedEvents extends ManagementEvents {
      */
     private boolean handleInventoryCloseKey() {
         // If key wasn't inventory key, return out of statement
-        if (event.key() != inputKey(getMinecraft().options.keyInventory).getValue()) {
+        if (event.key() != boundedKey(getMinecraft().options.keyInventory).getValue()) {
             return false;
         }
 
@@ -158,7 +159,7 @@ public class KeyPressedEvents extends ManagementEvents {
      * Handles the "{@code prevent E from typing}" option.
      */
     private boolean handlePreventEFromTyping() {
-        if (event.key() == inputKey(getMinecraft().options.keyInventory).getValue()
+        if (event.key() == boundedKey(getMinecraft().options.keyInventory).getValue()
                 && misc().preventEFromTyping
                 && canCloseFromE()
                 && isValidScreenForPreventEFromTyping()) {
@@ -206,7 +207,7 @@ public class KeyPressedEvents extends ManagementEvents {
             transferEvents().performSingularDrop(hoveredSlotWidget);
         }
 
-        if (lockedSlots().lockedSlots && lockedSlots().preventDropping && event.key() == inputKey(getDropKey()).getValue() && hoveredSlotWidget != null && lockedSlotEvents().isLockedSlot(hoveredSlotWidget.slot().index)) {
+        if (lockedSlots().lockedSlots && lockedSlots().preventDropping && event.key() == boundedKey(getDropKey()).getValue() && hoveredSlotWidget != null && lockedSlotEvents().isLockedSlot(hoveredSlotWidget.slot().index)) {
             if (canScrollMoveAndHasScrollModifierDown() && hasDropOnlyOneItemModifierDown()) {
                 if (!hasAltDown()) {
                     performClickSlot(holder().screen(), hoveredSlotWidget.slot().index, 1, ContainerInput.THROW);
@@ -351,7 +352,7 @@ public class KeyPressedEvents extends ManagementEvents {
      */
     private void checkDropKeyPressed() {
         if (holder().getHoveredSlotWidget() != null) {
-            if (event.key() == inputKey(getDropKey()).getValue()) {
+            if (event.key() == boundedKey(getDropKey()).getValue()) {
                 blockContainerTyping = true;
                 dropKeyPressed = true;
             }
@@ -364,7 +365,7 @@ public class KeyPressedEvents extends ManagementEvents {
     private void checkSwapKeyPressed() {
         Minecraft minecraft = getMinecraft();
         if (hoveredSlotHasItem(holder().getHoveredSlotWidget()) || minecraft.player.getOffhandItem().isEmpty()) {
-            if (event.key() == inputKey(minecraft.options.keySwapOffhand).getValue()) {
+            if (event.key() == boundedKey(minecraft.options.keySwapOffhand).getValue()) {
                 blockContainerTyping = true;
                 swapKeyPressed = true;
             }
@@ -390,7 +391,7 @@ public class KeyPressedEvents extends ManagementEvents {
         }
 
         // If user dropped something, set static cursor to crosshair
-        if (event.key() == inputKey(getDropKey()).getValue()) {
+        if (event.key() == boundedKey(getDropKey()).getValue()) {
             extractingEvents().setNextCursor(CursorTypes.CROSSHAIR);
         }
 
@@ -444,7 +445,7 @@ public class KeyPressedEvents extends ManagementEvents {
             boolean swapKeyValid = swapKeyPressed
                     && (hoveredSlotHasItem(holder().getHoveredSlotWidget()) || holder().screen().getMenu().getSlot(45).hasItem());
             if (!misc().preventEFromTyping
-                    || event.key() != inputKey(getMinecraft().options.keyInventory).getValue()
+                    || event.key() != boundedKey(getMinecraft().options.keyInventory).getValue()
             ) {
                 if (searching().quickSearch.enabledForAny()
                         && !blockRecipeBookTyping

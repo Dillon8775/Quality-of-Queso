@@ -8,7 +8,7 @@ import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
 import dev.isxander.yacl3.api.controller.ColorControllerBuilder;
 import dev.isxander.yacl3.api.controller.IntegerSliderControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
-import net.dillon.dillonlib.client.component.builder.BooleanDropdownBuilder;
+import net.dillon.dillonlib.client.yacl.builder.BooleanDropdownBuilder;
 import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.keybind.ModKeyMappings;
 import net.dillon.qualityofqueso.platform.QualityOfQuesoPlatforms;
@@ -17,12 +17,12 @@ import net.minecraft.network.chat.Component;
 import java.awt.*;
 import java.util.List;
 
+import static net.dillon.dillonlib.client.balm.BalmHelper.fullKumaKeyMappingAsString;
 import static net.dillon.dillonlib.client.yacl.YaclHelper.*;
 import static net.dillon.dillonlib.task.ClientTasks.getMinecraft;
 import static net.dillon.qualityofqueso.config.ConfigurationScreen.configImagesPath;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 import static net.dillon.qualityofqueso.util.ModOptionUtil.fabricOption;
-import static net.dillon.qualityofqueso.util.ModOptionUtil.fullKumaKeyMappingAsString;
 
 /**
  * The Gui options category for the {@link ConfigurationScreen}.
@@ -248,7 +248,7 @@ public class GuiCategory {
                                         Option.<Boolean>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.enhanced_durability_tooltips"))
                                                 .description(OptionDescription.of(fabricOption(Component.translatable("qualityofqueso.options.enhanced_durability_tooltips.description"))))
-                                                .binding(true, () -> enhancedDurabilityTooltips().enableEnhancedDurabilityTooltips, v -> enhancedDurabilityTooltips().enableEnhancedDurabilityTooltips = v)
+                                                .binding(true, () -> enhancedDurabilityTooltips().enhancedDurabilityTooltips, v -> enhancedDurabilityTooltips().enhancedDurabilityTooltips = v)
                                                 .controller(BooleanControllerBuilder::create)
                                                 .addListener((controller, event) ->
                                                         setOptionAvailable(

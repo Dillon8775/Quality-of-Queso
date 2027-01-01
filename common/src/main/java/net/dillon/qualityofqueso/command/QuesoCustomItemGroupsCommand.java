@@ -2,6 +2,7 @@ package net.dillon.qualityofqueso.command;
 
 import com.mojang.blaze3d.Blaze3D;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import net.dillon.dillonlib.client.component.builder.TextBuilder;
 import net.dillon.dillonlib.command.feedback.ClientCommandFeedback;
 import net.dillon.dillonlib.task.ClientTasks;
 import net.dillon.qualityofqueso.sound.ModSoundEvents;
@@ -10,7 +11,6 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
-import net.minecraft.network.chat.Style;
 
 import java.net.URI;
 import java.util.function.Function;
@@ -39,31 +39,22 @@ public class QuesoCustomItemGroupsCommand {
             return 0;
         }
 
-        player.sendSystemMessage(Component.translatable("qualityofqueso.custom_item_groups_command")
-                .withStyle(ChatFormatting.GREEN)
-                .withStyle(
-                        Style.EMPTY
-                                .withHoverEvent(
-                                        new HoverEvent.ShowText(Component.translatable("qualityofqueso.custom_item_groups_command.open_file"))
-                                )
-                                .withClickEvent(
-                                        new ClickEvent.OpenFile(filePath())
-                                )
-                )
+        player.sendSystemMessage(
+                TextBuilder.create(Component.translatable("qualityofqueso.custom_item_groups_command"))
+                        .hoverAndClickEvent(
+                                new HoverEvent.ShowText(Component.translatable("qualityofqueso.custom_item_groups_command.open_file")),
+                                new ClickEvent.OpenFile(filePath())
+                        )
+                .build(ChatFormatting.GREEN)
         );
 
         player.sendSystemMessage(
-                Component.translatable("qualityofqueso.custom_item_groups_command.help")
-                        .withStyle(ChatFormatting.GOLD)
-                        .withStyle(
-                                Style.EMPTY
-                                        .withHoverEvent(
-                                                new HoverEvent.ShowText(Component.translatable("qualityofqueso.custom_item_groups_command.help.tooltip"))
-                                        )
-                                        .withClickEvent(
-                                                new ClickEvent.OpenUrl(URI.create("https://www.gamergeeks.net/apps/minecraft/give-command-generator"))
-                                        )
+                TextBuilder.create(Component.translatable("qualityofqueso.custom_item_groups_command.help"))
+                        .hoverAndClickEvent(
+                                new HoverEvent.ShowText(Component.translatable("qualityofqueso.custom_item_groups_command.help.tooltip")),
+                                new ClickEvent.OpenUrl(URI.create("https://www.gamergeeks.net/apps/minecraft/give-command-generator"))
                         )
+                        .build(ChatFormatting.GOLD)
         );
 
         player.sendSystemMessage(

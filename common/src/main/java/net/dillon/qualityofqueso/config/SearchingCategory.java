@@ -7,9 +7,9 @@ import dev.isxander.yacl3.api.OptionGroup;
 import dev.isxander.yacl3.api.controller.ColorControllerBuilder;
 import dev.isxander.yacl3.api.controller.IntegerSliderControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
-import net.dillon.dillonlib.client.component.builder.EnumDropdownBoxControllerBuilder;
-import net.dillon.dillonlib.client.component.builder.SegmentedControllerBuilder;
-import net.dillon.dillonlib.client.component.builder.TypeableSliderControllerBuilder;
+import net.dillon.dillonlib.client.yacl.builder.EnumDropdownBoxControllerBuilder;
+import net.dillon.dillonlib.client.yacl.builder.SegmentedControllerBuilder;
+import net.dillon.dillonlib.client.yacl.builder.TypeableSliderControllerBuilder;
 import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.keybind.ModKeyMappings;
 import net.dillon.qualityofqueso.option.custom.general.Theme;
@@ -22,6 +22,7 @@ import net.minecraft.network.chat.Component;
 import java.awt.*;
 import java.util.List;
 
+import static net.dillon.dillonlib.client.balm.BalmHelper.kumaKeyMappingAsString;
 import static net.dillon.dillonlib.client.yacl.YaclHelper.*;
 import static net.dillon.qualityofqueso.config.ConfigurationScreen.configImagesPath;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.general;
@@ -120,7 +121,7 @@ public class SearchingCategory {
                                         Option.<Boolean>createBuilder()
                                                 .name(Component.translatable("qualityofqueso.options.save_search_text"))
                                                 .description(OptionDescription.of(Component.translatable("qualityofqueso.options.save_search_text.description")))
-                                                .binding(false, () -> searching().saveSearchText, v -> searching().saveSearchText = v)
+                                                .binding(true, () -> searching().saveSearchText, v -> searching().saveSearchText = v)
                                                 .controller(TickBoxControllerBuilder::create)
                                                 .build()
                                 )
@@ -192,7 +193,7 @@ public class SearchingCategory {
                                 .description(OptionDescription.of(
                                         ModOptionUtil.serverSideOption(
                                                 Component.translatable("qualityofqueso.options.item_frame_searching.description",
-                                                        ModOptionUtil.kumaKeyMappingAsString(ModKeyMappings.OPEN_ITEM_FRAME_SEARCH_GUI, false))
+                                                        kumaKeyMappingAsString(ModKeyMappings.OPEN_ITEM_FRAME_SEARCH_GUI, false))
                                         )
                                 ))
                                 .option(
@@ -203,7 +204,7 @@ public class SearchingCategory {
                                                                 .text(
                                                                         ModOptionUtil.serverSideOption(
                                                                                 Component.translatable("qualityofqueso.options.item_frame_searching.description",
-                                                                                        ModOptionUtil.kumaKeyMappingAsString(ModKeyMappings.OPEN_ITEM_FRAME_SEARCH_GUI, false))
+                                                                                        kumaKeyMappingAsString(ModKeyMappings.OPEN_ITEM_FRAME_SEARCH_GUI, false))
                                                                         )
                                                                 )
                                                                 .customImage(yaclGif("https://github.com/Dillon8775/ImageGIFs/blob/qoq/gifs/item_frame_searching.gif?raw=true", "item_frame_searching", 150))

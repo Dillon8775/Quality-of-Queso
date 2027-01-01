@@ -1,5 +1,6 @@
 package net.dillon.qualityofqueso.widget.timer;
 
+import net.dillon.dillonlib.client.component.builder.TextBuilder;
 import net.dillon.qualityofqueso.screen.CreateOrManageTickerScreen;
 import net.dillon.qualityofqueso.timer.Timer;
 import net.minecraft.ChatFormatting;
@@ -34,7 +35,9 @@ public class TimerButton extends Button.Plain {
      * @return the formatted display for the button.
      */
     private static Component getFormattedDisplay(Timer timer) {
-        Component formatted = Component.literal(" " + timer.formattedDisplay(false)).withStyle(ChatFormatting.ITALIC);
-        return Component.literal(timer.name).copy().append(formatted);
+        return TextBuilder.create(timer.name)
+                .space()
+                .text(timer.formattedDisplay(false), ChatFormatting.ITALIC)
+                .build();
     }
 }

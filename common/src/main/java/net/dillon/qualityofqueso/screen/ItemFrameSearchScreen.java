@@ -47,6 +47,11 @@ public class ItemFrameSearchScreen extends DillonLibScreen {
         this.close(true);
     }
 
+    @Override
+    protected int defaultButtonWidth() {
+        return 100;
+    }
+
     /**
      * Handles closing the screen.
      */
@@ -127,7 +132,7 @@ public class ItemFrameSearchScreen extends DillonLibScreen {
                 Button.builder(Component.translatable("qualityofqueso.gui.search"), button -> {
                             this.sendPacket(false, getGlowDuration().valueInt(), searching().itemFrameSearchRadius);
                         })
-                        .size(100, 20)
+                        .width(defaultButtonWidth())
                         .build(),
                 () -> !isSearchFieldTextEmpty(),
                 isActive -> {
@@ -148,7 +153,7 @@ public class ItemFrameSearchScreen extends DillonLibScreen {
                 Button.builder(Component.translatable("qualityofqueso.gui.clear"), button -> {
                             this.clear();
                         })
-                        .size(100, 20)
+                        .width(defaultButtonWidth())
                         .build(),
                 Component.translatable("qualityofqueso.gui.clear.tooltip")
         );
@@ -162,7 +167,7 @@ public class ItemFrameSearchScreen extends DillonLibScreen {
                 Button.builder(Component.translatable("qualityofqueso.gui.close"), button -> {
                             this.close(true);
                         })
-                        .size(100, 20)
+                        .width(defaultButtonWidth())
                         .build()
         );
     }
@@ -196,7 +201,7 @@ public class ItemFrameSearchScreen extends DillonLibScreen {
         controls.addChild(
                 createOption(
                         ListOptions.itemFrameSearchRadius(),
-                        100
+                        defaultButtonWidth()
                 )
         );
         controls.addChild(searchButton());
@@ -205,11 +210,11 @@ public class ItemFrameSearchScreen extends DillonLibScreen {
         builder.fillRowAndCenter(
                 createOption(
                         ListOptions.itemFrameSearchGlowDuration(),
-                        150
+                        super.defaultButtonWidth()
                 )
         );
 
-        builder.setVerticalAlignment(0.45F).buildAndAlign();
+        builder.buildAndAlignSlight();
         this.setInitialFocus(this.searchField);
     }
 

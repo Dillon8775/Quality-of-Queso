@@ -29,6 +29,7 @@ import net.dillon.qualityofqueso.option.custom.misc.ElytraAlarm;
 import net.dillon.qualityofqueso.option.custom.searching.QuickSearch;
 import net.dillon.qualityofqueso.option.custom.searching.SearchBarAppearance;
 import net.dillon.qualityofqueso.option.custom.searching.SearchBarPosition;
+import net.dillon.qualityofqueso.util.data.Profile;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -89,7 +90,7 @@ public class ModClientOptions {
     private final FogOptions fogOptions = new FogOptions();
     private final FovEffectOptions fovEffectOptions = new FovEffectOptions();
     private final MiscellaneousOptions miscellaneousOptions = new MiscellaneousOptions();
-    private final Mutable mutable = new Mutable();
+    private Mutable mutable = new Mutable();
 
     public GeneralOptions general() {
         return this.generalOptions;
@@ -159,6 +160,10 @@ public class ModClientOptions {
         return this.mutable;
     }
 
+    public void setMutable(Mutable mutable) {
+        this.mutable = mutable;
+    }
+
     public static class GeneralOptions {
         public Tooltips tooltips = Tooltips.DEFAULT;
         public Theme theme = Theme.VANILLA;
@@ -169,15 +174,15 @@ public class ModClientOptions {
         public boolean containerSearching = true;
         public boolean inventorySearching = true;
         public QuickSearch quickSearch = QuickSearch.EVERYWHERE;
-        public boolean saveSearchText = false;
+        public boolean saveSearchText = true;
 
         public SearchBarPosition searchBarPosition = SearchBarPosition.OVERLAY;
         public SearchBarAppearance searchBarAppearance = SearchBarAppearance.DEFAULT;
         public int searchBarTextColor = DEFAULT_TRANSPARENT_SEARCH_BAR_TEXT_COLOR;
         public boolean underlineText = false;
 
-        public int itemFrameSearchGlowDuration = 0;
         public int itemFrameSearchRadius = 150;
+        public int itemFrameSearchGlowDuration = 0;
     }
 
     /**
@@ -385,7 +390,7 @@ public class ModClientOptions {
     }
 
     public static class EnhancedDurabilityTooltipOptions {
-        public boolean enableEnhancedDurabilityTooltips = true;
+        public boolean enhancedDurabilityTooltips = true;
         public boolean showDamageValue = true;
         public boolean showPercentage = false;
         public boolean showDot = false;
@@ -454,6 +459,8 @@ public class ModClientOptions {
         public FilteringMode cachedFilteringMode = FilteringMode.NONE;
 
         // Other
+        public Profile lastSelectedProfile = Profile.BASIC;
+        public boolean welcomed = false;
         public List<String> blacklistedServers = new ArrayList<>();
         public String[] bannedServers = new String[]{
                 "hypixel"

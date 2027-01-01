@@ -6,8 +6,8 @@ import dev.isxander.yacl3.api.controller.ColorControllerBuilder;
 import dev.isxander.yacl3.api.controller.StringControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
 import dev.isxander.yacl3.gui.image.ImageRenderer;
-import net.dillon.dillonlib.client.component.builder.EnumDropdownBoxControllerBuilder;
-import net.dillon.dillonlib.client.component.builder.SegmentedControllerBuilder;
+import net.dillon.dillonlib.client.yacl.builder.EnumDropdownBoxControllerBuilder;
+import net.dillon.dillonlib.client.yacl.builder.SegmentedControllerBuilder;
 import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.keybind.ModKeyMappings;
 import net.dillon.qualityofqueso.option.ModClientOptions;
@@ -35,11 +35,11 @@ import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
+import static net.dillon.dillonlib.client.balm.BalmHelper.fullKumaKeyMappingAsString;
 import static net.dillon.dillonlib.client.yacl.YaclHelper.*;
 import static net.dillon.qualityofqueso.config.ConfigurationScreen.configImagesPath;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 import static net.dillon.qualityofqueso.option.CommonOptionInstances.common;
-import static net.dillon.qualityofqueso.util.ModOptionUtil.fullKumaKeyMappingAsString;
 
 /**
  * The management options category for the {@link ConfigurationScreen}.

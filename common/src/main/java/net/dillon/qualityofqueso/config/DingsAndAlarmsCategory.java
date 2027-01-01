@@ -6,8 +6,8 @@ import dev.isxander.yacl3.api.OptionDescription;
 import dev.isxander.yacl3.api.OptionGroup;
 import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
 import dev.isxander.yacl3.impl.controller.TickBoxControllerBuilderImpl;
-import net.dillon.dillonlib.client.component.builder.EnumDropdownBoxControllerBuilder;
-import net.dillon.dillonlib.client.component.builder.TypeableSliderControllerBuilder;
+import net.dillon.dillonlib.client.yacl.builder.EnumDropdownBoxControllerBuilder;
+import net.dillon.dillonlib.client.yacl.builder.TypeableSliderControllerBuilder;
 import net.dillon.qualityofqueso.option.custom.misc.ElytraAlarm;
 import net.minecraft.network.chat.Component;
 

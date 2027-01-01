@@ -6,8 +6,9 @@ import dev.isxander.yacl3.api.OptionDescription;
 import dev.isxander.yacl3.api.OptionGroup;
 import dev.isxander.yacl3.api.controller.DoubleSliderControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
-import net.dillon.dillonlib.client.component.builder.EnumDropdownBoxControllerBuilder;
-import net.dillon.dillonlib.client.component.builder.TypeableSliderControllerBuilder;
+import net.dillon.dillonlib.client.component.builder.TextBuilder;
+import net.dillon.dillonlib.client.yacl.builder.EnumDropdownBoxControllerBuilder;
+import net.dillon.dillonlib.client.yacl.builder.TypeableSliderControllerBuilder;
 import net.dillon.qualityofqueso.option.custom.fov.Bows;
 import net.dillon.qualityofqueso.option.custom.fov.Potions;
 import net.dillon.qualityofqueso.platform.ModReferences;
@@ -39,8 +40,9 @@ public class FovEffectsCategory {
                 .name(Component.translatable("qualityofqueso.options.fov_effects.generic_fov_modifier"))
                 .description(
                         OptionDescription.of(
-                                Component.translatable("options.fovEffectScale.tooltip")
-                                        .copy().append(Component.literal("\n§7§o(default Minecraft setting)"))
+                                TextBuilder.create(Component.translatable("options.fovEffectScale.tooltip"))
+                                        .text(Component.literal("\n§7§o(default Minecraft setting)"))
+                                        .build()
                         )
                 )
                 .binding(1.0D, () -> getMinecraft().options.fovEffectScale().get(), v -> {

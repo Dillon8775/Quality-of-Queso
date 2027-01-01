@@ -3,7 +3,9 @@ package net.dillon.qualityofqueso.screen;
 import net.dillon.dillonlib.client.component.builder.BasicSpriteIconButtonBuilder;
 import net.dillon.dillonlib.client.component.builder.DoneButtonBuilder;
 import net.dillon.dillonlib.client.component.builder.GridBuilder;
+import net.dillon.dillonlib.client.component.button.CustomImageButton;
 import net.dillon.dillonlib.client.component.button.SpriteIconButtonWithSound;
+import net.dillon.dillonlib.client.component.button.TexturedIconButton;
 import net.dillon.dillonlib.client.screen.DillonLibScreen;
 import net.dillon.dillonlib.client.util.KeybindScrollHelper;
 import net.dillon.dillonlib.task.ClientTasks;
@@ -21,6 +23,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.options.controls.KeyBindsScreen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 
 import java.io.IOException;
 import java.util.List;
@@ -31,8 +34,7 @@ import static net.dillon.dillonlib.core.DillonLibModConfigLibs.isYaclLoaded;
 import static net.dillon.dillonlib.task.ClientTasks.*;
 import static net.dillon.dillonlib.widespread.DillonsWidgets.createMultiLineText;
 import static net.dillon.dillonlib.widespread.DillonsWidgets.finalizeHeaderAndFooter;
-import static net.dillon.qualityofqueso.helper.ModConstants.ITEM_FRAME_SEARCH;
-import static net.dillon.qualityofqueso.helper.ModConstants.MOD_INFO;
+import static net.dillon.qualityofqueso.helper.ModConstants.*;
 import static net.dillon.qualityofqueso.helper.ModHelper.modEnabled;
 import static net.dillon.qualityofqueso.helper.ModHelper.qoqIdentifier;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
@@ -175,7 +177,7 @@ public class MainMenuScreen extends DillonLibScreen {
                 () -> modEnabled() && !isCurrentLevelNull() && (!hud().armorStatus.off() || itemCounter().itemCounter.enabled()),
                 isActive -> {
                     if (!isActive) {
-                        return Component.translatable("qualityofqueso.world_required");
+                        return Component.translatable("dillonlib.gui.world_required");
                     }
 
                     return Component.translatable("qualityofqueso.menu.hud_positions.tooltip");
@@ -206,6 +208,31 @@ public class MainMenuScreen extends DillonLibScreen {
                         .build()
         );
 
+        SpriteIconButton movementAndInteractionsButton = createWidget(
+                BasicSpriteIconButtonBuilder.builder(MOVEMENT_AND_INTERACTIONS, b -> openScreen(new MovementAndInteractionsScreen(this)))
+                        .tooltip(Component.translatable("qualityofqueso.movement_and_interactions"))
+                        .build()
+        );
+
+        TexturedIconButton profilesButton = createWidget(
+                CustomImageButton.builder((graphicsExtractor, texturedIconButton) -> {
+                            texturedIconButton.drawSpriteOnButton(graphicsExtractor, PROFILE_BASE);
+
+                            Identifier profile;
+                            switch (client().mutable().lastSelectedProfile) {
+                                case INVENTORY_MACHINIST -> profile = PROFILE_INVENTORY_MACHINIST;
+                                case PVP -> profile = PROFILE_PVP;
+                                case EXPLORER -> profile = PROFILE_EXPLORER;
+                                case TECHNICALIST -> profile = PROFILE_TECHNICALIST;
+                                case null, default -> profile = PROFILE_BASIC;
+                            }
+
+                            texturedIconButton.drawSpriteOnButton(graphicsExtractor, profile);
+                        }, b -> openScreen(new ProfilesScreen(this)))
+                        .tooltip(Component.translatable("qualityofqueso.profiles"))
+                        .build()
+        );
+
         SpriteIconButtonWithSound viewLastKnownEnderChestButton = createWidget(
                 ButtonHelper.createViewLastKnownEnderChestButton(),
                 ModHelper::modEnabled
@@ -217,11 +244,7 @@ public class MainMenuScreen extends DillonLibScreen {
                 .setRowSpacing(4)
                 .setColumnSpacing(8);
 
-        builder.fillRow(
-                createMultiLineText(Component.translatable("qualityofqueso.title")
-                        .copy().withStyle(ChatFormatting.GOLD)),
-                builder.alignHorizontallyCenter().paddingBottom(8)
-        );
+        builder.fillBottomRow(createMultiLineText(getTitle()));
 
         builder.fillRow(
                 createMultiLineText(Component.translatable("qualityofqueso.header.settings")),
@@ -244,8 +267,10 @@ public class MainMenuScreen extends DillonLibScreen {
         utilities.addChild(ButtonHelper.createManageLevelButton());
         utilities.addChild(ButtonHelper.createScreenshotsButton());
         utilities.addChild(timeManagement);
+        utilities.addChild(movementAndInteractionsButton);
         utilities.addChild(openItemFrameSearchGUI);
         utilities.addChild(viewLastKnownEnderChestButton);
+        utilities.addChild(profilesButton);
         builder.fillRowAndCenter(utilities);
 
         LinearLayout other = createRow();

@@ -2,6 +2,7 @@ package net.dillon.qualityofqueso.screen;
 
 import net.dillon.dillonlib.client.component.builder.BasicSpriteIconButtonBuilder;
 import net.dillon.dillonlib.client.component.builder.GridBuilder;
+import net.dillon.dillonlib.client.component.builder.TextBuilder;
 import net.dillon.dillonlib.client.component.button.TexturedIconButton;
 import net.dillon.dillonlib.client.screen.DillonLibMenuScreen;
 import net.dillon.dillonlib.command.feedback.EmptyCommandFeedback;
@@ -56,13 +57,11 @@ public class ManageTickersScreen extends DillonLibMenuScreen {
                             .build(),
                     () -> !(ticker instanceof Alarm),
                     isActive -> {
-                        Component timerTooltip = Component.translatable("qualityofqueso.gui." + (ticker.pausedManually ? "unpause_timer" : "pause_timer"), ticker.id().toLowerCase());
+                        TextBuilder tooltip = TextBuilder.create(Component.translatable("qualityofqueso.gui." + (ticker.pausedManually ? "unpause_timer" : "pause_timer"), ticker.id().toLowerCase()));
                         if (ticker.pausedFromGame) {
-                            timerTooltip = timerTooltip
-                                    .copy().append(Component.literal("\n"))
-                                    .copy().append(Component.translatable("qualityofqueso.gui.game_paused"));
+                            tooltip.newLine().text(Component.translatable("qualityofqueso.gui.game_paused"));
                         }
-                        return timerTooltip;
+                        return tooltip.build();
                     }
             );
 

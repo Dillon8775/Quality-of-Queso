@@ -13,7 +13,6 @@
     "client.accessor.BrewingStandMenuAccessor",
     "client.accessor.DispenserMenuAccessor",
     "client.accessor.HopperMenuAccessor",
-    "client.accessor.KeyMappingAccessor",
     "client.accessor.MerchantScreenAccessor",
     "client.accessor.OverlayRecipeButtonAccessor",
     "client.accessor.RecipeBookComponentAccessor",

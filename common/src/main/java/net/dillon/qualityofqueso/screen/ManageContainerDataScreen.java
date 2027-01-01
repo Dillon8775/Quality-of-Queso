@@ -122,7 +122,7 @@ public class ManageContainerDataScreen extends DillonLibScreen {
         headerAndFooterLayout.addToFooter(DoneButtonBuilder.buildBasic(this));
         finalizeHeaderAndFooter(this, headerAndFooterLayout);
 
-        builder.setVerticalAlignment(0.45F).buildAndAlign();
+        builder.buildAndAlignSlight();
         // builder.buildAndCenter();
     }
 

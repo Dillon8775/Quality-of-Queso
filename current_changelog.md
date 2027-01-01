@@ -39,6 +39,7 @@
 - Shift and Right-click on the search bar to pin search queries! (this replaces the Save Search Text option)
 - Doing this will display a "Pinned" or "Unpinned" tooltip next to the search bar.
 - Opening a new container with the pinned query will show with italic formatting. Once the user types anything else into the search query, the italic formatting is removed.
+- Save Search Text option now only effects the Creative Menu and Item Frame Searcher screen, and is enabled by default.
 
 <hr>
 
@@ -89,9 +90,11 @@
 
 <hr>
 
-<h2>Other Changes</h2>
+<h2>Other Changes and Improvements</h2>
 
-- Using the /queso_item_frame_searcher_command now uses the user's Glow Duration and Radius config option when leaving these parameters blank.
+- Using the Item Frame Searcher command now uses the user's Glow Duration and Radius config option when leaving these parameters blank.
+- Players can now use scroll moving regardless of what is in the search query.
+- Added a nice, small welcome message for new users.
 
 <hr>
 

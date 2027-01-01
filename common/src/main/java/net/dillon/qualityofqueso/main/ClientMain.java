@@ -1,20 +1,27 @@
 package net.dillon.qualityofqueso.main;
 
+import net.dillon.dillonlib.client.component.builder.TextBuilder;
 import net.dillon.dillonlib.command.ReloadClientConfigCommand;
 import net.dillon.dillonlib.task.CommonTasks;
 import net.dillon.dillonlib.util.BaseOptions;
 import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.hud.counter.ItemTracker;
+import net.dillon.qualityofqueso.keybind.ModKeyMappings;
 import net.dillon.qualityofqueso.option.*;
 import net.dillon.qualityofqueso.util.data.CustomItemGroup;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.network.chat.*;
+import net.minecraft.network.chat.ClickEvent;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.HoverEvent;
+import net.minecraft.network.chat.TextColor;
 
+import java.net.URI;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 
+import static net.dillon.dillonlib.client.balm.BalmHelper.fullKumaKeyMappingAsString;
 import static net.dillon.dillonlib.task.ClientTasks.*;
 import static net.dillon.qualityofqueso.helper.ModConstants.MOD_INFO;
 import static net.dillon.qualityofqueso.helper.ModHelper.*;
@@ -97,6 +104,18 @@ public class ClientMain {
         }
 
         executeIfClientPlayer(localPlayer -> {
+            if (!mutable().welcomed) {
+                localPlayer.sendSystemMessage(
+                        TextBuilder.create(
+                                Component.translatable("qualityofqueso.welcome", fullKumaKeyMappingAsString(ModKeyMappings.OPEN_QUALITY_OF_QUESO_MAIN_MENU)))
+                                .clickEvent(
+                                        new ClickEvent.OpenUrl(URI.create(MOD_INFO.link()))
+                                )
+                                .build(ChatFormatting.GOLD)
+                );
+                updateClient(client -> client.mutable().welcomed = true);
+            }
+
             if (misc().serverWarnings && isOnServer()) {
                 for (String server : mutable().bannedServers) {
                     String serverIp = getCurrentServerIp(false);
@@ -109,17 +128,13 @@ public class ClientMain {
             }
 
             if (CustomItemGroup.ERROR_PARSING_FILE) {
-                localPlayer.sendSystemMessage(Component.translatable("qualityofqueso.custom_item_group_file_parse_failed")
-                        .withStyle(ChatFormatting.RED)
-                        .withStyle(
-                                Style.EMPTY
-                                        .withHoverEvent(
-                                                new HoverEvent.ShowText(Component.literal(CustomItemGroup.PARSING_ERROR))
-                                        )
-                                        .withClickEvent(
-                                                new ClickEvent.OpenFile(CustomItemGroup.filePath())
-                                        )
-                        )
+                localPlayer.sendSystemMessage(
+                        TextBuilder.create(Component.translatable("qualityofqueso.custom_item_group_file_parse_failed"))
+                                .hoverAndClickEvent(
+                                        new HoverEvent.ShowText(Component.literal(CustomItemGroup.PARSING_ERROR)),
+                                        new ClickEvent.OpenFile(CustomItemGroup.filePath())
+                                )
+                                .build(ChatFormatting.RED)
                 );
             }
 

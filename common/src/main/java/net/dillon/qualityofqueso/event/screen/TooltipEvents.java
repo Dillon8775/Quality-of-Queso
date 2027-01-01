@@ -2,6 +2,7 @@ package net.dillon.qualityofqueso.event.screen;
 
 import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import net.dillon.dillonlib.client.component.builder.TextBuilder;
 import net.dillon.qualityofqueso.event.QuesoScreenHolder;
 import net.dillon.qualityofqueso.event.management.ManagementEvents;
 import net.dillon.qualityofqueso.util.data.EnchantingHelper;
@@ -217,8 +218,11 @@ public class TooltipEvents extends ManagementEvents {
 
                 // If no respective item was found in the container for quick dropping, tell the user "none of this item was found", therefor cannot drop.
                 if (containerScreen && quickDropInactive) {
-                    moveAmountTooltip.add(Component.translatable("qualityofqueso.gui.quick_drop_button.no_items_found", underlinedStackName).copy()
-                            .withStyle(ChatFormatting.RED));
+                    moveAmountTooltip.add(
+                            TextBuilder.create(
+                                    Component.translatable("qualityofqueso.gui.quick_drop_button.no_items_found", underlinedStackName)
+                            ).build(ChatFormatting.RED)
+                    );
                     skipInstructions = true;
 
                     // Set the cursor to not allowed, since no items are found

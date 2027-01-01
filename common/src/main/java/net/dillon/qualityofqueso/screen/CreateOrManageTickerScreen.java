@@ -86,9 +86,7 @@ public class CreateOrManageTickerScreen<T extends Timer> extends DillonLibScreen
      * @return the pause label text.
      */
     private Component getPauseLabel() {
-        return Component.translatable(!creating() && ticker.pausedManually
-                ? "dillonlib.unpause"
-                : "dillonlib.pause");
+        return DillonsTexts.createPauseLabel(!creating() && ticker.pausedManually);
     }
 
     /**
@@ -336,10 +334,7 @@ public class CreateOrManageTickerScreen<T extends Timer> extends DillonLibScreen
         GridBuilder builder = GridBuilder.create(this)
                 .setRowSpacing(12);
 
-        builder.fillRow(
-                createMultiLineText(title),
-                builder.alignHorizontallyCenter().paddingBottom(8)
-        );
+        builder.fillBottomRow(createMultiLineText(title));
 
         LinearLayout info = createRow();
         info.addChild(nameBox);
@@ -391,7 +386,7 @@ public class CreateOrManageTickerScreen<T extends Timer> extends DillonLibScreen
         headerAndFooterLayout.addToFooter(footer);
         finalizeHeaderAndFooter(this, headerAndFooterLayout);
 
-        builder.setVerticalAlignment(0.45F).buildAndAlign();
+        builder.buildAndAlignSlight();
     }
 
     /**

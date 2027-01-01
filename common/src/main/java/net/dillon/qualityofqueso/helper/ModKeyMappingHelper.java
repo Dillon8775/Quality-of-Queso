@@ -1,13 +1,11 @@
 package net.dillon.qualityofqueso.helper;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import net.blay09.mods.kuma.api.Kuma;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.input.MouseButtonEvent;
 
+import static net.dillon.dillonlib.client.balm.BalmHelper.*;
 import static net.dillon.dillonlib.task.ClientTasks.*;
-import static net.dillon.qualityofqueso.helper.MethodHelper.kumaAnyModifierDown;
-import static net.dillon.qualityofqueso.helper.MethodHelper.kumaMousePressed;
 import static net.dillon.qualityofqueso.keybind.ModKeyMappings.*;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 
@@ -29,23 +27,7 @@ public class ModKeyMappingHelper {
      * Automatically returns {@code true} if quick drop has no modifiers.
      */
     public static boolean hasAllQuickDropModifiersDown() {
-        // Return false if quick drop is disabled
-        if (!management().quickDrop.enabled()) {
-            return false;
-        }
-
-        // Return false if unbounded
-        if (QUICK_DROP.getBinding().key() == InputConstants.UNKNOWN) {
-            return false;
-        }
-
-        // Return false if modifiers are empty
-        if (QUICK_DROP.getBinding().modifiers().isEmpty()) {
-            return true;
-        }
-
-        // Return if all modifiers are active
-        return Kuma.areModifiersActive(QUICK_DROP.getBinding().modifiers());
+        return kumaAllModifiersDown(QUICK_DROP);
     }
 
     /**

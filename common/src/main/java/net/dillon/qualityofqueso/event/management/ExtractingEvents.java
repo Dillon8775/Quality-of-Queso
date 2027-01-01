@@ -23,6 +23,8 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.Objects;
 
+import static net.dillon.dillonlib.client.balm.BalmHelper.kumaAnyModifierDown;
+import static net.dillon.dillonlib.client.balm.BalmHelper.kumaKeyDown;
 import static net.dillon.dillonlib.task.ClientTasks.*;
 import static net.dillon.qualityofqueso.helper.ManagementHelper.*;
 import static net.dillon.qualityofqueso.helper.MethodHelper.*;
@@ -393,7 +395,7 @@ public class ExtractingEvents extends ManagementEvents {
     private void extractHighlightedSlots(GuiGraphicsExtractor graphics) {
         if (!isValidScreenForRenderingSlotOverlays()
                 || !gui().highlightMatchingItems
-                || !(kumaAnyModifierDown(ModKeyMappings.HIGHLIGHT_MATCHING_ITEMS) && InputConstants.isKeyDown(kumaKey(ModKeyMappings.HIGHLIGHT_MATCHING_ITEMS).getValue()))
+                || !kumaKeyDown(ModKeyMappings.HIGHLIGHT_MATCHING_ITEMS)
         ) {
             return;
         }

@@ -22,10 +22,8 @@ import net.minecraft.world.item.Items;
 
 import java.util.*;
 
-import static net.dillon.dillonlib.task.ClientTasks.getLocalPlayer;
-import static net.dillon.dillonlib.task.ClientTasks.isCurrentLevelNull;
+import static net.dillon.dillonlib.task.ClientTasks.*;
 import static net.dillon.qualityofqueso.helper.ManagementHelper.*;
-import static net.dillon.qualityofqueso.helper.MethodHelper.inputKey;
 import static net.dillon.qualityofqueso.helper.MethodHelper.performClickSlot;
 import static net.dillon.qualityofqueso.helper.ModConstants.MOVE_AMOUNT;
 import static net.dillon.qualityofqueso.helper.ModKeyMappingHelper.*;
@@ -69,7 +67,7 @@ public class TransferEvents extends ManagementEvents {
      */
     public boolean canSingularQuickDrop(KeyEvent event) {
         return management().scrollMoving
-                && event.key() == inputKey(getDropKey()).getValue()
+                && event.key() == boundedKey(getDropKey()).getValue()
                 && hasDropOnlyOneItemModifierDown()
                 && hoveredSlotHasItem(holder().getHoveredSlotWidget());
     }
@@ -686,10 +684,7 @@ public class TransferEvents extends ManagementEvents {
         if (isExcludedSlot(sourceSlot.index)) {
             return false;
         }
-        if (lockedSlots().lockedSlots && lockedSlots().hardLockSlots && lockedSlotEvents().isLockedSlot(sourceSlot.index)) {
-            return false;
-        }
-        return !searchEvents().isFilteredBySearch(sourceSlot, false);
+        return !lockedSlots().lockedSlots || !lockedSlots().hardLockSlots || !lockedSlotEvents().isLockedSlot(sourceSlot.index);
     }
 
     /**

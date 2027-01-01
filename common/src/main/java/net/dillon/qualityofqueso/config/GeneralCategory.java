@@ -6,7 +6,7 @@ import dev.isxander.yacl3.api.OptionDescription;
 import dev.isxander.yacl3.api.OptionGroup;
 import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
-import net.dillon.dillonlib.client.component.builder.EnumDropdownBoxControllerBuilder;
+import net.dillon.dillonlib.client.yacl.builder.EnumDropdownBoxControllerBuilder;
 import net.dillon.qualityofqueso.option.custom.general.Theme;
 import net.dillon.qualityofqueso.option.custom.general.Tooltips;
 import net.minecraft.network.chat.Component;
