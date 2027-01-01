@@ -2,35 +2,28 @@ package net.dillon.qualityofqueso.screen;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.dillon.dillonlib.client.component.builder.DoneButtonBuilder;
-import net.dillon.dillonlib.client.component.builder.GridBuilder;
-import net.dillon.dillonlib.client.component.builder.TextureBuilder;
-import net.dillon.dillonlib.client.screen.DillonLibScreen;
+import net.dillon.dillonlib.client.screen.DillonLibMenuScreen;
 import net.dillon.dillonlib.widespread.DillonsTexts;
 import net.dillon.qualityofqueso.util.ListOptions;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Checkbox;
-import net.minecraft.client.gui.components.MultiLineTextWidget;
-import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
-import static net.dillon.dillonlib.client.component.builder.GridBuilder.createColumn;
-import static net.dillon.dillonlib.client.component.builder.GridBuilder.createRow;
+import java.util.List;
+
 import static net.dillon.dillonlib.task.ClientTasks.isCurrentLevelNull;
-import static net.dillon.dillonlib.widespread.DillonsWidgets.*;
-import static net.dillon.qualityofqueso.helper.GuiHelper.drawVisualTimeClock;
-import static net.dillon.qualityofqueso.helper.GuiHelper.getArmorHotbarTexture;
-import static net.dillon.qualityofqueso.helper.ModHelper.qoqIdentifier;
+import static net.dillon.dillonlib.widespread.DillonsWidgets.createOption;
 import static net.dillon.qualityofqueso.helper.ModHelper.saveAndApplyChanges;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 
 /**
  * A screen used to configure the position of elements.
  */
-public class HudPositionsScreen extends DillonLibScreen {
+public class HudPositionsScreen extends DillonLibMenuScreen {
     private AbstractWidget xPosArmorStatus, yPosArmorStatus, xPosItemCounter, yPosItemCounter, moveItemCounterOver, yPosOther, xPosVisualClock, yPosVisualClock;
 
     public HudPositionsScreen(Screen lastScreen) {
@@ -47,7 +40,8 @@ public class HudPositionsScreen extends DillonLibScreen {
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
         if (event.button() == InputConstants.MOUSE_BUTTON_RIGHT && this.resetSpecifiedValue()) {
             saveAndApplyChanges();
-            this.widgets();
+            refreshList = true;
+            return true;
         }
         return super.mouseClicked(event, doubleClick);
     }
@@ -97,20 +91,13 @@ public class HudPositionsScreen extends DillonLibScreen {
     }
 
     /**
-     * @return if the user is able to change the position of the visual clock.
-     */
-    private boolean isVisualClockEnabled() {
-        return visualTime().overrideClientTime && visualTime().displayVisualClock;
-    }
-
-    /**
      * @return the armor status x-pos config button.
      */
     private AbstractWidget xPosArmorStatusButton() {
         return createWidget(
                 createOption(
                         ListOptions.armorStatusXPosition(),
-                        200
+                        100
                 ),
                 this::isArmorStatusEnabled
         );
@@ -123,7 +110,7 @@ public class HudPositionsScreen extends DillonLibScreen {
         return createWidget(
                 createOption(
                         ListOptions.armorStatusYPosition(),
-                        200
+                        100
                 ),
                 this::isArmorStatusEnabled
         );
@@ -136,7 +123,7 @@ public class HudPositionsScreen extends DillonLibScreen {
         return createWidget(
                 createOption(
                         ListOptions.itemCounterXPosition(),
-                        175
+                        90
                 ),
                 this::isItemCounterEnabled
         );
@@ -149,7 +136,7 @@ public class HudPositionsScreen extends DillonLibScreen {
         return createWidget(
                 createOption(
                         ListOptions.itemCounterYPosition(),
-                        200
+                        90
                 ),
                 this::isItemCounterEnabled
         );
@@ -178,7 +165,7 @@ public class HudPositionsScreen extends DillonLibScreen {
     private AbstractWidget yPosOtherButton() {
         return createOption(
                 ListOptions.otherElementsYPosition(),
-                150
+                100
         );
     }
 
@@ -188,7 +175,7 @@ public class HudPositionsScreen extends DillonLibScreen {
     private AbstractWidget xPosVisualClockButton() {
         return createOption(
                 ListOptions.visualClockXPosition(),
-                200
+                100
         );
     }
 
@@ -198,7 +185,7 @@ public class HudPositionsScreen extends DillonLibScreen {
     private AbstractWidget yPosVisualClockButton() {
         return createOption(
                 ListOptions.visualClockYPosition(),
-                200
+                100
         );
     }
 
@@ -227,106 +214,62 @@ public class HudPositionsScreen extends DillonLibScreen {
                 client.visualTime().visualClockPosition[0] = 0;
                 client.visualTime().visualClockPosition[1] = 0;
             });
-            this.widgets();
+            refreshList = true;
         }).width(100).build();
     }
 
     @Override
-    public void widgets() {
-        this.clearWidgets();
-
-        addTitleToHeader(this);
-
-        GridBuilder builder = GridBuilder.create(this)
-                .setRowSpacing(8)
-                .setColumnSpacing(24);
-
-        xPosArmorStatus = xPosArmorStatusButton();
-        yPosArmorStatus = yPosArmorStatusButton();
-        xPosItemCounter = xPosItemCounterButton();
-        yPosItemCounter = yPosItemCounterButton();
-        moveItemCounterOver = moveItemCounterOverButton();
-        yPosOther = yPosOtherButton();
-        xPosVisualClock = xPosVisualClockButton();
-        yPosVisualClock = yPosVisualClockButton();
-
-        LinearLayout controls = createColumn();
-
-        controls.addChild(xPosArmorStatus);
-        controls.addChild(
-                yPosArmorStatus,
-                builder.getGrid().newCellSettings().paddingBottom(20)
-        );
-
-        LinearLayout itemCounterXControls = createRow();
-        itemCounterXControls.addChild(xPosItemCounter);
-        itemCounterXControls.addChild(moveItemCounterOver);
-        controls.addChild(itemCounterXControls);
-        controls.addChild(
-                yPosItemCounter,
-                builder.getGrid().newCellSettings().paddingBottom(20)
-        );
-
-        controls.addChild(xPosVisualClock);
-        controls.addChild(yPosVisualClock);
-
-        builder.getCurrentRow().addChild(controls);
-
-        GridBuilder offsetBuilder = GridBuilder.create(this);
-
-        LinearLayout additionalControls = createRow();
-        additionalControls.addChild(yPosOther);
-
-        LinearLayout writeControls = createRow();
-        writeControls.addChild(resetButton());
-        writeControls.addChild(saveChangesButton());
-
-        LinearLayout rightColumn = createColumn();
-        rightColumn.defaultCellSetting().alignHorizontallyCenter();
-
-        MultiLineTextWidget warningLabel = createMultiLineText(Component.translatable("qualityofqueso.gui.hud_positions.warning"));
-        rightColumn.addChild(
-                warningLabel,
-                builder.getGrid().newCellSettings().paddingBottom(32)
-        );
-
-        rightColumn.addChild(additionalControls);
-        rightColumn.addChild(writeControls);
-        offsetBuilder.getCurrentRow().addChild(rightColumn);
-
-        builder.setHorizontalAlignment(0.2F).buildAndAlign();
-        offsetBuilder.setHorizontalAlignment(0.8F).buildAndAlign();
+    protected void addFooter() {
     }
 
     @Override
-    protected void drawGraphics(GuiGraphicsExtractor graphics) {
-        int xAlignment = 210;
-        int yAlignment = 12;
+    public void widgets() {
+        addHeader(Component.translatable("qualityofqueso.options.armor_status_position"));
+        xPosArmorStatus = xPosArmorStatusButton();
+        yPosArmorStatus = yPosArmorStatusButton();
+        addButtonRow(
+                List.of(
+                        xPosArmorStatus,
+                        yPosArmorStatus
+                )
+        );
 
-        TextureBuilder.create(
-                graphics,
-                getArmorHotbarTexture(),
-                xPosArmorStatus.getX() + xAlignment,
-                xPosArmorStatus.getY() + yAlignment,
-                82,
-                22
-        ).buildAndBlit(true);
+        addHeader(Component.translatable("qualityofqueso.options.item_counter_position"));
+        xPosItemCounter = xPosItemCounterButton();
+        moveItemCounterOver = moveItemCounterOverButton();
+        yPosItemCounter = yPosItemCounterButton();
+        addButtonRow(
+                List.of(
+                        xPosItemCounter,
+                        yPosItemCounter,
+                        moveItemCounterOver
+                )
+        );
 
-        TextureBuilder.create(
-                graphics,
-                qoqIdentifier("config_images/item_counter"),
-                xPosItemCounter.getX() + xAlignment - 10,
-                xPosItemCounter.getY() + yAlignment,
-                58,
-                30
-        ).buildAndBlit(true);
+        addHeader(Component.translatable("qualityofqueso.options.visual_clock_position"));
+        xPosVisualClock = xPosVisualClockButton();
+        yPosVisualClock = yPosVisualClockButton();
+        addButtonRow(
+                List.of(
+                        xPosVisualClock,
+                        yPosVisualClock
+                )
+        );
 
-        drawVisualTimeClock(
-                graphics,
-                xPosVisualClock.getX() + xAlignment,
-                xPosVisualClock.getY() + yAlignment,
-                24,
-                true
+        addHeader(Component.translatable("qualityofqueso.options.other_elements_position"));
+        yPosOther = yPosOtherButton();
+        addButtonRow(
+                List.of(
+                        yPosOther
+                )
+        );
+
+        addHeader(Component.translatable("qualityofqueso.options.finalize_positions"));
+        addButtonRow(
+                List.of(
+                        resetButton(),
+                        saveChangesButton()
+                )
         );
     }
 

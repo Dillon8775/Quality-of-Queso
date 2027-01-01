@@ -32,7 +32,6 @@ import static net.dillon.qualityofqueso.timer.Timers.isTimer;
  */
 public class ManageTickersScreen extends DillonLibMenuScreen {
     private final List<TimerButton> timerButtons = new ArrayList<>();
-    private boolean refreshList;
     private MultiLineTextWidget noTimersText;
 
     public ManageTickersScreen(Screen lastScreen) {
@@ -114,28 +113,19 @@ public class ManageTickersScreen extends DillonLibMenuScreen {
     @Override
     public void tick() {
         super.tick();
-
-        if (refreshList) {
-            refreshList = false;
-            refreshTickers();
-        }
-
         timerButtons.forEach(TimerButton::tick);
     }
 
     /**
      * Rebuilds the rows in the list, keeping the header, footer and scroll position.
      */
-    protected void refreshTickers() {
+    @Override
+    public void refreshList() {
         if (noTimersText != null) {
             removeWidget(noTimersText);
             noTimersText = null;
         }
-        list.setFocused(null);
-        list.replaceEntries(List.of());
-        widgetData().clear();
-        widgets();
-        list.refreshScrollAmount();
+        super.refreshList();
     }
 
     @Override

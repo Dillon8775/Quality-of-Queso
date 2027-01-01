@@ -11,6 +11,8 @@ import static net.dillon.qualityofqueso.util.ModOptionUtil.*;
  * Options displayed in different Quality of Queso menus.
  */
 public class ListOptions {
+    private static final String POSITION_CONTROLLER_X_TRANSLATION = "qualityofqueso.options.position_controller_x";
+    private static final String POSITION_CONTROLLER_Y_TRANSLATION = "qualityofqueso.options.position_controller_y";
 
     public static OptionInstance<Boolean> overrideClientTime() {
         return createClientBooleanOption("qualityofqueso.options.override_client_time", true, visualTime().overrideClientTime,
@@ -56,7 +58,7 @@ public class ListOptions {
 
     public static OptionInstance<Integer> armorStatusXPosition() {
         return createIntegerOption(
-                "qualityofqueso.options.armor_status_x_position",
+                POSITION_CONTROLLER_X_TRANSLATION,
                 ModOptionUtil::posFormatted,
                 -1200,
                 1200,
@@ -67,7 +69,7 @@ public class ListOptions {
 
     public static OptionInstance<Integer> armorStatusYPosition() {
         return createIntegerOption(
-                "qualityofqueso.options.armor_status_y_position",
+                POSITION_CONTROLLER_Y_TRANSLATION,
                 ModOptionUtil::invertedPosFormat,
                 -1200,
                 25,
@@ -78,7 +80,7 @@ public class ListOptions {
 
     public static OptionInstance<Integer> itemCounterXPosition() {
         return createIntegerOption(
-                "qualityofqueso.options.item_counter_x_position",
+                POSITION_CONTROLLER_X_TRANSLATION,
                 ModOptionUtil::posFormatted,
                 -1200,
                 1200,
@@ -89,7 +91,7 @@ public class ListOptions {
 
     public static OptionInstance<Integer> itemCounterYPosition() {
         return createIntegerOption(
-                "qualityofqueso.options.item_counter_y_position",
+                POSITION_CONTROLLER_Y_TRANSLATION,
                 ModOptionUtil::invertedPosFormat,
                 -1200,
                 25,
@@ -98,20 +100,9 @@ public class ListOptions {
         );
     }
 
-    public static OptionInstance<Integer> otherElementsYPosition() {
-        return createIntegerOption(
-                "qualityofqueso.options.other_elements_y_position",
-                ModOptionUtil::invertedPosFormat,
-                -1200,
-                25,
-                hud().otherElementsY,
-                (options, value) -> options.hud().otherElementsY = value
-        );
-    }
-
     public static OptionInstance<Integer> visualClockXPosition() {
         return createIntegerOption(
-                "qualityofqueso.options.visual_clock_x_position",
+                POSITION_CONTROLLER_X_TRANSLATION,
                 ModOptionUtil::posFormatted,
                 -1200,
                 25,
@@ -122,12 +113,23 @@ public class ListOptions {
 
     public static OptionInstance<Integer> visualClockYPosition() {
         return createIntegerOption(
-                "qualityofqueso.options.visual_clock_y_position",
+                POSITION_CONTROLLER_Y_TRANSLATION,
                 ModOptionUtil::invertedPosFormat,
                 -1200,
                 25,
                 visualTime().visualClockPosition[1],
                 (options, value) -> options.visualTime().visualClockPosition[1] = value
+        );
+    }
+
+    public static OptionInstance<Integer> otherElementsYPosition() {
+        return createIntegerOption(
+                POSITION_CONTROLLER_Y_TRANSLATION,
+                ModOptionUtil::invertedPosFormat,
+                -1200,
+                25,
+                hud().otherElementsY,
+                (options, value) -> options.hud().otherElementsY = value
         );
     }
 

@@ -58,7 +58,7 @@
 
 <hr>
 
-<h2>Scroll Move Villager Trades</h2>
+<h1>Scroll Move Villager Trades</h1>
 
 - You can now use the scroll moving feature to single move a villager trade into your inventory.
 
@@ -71,15 +71,16 @@
 
 <hr>
 
-<h3>Sounds Simplified</h3>
+<h2>Sounds Simplified</h2>
 
 - All Quality of Queso sounds have been simplified to not use subtitles and only play their respective sounds. Players who do not have the mod installed on their end will simply not hear the sounds.
 
 <hr>
 
-<h3>Configuration</h3>
+<h2>Configuration</h2>
 - Added a Backup Data button to the Manage Container Data screen.
 - Overhauled the configuration screen with better descriptions, toggles and more descriptive images.
+- Overhauled the Hud Positions screen once more to fit any screen size and be more versatile.
 - Moved the Quick Search option to the top of the Searching category, due to the removal of Save Search Text being replaced with pinning.
 - Renamed Search Bar Color to Search Bar Appearance.
 - Moved the Indicators option to the top of the Item Counter category.
@@ -88,9 +89,15 @@
 
 <hr>
 
-<h3>Other Changes</h3>
+<h2>Other Changes</h2>
 
 - Using the /queso_item_frame_searcher_command now uses the user's Glow Duration and Radius config option when leaving these parameters blank.
+
+<hr>
+
+<h2>Bugs Fixed</h2>
+
+- [Bug #56](https://github.com/Dillon8775/Quality-of-Queso/issues/56): Enhanced Durablity Tooltips don't disable when Enable Mod is toggled off.
 
 <hr>
 Created by Dillon8775. All rights reserved unless explicitly stated.

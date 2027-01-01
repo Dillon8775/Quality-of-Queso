@@ -312,7 +312,7 @@ public class CreateOrManageTickerScreen<T extends Timer> extends DillonLibScreen
         }
 
         if (getLastScreen() instanceof ManageTickersScreen manageTickersScreen) {
-            manageTickersScreen.refreshTickers();
+            manageTickersScreen.refreshList();
         }
 
         super.onClose();

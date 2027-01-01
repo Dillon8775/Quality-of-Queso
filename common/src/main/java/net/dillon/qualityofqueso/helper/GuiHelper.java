@@ -32,6 +32,7 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.Level;
+import org.jspecify.annotations.Nullable;
 import org.lwjgl.sdl.SDLKeyboard;
 
 import java.util.List;
@@ -43,6 +44,7 @@ import static net.dillon.dillonlib.util.Arithmetics.roundToHundredths;
 import static net.dillon.qualityofqueso.helper.ManagementHelper.*;
 import static net.dillon.qualityofqueso.helper.MethodHelper.*;
 import static net.dillon.qualityofqueso.helper.ModConstants.*;
+import static net.dillon.qualityofqueso.helper.ModHelper.modEnabled;
 import static net.dillon.qualityofqueso.helper.ModHelper.qoqIdentifier;
 import static net.dillon.qualityofqueso.option.ClientOptionInstances.*;
 
@@ -193,7 +195,7 @@ public class GuiHelper {
      */
     public static void acceptDotTooltip(List<Component> lines, ItemStack stack) {
         Component styledHoverName = stack.getStyledHoverName();
-        if (!enhancedDurabilityTooltips().enableEnhancedDurabilityTooltips || !enhancedDurabilityTooltips().showDot) {
+        if (!modEnabled() || !enhancedDurabilityTooltips().enableEnhancedDurabilityTooltips || !enhancedDurabilityTooltips().showDot) {
             lines.add(styledHoverName);
             return;
         }
@@ -348,13 +350,13 @@ public class GuiHelper {
     }
 
     /**
-     * Draws the visual time clock on the screen.
+     * @return the visual time clock sprite.
      */
-    public static void drawVisualTimeClock(GuiGraphicsExtractor graphics, int x, int y, int size, boolean screen) {
+    public static @Nullable Identifier getVisualTimeClock(boolean screen) {
         Minecraft minecraft = getMinecraft();
         boolean notOverworld = !isCurrentLevelNull() && minecraft.level.dimension() != Level.OVERWORLD;
         if (!isPositioningElements() && !screen && notOverworld) {
-            return;
+            return null;
         }
 
         long visualTime = VisualTimeTracker.getVisualTime(minecraft);
@@ -362,7 +364,19 @@ public class GuiHelper {
         if (notOverworld) {
             clockFrame = Math.floorMod((int) ((minecraft.level.getGameTime() * 64L) / 20L), 64);
         }
-        Identifier clockTexture = Identifier.withDefaultNamespace("textures/item/clock_" + String.format(Locale.ROOT, "%02d", clockFrame) + ".png");
+
+        return Identifier.withDefaultNamespace("textures/item/clock_" + String.format(Locale.ROOT, "%02d", clockFrame) + ".png");
+    }
+
+    /**
+     * Draws the visual time clock on the screen.
+     */
+    public static void drawVisualTimeClock(GuiGraphicsExtractor graphics, int x, int y, int size, boolean screen) {
+        Identifier clockTexture = getVisualTimeClock(screen);
+        if (clockTexture == null) {
+            return;
+        }
+
         TextureBuilder.create(
                 graphics,
                 clockTexture,

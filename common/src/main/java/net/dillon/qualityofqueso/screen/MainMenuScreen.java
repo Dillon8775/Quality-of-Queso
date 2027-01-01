@@ -171,10 +171,15 @@ public class MainMenuScreen extends DillonLibScreen {
         AbstractWidget hudPositions = createWidget(
                 Button.builder(Component.translatable("qualityofqueso.menu.hud_positions"), button -> {
                     openScreen(new HudPositionsScreen(this));
-                }).tooltip(
-                        Tooltip.create(Component.translatable("qualityofqueso.menu.hud_positions.tooltip"))
-                ).width(defaultButtonWidth()).build(),
-                () -> modEnabled() && !isCurrentLevelNull() && (!hud().armorStatus.off() || itemCounter().itemCounter.enabled())
+                }).width(defaultButtonWidth()).build(),
+                () -> modEnabled() && !isCurrentLevelNull() && (!hud().armorStatus.off() || itemCounter().itemCounter.enabled()),
+                isActive -> {
+                    if (!isActive) {
+                        return Component.translatable("qualityofqueso.world_required");
+                    }
+
+                    return Component.translatable("qualityofqueso.menu.hud_positions.tooltip");
+                }
         );
 
         AbstractWidget debugHuds = createWidget(
