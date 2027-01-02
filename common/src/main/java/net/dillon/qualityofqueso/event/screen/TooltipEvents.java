@@ -79,7 +79,6 @@ public class TooltipEvents extends ManagementEvents {
         }
 
         ItemStack stack = hoveredSlotWidget.slot().getItem();
-        List<Component> originalTooltip = getOriginalTooltip();
 
         // Render tags for tag search queries
         String searchQuery = holder().searchFields().searchText();
@@ -88,6 +87,8 @@ public class TooltipEvents extends ManagementEvents {
             if (!searchQuery.startsWith("#")) {
                 return;
             }
+
+            List<Component> originalTooltip = getOriginalTooltip();
 
             // Loop through item's tags
             for (TagKey<Item> tag : stack.tags().toList()) {
@@ -314,8 +315,7 @@ public class TooltipEvents extends ManagementEvents {
             return;
         }
 
-        // Get original tooltip and slots
-        List<Component> originalTooltip = getOriginalTooltip();
+        // Get hovered slot
         SlotWidget hoveredSlotWidget = holder().getHoveredSlotWidget();
         if (hoveredSlotWidget == null) {
             return;
@@ -325,6 +325,7 @@ public class TooltipEvents extends ManagementEvents {
         // Enchantment helper functionality
         // Goes through all enchantments on an enchanted book and determines what items the enchanted book itself can be applied to
         if (gui().enchantmentHelper && hoveredSlot.getItem().is(Items.ENCHANTED_BOOK)) {
+            List<Component> originalTooltip = getOriginalTooltip();
             ItemEnchantments enchantments = hoveredSlot.getItem().getOrDefault(DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY);
             Set<Component> enchantmentApplicables = new HashSet<>();
 

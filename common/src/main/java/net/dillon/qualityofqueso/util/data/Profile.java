@@ -172,6 +172,7 @@ public enum Profile {
             client.setMutable(mutable);
             client.mutable().lastSelectedProfile = this;
         });
+        ModCommonOptions.INSTANCE.update(common -> common.inventoryLocking = true);
 
         setDebugEntryStatus(ModDebugScreenEntries.LOCAL_TIME, DebugScreenEntryStatus.ALWAYS_ON);
         resetDebugScreenEntry(ModDebugScreenEntries.IN_GAME_TIME);

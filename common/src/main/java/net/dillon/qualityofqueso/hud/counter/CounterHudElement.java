@@ -820,6 +820,9 @@ public class CounterHudElement extends ModHudElement implements CounterHelper {
         // Current render stack must be empty in order to render bow projectile
         return itemCounter().indicators
                 && heldStack.getItem() instanceof BowItem
+                // Use ticks can belong to a different item, so make sure the item being used is actually a bow
+                && minecraft.player.isUsingItem()
+                && minecraft.player.getUseItem().getItem() instanceof BowItem
                 && BowItem.getPowerForTime(minecraft.player.getTicksUsingItem()) > 0.1F
                 && !counter().getNextProjectile().isEmpty();
     }

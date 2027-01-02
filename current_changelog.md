@@ -45,6 +45,8 @@
 
 <h1>Locked Armor and Offhand Slots</h1>
 
+<img src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/images/locked_armor_and_offhand_slots.png?raw=true" width="500" alt="Locked Armor and Offhand Slots">
+
 - Lock your armor and offhand slots like any other slot, to prevent accidental swapping or equipping of unwanted armor.
 - If the user attempts to Quick Equip a piece of armor, it will not equip if the armor slot is locked.
 - If the user attempts to swap out something while their offhand slot is locked.
@@ -72,6 +74,15 @@
 
 <hr>
 
+<h1>Profiles</h1>
+
+- Quality of Queso now comes with pre-configured profile presets!
+- Each profile is set up for different playstyles, including PVP, heavy container user, or exploration.
+
+<img src="https://github.com/Dillon8775/ImageGIFs/blob/qoq/images/profiles.png?raw=true" width="450" alt="Profiles">
+
+<hr>
+
 <h2>Sounds Simplified</h2>
 
 - All Quality of Queso sounds have been simplified to not use subtitles and only play their respective sounds. Players who do not have the mod installed on their end will simply not hear the sounds.
@@ -93,6 +104,7 @@
 <h2>Other Changes and Improvements</h2>
 
 - All Quality of Queso widgets and buttons are now focusable via keys, and navigation works properly with Minecraft's new system.
+- Fixed a massive performance drop inside containers when drawing 
 - Using the Item Frame Searcher command now uses the user's Glow Duration and Radius config option when leaving these parameters blank.
 - Players can now use scroll moving regardless of what is in the search query.
 - Added a nice, small welcome message for new users.
@@ -102,6 +114,7 @@
 <h2>Bugs Fixed</h2>
 
 - [Bug #56](https://github.com/Dillon8775/Quality-of-Queso/issues/56): Enhanced Durablity Tooltips don't disable when Enable Mod is toggled off.
+- [Bug #57](https://github.com/Dillon8775/Quality-of-Queso/issues/57): Massive performance drop when drawing tooltips in containers.
 
 <hr>
 Created by Dillon8775. All rights reserved unless explicitly stated.
