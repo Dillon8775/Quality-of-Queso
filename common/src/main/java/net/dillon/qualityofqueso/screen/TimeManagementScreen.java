@@ -22,7 +22,7 @@ import static net.dillon.qualityofqueso.option.ClientOptionInstances.mixins;
 public class TimeManagementScreen extends DillonLibScreen {
 
     public TimeManagementScreen(Screen lastScreen) {
-        super(lastScreen, Component.translatable("qualityofqueso.title.time_management"));
+        super(lastScreen, Component.translatable("qualityofqueso.time_management"));
     }
 
     @Override
@@ -48,7 +48,7 @@ public class TimeManagementScreen extends DillonLibScreen {
         GridBuilder builder = GridBuilder.create(this)
                 .setRowSpacing(16);
 
-        builder.fillBottomRow(createMultiLineText(Component.translatable("qualityofqueso.title.time_management")));
+        builder.fillBottomRow(createMultiLineText(getTitle()));
         builder.fillRowAndCenter(visualTime);
         builder.fillRowAndCenter(manageCountdowns);
 

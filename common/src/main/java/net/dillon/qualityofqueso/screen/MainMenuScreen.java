@@ -208,12 +208,6 @@ public class MainMenuScreen extends DillonLibScreen {
                         .build()
         );
 
-        SpriteIconButton movementAndInteractionsButton = createWidget(
-                BasicSpriteIconButtonBuilder.builder(MOVEMENT_AND_INTERACTIONS, b -> openScreen(new MovementAndInteractionsScreen(this)))
-                        .tooltip(Component.translatable("qualityofqueso.movement_and_interactions"))
-                        .build()
-        );
-
         TexturedIconButton profilesButton = createWidget(
                 CustomImageButton.builder((graphicsExtractor, texturedIconButton) -> {
                             texturedIconButton.drawSpriteOnButton(graphicsExtractor, PROFILE_BASE);
@@ -267,7 +261,6 @@ public class MainMenuScreen extends DillonLibScreen {
         utilities.addChild(ButtonHelper.createManageLevelButton());
         utilities.addChild(ButtonHelper.createScreenshotsButton());
         utilities.addChild(timeManagement);
-        utilities.addChild(movementAndInteractionsButton);
         utilities.addChild(openItemFrameSearchGUI);
         utilities.addChild(viewLastKnownEnderChestButton);
         utilities.addChild(profilesButton);
