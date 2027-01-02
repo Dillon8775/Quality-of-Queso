@@ -99,7 +99,8 @@ public class HudPositionsScreen extends DillonLibMenuScreen {
                         ListOptions.armorStatusXPosition(),
                         100
                 ),
-                this::isArmorStatusEnabled
+                this::isArmorStatusEnabled,
+                isActive -> Component.translatable("qualityofqueso.options.armor_status_x_position.tooltip")
         );
     }
 
@@ -112,7 +113,8 @@ public class HudPositionsScreen extends DillonLibMenuScreen {
                         ListOptions.armorStatusYPosition(),
                         100
                 ),
-                this::isArmorStatusEnabled
+                this::isArmorStatusEnabled,
+                isActive -> Component.translatable("qualityofqueso.options.armor_status_y_position.tooltip")
         );
     }
 
@@ -125,7 +127,8 @@ public class HudPositionsScreen extends DillonLibMenuScreen {
                         ListOptions.itemCounterXPosition(),
                         90
                 ),
-                this::isItemCounterEnabled
+                this::isItemCounterEnabled,
+                isActive -> Component.translatable("qualityofqueso.options.item_counter_x_position.tooltip")
         );
     }
 
@@ -138,7 +141,8 @@ public class HudPositionsScreen extends DillonLibMenuScreen {
                         ListOptions.itemCounterYPosition(),
                         90
                 ),
-                this::isItemCounterEnabled
+                this::isItemCounterEnabled,
+                isActive -> Component.translatable("qualityofqueso.options.item_counter_y_position.tooltip")
         );
     }
 
@@ -163,9 +167,12 @@ public class HudPositionsScreen extends DillonLibMenuScreen {
      * @return the y-pos for other elements config button.
      */
     private AbstractWidget yPosOtherButton() {
-        return createOption(
-                ListOptions.otherElementsYPosition(),
-                100
+        return createWidget(
+                createOption(
+                        ListOptions.otherElementsYPosition(),
+                        100
+                ),
+                isActive -> Component.translatable("qualityofqueso.options.other_elements_y_position.tooltip")
         );
     }
 
@@ -173,9 +180,12 @@ public class HudPositionsScreen extends DillonLibMenuScreen {
      * @return the x-pos visual clock config button.
      */
     private AbstractWidget xPosVisualClockButton() {
-        return createOption(
-                ListOptions.visualClockXPosition(),
-                100
+        return createWidget(
+                createOption(
+                        ListOptions.visualClockXPosition(),
+                        100
+                ),
+                isActive -> Component.translatable("qualityofqueso.options.visual_clock_x_position.tooltip")
         );
     }
 
@@ -183,9 +193,12 @@ public class HudPositionsScreen extends DillonLibMenuScreen {
      * @return the y-pos visual clock config button.
      */
     private AbstractWidget yPosVisualClockButton() {
-        return createOption(
-                ListOptions.visualClockYPosition(),
-                100
+        return createWidget(
+                createOption(
+                        ListOptions.visualClockYPosition(),
+                        100
+                ),
+                isActive -> Component.translatable("qualityofqueso.options.visual_clock_y_position.tooltip")
         );
     }
 
