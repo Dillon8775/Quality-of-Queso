@@ -2,8 +2,10 @@ package net.dillon.qualityofqueso.option.custom.management.display;
 
 import com.mojang.serialization.Codec;
 import net.dillon.qualityofqueso.helper.ModConstants;
-import net.dillon.qualityofqueso.util.data.CachedInventorySlot;
+import net.dillon.qualityofqueso.util.data.DeathLayoutHistory;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.StringRepresentable;
+import org.jetbrains.annotations.Nullable;
 
 import static net.dillon.dillonlib.task.ClientTasks.getLocalPlayer;
 import static net.dillon.qualityofqueso.helper.ManagementHelper.isInventoryScreen;
@@ -21,11 +23,15 @@ public enum RestoreInventoryArrangementButton implements StringRepresentable {
     }
 
     public boolean allowed() {
-        if (this == OFF || !isInventoryScreen() || !CachedInventorySlot.cachedListMatchesInventory(getLocalPlayer())) {
-            return false;
-        }
+        LocalPlayer player = getLocalPlayer();
+        return player != null && isInventoryScreen() && findLayout(player) != null;
+    }
 
-        return this != ONE_TIME_USE || ModConstants.DIED;
+    /**
+     * @return the layout that the button would restore, or {@code null} if there is none.
+     */
+    public @Nullable DeathLayoutHistory.Match findLayout(LocalPlayer player) {
+        return this == OFF ? null : DeathLayoutHistory.findBest(player, this == ALWAYS);
     }
 
     @Override

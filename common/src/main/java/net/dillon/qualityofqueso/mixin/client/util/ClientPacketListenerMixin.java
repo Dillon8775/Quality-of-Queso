@@ -1,7 +1,7 @@
 package net.dillon.qualityofqueso.mixin.client.util;
 
 import net.dillon.qualityofqueso.hud.counter.ItemTracker;
-import net.dillon.qualityofqueso.util.data.CachedInventorySlot;
+import net.dillon.qualityofqueso.util.data.DeathLayoutHistory;
 import net.dillon.qualityofqueso.util.tracker.MobHitDingTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -38,11 +38,16 @@ public class ClientPacketListenerMixin {
      */
     @Inject(method = "handlePlayerCombatKill", at = @At("HEAD"))
     private void cacheInventorySlots(ClientboundPlayerCombatKillPacket packet, CallbackInfo ci) {
+        // This method is first called on the network thread, and then again on the main thread
+        if (!Minecraft.getInstance().isSameThread()) {
+            return;
+        }
+
         LocalPlayer player = getLocalPlayer();
         if (player == null || packet.playerId() != player.getId()) {
             return;
         }
-        CachedInventorySlot.captureSnapshot(player);
+        DeathLayoutHistory.capture(player);
     }
 
     /**

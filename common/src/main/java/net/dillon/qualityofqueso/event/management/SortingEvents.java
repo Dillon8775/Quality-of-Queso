@@ -2,9 +2,8 @@ package net.dillon.qualityofqueso.event.management;
 
 import net.dillon.qualityofqueso.container.ContainerSyncer;
 import net.dillon.qualityofqueso.event.QuesoScreenHolder;
-import net.dillon.qualityofqueso.helper.ModConstants;
 import net.dillon.qualityofqueso.option.custom.management.core.sorting.CurrentSortingMode;
-import net.dillon.qualityofqueso.util.data.CachedInventorySlot;
+import net.dillon.qualityofqueso.util.data.DeathLayoutHistory;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
@@ -12,6 +11,7 @@ import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
@@ -430,78 +430,139 @@ public class SortingEvents extends ManagementEvents {
     }
 
     /**
-     * Restores the inventory to its previously cached layout.
+     * Restores the inventory to the layout of the death that best fits the player's current items.
      */
     public void restoreLastKnownInventoryArrangement() {
         LocalPlayer player = getLocalPlayer();
 
-        if (player == null || !isInventoryScreen() || containerData().cachedInventoryBeforeLastDeath.isEmpty()) {
+        if (player == null || !isInventoryScreen()) {
             return;
         }
 
-        AbstractContainerMenu menu = holder().menu();
-        Inventory inventory = player.getInventory();
-
-        // Maps actual player inventory indices to current menu slot indices
-        Map<Integer, Integer> inventoryToMenu = new HashMap<>();
-        List<Integer> availableSlots = new ArrayList<>();
-
-        for (Slot slot : menu.slots) {
-            if (slot.container != inventory) {
-                continue;
+        // Maps actual player inventory indices to current menu slots
+        Map<Integer, Slot> inventorySlots = new HashMap<>();
+        for (Slot slot : holder().menu().slots) {
+            if (slot.container == player.getInventory()) {
+                inventorySlots.put(slot.getContainerSlot(), slot);
             }
-
-            inventoryToMenu.put(slot.getContainerSlot(), slot.index);
-            availableSlots.add(slot.index);
         }
 
-        for (CachedInventorySlot cached : containerData().cachedInventoryBeforeLastDeath) {
-            // Cached slot is an inventory index, not a menu index
-            Integer target = inventoryToMenu.get(cached.slot());
+        clearCarriedStack(
+                inventorySlots.values().stream()
+                        .filter(slot -> slot.getContainerSlot() < Inventory.INVENTORY_SIZE)
+                        .map(slot -> slot.index)
+                        .sorted()
+                        .toList()
+        );
 
-            if (target == null || !availableSlots.contains(target)) {
-                continue;
-            }
-
-            // Check whether the desired stack is already in the correct slot
-            if (cached.matches(player, menu.getSlot(target).getItem())) {
-                availableSlots.remove(target);
-                continue;
-            }
-
-            int source = -1;
-
-            // Find the exact serialized stack elsewhere in the inventory
-            for (int slotIndex : availableSlots) {
-                if (slotIndex == target) {
-                    continue;
-                }
-
-                if (cached.matches(player, menu.getSlot(slotIndex).getItem())) {
-                    source = slotIndex;
-                    break;
-                }
-            }
-
-            if (source == -1) {
-                continue;
-            }
-
-            // Swap the stack into its original position
-            transferEvents().swapSlots(source, target, availableSlots);
-
-            // Only mark the destination as restored if the swap actually worked
-            if (cached.matches(player, menu.getSlot(target).getItem())) {
-                availableSlots.remove(target);
-            }
-
-            clearCarriedStack(availableSlots);
+        DeathLayoutHistory.Match match = display().restoreInventoryArrangement.findLayout(player);
+        if (match == null) {
+            return;
         }
 
-        clearCarriedStack(availableSlots);
+        int[] sources = match.result().sources().clone();
+        for (int i = 0; i < sources.length; i++) {
+            int source = sources[i];
+            int target = match.targets().get(i);
 
-        ModConstants.DIED = false;
+            if (source == -1 || source == target) {
+                continue;
+            }
+
+            ItemStack expected = inventorySlots.get(source).getItem().copy();
+            int displacedTo = moveToInventorySlot(player, inventorySlots, source, target);
+            if (displacedTo == -1) {
+                continue;
+            }
+
+            // The click was rejected, so the remaining sources can't be trusted anymore
+            if (!ItemStack.matches(expected, inventorySlots.get(target).getItem())) {
+                return;
+            }
+
+            // The stack that was in the way may still be needed for another slot
+            for (int j = i + 1; j < sources.length; j++) {
+                if (sources[j] == target) {
+                    sources[j] = displacedTo;
+                }
+            }
+        }
+
+        DeathLayoutHistory.markRecoveredAsRestored(player);
         playBundleInsertSound();
+    }
+
+    /**
+     * Moves a stack to another player inventory slot, and moves the stack that was there out of the way.
+     *
+     * @return the slot that the stack in the way was moved to, or {@code -1} if nothing could be moved.
+     */
+    private int moveToInventorySlot(LocalPlayer player, Map<Integer, Slot> inventorySlots, int source, int target) {
+        Slot sourceSlot = inventorySlots.get(source);
+        Slot targetSlot = inventorySlots.get(target);
+        ItemStack displaced = targetSlot.getItem();
+
+        // For example, armor with curse of binding can't be taken off
+        if (!sourceSlot.mayPickup(player)
+                || !fits(targetSlot, sourceSlot.getItem())
+                || !displaced.isEmpty() && !targetSlot.mayPickup(player)) {
+            return -1;
+        }
+
+        if (displaced.isEmpty() || fits(sourceSlot, displaced)) {
+            swapInventorySlots(player, inventorySlots, source, target);
+            return source;
+        }
+
+        // The source is an armor slot which can't hold the stack in the way, so move that to an empty slot instead
+        for (int empty = 0; empty < Inventory.INVENTORY_SIZE; empty++) {
+            if (!inventorySlots.get(empty).hasItem()) {
+                swapInventorySlots(player, inventorySlots, target, empty);
+                swapInventorySlots(player, inventorySlots, source, target);
+                return empty;
+            }
+        }
+
+        return -1;
+    }
+
+    /**
+     * @return if the whole stack can be placed in the slot.
+     */
+    private boolean fits(Slot slot, ItemStack stack) {
+        return slot.mayPlace(stack) && stack.getCount() <= slot.getMaxStackSize(stack);
+    }
+
+    /**
+     * Swaps two player inventory slots using hotbar swaps. Unlike picking up stacks, this never merges stacks or puts items into bundles.
+     */
+    private void swapInventorySlots(LocalPlayer player, Map<Integer, Slot> inventorySlots, int a, int b) {
+        if (Inventory.isHotbarSlot(a)) {
+            clickHotbarSwap(player, inventorySlots.get(b), a);
+            return;
+        }
+
+        if (Inventory.isHotbarSlot(b)) {
+            clickHotbarSwap(player, inventorySlots.get(a), b);
+            return;
+        }
+
+        // Neither is in the hotbar, so go through a hotbar slot, which ends up with its own stack again.
+        // That stack is temporarily placed in the first slot, so the first slot can't be an armor slot.
+        boolean isArmorSlot = a >= Inventory.INVENTORY_SIZE && a != Inventory.SLOT_OFFHAND;
+        Slot first = inventorySlots.get(isArmorSlot ? b : a);
+        Slot second = inventorySlots.get(isArmorSlot ? a : b);
+
+        clickHotbarSwap(player, first, 0);
+        clickHotbarSwap(player, second, 0);
+        clickHotbarSwap(player, first, 0);
+    }
+
+    /**
+     * Swaps a slot with a hotbar slot, like pressing a number key.
+     */
+    private void clickHotbarSwap(LocalPlayer player, Slot slot, int hotbarSlot) {
+        getMinecraft().gameMode.handleContainerInput(holder().menu().containerId, slot.index, hotbarSlot, ContainerInput.SWAP, player);
     }
 
     /**

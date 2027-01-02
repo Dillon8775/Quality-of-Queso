@@ -37,6 +37,7 @@ public class ConfirmClearContainerDataScreen extends ManageContainerDataScreen {
             containerData().filteredContainers,
             containerData().sortingModes,
             containerData().enderChestItems,
+            containerData().deathInventoryLayouts,
             lockedContainerSlots().lockedContainerSlots,
             lockedPlayerSlots().lockedPlayerSlots
     );
@@ -124,7 +125,7 @@ public class ConfirmClearContainerDataScreen extends ManageContainerDataScreen {
         if (!selectedLevel.isEmpty()) {
             if (clearMarkedContainerData) {
 
-                if (dataContainsSelectedLevel(containerData().filteredContainers) || dataContainsSelectedLevel(containerData().sortingModes) || dataContainsSelectedLevel(containerData().enderChestItems)) {
+                if (dataContainsSelectedLevel(containerData().filteredContainers) || dataContainsSelectedLevel(containerData().sortingModes) || dataContainsSelectedLevel(containerData().enderChestItems) || dataContainsSelectedLevel(containerData().deathInventoryLayouts)) {
                     dataSize++;
                 }
             }
@@ -139,7 +140,7 @@ public class ConfirmClearContainerDataScreen extends ManageContainerDataScreen {
         } else {
             if (clearMarkedContainerData) {
 
-                if (!containerData().filteredContainers.isEmpty() || !containerData().sortingModes.isEmpty() || !containerData().enderChestItems.isEmpty()) {
+                if (!containerData().filteredContainers.isEmpty() || !containerData().sortingModes.isEmpty() || !containerData().enderChestItems.isEmpty() || !containerData().deathInventoryLayouts.isEmpty()) {
                     dataSize++;
                 }
             }
@@ -179,6 +180,7 @@ public class ConfirmClearContainerDataScreen extends ManageContainerDataScreen {
                 containerData().filteredContainers.entrySet().removeIf(this::removeData);
                 containerData().sortingModes.entrySet().removeIf(this::removeData);
                 containerData().enderChestItems.entrySet().removeIf(this::removeData);
+                containerData().deathInventoryLayouts.entrySet().removeIf(this::removeData);
             }
 
             if (clearLockedContainerSlots) {

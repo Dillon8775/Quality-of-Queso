@@ -592,7 +592,7 @@ public class ManagementCategory {
                                 )
                                 .option(
                                         Option.<RestoreInventoryArrangementButton>createBuilder()
-                                                .name(Component.translatable("qualityofqueso.options.restore_arrangement_arrangement_button"))
+                                                .name(Component.translatable("qualityofqueso.options.restore_inventory_arrangement_button"))
                                                 .description(
                                                         OptionDescription.createBuilder()
                                                                 .text(Component.translatable("qualityofqueso.options.restore_inventory_arrangement_button.description"))

@@ -109,7 +109,6 @@ public class ModConstants {
     // Other global variables
     public static Map<Integer, Set<Integer>> SAVED_EXCLUDED_SLOTS = new HashMap<>();
     public static CurrentSortingMode GLOBAL_SORTING_MODE;
-    public static boolean DIED;
 
     // Default Minecraft sprites
     public static final Identifier SEARCH_TEXTURE = Identifier.withDefaultNamespace("icon/search");

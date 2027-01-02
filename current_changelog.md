@@ -28,7 +28,8 @@
 
 - A new management feature that captures the player's inventory layout right before they die so that when they rescue their items, they can easily press a button to re-arrange their inventory!
 - You can configure this feature under the Management tab → Display.
-- You must restore all lost items in order to use this feature!
+- Up to 5 deaths are remembered in each world, so dying again with a piece of dirt won't lose your real inventory layout!
+- You must pick up at least half of your lost items in order to use this feature.
 
 <hr>
 
