@@ -14,7 +14,7 @@
 - Once selected, press Enter to craft it! (if you have the ingredients).
 - You can also press Shift + Enter to craft up to a stack of the selected recipe, or press Ctrl + Enter to bulk craft the selected recipe.
 - Press Tab to input the ingredients for the selected recipe into the grid, without actually crafting the item.
-- While idling, the navigator will cycle through all listed recipes in the book.
+- While idling, the navigator will cycle through the recipes on the current page.
 - You can also right-click a recipe to preview it in the grid.
 - For recipes that have variants (ex. oak planks can be crafted multiple ways), you can scroll over the recipe to navigate through it's crafting variants.
 - Once you select your variant recipe, you can right-click it to preview in the grid, or use the other keys to decide what to do next. (Enter / left-click to craft, or tab to input ingredients)

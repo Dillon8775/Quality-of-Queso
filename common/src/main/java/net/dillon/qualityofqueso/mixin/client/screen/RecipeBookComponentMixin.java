@@ -433,7 +433,7 @@ public abstract class RecipeBookComponentMixin implements RecipeNavigator {
     }
 
     /**
-     * Cycles through all Recipe Navigator ghost recipes.
+     * Cycles through the Recipe Navigator ghost recipes on the current page.
      */
     @Inject(method = "update", at = @At("TAIL"))
     private void cycleNavigatorRecipes(DeltaTracker deltaTracker, CallbackInfo ci) {
@@ -498,7 +498,7 @@ public abstract class RecipeBookComponentMixin implements RecipeNavigator {
                 this.navigatorCycleStart = turnedPageIndex;
                 this.time = 0.0F;
             }
-            this.navigatorIndex = (this.navigatorCycleStart + (int) (this.time / NAVIGATOR_CYCLE_TICKS)) % this.navigatorRecipes.size();
+            this.navigatorIndex = this.getCycledNavigatorIndex();
             this.selectNavigatorRecipe(this.navigatorRecipes.get(this.navigatorIndex));
         }
 
@@ -976,6 +976,48 @@ public abstract class RecipeBookComponentMixin implements RecipeNavigator {
 
         List<Integer> indexes = this.getNavigatorIndexes(collections.get(start));
         return indexes.isEmpty() ? -1 : indexes.getFirst();
+    }
+
+    /**
+     * @return the index of the recipe that automatic cycling is currently on, which loops around the current page instead of turning to the next one.
+     */
+    @Unique
+    private int getCycledNavigatorIndex() {
+        int cycleStart = Math.min(this.navigatorCycleStart, this.navigatorRecipes.size() - 1);
+        RecipeBookPageAccessor page = (RecipeBookPageAccessor) this.recipeBookPage;
+        List<RecipeCollection> collections = page.getRecipeCollections();
+
+        // Nothing is selected yet after searching or opening the recipe book, so use the page of the starting recipe
+        int pageIndex = this.navigatorSelected == null
+                ? Math.max(collections.indexOf(this.navigatorRecipes.get(cycleStart).collection()), 0) / RecipeBookPage.ITEMS_PER_PAGE
+                : page.getCurrentPageIndex();
+        int pageStart = pageIndex * RecipeBookPage.ITEMS_PER_PAGE;
+        if (pageStart >= collections.size()) {
+            return cycleStart;
+        }
+
+        // Recipes are in the same order as their buttons, so a page is always a single range of recipes
+        int pageEnd = pageStart + RecipeBookPage.ITEMS_PER_PAGE;
+        RecipeCollection firstButton = collections.get(pageStart);
+        RecipeCollection nextPageButton = pageEnd < collections.size() ? collections.get(pageEnd) : null;
+        int first = -1;
+        int end = this.navigatorRecipes.size();
+        for (int i = 0; i < this.navigatorRecipes.size(); i++) {
+            RecipeCollection collection = this.navigatorRecipes.get(i).collection();
+            if (first < 0 && collection == firstButton) {
+                first = i;
+            } else if (collection == nextPageButton) {
+                end = i;
+                break;
+            }
+        }
+
+        if (first < 0) {
+            return cycleStart;
+        }
+
+        int cycles = (int) (this.time / NAVIGATOR_CYCLE_TICKS);
+        return first + Math.floorMod(cycleStart - first + cycles, end - first);
     }
 
     /**
