@@ -12,12 +12,16 @@ import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.core.NonNullList;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.AbstractList;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.function.BooleanSupplier;
 import java.util.function.Function;
+import java.util.stream.Collectors;
 
 import static net.dillon.qualityofqueso.helper.ManagementHelper.*;
 import static net.dillon.qualityofqueso.helper.MethodHelper.getTitleLabelY;
@@ -42,12 +46,7 @@ public class WidgetEvents extends ManagementEvents {
      * @return a safely initialized {@link ManagementButton}.
      */
     private ManagementButton initButton(BooleanSupplier booleanSupplier, ManagementButton newButton) {
-        if (!booleanSupplier.getAsBoolean()) {
-            return null;
-        }
-
-        addWidget(newButton);
-        return newButton;
+        return booleanSupplier.getAsBoolean() ? newButton : null;
     }
 
     public void initTransferContainer() {
@@ -128,7 +127,12 @@ public class WidgetEvents extends ManagementEvents {
         );
     }
 
-    public void initLayout(GuiGraphicsExtractor graphics) {
+    /**
+     * Draws the layout, and then adds its buttons to the screen in the order they are displayed.
+     *
+     * @param focusedButtonType the type of the button that was focused before the buttons were recreated, or {@code null} if there was none
+     */
+    public void initLayout(GuiGraphicsExtractor graphics, @Nullable Class<?> focusedButtonType) {
         if (!(isValidScreen() || isOtherValidScreen() || isMerchantScreen() || isCraftingScreen())) {
             return;
         }
@@ -145,11 +149,28 @@ public class WidgetEvents extends ManagementEvents {
             finalLayout = NonNullList.of(null, holder().managementButtons().getBulk());
         }
 
+        List<AbstractWidget> displayedButtons = finalLayout.stream()
+                .filter(Objects::nonNull)
+                .distinct()
+                .collect(Collectors.toCollection(ArrayList::new));
+
+        // Focus the new instance of the previously focused button before drawing, so that it is highlighted
+        for (AbstractWidget button : displayedButtons) {
+            if (button.getClass() == focusedButtonType) {
+                holder().screen().setFocused(button);
+                break;
+            }
+        }
+
         // Set and initialize the widget layout
         holder().setWidgetLayout(WidgetLayout.initializeLayout(holder().screen(),
                 holder().getCachedContainer(), getTopPos(holder().screen()), getTitleLabelY(holder().screen()), finalLayout
         ));
         holder().getWidgetLayout().extractRenderState(graphics);
+
+        // Buttons are only positioned once drawn. Tab follows the order widgets are added in, so add them from top to bottom, left to right
+        displayedButtons.sort(Comparator.comparingInt(AbstractWidget::getY).thenComparingInt(AbstractWidget::getX));
+        displayedButtons.forEach(this::addWidget);
     }
 
     /**

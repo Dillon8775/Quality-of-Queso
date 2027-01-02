@@ -54,9 +54,10 @@ public class ExtractingEvents extends ManagementEvents {
     public void handle(GuiGraphicsExtractor graphics) {
         printHoveredSlot();
         extractEnhancedCursor(graphics);
+        Class<?> focusedButtonType = getFocusedButtonType(); // Must be retrieved before the buttons are cleared
         clearToRefreshWidgets();
         extractSearchFields(graphics);
-        extractButtons(graphics);
+        extractButtons(graphics, focusedButtonType);
         extractLockingUnlockingSlots(graphics);
     }
 
@@ -90,9 +91,19 @@ public class ExtractingEvents extends ManagementEvents {
     }
 
     /**
+     * @return the type of the keyboard-focused dynamic button, or {@code null} if there is none.
+     */
+    private @Nullable Class<?> getFocusedButtonType() {
+        GuiEventListener focused = holder().screen().getFocused();
+        return focused != null && getMinecraft().getLastInputType().isKeyboard() && holder().dynamicButtons().contains(focused)
+                ? focused.getClass()
+                : null;
+    }
+
+    /**
      * Renders and extracts all buttons, including management buttons and layouts.
      */
-    private void extractButtons(GuiGraphicsExtractor graphics) {
+    private void extractButtons(GuiGraphicsExtractor graphics, @Nullable Class<?> focusedButtonType) {
         widgetEvents().initTransferContainer();
 
         widgetEvents().initTransferInventory();
@@ -119,7 +130,7 @@ public class ExtractingEvents extends ManagementEvents {
 
         widgetEvents().initRestoreInventoryLayout();
 
-        widgetEvents().initLayout(graphics);
+        widgetEvents().initLayout(graphics, focusedButtonType);
     }
 
     /**

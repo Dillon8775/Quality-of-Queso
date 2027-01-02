@@ -154,8 +154,8 @@ public abstract class ManagementButton extends Button {
         // Draw the button out
         renderButton(graphics);
 
-        // No further action needed if button is not hovered and active
-        if (!buttonHoveredAndActive(this)) {
+        // No further action needed if button is not highlighted (hovered or focused) and active
+        if (!active || !isHighlighted()) {
             return;
         }
 
@@ -240,7 +240,7 @@ public abstract class ManagementButton extends Button {
      * Extracts the base button texture.
      */
     protected final void extractButton(GuiGraphicsExtractor graphics) {
-        this.drawButtonTexture(graphics, this.getBaseSprites().get(active, isHovered()));
+        this.drawButtonTexture(graphics, this.getBaseSprites().get(active, isHighlighted()));
         this.extractManagementSprite(graphics);
     }
 
@@ -265,7 +265,7 @@ public abstract class ManagementButton extends Button {
     protected final void drawButtonTexture(GuiGraphicsExtractor graphics, Identifier sprite) {
         extractButtonTexture(graphics, sprite);
 
-        if (buttonHoveredAndActive(this) && (management().touchAndFeel.whiteOutline() || general().theme == Theme.TRANSPARENT)) {
+        if (active && isHighlighted() && (management().touchAndFeel.whiteOutline() || general().theme == Theme.TRANSPARENT)) {
             extractButtonTexture(graphics, qoqIdentifier("textures/gui/sprites/button/base/button_focused_outline.png"));
         }
     }

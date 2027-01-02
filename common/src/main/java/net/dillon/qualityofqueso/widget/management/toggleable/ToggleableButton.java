@@ -63,7 +63,7 @@ public abstract class ToggleableButton extends ManagementButton {
         this.activateButton();
         this.renderButton(context);
 
-        if (this.isHovered() && general().tooltips.enabled()) {
+        if (this.isHighlighted() && general().tooltips.enabled()) {
             drawTooltip(this.getDefaultTooltip(), context);
         }
     }

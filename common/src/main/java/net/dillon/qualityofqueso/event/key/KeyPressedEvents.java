@@ -278,6 +278,25 @@ public class KeyPressedEvents extends ManagementEvents {
     }
 
     /**
+     * @return if the key navigates to or presses a focused element (such as a button or slot), and should be left to vanilla instead of focusing a search bar.
+     */
+    private boolean isFocusNavigation() {
+        if (event.key() == InputConstants.KEY_TAB) {
+            return true;
+        }
+
+        // With nothing focused, or while typing in a text field, the other keys are handled by the search bars as usual
+        if (!holder().screen().isFocused() || holder().screen().isInputCaptured()) {
+            return false;
+        }
+
+        return event.isSelection() || switch (event.key()) {
+            case InputConstants.KEY_LEFT, InputConstants.KEY_RIGHT, InputConstants.KEY_UP, InputConstants.KEY_DOWN -> true;
+            default -> false;
+        };
+    }
+
+    /**
      * Handles all disallowed keys.
      */
     private void handleAllDisallowedKeys() {
@@ -411,6 +430,11 @@ public class KeyPressedEvents extends ManagementEvents {
         // Select all text inside the recipe book search bar
         if (handleRecipeBookSelectAll()) {
             cir.setReturnValue(true);
+            return;
+        }
+
+        // Let vanilla handle navigating between and pressing focused elements
+        if (isFocusNavigation()) {
             return;
         }
 

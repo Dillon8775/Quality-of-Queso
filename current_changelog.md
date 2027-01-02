@@ -92,6 +92,7 @@
 
 <h2>Other Changes and Improvements</h2>
 
+- All Quality of Queso widgets and buttons are now focusable via keys, and navigation works properly with Minecraft's new system.
 - Using the Item Frame Searcher command now uses the user's Glow Duration and Radius config option when leaving these parameters blank.
 - Players can now use scroll moving regardless of what is in the search query.
 - Added a nice, small welcome message for new users.
