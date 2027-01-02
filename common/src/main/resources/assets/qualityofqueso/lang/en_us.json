@@ -249,7 +249,7 @@
   "qualityofqueso.options.management.moving": "Moving",
   "qualityofqueso.options.management.moving.description": "Configure moving features, like scroll moving and drag moving.",
   "qualityofqueso.options.scroll_moving": "Scroll Moving",
-  "qualityofqueso.options.scroll_moving.description": "Move one item out of your hovered slot by holding §aCTRL§r and §ascrolling.§r\n\nFor dropping, hold §aSHIFT§r§f and scroll to set the amount to drop.\n\n§7You can also use this in crafting grids and villager trading.",
+  "qualityofqueso.options.scroll_moving.description": "Move one item out of your hovered slot by holding §aCTRL§r and §ascrolling.§r\n\nFor dropping, hold §aSHIFT§r§f and scroll to set the amount to drop.\n\nScroll over a §6bundle§r§f while holding an item in your cursor to insert (up) or take out (down) one at a time.\n\n§7You can also use this in crafting grids and villager trading.",
   "qualityofqueso.options.ctrl_moving": "Ctrl Moving",
   "qualityofqueso.options.ctrl_moving.description": "Move all items matching your hovered item by holding §aCTRL§r and §aleft-clicking.§r\n§7Ignores search queries.",
   "qualityofqueso.options.half_moving": "Half Moving",

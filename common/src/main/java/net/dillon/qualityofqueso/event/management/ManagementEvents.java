@@ -435,10 +435,17 @@ public class ManagementEvents implements ModEvent {
      * Performs the {@code click action} to sort items.
      */
     public void clickSlot(int slotId) {
+        clickSlot(slotId, 0);
+    }
+
+    /**
+     * Performs a regular left (0) or right (1) click on a slot.
+     */
+    public void clickSlot(int slotId, int button) {
         getMinecraft().gameMode.handleContainerInput(
                 holder().menu().containerId,
                 slotId,
-                0,
+                button,
                 ContainerInput.PICKUP,
                 getLocalPlayer()
         );

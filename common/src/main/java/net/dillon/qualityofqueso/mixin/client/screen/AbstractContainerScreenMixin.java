@@ -49,6 +49,9 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
     protected abstract SlotWidget getHoveredSlot();
 
     @Unique
+    private Slot activeBundleSlot;
+
+    @Unique
     private final AbstractContainerScreen<?> screen = (AbstractContainerScreen<?>) (Object) this;
 
     @Unique
@@ -147,6 +150,16 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
     }
 
     @Override
+    public void setActiveBundleSlot(Slot slot) {
+        this.activeBundleSlot = slot;
+    }
+
+    @Override
+    public Slot getActiveBundleSlot() {
+        return this.activeBundleSlot;
+    }
+
+    @Override
     public void setCanMoveOne(boolean value) {
         this.canMoveOne = value;
     }
@@ -236,6 +249,8 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
         if (!modEnabled()) {
             return;
         }
+
+        events().mouseScrolled().transferEvents().updateActiveBundle();
 
         events().extracting().handleSlotExtraction(graphics);
     }

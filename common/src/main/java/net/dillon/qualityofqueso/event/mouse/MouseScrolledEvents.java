@@ -43,6 +43,10 @@ public class MouseScrolledEvents extends ManagementEvents {
             return true;
         }
 
+        if (moveWithHoveredBundle(scrollY)) {
+            return true;
+        }
+
         return moveSingularHoveredItem(scrollY);
     }
 
@@ -163,6 +167,16 @@ public class MouseScrolledEvents extends ManagementEvents {
         }
 
         return true;
+    }
+
+    /**
+     * Moves one item between the cursor stack and the hovered bundle by scrolling. Vanilla already plays the bundle sounds.
+     */
+    private boolean moveWithHoveredBundle(double scrollY) {
+        return !isCreativeInventoryScreen()
+                && canScrollMoveAndHasScrollModifierDown()
+                && !hasDropOnlyOneItemModifierDown()
+                && transferEvents().tryMoveSingleWithBundle(holder().getHoveredSlotWidget(), scrollY);
     }
 
     /**

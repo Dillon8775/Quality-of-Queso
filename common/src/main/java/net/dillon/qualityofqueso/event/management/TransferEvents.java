@@ -13,12 +13,15 @@ import net.minecraft.client.gui.screens.inventory.EnchantmentScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.protocol.game.ServerboundSelectBundleItemPacket;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.BundleItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.BundleContents;
 
 import java.util.*;
 
@@ -396,6 +399,154 @@ public class TransferEvents extends ManagementEvents {
             );
         }
         return false;
+    }
+
+    /**
+     * Moves one item between the cursor stack and the hovered bundle.
+     *
+     * <p>Scrolling up inserts into the bundle.
+     * Scrolling down takes out of the bundle.</p>
+     *
+     * @return {@code true} if the scroll was handled, even if nothing can be moved, so that the bundle's selected item doesn't change instead.
+     */
+    public boolean tryMoveSingleWithBundle(SlotWidget hoveredSlotWidget, double scrollY) {
+        ItemStack cursorStack = getCursorStack();
+        if (scrollY == 0
+                || !hoveredSlotHasItem(hoveredSlotWidget)
+                || !(hoveredSlotWidget.slot().getItem().getItem() instanceof BundleItem)) {
+            return false;
+        }
+
+        Slot bundleSlot = hoveredSlotWidget.slot();
+
+        // With an empty cursor, scrolling moves the bundle itself, unless the user was already moving items with this bundle
+        if (cursorStack.isEmpty() && bundleSlot != holder().getActiveBundleSlot()) {
+            return false;
+        }
+        holder().setActiveBundleSlot(bundleSlot);
+
+        BundleContents contents = bundleSlot.getItem().get(DataComponents.BUNDLE_CONTENTS);
+        boolean hardLocked = lockedSlots().lockedSlots && lockedSlots().hardLockSlots && lockedSlotEvents().isLockedSlot(bundleSlot.index);
+
+        if (contents == null || hardLocked || !bundleSlot.allowModification(getLocalPlayer())) {
+            return true;
+        }
+
+        if (scrollY > 0) {
+            insertSingleIntoBundle(bundleSlot, contents, cursorStack);
+        } else {
+            takeSingleFromBundle(bundleSlot, contents, cursorStack);
+        }
+        return true;
+    }
+
+    /**
+     * Forgets the last used bundle once the mouse is no longer over it.
+     */
+    public void updateActiveBundle() {
+        if (holder().getActiveBundleSlot() == null) {
+            return;
+        }
+
+        SlotWidget hoveredSlotWidget = holder().getHoveredSlotWidget();
+        if (hoveredSlotWidget == null || hoveredSlotWidget.slot() != holder().getActiveBundleSlot()) {
+            holder().setActiveBundleSlot(null);
+        }
+    }
+
+    /**
+     * Moves one item from the cursor stack into a bundle.
+     */
+    private void insertSingleIntoBundle(Slot bundleSlot, BundleContents contents, ItemStack cursorStack) {
+        if (cursorStack.isEmpty() || contents.asMutable().tryInsert(cursorStack.copyWithCount(1)) == 0) {
+            return;
+        }
+
+        // Clicking a bundle inserts as much as possible, so the last item can simply be clicked in
+        if (cursorStack.getCount() == 1) {
+            clickSlot(bundleSlot.index);
+            return;
+        }
+
+        // The rest of the cursor stack must be able to sit in the bundle's slot for a moment
+        if (!bundleSlot.mayPlace(cursorStack) || cursorStack.getCount() > bundleSlot.getMaxStackSize(cursorStack)) {
+            return;
+        }
+
+        int temp = findTemporaryEmptyStorageSlot(cursorStack);
+        if (temp == -1) {
+            return;
+        }
+
+        // Place one item into the temporary slot
+        clickSlot(temp, 1);
+        // Swap the cursor stack with the bundle (right-clicking never inserts)
+        clickSlot(bundleSlot.index, 1);
+        // Pick up the single item with the bundle
+        clickSlot(temp);
+        // Swap the bundle back with the cursor stack
+        clickSlot(bundleSlot.index, 1);
+    }
+
+    /**
+     * Takes one item matching the cursor stack out of a bundle, or the selected/first item if the cursor is empty.
+     */
+    private void takeSingleFromBundle(Slot bundleSlot, BundleContents contents, ItemStack cursorStack) {
+        boolean cursorEmpty = cursorStack.isEmpty();
+        if (contents.isEmpty() || (!cursorEmpty && cursorStack.getCount() >= cursorStack.getMaxStackSize())) {
+            return;
+        }
+
+        // Bundles take out the selected item, or the first one if nothing is selected
+        int selectedIndex = Math.max(contents.getSelectedItemIndex(), 0);
+        List<ItemStack> bundleStacks = contents.itemCopies().toList();
+        int takeIndex = -1;
+        if (cursorEmpty) {
+            takeIndex = selectedIndex;
+        } else {
+            for (int i = 0; i < bundleStacks.size(); i++) {
+                if (ItemStack.isSameItemSameComponents(bundleStacks.get(i), cursorStack)) {
+                    takeIndex = i;
+                    break;
+                }
+            }
+        }
+        if (takeIndex == -1) {
+            return;
+        }
+
+        ItemStack takenStack = bundleStacks.get(takeIndex);
+        boolean needsTemp = !cursorEmpty || takenStack.getCount() > 1;
+        int temp = needsTemp ? findTemporaryEmptyStorageSlot(takenStack) : -1;
+        if (needsTemp && temp == -1) {
+            return;
+        }
+
+        if (takeIndex != selectedIndex) {
+            if (getMinecraft().getConnection() == null) {
+                return;
+            }
+            BundleItem.toggleSelectedItem(bundleSlot.getItem(), takeIndex);
+            getMinecraft().getConnection().send(new ServerboundSelectBundleItemPacket(bundleSlot.index, takeIndex));
+        }
+
+        // Park the cursor stack, since items can only be taken out with an empty cursor
+        if (!cursorEmpty) {
+            clickSlot(temp);
+        }
+        // Take the entire stack out of the bundle
+        clickSlot(bundleSlot.index, 1);
+        if (!needsTemp) {
+            return;
+        }
+        // Add one item to the parked stack
+        clickSlot(temp, 1);
+        // Put the rest back into the bundle
+        if (!getCursorStack().isEmpty()) {
+            clickSlot(bundleSlot.index);
+        }
+        // Pick the parked stack back up
+        clickSlot(temp);
     }
 
     /**
@@ -1063,6 +1214,35 @@ public class TransferEvents extends ManagementEvents {
             }
         }
         return -1;
+    }
+
+    /**
+     * Only uses storage slots, since placing items into other slots (ex. crafting, armor) has side effects.
+     *
+     * @return a temporary empty slot for the stack, preferring the player's inventory.
+     */
+    private int findTemporaryEmptyStorageSlot(ItemStack stack) {
+        boolean storageScreen = isContainerScreen() || isShulkerBoxScreen() || isDropperDispenserOrHopperScreen();
+        int containerSlot = -1;
+
+        for (Slot slot : holder().menu().slots) {
+            if (slot.hasItem()
+                    || !slot.mayPlace(stack)
+                    || isExcludedSlot(slot.index)
+                    || lockedSlotEvents().isLockedSlot(slot.index)) {
+                continue;
+            }
+
+            if (isPlayerInventorySlot(slot)) {
+                // 0-35 is the hotbar and main inventory, anything above is armor and offhand
+                if (slot.getContainerSlot() < 36) {
+                    return slot.index;
+                }
+            } else if (storageScreen && containerSlot == -1) {
+                containerSlot = slot.index;
+            }
+        }
+        return containerSlot;
     }
 
     /**

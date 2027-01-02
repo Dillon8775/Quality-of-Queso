@@ -18,6 +18,7 @@ import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.world.Container;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.Slot;
 
 import java.util.List;
 import java.util.Set;
@@ -98,6 +99,16 @@ public interface QuesoScreenHolder {
      * @return the cached container for a screen.
      */
     Container getCachedContainer();
+
+    /**
+     * Sets the hovered bundle slot that was last scrolled into or out of.
+     */
+    void setActiveBundleSlot(Slot slot);
+
+    /**
+     * @return the hovered bundle slot that was last scrolled into or out of, or {@code null} once the mouse has left it.
+     */
+    Slot getActiveBundleSlot();
 
     /**
      * Determines if the user can move one or drop one item out of a stack.

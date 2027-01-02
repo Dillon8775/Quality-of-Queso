@@ -68,6 +68,12 @@
 
 <hr>
 
+<h1>Scroll Move With Bundles</h1>
+
+- You can now hold CTRL and scroll over a bundle while holding an item in your cursor to move one item at a time. Scroll up to insert, or down to take out.
+
+<hr>
+
 <h1>Alarms, Timers and Stopwatches GUI</h1>
 
 - In addition to the newly introduced feature in a previous version (1.7.22), easy-to-use screens have been added to create and manage all your alarms, timers and stopwatches.
